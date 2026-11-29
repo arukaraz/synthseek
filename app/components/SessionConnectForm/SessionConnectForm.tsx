@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, Info } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,7 +11,8 @@ import { useConnectLibrarySession } from "@hooks/api/mutations/library-source/us
 import { resolveFriendlyError, type FriendlyError } from "@modules/errors";
 import { announce } from "@utils/announcer";
 
-import { sessionActions, sessionCopy, sessionField, sessionForm } from "./styles";
+import { GUIDE_STEP_KEYS } from "./constants";
+import { guideChevron, guideList, guideToggle, sessionActions, sessionCopy, sessionField, sessionForm } from "./styles";
 import type { SessionConnectFormProps } from "./types";
 
 export function SessionConnectForm({ source, reconnect = false, onConnected }: SessionConnectFormProps) {
@@ -23,6 +25,8 @@ export function SessionConnectForm({ source, reconnect = false, onConnected }: S
   const fieldId = useId();
   const howToId = useId();
   const warningId = useId();
+  const guideId = useId();
+  const [guideOpen, setGuideOpen] = useState(false);
   const provider = source.name;
   const busy = connect.isPending;
   const unavailable = !source.configured;
@@ -53,8 +57,26 @@ export function SessionConnectForm({ source, reconnect = false, onConnected }: S
   return (
     <form className={sessionForm()} onSubmit={handleSubmit} data-session-form>
       <p id={howToId} className={sessionCopy()}>
-        {t("sessionConnect.howTo", { provider })} {t("sessionConnect.kept", { provider })}
+        {t("sessionConnect.intro", { provider })} {t("sessionConnect.kept", { provider })}
       </p>
+      <button
+        type="button"
+        className={guideToggle()}
+        aria-expanded={guideOpen}
+        aria-controls={guideId}
+        onClick={() => setGuideOpen((open) => !open)}
+      >
+        <Info className="size-3.5" aria-hidden="true" />
+        {t("sessionConnect.guideToggle")}
+        <ChevronDown className={guideChevron({ open: guideOpen })} aria-hidden="true" />
+      </button>
+      {guideOpen ? (
+        <ol id={guideId} className={guideList()}>
+          {GUIDE_STEP_KEYS.map((key) => (
+            <li key={key}>{t(key, { provider })}</li>
+          ))}
+        </ol>
+      ) : null}
       <div id={warningId}>
         <Notice variant="warning" title={t("sessionConnect.warningTitle", { provider })}>
           {t("sessionConnect.warningBody", { provider })}

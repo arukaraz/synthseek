@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { act, render, screen, cleanup, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { Role } from "@api/__generated__/types";
+import { ANCHOR_REVEAL_EVENT } from "@utils/hash-target-glow";
 
 import {
   createMockMutation,
@@ -136,14 +137,40 @@ describe("MembersSection", () => {
     expect(screen.getByTestId("quotas-card")).toBeInTheDocument();
   });
 
-  it("puts the server's privacy settings right under the download quotas", () => {
+  it("groups the cards under Members, Privacy and Auth tabs, opening on Members", () => {
     render(<MembersSection />);
-    expect(screen.getByTestId("quotas-card").nextElementSibling).toBe(screen.getByTestId("privacy-card"));
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent)).toEqual([
+      enSettings.members.tabs.members,
+      enSettings.members.tabs.privacy,
+      enSettings.members.tabs.auth,
+    ]);
+    const [members, privacy, auth] = screen.getAllByRole("tabpanel", { hidden: true });
+    expect(members).toContainElement(screen.getByTestId("quotas-card"));
+    expect(privacy).toContainElement(screen.getByTestId("privacy-card"));
+    expect(auth).toContainElement(screen.getByTestId("sign-in-card"));
+    expect(auth).toContainElement(screen.getByTestId("oidc-card"));
+    expect(members).toBeVisible();
+    expect(privacy).not.toBeVisible();
+    expect(auth).not.toBeVisible();
   });
 
-  it("puts the sign-in screen setting right under the server's privacy settings", () => {
+  it("switches panels from the tabs and keeps the others mounted", async () => {
     render(<MembersSection />);
-    expect(screen.getByTestId("privacy-card").nextElementSibling).toBe(screen.getByTestId("sign-in-card"));
+    await userEvent.click(screen.getByRole("tab", { name: enSettings.members.tabs.auth }));
+    expect(screen.getByRole("tabpanel", { name: enSettings.members.tabs.auth })).toBeVisible();
+    expect(screen.getByTestId("quotas-card")).not.toBeVisible();
+  });
+
+  it("opens the tab holding an anchor the search jumps to", async () => {
+    render(<MembersSection />);
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    if (panel === undefined) throw new Error("privacy panel missing");
+    act(() => {
+      panel.dispatchEvent(new CustomEvent(ANCHOR_REVEAL_EVENT));
+    });
+    expect(panel).toBeVisible();
+    expect(screen.getByRole("tab", { name: enSettings.members.tabs.privacy })).toHaveAttribute("aria-selected", "true");
   });
 
   it("opens the create and import dialogs from the toolbar", async () => {

@@ -225,7 +225,7 @@
   },
   "LIBRARY_SOURCE_SESSION_UNUSABLE": {
     "title": "Nothing usable in the pasted text",
-    "description": "It holds no cookie this source can use. Export the cookies in the Netscape format and paste the whole file."
+    "description": "It holds no sign-in this source can use. Follow the steps under \"How do I get this?\" and paste the whole file."
   },
   "LIBRARY_SOURCE_SESSION_REFUSED": {
     "title": "Session not accepted",

@@ -17,7 +17,7 @@ A member can link Plex to an existing local account, and sign in either way afte
 
 The sign-in screen offers the methods this server has set up: the password form, Plex, Jellyfin and a single sign-on provider. Repeated failed attempts are slowed down. An **Accessibility** link on the screen opens a shorter set of [the accessibility options](/configuration#accessibility).
 
-**Album covers.** The screen can show covers from this library behind the form. An administrator turns this on or off under **Settings**, then **Members & access**, and it is on by default. Anyone who can open the sign-in page sees them, with or without an account. A library with too few different covers keeps the plain background.
+**Album covers.** The screen can show covers from this library behind the form. An administrator turns this on or off under **Settings**, then **Members & access**, **Auth**, and it is on by default. Anyone who can open the sign-in page sees them, with or without an account. A library with too few different covers keeps the plain background.
 
 **Plex.** Offered once Plex is connected or an account is linked to it. Signing in with Plex needs an account that already exists and is linked to that Plex user.
 
@@ -25,7 +25,7 @@ The sign-in screen offers the methods this server has set up: the password form,
 
 ### Single sign-on
 
-Under **Settings**, then **Members & access**, an administrator can connect an OpenID Connect provider.
+Under **Settings**, then **Members & access**, **Auth**, an administrator can connect an OpenID Connect provider.
 
 1. Set `PUBLIC_BASE_URL`. The provider sends people back to it.
 2. Enter the **Issuer URL**, the **Client ID** and the **Client secret**. The secret is never shown again once saved. **Scopes** and the **Button label** are optional.
@@ -100,7 +100,7 @@ The rest of the page:
 - **Show my name on my requests.** When off, other members see "A member". Administrators see who asked in Requests. Your shared playlists keep your name in the library.
 - **Clear listening history.** Removes your plays from the last hour, day, week, or all of them. Plays already sent to Last.fm, ListenBrainz or a media server stay there.
 
-An administrator sets three things for everyone, under **Settings**, then **Members & access**:
+An administrator sets three things for everyone, under **Settings**, then **Members & access**, **Privacy**:
 
 - Whether the Requests list shows members each other's requests.
 - Whether new playlists start shared or private, for members who have not picked their own.
@@ -119,7 +119,7 @@ Give the gate a purpose by promoting the people you do not want to review to tru
 
 ## Download quotas
 
-Off by default. An administrator can cap how much each member downloads, from **Settings**, then **Members & access**.
+Off by default. An administrator can cap how much each member downloads, from **Settings**, then **Members & access**, **Members**.
 
 - **Tracks.** New tracks a member can request within a rolling number of days. Requests waiting for approval count. Retries and quality upgrades do not.
 - **Storage.** Space a member's music can take, counting downloads still on their way. A member's own retries and resumes are checked against it too.

@@ -5,6 +5,7 @@ import { expectNoAxeViolations } from "@test/a11y/axe";
 import i18n from "@modules/i18n";
 import enSettings from "@modules/i18n/messages/en/settings.json";
 import { DEFAULT_ACCESSIBILITY } from "@modules/accessibility";
+import { REPO_ISSUES_URL } from "@utils/version";
 
 import { AccessibilitySection } from "../AccessibilitySection";
 
@@ -34,6 +35,16 @@ describe("AccessibilitySection", () => {
     expect(card).toContainElement(screen.getByRole("switch", { name: copy.mode.label }));
     expect(card).toContainElement(screen.getByRole("switch", { name: copy.shortcuts.label }));
     expect(screen.getAllByRole("radiogroup")).toHaveLength(3);
+  });
+
+  it("ends with an invitation to suggest improvements on a new GitHub issue", () => {
+    render(<AccessibilitySection />);
+
+    expect(screen.getByText(copy.feedback.body)).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: new RegExp(copy.feedback.link) });
+    expect(link).toHaveTextContent(copy.feedback.newTab);
+    expect(link).toHaveAttribute("href", `${REPO_ISSUES_URL}/new`);
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   it("has no save bar", () => {

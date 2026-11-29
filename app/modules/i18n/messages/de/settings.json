@@ -1,5 +1,10 @@
 {
   "accessibility": {
+    "feedback": {
+      "body": "Synthseek für alle zugänglich, nutzbar und leicht verständlich zu machen, ist eine meiner Prioritäten bei der Entwicklung. Wenn du einen Vorschlag hast, lese ich ihn gern und berücksichtige ihn, um die Bedienung der App zu verbessern.",
+      "link": "Einen Vorschlag auf GitHub teilen",
+      "newTab": "(öffnet sich in einem neuen Tab)"
+    },
     "mode": {
       "label": "Barrierefreiheitsmodus",
       "description": "Macht Text und Bedienelemente besser sichtbar und leichter bedienbar und zeigt mehr von der Oberfläche auf einmal."
@@ -957,6 +962,7 @@
   "members": {
     "cardTitle": "Benutzerliste",
     "cardDescription": "Benutzer, die diese Synthseek-Instanz teilen.",
+    "tabs": { "members": "Mitglieder", "privacy": "Datenschutz", "auth": "Anmeldung" },
     "adminOnly": "Nur Administratoren können Mitglieder ansehen.",
     "loading": "Mitglieder werden geladen...",
     "empty": "Noch keine Mitglieder.",

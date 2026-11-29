@@ -98,8 +98,14 @@
     "descending": "Absteigend"
   },
   "sessionConnect": {
-    "howTo": "Exportiere die Cookies deines Browsers für {{provider}} in eine Textdatei im Netscape-Format, etwa mit einer Erweiterung zum Exportieren von Cookies, öffne dann die Datei und füge ihren Inhalt unten ein.",
-    "kept": "Nur die Einträge für {{provider}} werden behalten, verschlüsselt auf dem Server gespeichert, und was du einfügst, wird nie wieder angezeigt.",
+    "intro": "Synthseek muss {{provider}} in deinem Namen nutzen. Kopiere deine {{provider}}-Anmeldung aus deinem Browser und füge sie unten ein.",
+    "kept": "Nur der Teil für {{provider}} wird behalten. Er wird verschlüsselt gespeichert und nie wieder angezeigt.",
+    "guideToggle": "Wie bekomme ich das?",
+    "guideStep1": "Öffne auf einem Computer deinen Browser und melde dich bei {{provider}} an. Ein Zweitkonto ist die sicherere Wahl.",
+    "guideStep2": "Installiere eine Browser-Erweiterung, die Cookies in einer Datei \"cookies.txt\" speichert. Suche im Erweiterungsstore deines Browsers nach \"cookies.txt\".",
+    "guideStep3": "Öffne die Website von {{provider}}, klicke auf das Symbol der Erweiterung und speichere die Datei.",
+    "guideStep4": "Öffne die gespeicherte Datei in einem beliebigen Texteditor, etwa Editor oder TextEdit, markiere alles und kopiere es.",
+    "guideStep5": "Füge es unten in das Feld ein und drücke auf die Schaltfläche darunter.",
     "warningTitle": "Dein {{provider}}-Konto könnte eingeschränkt werden",
     "warningBody": "Wird ein Konto über automatisierte Werkzeuge genutzt, kann {{provider}} es einschränken oder sperren, zeitweise oder dauerhaft. Ein Zweitkonto ist die umsichtige Wahl.",
     "label": "Inhalt der Cookie-Datei",

@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { clearHashTargetGlow, hashTargetFromLocation, triggerHashTargetGlow } from "../hash-target-glow";
+import {
+  ANCHOR_PANEL_ATTR,
+  ANCHOR_REVEAL_EVENT,
+  clearHashTargetGlow,
+  hashTargetFromLocation,
+  triggerHashTargetGlow,
+} from "../hash-target-glow";
 
 const GLOW_ATTR = "data-glow";
 
@@ -34,6 +40,42 @@ describe("hash-target-glow", () => {
 
     expect(target.hasAttribute(GLOW_ATTR)).toBe(true);
     expect(target.scrollIntoView).toHaveBeenCalled();
+  });
+
+  it("asks a hidden panel holding the target to open, and scrolls only once it has", async () => {
+    const panel = document.createElement("div");
+    panel.setAttribute(ANCHOR_PANEL_ATTR, "");
+    panel.hidden = true;
+    const target = document.createElement("div");
+    target.setAttribute("data-anchor-target", "signIn.providerFirst");
+    panel.appendChild(target);
+    document.body.appendChild(panel);
+    const asked = vi.fn(() => {
+      panel.hidden = false;
+    });
+    panel.addEventListener(ANCHOR_REVEAL_EVENT, asked);
+
+    triggerHashTargetGlow("signIn.providerFirst");
+    expect(asked).toHaveBeenCalledTimes(1);
+    await flushObservers();
+
+    expect(target.scrollIntoView).toHaveBeenCalled();
+    expect(target.hasAttribute(GLOW_ATTR)).toBe(true);
+  });
+
+  it("does not scroll to a target whose panel stays hidden", async () => {
+    const panel = document.createElement("div");
+    panel.setAttribute(ANCHOR_PANEL_ATTR, "");
+    panel.hidden = true;
+    const target = document.createElement("div");
+    target.setAttribute("data-anchor-target", "oidc");
+    panel.appendChild(target);
+    document.body.appendChild(panel);
+
+    triggerHashTargetGlow("oidc");
+    await flushObservers();
+
+    expect(target.scrollIntoView).not.toHaveBeenCalled();
   });
 
   it("re-marks the same target on a repeat activation after the glow expired", () => {

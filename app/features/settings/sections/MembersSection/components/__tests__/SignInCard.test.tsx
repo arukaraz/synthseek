@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { TooltipProvider } from "@components/ui/Tooltip";
 import i18n from "@modules/i18n";
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
@@ -76,19 +77,19 @@ describe("SignInCard", () => {
   it("shows the switch in the state the server holds", () => {
     api.state.covers = true;
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByRole("switch", { name: copy.libraryCovers.label })).toBeChecked();
   });
 
   it("says plainly that anyone who can open the sign-in page sees the covers", () => {
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByText(/Anyone who can open the sign-in page sees these covers/)).toBeInTheDocument();
   });
 
   it("saves the moment the administrator turns it on", async () => {
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     await userEvent.click(screen.getByRole("switch", { name: copy.libraryCovers.label }));
 
@@ -97,7 +98,7 @@ describe("SignInCard", () => {
 
   it("saves the moment the administrator turns it off", async () => {
     api.state.covers = true;
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     await userEvent.click(screen.getByRole("switch", { name: copy.libraryCovers.label }));
 
@@ -107,7 +108,7 @@ describe("SignInCard", () => {
   it("locks the switch while a save is in flight", () => {
     api.state.pending = true;
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByRole("switch", { name: copy.libraryCovers.label })).toBeDisabled();
   });
@@ -115,7 +116,7 @@ describe("SignInCard", () => {
   it("renders nothing until the settings have loaded", () => {
     api.state.covers = undefined;
 
-    const { container } = render(<SignInCard />);
+    const { container } = render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(container).toBeEmptyDOMElement();
   });
@@ -130,7 +131,7 @@ describe("provider first and going straight to the provider", () => {
   });
 
   it("stays disabled, with the reason tied to each switch, until a connection test has passed", () => {
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     for (const label of [copy.providerFirst.label, copy.autoRedirect.label]) {
       const control = screen.getByRole("switch", { name: label });
@@ -139,11 +140,23 @@ describe("provider first and going straight to the provider", () => {
     }
   });
 
+  it("gives the reason as a tooltip on hover instead of a line under the switches", async () => {
+    const user = userEvent.setup();
+    render(<SignInCard />, { wrapper: TooltipProvider });
+    const control = screen.getByRole("switch", { name: copy.providerFirst.label });
+    expect(screen.getByText(copy.needsTest)).toHaveAttribute("hidden");
+    expect(control).toHaveAccessibleDescription(copy.needsTest);
+
+    await user.hover(control.parentElement ?? control);
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(copy.needsTest);
+  });
+
   it("stays disabled while the provider itself is turned off, even after a test", () => {
     api.state.mode = tested;
     api.state.oidcEnabled = false;
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByRole("switch", { name: copy.providerFirst.label })).toBeDisabled();
   });
@@ -151,7 +164,7 @@ describe("provider first and going straight to the provider", () => {
   it("can be turned on once tested, and sends both switches", async () => {
     api.state.mode = { ...tested, autoRedirect: true };
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
     await userEvent.click(screen.getByRole("switch", { name: copy.providerFirst.label }));
 
     expect(screen.queryByText(copy.needsTest)).not.toBeInTheDocument();
@@ -161,7 +174,7 @@ describe("provider first and going straight to the provider", () => {
   it("names the escape parameter and FORCE_LOCAL_SIGN_IN beside the switches that can lock an admin out", () => {
     api.state.mode = tested;
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByText(/\?local/)).toHaveTextContent("FORCE_LOCAL_SIGN_IN=true");
   });
@@ -169,7 +182,7 @@ describe("provider first and going straight to the provider", () => {
   it("warns when the server forces the password form", () => {
     api.state.mode = { ...untested, forcedLocal: true };
 
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByText(copy.forcedLocal)).toBeInTheDocument();
   });
@@ -183,7 +196,7 @@ describe("account creation", () => {
   });
 
   it("says new accounts wait for approval and saves the moment it is switched", async () => {
-    render(<SignInCard />);
+    render(<SignInCard />, { wrapper: TooltipProvider });
 
     expect(screen.getByText(copy.accountCreation.description)).toHaveTextContent(/approve/);
     await userEvent.click(screen.getByRole("switch", { name: copy.accountCreation.label }));

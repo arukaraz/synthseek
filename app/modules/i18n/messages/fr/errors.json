@@ -225,7 +225,7 @@
   },
   "LIBRARY_SOURCE_SESSION_UNUSABLE": {
     "title": "Rien d'utilisable dans le texte collé",
-    "description": "Il ne contient aucun cookie que cette source puisse utiliser. Exportez les cookies au format Netscape et collez le fichier entier."
+    "description": "Il ne contient aucune connexion que cette source puisse utiliser. Suivez les étapes de \"Comment l'obtenir ?\" et collez le fichier entier."
   },
   "LIBRARY_SOURCE_SESSION_REFUSED": {
     "title": "Session refusée",

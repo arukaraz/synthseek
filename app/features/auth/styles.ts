@@ -42,9 +42,9 @@ export const authDividerRule = cva("bg-fg/10 h-px flex-1");
 
 export const authDividerLabel = cva("text-fg-muted text-11 font-medium uppercase tracking-wide");
 
-export const authHelper = cva("text-fg-muted text-12");
+export const authHelper = cva("text-fg-muted text-12 text-center");
 
-export const signInFooter = cva("border-fg/10 flex items-center justify-between gap-3 border-t pt-3");
+export const signInFooter = cva("border-fg/10 flex items-center justify-end gap-3 border-t pt-3");
 
 export const signInMethodsColumn = cva("flex flex-col gap-3");
 

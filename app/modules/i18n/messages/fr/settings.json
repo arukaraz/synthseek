@@ -1,5 +1,10 @@
 {
   "accessibility": {
+    "feedback": {
+      "body": "Rendre Synthseek accessible, utilisable et facile à comprendre pour tout le monde est l'une de mes priorités pendant que je le développe. Si vous avez une suggestion, je la lirai avec plaisir et j'en tiendrai compte pour rendre la navigation dans l'application plus agréable.",
+      "link": "Partager une suggestion sur GitHub",
+      "newTab": "(s'ouvre dans un nouvel onglet)"
+    },
     "mode": {
       "label": "Mode accessibilité",
       "description": "Rend le texte et les commandes plus faciles à voir et à utiliser, et affiche plus de l'interface à la fois."
@@ -957,6 +962,7 @@
   "members": {
     "cardTitle": "Liste des utilisateurs",
     "cardDescription": "Utilisateurs qui partagent cette instance Synthseek.",
+    "tabs": { "members": "Membres", "privacy": "Confidentialité", "auth": "Authentification" },
     "adminOnly": "Seuls les administrateurs peuvent voir les membres.",
     "loading": "Chargement des membres...",
     "empty": "Aucun membre pour l'instant.",

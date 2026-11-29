@@ -5,7 +5,7 @@ import i18n from "@modules/i18n";
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
 import { EntryBody } from "../EntryBody";
-import { REPO_ISSUES_URL } from "../constants";
+import { REPO_ISSUES_URL } from "@utils/version";
 import { makeEntry } from "./fixtures";
 
 beforeAll(() => {

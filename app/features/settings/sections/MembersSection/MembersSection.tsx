@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { DataTable } from "@components/ui/Table";
 import { Pagination } from "@components/ui/Pagination";
+import { SegmentTabs } from "@components/ui/SegmentTabs";
 import { useClientPagination } from "@hooks/ui/useClientPagination";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 import { confirm } from "@utils/confirm";
@@ -26,15 +27,17 @@ import { EditUserDialog } from "./components/EditUserDialog";
 import { MemberRequestPresetDialog } from "./components/MemberRequestPresetDialog";
 import { ImportPlexUsersDialog } from "./components/ImportPlexUsersDialog";
 import { MembersPrivacyCard } from "./components/MembersPrivacyCard";
+import { MembersTabPanel } from "./components/MembersTabPanel";
 import { MembersToolbar } from "./components/MembersToolbar";
 import { OidcProviderCard } from "./components/OidcProviderCard";
 import { QuotasCard } from "./components/QuotasCard";
 import { SignInCard } from "./components/SignInCard";
 import { buildMemberColumns } from "./columns";
+import { MEMBERS_TABS } from "./constants";
 import { oidcLabelOf, sortMembers } from "./helpers";
 import { useMemberSelection } from "./hooks/useMemberSelection";
 import { useMemberSort } from "./hooks/useMemberSort";
-import type { MemberListItem, RoleValue } from "./types";
+import type { MemberListItem, MembersTab, RoleValue } from "./types";
 
 export function MembersSection() {
   const { t } = useTranslation("settings");
@@ -44,6 +47,7 @@ export function MembersSection() {
   const { selected, toggle, selectAll, clear } = useMemberSelection();
   const { sort, onSort } = useMemberSort({ field: "user", direction: "asc" });
 
+  const [tab, setTab] = useState<MembersTab>("members");
   const [createOpen, setCreateOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [editMember, setEditMember] = useState<MemberListItem | null>(null);
@@ -170,64 +174,77 @@ export function MembersSection() {
   return (
     <div className={contentRoot()}>
       <SettingsPageHeader title={t(page.labelKey)} description={t(page.descriptionKey)} />
-      <SettingsCard
-        title={t("members.cardTitle")}
-        description={t("members.cardDescription")}
-        anchor="members"
-        trailing={<MembersToolbar onCreate={() => setCreateOpen(true)} onImport={() => setImportOpen(true)} />}
-      >
-        {selectedIds.length > 0 ? (
-          <BulkEditBar
-            count={selectedIds.length}
-            isPending={bulkPending}
-            onSetRole={handleBulkRole}
-            onDelete={handleBulkDelete}
-            onClear={clear}
-          />
-        ) : null}
+      <SegmentTabs
+        items={MEMBERS_TABS.map((item) => ({ value: item.value, label: t(item.labelKey) }))}
+        value={tab}
+        onValueChange={setTab}
+        layoutId="members-tabs"
+        ariaLabel={t(page.labelKey)}
+      />
+      <MembersTabPanel tab="members" active={tab} label={t("members.tabs.members")} onReveal={setTab}>
+        <SettingsCard
+          title={t("members.cardTitle")}
+          description={t("members.cardDescription")}
+          anchor="members"
+          trailing={<MembersToolbar onCreate={() => setCreateOpen(true)} onImport={() => setImportOpen(true)} />}
+        >
+          {selectedIds.length > 0 ? (
+            <BulkEditBar
+              count={selectedIds.length}
+              isPending={bulkPending}
+              onSetRole={handleBulkRole}
+              onDelete={handleBulkDelete}
+              onClear={clear}
+            />
+          ) : null}
 
-        {usersQuery.isLoading ? (
-          <div className={emptyPanel()}>
-            <span className="text-fg/60 text-sm">{t("members.loading")}</span>
-          </div>
-        ) : usersQuery.error ? (
-          <div className={emptyPanel()}>
-            <span className="text-destructive-vivid text-sm">
-              {t("members.loadError", { message: usersQuery.error.message })}
-            </span>
-          </div>
-        ) : rows.length === 0 ? (
-          <div className={emptyPanel()}>
-            <span className="text-fg/60 text-sm">{t("members.empty")}</span>
-          </div>
-        ) : (
-          <DataTable
-            data={members.visible}
-            columns={columns}
-            getRowId={(member) => member.id}
-            sortState={sort}
-            onSort={onSort}
-            minWidth="760px"
-          />
-        )}
-        {members.paginated ? (
-          <Pagination
-            page={members.page}
-            pageCount={members.pageCount}
-            pageSize={members.pageSize}
-            totalItems={members.totalItems}
-            pageSizeOptions={members.pageSizeOptions}
-            onPageChange={members.onPageChange}
-            onPageSizeChange={members.onPageSizeChange}
-          />
-        ) : null}
-      </SettingsCard>
+          {usersQuery.isLoading ? (
+            <div className={emptyPanel()}>
+              <span className="text-fg/60 text-sm">{t("members.loading")}</span>
+            </div>
+          ) : usersQuery.error ? (
+            <div className={emptyPanel()}>
+              <span className="text-destructive-vivid text-sm">
+                {t("members.loadError", { message: usersQuery.error.message })}
+              </span>
+            </div>
+          ) : rows.length === 0 ? (
+            <div className={emptyPanel()}>
+              <span className="text-fg/60 text-sm">{t("members.empty")}</span>
+            </div>
+          ) : (
+            <DataTable
+              data={members.visible}
+              columns={columns}
+              getRowId={(member) => member.id}
+              sortState={sort}
+              onSort={onSort}
+              minWidth="760px"
+            />
+          )}
+          {members.paginated ? (
+            <Pagination
+              page={members.page}
+              pageCount={members.pageCount}
+              pageSize={members.pageSize}
+              totalItems={members.totalItems}
+              pageSizeOptions={members.pageSizeOptions}
+              onPageChange={members.onPageChange}
+              onPageSizeChange={members.onPageSizeChange}
+            />
+          ) : null}
+        </SettingsCard>
 
-      <ApprovalCard />
-      <QuotasCard />
-      <MembersPrivacyCard />
-      <SignInCard />
-      <OidcProviderCard />
+        <ApprovalCard />
+        <QuotasCard />
+      </MembersTabPanel>
+      <MembersTabPanel tab="privacy" active={tab} label={t("members.tabs.privacy")} onReveal={setTab}>
+        <MembersPrivacyCard />
+      </MembersTabPanel>
+      <MembersTabPanel tab="auth" active={tab} label={t("members.tabs.auth")} onReveal={setTab}>
+        <SignInCard />
+        <OidcProviderCard />
+      </MembersTabPanel>
 
       <CreateLocalUserDialog open={createOpen} onOpenChange={setCreateOpen} />
       <ImportPlexUsersDialog open={importOpen} onOpenChange={setImportOpen} />

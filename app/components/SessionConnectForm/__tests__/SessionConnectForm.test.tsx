@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -79,9 +79,25 @@ describe("SessionConnectForm", () => {
     expect(screen.getByText(i18n.t("components:sessionConnect.warningBody", { provider: "YouTube" }))).toBeVisible();
     expect(
       screen.getByText(
-        `${i18n.t("components:sessionConnect.howTo", { provider: "YouTube" })} ${i18n.t("components:sessionConnect.kept", { provider: "YouTube" })}`
+        `${i18n.t("components:sessionConnect.intro", { provider: "YouTube" })} ${i18n.t("components:sessionConnect.kept", { provider: "YouTube" })}`
       )
     ).toBeInTheDocument();
+  });
+
+  it("keeps the steps folded until asked, then lists every one", async () => {
+    const user = userEvent.setup();
+    render(<SessionConnectForm source={source()} />);
+    const toggle = screen.getByRole("button", { name: enComponents.sessionConnect.guideToggle });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const steps = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(steps).toHaveLength(5);
+    expect(steps[0]).toHaveTextContent(i18n.t("components:sessionConnect.guideStep1", { provider: "YouTube" }));
+    expect(steps[4]).toHaveTextContent(i18n.t("components:sessionConnect.guideStep5", { provider: "YouTube" }));
   });
 
   it("treats the paste area as a secret field", () => {

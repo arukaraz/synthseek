@@ -1,5 +1,6 @@
 import type { inferRouterOutputs } from "@trpc/server";
 import type { TFunction } from "i18next";
+import type { ReactNode } from "react";
 
 import type { AppRouter } from "@api/__generated__/types";
 import type { ColumnDef, SortState } from "@components/ui/Table";
@@ -18,6 +19,22 @@ export type OidcProviderDraft = Pick<
 >;
 export type OidcTestResult = RouterOutputs["settings"]["testOidc"];
 export type OidcTestFailure = NonNullable<OidcTestResult["failure"]>;
+
+export type MembersTab = "members" | "privacy" | "auth";
+
+export interface MembersTabPanelProps {
+  tab: MembersTab;
+  active: MembersTab;
+  label: string;
+  onReveal: (tab: MembersTab) => void;
+  children: ReactNode;
+}
+
+export interface LockedSwitchHintProps {
+  locked: boolean;
+  hint: string;
+  children: ReactNode;
+}
 
 export interface MemberSignInChip {
   key: string;

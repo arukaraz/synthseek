@@ -1,6 +1,12 @@
 import type { ParseKeys } from "i18next";
 
-import type { OidcTestFailure } from "./types";
+import type { MembersTab, OidcTestFailure } from "./types";
+
+export const MEMBERS_TABS: readonly { value: MembersTab; labelKey: ParseKeys<"settings"> }[] = [
+  { value: "members", labelKey: "members.tabs.members" },
+  { value: "privacy", labelKey: "members.tabs.privacy" },
+  { value: "auth", labelKey: "members.tabs.auth" },
+];
 
 export const SERVER_PRESET_HREF = "/settings/download/engine#engine.requestPreset";
 

@@ -225,7 +225,7 @@
   },
   "LIBRARY_SOURCE_SESSION_UNUSABLE": {
     "title": "Nichts Verwendbares im eingefügten Text",
-    "description": "Er enthält kein Cookie, das diese Quelle nutzen kann. Exportiere die Cookies im Netscape-Format und füge die ganze Datei ein."
+    "description": "Er enthält keine Anmeldung, die diese Quelle nutzen kann. Folge den Schritten unter \"Wie bekomme ich das?\" und füge die ganze Datei ein."
   },
   "LIBRARY_SOURCE_SESSION_REFUSED": {
     "title": "Sitzung nicht akzeptiert",

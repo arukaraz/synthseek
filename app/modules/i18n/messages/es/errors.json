@@ -225,7 +225,7 @@
   },
   "LIBRARY_SOURCE_SESSION_UNUSABLE": {
     "title": "No hay nada utilizable en el texto pegado",
-    "description": "No contiene ninguna cookie que esta fuente pueda usar. Exporta las cookies en formato Netscape y pega el archivo completo."
+    "description": "No contiene ningún inicio de sesión que esta fuente pueda usar. Sigue los pasos de \"¿Cómo lo consigo?\" y pega el archivo completo."
   },
   "LIBRARY_SOURCE_SESSION_REFUSED": {
     "title": "Sesión no aceptada",

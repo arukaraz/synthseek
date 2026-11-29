@@ -21,8 +21,9 @@ export function SignInPanel() {
 
       <SignInMethods />
 
+      <p className={authHelper()}>{t("auth.login.noAccount")}</p>
+
       <footer className={signInFooter()}>
-        <p className={authHelper()}>{t("auth.login.noAccount")}</p>
         <AccessibilityPanel />
       </footer>
     </section>

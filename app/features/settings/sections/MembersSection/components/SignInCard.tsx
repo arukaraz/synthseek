@@ -13,7 +13,7 @@ import { useSignInMethods } from "@hooks/api/queries/useSignInMethods";
 
 import { EngineRow } from "../../../components/EngineRow";
 import { SettingsCard } from "../../../components/SettingsCard";
-import { signInSwitchNote } from "../styles";
+import { LockedSwitchHint } from "./LockedSwitchHint";
 
 export function SignInCard() {
   const { t } = useTranslation("settings");
@@ -31,6 +31,7 @@ export function SignInCard() {
   const tested = mode !== undefined && mode.lastTestPassedAt !== null && settings.connections.oidc.enabled;
   const modeLocked = !tested || updateMode.isPending;
   const describedBy = tested ? undefined : reasonId;
+  const needsTest = t("members.signIn.needsTest");
 
   return (
     <SettingsCard
@@ -59,13 +60,17 @@ export function SignInCard() {
             label={t("members.signIn.providerFirst.label")}
             description={t("members.signIn.providerFirst.description")}
             control={
-              <Switch
-                checked={mode.providerFirst}
-                disabled={modeLocked}
-                onCheckedChange={(next) => updateMode.mutate({ providerFirst: next, autoRedirect: mode.autoRedirect })}
-                aria-label={t("members.signIn.providerFirst.label")}
-                aria-describedby={describedBy}
-              />
+              <LockedSwitchHint locked={!tested} hint={needsTest}>
+                <Switch
+                  checked={mode.providerFirst}
+                  disabled={modeLocked}
+                  onCheckedChange={(next) =>
+                    updateMode.mutate({ providerFirst: next, autoRedirect: mode.autoRedirect })
+                  }
+                  aria-label={t("members.signIn.providerFirst.label")}
+                  aria-describedby={describedBy}
+                />
+              </LockedSwitchHint>
             }
           />
           <EngineRow
@@ -73,18 +78,22 @@ export function SignInCard() {
             label={t("members.signIn.autoRedirect.label")}
             description={t("members.signIn.autoRedirect.description")}
             control={
-              <Switch
-                checked={mode.autoRedirect}
-                disabled={modeLocked}
-                onCheckedChange={(next) => updateMode.mutate({ providerFirst: mode.providerFirst, autoRedirect: next })}
-                aria-label={t("members.signIn.autoRedirect.label")}
-                aria-describedby={describedBy}
-              />
+              <LockedSwitchHint locked={!tested} hint={needsTest}>
+                <Switch
+                  checked={mode.autoRedirect}
+                  disabled={modeLocked}
+                  onCheckedChange={(next) =>
+                    updateMode.mutate({ providerFirst: mode.providerFirst, autoRedirect: next })
+                  }
+                  aria-label={t("members.signIn.autoRedirect.label")}
+                  aria-describedby={describedBy}
+                />
+              </LockedSwitchHint>
             }
           />
           {tested ? null : (
-            <p id={reasonId} className={signInSwitchNote()}>
-              {t("members.signIn.needsTest")}
+            <p id={reasonId} hidden>
+              {needsTest}
             </p>
           )}
           {mode.forcedLocal ? <Notice variant="warning" title={t("members.signIn.forcedLocal")} /> : null}

@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "@components/ui/Dialog";
 
-import { panelContent } from "./styles";
+import { panelContent, panelHeader } from "./styles";
 
 export function AccessibilityPanel() {
   const { t } = useTranslation("components");
@@ -28,7 +28,7 @@ export function AccessibilityPanel() {
         </Button>
       </DialogTrigger>
       <DialogContent className={panelContent()}>
-        <DialogHeader>
+        <DialogHeader className={panelHeader()}>
           <DialogTitle>{t("accessibilityPanel.title")}</DialogTitle>
           <DialogDescription>{t("accessibilityPanel.description")}</DialogDescription>
         </DialogHeader>

@@ -56,7 +56,9 @@ export const oidcTestRow = cva("flex flex-wrap items-center gap-3");
 
 export const oidcTestMeta = cva("text-fg/60 text-xs");
 
-export const signInSwitchNote = cva("text-fg/60 text-xs");
+export const membersTabPanel = cva("flex flex-col gap-5 sm:gap-6");
+
+export const lockedSwitchHint = cva("inline-flex cursor-not-allowed [&>*]:pointer-events-none");
 
 export const importList = cva("flex max-h-80 flex-col gap-1 overflow-y-auto");
 

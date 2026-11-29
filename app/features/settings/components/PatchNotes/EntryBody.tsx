@@ -2,8 +2,9 @@
 
 import { useTranslation } from "react-i18next";
 
+import { REPO_ISSUES_URL } from "@utils/version";
+
 import { InlineMarkdown } from "./InlineMarkdown";
-import { REPO_ISSUES_URL } from "./constants";
 import { deriveNotes } from "./helpers";
 import { calloutBox, calloutLabel, issueLink, issuesRow, kind, note, noteLead, notes } from "./styles";
 import type { EntryBodyProps } from "./types";

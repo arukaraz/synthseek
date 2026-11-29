@@ -1,5 +1,7 @@
 export const PATCH_NOTES_URL = "https://github.com/arukaraz/synthseek/blob/main/CHANGELOG.md";
 
+export const REPO_ISSUES_URL = "https://github.com/arukaraz/synthseek/issues";
+
 interface SemverParts {
   major: number;
   minor: number;

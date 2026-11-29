@@ -98,8 +98,14 @@
     "descending": "Décroissant"
   },
   "sessionConnect": {
-    "howTo": "Exportez les cookies de votre navigateur pour {{provider}} dans un fichier texte au format Netscape, par exemple avec une extension d'export de cookies, puis ouvrez le fichier et collez son contenu ci-dessous.",
-    "kept": "Seules les entrées de {{provider}} sont conservées, stockées chiffrées sur le serveur, et ce que vous collez n'est plus jamais affiché.",
+    "intro": "Synthseek doit utiliser {{provider}} en votre nom. Copiez votre connexion {{provider}} depuis votre navigateur et collez-la ci-dessous.",
+    "kept": "Seule la partie {{provider}} est conservée. Elle est stockée chiffrée et n'est plus jamais affichée.",
+    "guideToggle": "Comment l'obtenir ?",
+    "guideStep1": "Sur un ordinateur, ouvrez votre navigateur et connectez-vous à {{provider}}. Un compte secondaire est le choix le plus sûr.",
+    "guideStep2": "Ajoutez une extension de navigateur qui enregistre les cookies dans un fichier \"cookies.txt\". Cherchez \"cookies.txt\" dans le magasin d'extensions de votre navigateur.",
+    "guideStep3": "Allez sur le site de {{provider}}, cliquez sur l'icône de l'extension et enregistrez le fichier.",
+    "guideStep4": "Ouvrez le fichier enregistré dans n'importe quel éditeur de texte, comme le Bloc-notes ou TextEdit, sélectionnez tout et copiez-le.",
+    "guideStep5": "Collez-le dans le champ ci-dessous et appuyez sur le bouton en dessous.",
     "warningTitle": "Votre compte {{provider}} pourrait être restreint",
     "warningBody": "Utiliser un compte au moyen d'outils automatisés peut amener {{provider}} à le restreindre ou à le bannir, temporairement ou définitivement. Un compte secondaire est le choix prudent.",
     "label": "Contenu du fichier de cookies",

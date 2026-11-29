@@ -98,8 +98,14 @@
     "descending": "Descending"
   },
   "sessionConnect": {
-    "howTo": "Export your browser's cookies for {{provider}} to a text file in the Netscape format, for example with a cookie export extension, then open the file and paste its contents below.",
-    "kept": "Only the {{provider}} entries are kept, stored encrypted on the server, and what you paste is never shown again.",
+    "intro": "Synthseek needs to use {{provider}} as you. Copy your {{provider}} sign-in from your browser and paste it below.",
+    "kept": "Only the {{provider}} part is kept. It is stored encrypted and never shown again.",
+    "guideToggle": "How do I get this?",
+    "guideStep1": "On a computer, open your browser and sign in to {{provider}}. A secondary account is the safer choice.",
+    "guideStep2": "Add a browser extension that saves cookies to a \"cookies.txt\" file. Search your browser's extension store for \"cookies.txt\".",
+    "guideStep3": "Go to the {{provider}} website, click the extension's icon and save the file.",
+    "guideStep4": "Open the saved file in any text editor, such as Notepad or TextEdit, select everything and copy it.",
+    "guideStep5": "Paste it in the box below and press the button under it.",
     "warningTitle": "Your {{provider}} account could be restricted",
     "warningBody": "Using an account through automated tools can lead {{provider}} to restrict or ban it, for a while or for good. A secondary account is the prudent choice.",
     "label": "Contents of the cookie file",

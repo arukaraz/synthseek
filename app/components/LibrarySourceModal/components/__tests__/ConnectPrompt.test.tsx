@@ -140,9 +140,10 @@ describe("ConnectPrompt", () => {
       screen.getByText(i18n.t("components:sessionConnect.warningTitle", { provider: "YouTube" }))
     ).toBeInTheDocument();
     const buttons = screen.getAllByRole("button");
-    expect(buttons).toHaveLength(1);
-    expect(buttons[0]).toHaveAttribute("type", "submit");
-    expect(buttons[0]).toBeDisabled();
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]).toHaveAccessibleName(enComponents.sessionConnect.guideToggle);
+    expect(buttons[1]).toHaveAttribute("type", "submit");
+    expect(buttons[1]).toBeDisabled();
     expect(connect.mutate).not.toHaveBeenCalled();
   });
 
