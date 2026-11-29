@@ -14,9 +14,28 @@
       "reconnect": "Reconectar {{provider}}",
       "connect": "Conectar {{provider}}",
       "bodyAccount": "Vincula tu cuenta de {{provider}} en Conexiones para que Synthseek pueda leer tus listas de reproducción.",
-      "linkAccount": "Vincular {{provider}} en Conexiones",
-      "linkOnlyTitle": "Importa una lista de {{provider}}",
-      "linkOnlyBody": "Pega arriba el enlace de una lista pública o no listada de {{provider}} para importarla."
+      "linkAccount": "Vincular {{provider}} en Conexiones"
+    },
+    "linkImport": {
+      "title": "Importa una lista de {{provider}}",
+      "description": "Pega el enlace de una lista pública o no listada.",
+      "linkLabel": "Enlace de la lista",
+      "idle": "Las canciones de la lista aparecen aquí antes de importar nada.",
+      "reading": "Leyendo la lista…",
+      "loaded_one": "{{name}} cargada, {{count}} canción",
+      "loaded_other": "{{name}} cargada, {{count}} canciones",
+      "songs_one": "{{count}} canción",
+      "songs_other": "{{count}} canciones",
+      "unavailable_one": "{{count}} canción no está disponible y se deja fuera.",
+      "unavailable_other": "{{count}} canciones no están disponibles y se dejan fuera.",
+      "firstPage_one": "Se muestra la primera canción. El resto se lee al importar.",
+      "firstPage_other": "Se muestran las primeras {{count}} canciones. El resto se lee al importar.",
+      "alreadyImported": "Esta lista ya está en tu biblioteca.",
+      "listLabel": "Canciones de {{name}}",
+      "import": "Importar",
+      "importSongs_one": "Importar {{count}} canción",
+      "importSongs_other": "Importar {{count}} canciones",
+      "importPlaylist": "Importar lista"
     },
     "link": {
       "label": "Importar una lista con su enlace",
@@ -202,10 +221,6 @@
     "errors": {
       "fileTooLarge": "El archivo es demasiado grande para importarlo",
       "fetchFailed": "No se pudo obtener la URL (HTTP {{status}})"
-    },
-    "duration": {
-      "minutes": "{{count}} min",
-      "hoursMinutes": "{{hours}} h {{minutes}} m"
     }
   },
   "discoveryIntegrations": {

@@ -16,7 +16,10 @@
       "queued": "{{name}} en cola",
       "queueFailed": "No se pudo encolar {{name}}",
       "reviewApproveRunning": "Importando archivos aprobados",
-      "reviewApproveDone": "Archivos aprobados importados"
+      "reviewApproveDone": "Archivos aprobados importados",
+      "linkImportRunning": "Importando {{name}}",
+      "linkImportDone": "{{name}} importada",
+      "linkImportFailed": "No se pudo importar {{name}}"
     },
     "subtitle": {
       "ofTotal": "de {{total}}",
@@ -29,7 +32,14 @@
       "requestComplete_one": "{{count}} pista en cola",
       "requestComplete_other": "{{count}} pistas en cola",
       "requestPartial": "Algunas pistas no estaban disponibles",
-      "requestFailed": "La solicitud falló"
+      "requestFailed": "La solicitud falló",
+      "findingSongs": "Buscando canciones · {{processed}} de {{total}}",
+      "songsDownloading_one": "{{count}} canción descargándose",
+      "songsDownloading_other": "{{count}} canciones descargándose",
+      "songsInLibrary_one": "{{count}} ya en tu biblioteca",
+      "songsInLibrary_other": "{{count}} ya en tu biblioteca",
+      "songsNotFound_one": "{{count}} no encontrada",
+      "songsNotFound_other": "{{count}} no encontradas"
     },
     "itemSkippedReason": "Ya en tu biblioteca",
     "mobileMeta": "{{done}} de {{total}} · {{current}}",
@@ -60,7 +70,8 @@
     },
     "minimize": "Minimizar",
     "expand": "Expandir",
-    "dismiss": "Descartar"
+    "dismiss": "Descartar",
+    "viewPlaylist": "Ver playlist"
   },
   "systemStatusBanner": {
     "label": "Problemas del sistema",

@@ -135,6 +135,21 @@ describe("handleLibraryImportProgress", () => {
     expect(libJob()?.items.find((item) => item.key === "a")?.reason).toBe("notInLibrary");
   });
 
+  it("carries how many songs of a playlist were looked for into the store", () => {
+    seedLib();
+    const utils = trpc.useUtils();
+    markItem({ key: "a", state: "importing", tracks: { processed: 12, total: 41 } }, utils, VIEWER_ID);
+    expect(libJob()?.items.find((item) => item.key === "a")?.tracks).toEqual({ processed: 12, total: 41 });
+  });
+
+  it("carries how a playlist's import ended into the store", () => {
+    seedLib();
+    const utils = trpc.useUtils();
+    const result = { externalId: "spotify:playlist:a", queued: 27, ready: 0, notFound: 14 };
+    markItem({ key: "a", state: "done", result }, utils, VIEWER_ID);
+    expect(libJob()?.items.find((item) => item.key === "a")?.result).toEqual(result);
+  });
+
   it("invalidates the request list and the library views when an item reaches done so it lands in the list", () => {
     seedLib();
     const utils = trpc.useUtils();

@@ -54,7 +54,7 @@ Each listener can link their own Navidrome or Jellyfin account under **Connectio
 
 A linked Plex, Navidrome or Jellyfin account also fills that listener's own Discover widgets from the server, such as what was added recently or is playing now.
 
-With playlist sync on for a server, playlists are mirrored to Navidrome or Jellyfin the way they are to Plex, each into the account its owner linked. A playlist imported from a server is never synced back to it.
+With playlist sync on for a server, playlists are mirrored to Navidrome or Jellyfin the way they are to Plex, each into the account its owner linked. A playlist imported from a server is never synced back to it. On these servers, an entry of a mirrored playlist can also be replaced when its song is matched to a different entry.
 
 ## Lidarr
 
@@ -101,7 +101,7 @@ Around it sit enrichment providers, each contributing something the catalog does
 
 Enrichment never blocks anything. If a provider is unavailable, the page renders without it. A provider that fails repeatedly is stopped being called for a while, then probed once to see whether it has recovered.
 
-Artwork from the catalog, Cover Art Archive, fanart.tv and the Spotify image CDN is served through a proxy on your own instance, with a disk cache. An image a different provider supplies is loaded by your browser directly from that provider.
+Artwork from the catalog, Cover Art Archive, fanart.tv, the Spotify image CDN and YouTube thumbnails is served through a proxy on your own instance, with a disk cache. An image a different provider supplies is loaded by your browser directly from that provider.
 
 ## Library sources
 

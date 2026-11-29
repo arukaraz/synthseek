@@ -3,7 +3,14 @@ import { useSyncExternalStore } from "react";
 import type { CodedError } from "@modules/errors";
 
 import { countDockItems, deriveTerminalStatus } from "./helpers";
-import type { DockItem, DockItemState, DockJob, DockJobStatus, LibraryImportFailureReason } from "./types";
+import type {
+  DockItem,
+  DockItemDetail,
+  DockItemState,
+  DockJob,
+  DockJobStatus,
+  LibraryImportFailureReason,
+} from "./types";
 
 const jobs = new Map<string, DockJob>();
 const dismissed = new Set<string>();
@@ -82,12 +89,17 @@ export function markDockItem(
   jobId: string,
   key: string,
   state: DockItemState,
-  reason?: LibraryImportFailureReason
+  reason?: LibraryImportFailureReason,
+  detail: DockItemDetail = {}
 ): void {
   if (dismissed.has(jobId)) return;
   const job = jobs.get(jobId);
   if (!job) return;
-  const items = job.items.map((item) => (item.key === key ? { ...item, state, reason } : item));
+  const items = job.items.map((item) =>
+    item.key === key
+      ? { ...item, state, reason, tracks: detail.tracks ?? item.tracks, result: detail.result ?? item.result }
+      : item
+  );
   jobs.set(jobId, { ...job, items, updatedAt: Date.now() });
   publish();
 }

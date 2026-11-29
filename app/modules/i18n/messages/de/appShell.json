@@ -16,7 +16,10 @@
       "queued": "{{name}} eingereiht",
       "queueFailed": "{{name}} konnte nicht eingereiht werden",
       "reviewApproveRunning": "Freigegebene Dateien werden importiert",
-      "reviewApproveDone": "Freigegebene Dateien importiert"
+      "reviewApproveDone": "Freigegebene Dateien importiert",
+      "linkImportRunning": "{{name}} wird importiert",
+      "linkImportDone": "{{name}} importiert",
+      "linkImportFailed": "{{name}} konnte nicht importiert werden"
     },
     "subtitle": {
       "ofTotal": "von {{total}}",
@@ -29,7 +32,14 @@
       "requestComplete_one": "{{count}} Titel eingereiht",
       "requestComplete_other": "{{count}} Titel eingereiht",
       "requestPartial": "Einige Titel waren nicht verfügbar",
-      "requestFailed": "Anfrage fehlgeschlagen"
+      "requestFailed": "Anfrage fehlgeschlagen",
+      "findingSongs": "Titel werden gesucht · {{processed}} von {{total}}",
+      "songsDownloading_one": "{{count}} Titel wird heruntergeladen",
+      "songsDownloading_other": "{{count}} Titel werden heruntergeladen",
+      "songsInLibrary_one": "{{count}} bereits in der Bibliothek",
+      "songsInLibrary_other": "{{count}} bereits in der Bibliothek",
+      "songsNotFound_one": "{{count}} nicht gefunden",
+      "songsNotFound_other": "{{count}} nicht gefunden"
     },
     "itemSkippedReason": "Bereits in der Bibliothek",
     "mobileMeta": "{{done}} von {{total}} · {{current}}",
@@ -60,7 +70,8 @@
     },
     "minimize": "Minimieren",
     "expand": "Erweitern",
-    "dismiss": "Schließen"
+    "dismiss": "Schließen",
+    "viewPlaylist": "Playlist ansehen"
   },
   "systemStatusBanner": {
     "label": "Systemprobleme",

@@ -86,6 +86,24 @@ describe("progressDock store", () => {
     expect(item?.reason).toBeUndefined();
   });
 
+  it("keeps the last count of songs looked for when a later mark carries none", () => {
+    seedLibrary("job-tracks", ["Alpha"]);
+    markDockItem("job-tracks", "0", "importing", undefined, { tracks: { processed: 12, total: 41 } });
+    markDockItem("job-tracks", "0", "done", undefined, {
+      result: { externalId: "youtube:playlist:PL1", queued: 27, ready: 0, notFound: 14 },
+    });
+    const item = readJobs()[0].items.find((entry) => entry.key === "0");
+    expect(item?.tracks).toEqual({ processed: 12, total: 41 });
+    expect(item?.result).toEqual({ externalId: "youtube:playlist:PL1", queued: 27, ready: 0, notFound: 14 });
+  });
+
+  it("replaces the count of songs looked for with each newer one", () => {
+    seedLibrary("job-tracks-2", ["Alpha"]);
+    markDockItem("job-tracks-2", "0", "importing", undefined, { tracks: { processed: 1, total: 41 } });
+    markDockItem("job-tracks-2", "0", "importing", undefined, { tracks: { processed: 2, total: 40 } });
+    expect(readJobs()[0].items[0].tracks).toEqual({ processed: 2, total: 40 });
+  });
+
   it("ignores a mark for an unknown job (late event without a seed)", () => {
     markDockItem("ghost", "0", "done");
     expect(readJobs()).toHaveLength(0);

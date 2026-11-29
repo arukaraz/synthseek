@@ -3,13 +3,13 @@
 import { Button } from "@components/ui/Button";
 import { ProgressBar } from "@components/ui/ProgressBar";
 import { usePortabilityProgress } from "@hooks/api/subscriptions/usePortabilityProgress";
+import { formatTotalDuration } from "@utils/formatters";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TrackCoverageRow } from "../components/TrackCoverageRow";
 import {
   coverageLabel,
-  formatDurationMs,
   newDownloadsCount,
   orderedTrackEntries,
   selectedCount,
@@ -87,7 +87,7 @@ export function PreviewStep({
   const matched = totalMatched(preview);
   const downloads = newDownloadsCount(preview, selected);
   const chosen = selectedCount(preview, selected);
-  const duration = formatDurationMs(selectedDurationMs(preview, selected));
+  const duration = formatTotalDuration(selectedDurationMs(preview, selected));
 
   return (
     <div className={stepContainer()}>

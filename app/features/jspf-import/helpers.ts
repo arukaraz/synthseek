@@ -128,11 +128,3 @@ export function selectedDurationMs(preview: ImportPreviewResult, selected: Set<s
   });
   return ms;
 }
-
-export function formatDurationMs(ms: number): string {
-  const totalMinutes = Math.round(ms / 60000);
-  if (totalMinutes < 60) return i18n.t("library:jspfImport.duration.minutes", { count: totalMinutes });
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  return i18n.t("library:jspfImport.duration.hoursMinutes", { hours, minutes });
-}

@@ -22,6 +22,16 @@ vi.mock("@features/jspf-import", () => ({
   JspfImportModal: ({ open }: { open: boolean }) => (open ? <div data-testid="jspf-modal" /> : null),
 }));
 
+vi.mock("@features/playlist-link-import", async () => ({
+  importsByLinkOnly: (
+    await vi.importActual<typeof import("@features/playlist-link-import/helpers")>(
+      "@features/playlist-link-import/helpers"
+    )
+  ).importsByLinkOnly,
+  PlaylistLinkImportModal: ({ source, open }: { source: LibrarySourceDescription; open: boolean }) =>
+    open ? <div data-testid="link-import-modal" data-provider={source.provider} /> : null,
+}));
+
 vi.mock("@features/drop-import", () => ({
   DropImportModal: ({ open }: { open: boolean }) => (open ? <div data-testid="drop-modal" /> : null),
 }));
@@ -91,6 +101,52 @@ describe("ImportLibraryMenu", () => {
     await user.click(screen.getByRole("menuitem", { name: "Spotify" }));
 
     expect(await screen.findByTestId("source-modal")).toHaveAttribute("data-provider", "spotify");
+  });
+
+  it("opens the small link dialog, and not the library modal, for a source that only takes a playlist link", async () => {
+    state.sources = [
+      spotify(),
+      spotify({
+        provider: "youtube",
+        name: "YouTube",
+        capabilities: {
+          connect: "none",
+          itemTypes: ["playlist"],
+          watch: { playlists: false, savedAlbums: false },
+          streamsAudio: false,
+          playlistLinks: { accepted: true, needsConnection: false },
+        },
+      }),
+    ];
+    render(<ImportLibraryMenu />);
+    const user = await openMenu();
+
+    await user.click(screen.getByRole("menuitem", { name: "YouTube" }));
+
+    expect(await screen.findByTestId("link-import-modal")).toHaveAttribute("data-provider", "youtube");
+    expect(screen.queryByTestId("source-modal")).not.toBeInTheDocument();
+  });
+
+  it("keeps the library modal for a source that takes links and also has a library to connect", async () => {
+    render(<ImportLibraryMenu />);
+    const user = await openMenu();
+
+    await user.click(screen.getByRole("menuitem", { name: "Spotify" }));
+
+    expect(await screen.findByTestId("source-modal")).toBeInTheDocument();
+    expect(screen.queryByTestId("link-import-modal")).not.toBeInTheDocument();
+  });
+
+  it("keeps an open source modal when a refetch says its source is no longer configured", async () => {
+    const view = render(<ImportLibraryMenu />);
+    const user = await openMenu();
+    await user.click(screen.getByRole("menuitem", { name: "Spotify" }));
+    await screen.findByTestId("source-modal");
+
+    state.sources = [spotify({ configured: false })];
+    view.rerender(<ImportLibraryMenu />);
+
+    expect(screen.getByTestId("source-modal")).toHaveAttribute("data-provider", "spotify");
   });
 
   it("opens the playlist import modal from Files", async () => {

@@ -576,7 +576,7 @@
       },
       "songlinkKey": {
         "label": "Clé API Songlink (facultatif)",
-        "helper": "Résout les URL de pistes entre plateformes pour les importations de playlists multi-plateformes. Synthseek utilise le point de terminaison public par défaut. Laissez vide sauf si vous avez une clé."
+        "helper": "Transforme un lien d'une autre plateforme en piste. Sans clé, Songlink n'est pas utilisé."
       },
       "discogsToken": {
         "label": "Jeton Discogs (facultatif)",

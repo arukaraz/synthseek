@@ -115,27 +115,6 @@ describe("ConnectPrompt", () => {
     expect(connect.mutate).not.toHaveBeenCalled();
   });
 
-  const linkOnlyCapabilities: LibrarySourceDescription["capabilities"] = {
-    connect: "none",
-    itemTypes: ["playlist"],
-    watch: { playlists: false, savedAlbums: false },
-    streamsAudio: false,
-    playlistLinks: { accepted: true, needsConnection: false },
-  };
-
-  it("tells a source reached only by link to paste a link, with nothing to connect", () => {
-    render(
-      <ConnectPrompt source={source({ provider: "youtube", name: "YouTube", capabilities: linkOnlyCapabilities })} />
-    );
-
-    expect(screen.getByText(named(enLibrary.librarySource.connect.linkOnlyTitle, "YouTube"))).toBeInTheDocument();
-    expect(screen.getByText(named(enLibrary.librarySource.connect.linkOnlyBody, "YouTube"))).toBeInTheDocument();
-    expect(screen.queryByText(named(enLibrary.librarySource.connect.title, "YouTube"))).not.toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-  });
-
   it("renders its words and no action for a connect kind this app does not know", () => {
     const unknownKind = {
       ...source().capabilities,

@@ -11,6 +11,7 @@ import {
 } from "@components/ui/DropdownMenu";
 import { DropImportModal } from "@features/drop-import";
 import { JspfImportModal } from "@features/jspf-import";
+import { importsByLinkOnly, PlaylistLinkImportModal } from "@features/playlist-link-import";
 import type { LibrarySourceProvider } from "@hooks/api/queries/library-source/types";
 import { useLibrarySources } from "@hooks/api/queries/library-source/useLibrarySources";
 import { primaryGradientButton } from "@theme/utilities/styles";
@@ -26,8 +27,10 @@ import type { ImportLibraryMenuProps } from "./types";
 export function ImportLibraryMenu({ appearance = "button" }: ImportLibraryMenuProps) {
   const { t } = useTranslation("library");
   const sources = useLibrarySources();
-  const configuredSources = (sources.data ?? []).filter((source) => source.configured);
+  const knownSources = sources.data ?? [];
+  const configuredSources = knownSources.filter((source) => source.configured);
   const [activeProvider, setActiveProvider] = useState<LibrarySourceProvider | null>(null);
+  const activeSource = knownSources.find((source) => source.provider === activeProvider) ?? null;
   const [sourceOpen, setSourceOpen] = useState(false);
   const [jspfOpen, setJspfOpen] = useState(false);
   const [dropImportOpen, setDropImportOpen] = useState(false);
@@ -100,8 +103,11 @@ export function ImportLibraryMenu({ appearance = "button" }: ImportLibraryMenuPr
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {activeProvider ? (
-        <LibrarySourceModal provider={activeProvider} open={sourceOpen} onOpenChange={setSourceOpen} />
+      {activeSource && importsByLinkOnly(activeSource) ? (
+        <PlaylistLinkImportModal source={activeSource} open={sourceOpen} onOpenChange={setSourceOpen} />
+      ) : null}
+      {activeSource && !importsByLinkOnly(activeSource) ? (
+        <LibrarySourceModal provider={activeSource.provider} open={sourceOpen} onOpenChange={setSourceOpen} />
       ) : null}
       <JspfImportModal open={jspfOpen} onOpenChange={setJspfOpen} />
       <DropImportModal open={dropImportOpen} onOpenChange={setDropImportOpen} />

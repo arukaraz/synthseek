@@ -22,5 +22,9 @@
     "minutes": "{{count}} min",
     "hours": "{{count}} h",
     "days": "{{count}} j"
+  },
+  "totalDuration": {
+    "minutes": "{{count}} min",
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
   }
 }

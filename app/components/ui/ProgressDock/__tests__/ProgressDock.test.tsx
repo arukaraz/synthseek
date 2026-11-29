@@ -431,6 +431,123 @@ describe("ProgressDock", () => {
     expect(screen.getByText("Delta")).toBeInTheDocument();
   });
 
+  describe("a playlist imported by its link", () => {
+    function seedLinkImport(): void {
+      seedDockJob({
+        id: "link-test",
+        kind: "link-import",
+        provider: "youtube",
+        items: buildDockItems([{ key: "PL1", name: "Classic Punk", tracks: { processed: 0, total: 41 } }]),
+        status: "running",
+      });
+    }
+
+    it("names the playlist and counts the songs it has looked for, with a bar and no list of items", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "importing", undefined, { tracks: { processed: 12, total: 41 } });
+      });
+
+      expect(screen.getByText("Importing Classic Punk", { selector: "p" })).toBeInTheDocument();
+      expect(screen.getAllByText("Finding songs · 12 of 41").length).toBeGreaterThan(0);
+      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "29");
+      expect(screen.queryByRole("button", { name: "Minimize" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Dismiss" })).toBeInTheDocument();
+    });
+
+    it("says how the import ended and links to the playlist, without the bar", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "done", undefined, {
+          result: { externalId: "youtube:playlist:PL1", queued: 27, ready: 0, notFound: 14 },
+        });
+        finalizeDockJob("link-test");
+      });
+
+      expect(screen.getByText("Classic Punk imported", { selector: "p" })).toBeInTheDocument();
+      expect(screen.getAllByText("27 songs downloading · 14 not found").length).toBeGreaterThan(0);
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "View playlist" })).toHaveAttribute(
+        "href",
+        "/requests?selected=youtube%3Aplaylist%3APL1"
+      );
+    });
+
+    it("counts apart the songs that were already in the library", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "done", undefined, {
+          result: { externalId: "youtube:playlist:PL1", queued: 1, ready: 3, notFound: 0 },
+        });
+        finalizeDockJob("link-test");
+      });
+
+      expect(screen.getAllByText("1 song downloading · 3 already in your library").length).toBeGreaterThan(0);
+    });
+
+    it("leaves once its link is followed", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "done", undefined, {
+          result: { externalId: "youtube:playlist:PL1", queued: 27, ready: 0, notFound: 14 },
+        });
+        finalizeDockJob("link-test");
+      });
+      const link = screen.getByRole("link", { name: "View playlist" });
+      link.addEventListener("click", (event) => event.preventDefault());
+
+      act(() => {
+        link.click();
+      });
+
+      expect(screen.queryByText("Classic Punk imported", { selector: "p" })).not.toBeInTheDocument();
+    });
+
+    it("says why a playlist could not be imported, with no link", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "failed", "noMatchableTracks");
+        finalizeDockJob("link-test");
+      });
+
+      expect(screen.getByText("Couldn't import Classic Punk", { selector: "p" })).toBeInTheDocument();
+      expect(screen.getAllByText("No matches for its tracks").length).toBeGreaterThan(0);
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    });
+
+    it("says a playlist that was already imported is in the library", () => {
+      render(<ProgressDock />);
+      act(() => {
+        seedLinkImport();
+        markDockItem("link-test", "PL1", "skipped");
+        finalizeDockJob("link-test");
+      });
+
+      expect(screen.getByText("Classic Punk imported", { selector: "p" })).toBeInTheDocument();
+      expect(screen.getAllByText("Already in library").length).toBeGreaterThan(0);
+    });
+
+    it("announces the playlist by name when it starts and when it ends", () => {
+      render(<ProgressDock />);
+      act(() => seedLinkImport());
+      expect(screen.getByRole("status")).toHaveTextContent("Importing Classic Punk");
+
+      act(() => {
+        markDockItem("link-test", "PL1", "done", undefined, {
+          result: { externalId: "youtube:playlist:PL1", queued: 27, ready: 0, notFound: 14 },
+        });
+        finalizeDockJob("link-test");
+      });
+      expect(screen.getByRole("status")).toHaveTextContent("Classic Punk imported");
+    });
+  });
+
   it("floats above the bottom nav on mobile and sits at the corner on desktop", () => {
     const { container } = render(<ProgressDock />);
     const viewport = container.firstElementChild;

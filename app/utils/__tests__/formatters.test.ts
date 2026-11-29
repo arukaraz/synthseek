@@ -9,6 +9,7 @@ import {
   formatElapsed,
   formatShortDate,
   formatTimestamp,
+  formatTotalDuration,
   formatTrackDuration,
   titleCase,
 } from "../formatters";
@@ -345,5 +346,21 @@ describe("formatElapsed", () => {
     expect(formatElapsed(23 * 3600 + 59 * 60)).toBe("23h");
     expect(formatElapsed(24 * 3600)).toBe("1d");
     expect(formatElapsed(2539 * 3600)).toBe("105d");
+  });
+});
+
+describe("formatTotalDuration", () => {
+  it("reads a short run of tracks in minutes", () => {
+    expect(formatTotalDuration(25 * 60_000)).toBe("25 min");
+  });
+
+  it("reads a long run of tracks in hours and minutes", () => {
+    expect(formatTotalDuration(95 * 60_000)).toBe("1h 35m");
+  });
+
+  it("switches to hours exactly at the hour, and rounds to the nearest minute", () => {
+    expect(formatTotalDuration(60 * 60_000)).toBe("1h 0m");
+    expect(formatTotalDuration(59 * 60_000 + 29_000)).toBe("59 min");
+    expect(formatTotalDuration(59 * 60_000 + 31_000)).toBe("1h 0m");
   });
 });

@@ -2,7 +2,13 @@ import type { CodedError } from "@modules/errors";
 
 export type DockItemState = "pending" | "importing" | "done" | "failed" | "skipped";
 
-export type DockJobKind = "playlist-sync" | "library-import" | "file-import" | "request" | "review-approve";
+export type DockJobKind =
+  | "playlist-sync"
+  | "library-import"
+  | "link-import"
+  | "file-import"
+  | "request"
+  | "review-approve";
 
 export type DockJobStatus = "running" | "complete" | "partial" | "failed";
 
@@ -13,7 +19,24 @@ export type LibraryImportFailureReason =
   | "quotaExceeded"
   | "importError";
 
-export interface DockItem {
+export interface DockItemTracks {
+  processed: number;
+  total: number;
+}
+
+export interface DockItemResult {
+  externalId: string;
+  queued: number;
+  ready: number;
+  notFound: number;
+}
+
+export interface DockItemDetail {
+  tracks?: DockItemTracks;
+  result?: DockItemResult;
+}
+
+export interface DockItem extends DockItemDetail {
   key: string;
   name: string;
   state: DockItemState;

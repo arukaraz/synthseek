@@ -14,8 +14,9 @@ export function useSyncPlaylistTo() {
         toast.success(synced);
         return;
       }
+      const pending = data.addedLater ? "requests.playlistSyncWaiting" : "requests.playlistSyncMissing";
       toast.success(synced, {
-        description: i18n.t("mutations:requests.playlistSyncWaiting", { count: data.waiting, server }),
+        description: i18n.t(`mutations:${pending}`, { count: data.waiting, server }),
       });
     },
   });

@@ -34,7 +34,7 @@ function eventKey(event: Exclude<SubscriptionEvent, StateCarryingEvent>): string
     case SubscriptionEventType.PortabilityProgress:
       return `${event.eventType}:${event.jobId}:${event.processed}`;
     case SubscriptionEventType.LibraryImportProgress:
-      return `${event.eventType}:${event.jobId}:${event.item?.key ?? event.phase}:${event.item?.state ?? ""}`;
+      return `${event.eventType}:${event.jobId}:${event.item?.key ?? event.phase}:${event.item?.state ?? ""}:${event.item?.tracks?.processed ?? ""}`;
     case SubscriptionEventType.PlayerCommand:
       return `${event.eventType}:${event.deviceId}:${event.issuedAt}:${event.command}`;
     case SubscriptionEventType.PlaybackState:

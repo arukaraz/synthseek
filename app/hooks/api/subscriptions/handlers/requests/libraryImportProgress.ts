@@ -22,7 +22,12 @@ export function handleLibraryImportProgress(
   const isForeignImport = isForeignJobEvent(event.userId, viewerId);
 
   if (event.phase === "progress" && event.item) {
-    if (!isForeignImport) markDockItem(event.jobId, event.item.key, event.item.state, event.item.reason);
+    if (!isForeignImport) {
+      markDockItem(event.jobId, event.item.key, event.item.state, event.item.reason, {
+        tracks: event.item.tracks,
+        result: event.item.result,
+      });
+    }
     if (event.item.state === "done") {
       invalidateRequestList({ utils, queryClient });
       invalidateLibraryViews(utils);

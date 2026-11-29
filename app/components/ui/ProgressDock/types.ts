@@ -23,14 +23,21 @@ export interface DockControls {
   close: boolean;
 }
 
-export interface DockCardModel {
+export type DockSummary = "counts" | "request" | "playlist";
+
+export interface DockCardSummary {
+  subtitle: DockSubtitle;
+  wrapSubtitle: boolean;
+  mobileMeta: string;
+  progress: number | null;
+  target: string | null;
+}
+
+export interface DockCardModel extends DockCardSummary {
   counts: DockCounts;
   presentation: DockPresentation;
   controls: DockControls;
   title: string;
-  subtitle: DockSubtitle;
-  wrapSubtitle: boolean;
-  mobileMeta: string;
 }
 
 export interface ProgressDockCardProps {
@@ -42,6 +49,8 @@ export interface ProgressDockCardProps {
   subtitle: DockSubtitle;
   wrapSubtitle: boolean;
   mobileMeta: string;
+  progress: number | null;
+  target: string | null;
   minimized: boolean;
   reduced: boolean;
   onToggleMinimize: () => void;

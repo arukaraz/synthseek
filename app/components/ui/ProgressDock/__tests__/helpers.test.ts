@@ -5,10 +5,15 @@ import { describe, expect, it } from "vitest";
 import enErrors from "@modules/i18n/messages/en/errors.json";
 
 import {
+  buildLinkImportSubtitle,
   buildRequestSubtitle,
   buildSubtitle,
   controlsFor,
+  deriveDockCardModel,
+  dockJobName,
   failureReasonKey,
+  linkImportProgress,
+  linkImportTarget,
   presentationFor,
   providerLabelKey,
   ringStyle,
@@ -38,7 +43,7 @@ describe("failureReasonKey", () => {
     expect(failureReasonKey(undefined)).toBe("progressDock.itemState.failed");
   });
 });
-import type { DockCounts } from "../types";
+import type { DockCounts, DockItem, DockJob } from "../types";
 
 function counts(partial: Partial<DockCounts>): DockCounts {
   return { done: 0, skipped: 0, failed: 0, total: 0, ...partial };
@@ -199,6 +204,143 @@ describe("ProgressDock helpers", () => {
     });
   });
 
+  describe("a playlist imported by its link", () => {
+    function linkJob(overrides: Partial<DockJob> = {}, item: Partial<DockItem> = {}): DockJob {
+      return {
+        id: "link-1",
+        kind: "link-import",
+        provider: "youtube",
+        status: "running",
+        updatedAt: 0,
+        items: [{ key: "PL1", name: "Classic Punk", state: "importing", ...item }],
+        ...overrides,
+      };
+    }
+
+    const result = { externalId: "youtube:playlist:PL 1", queued: 27, ready: 0, notFound: 14 };
+
+    it("shows a spinner while it runs and a status icon once it ends, never a ring", () => {
+      expect(presentationFor("link-import", "running", 0.5, 50)).toEqual({ indicator: "spinner" });
+      expect(presentationFor("link-import", "complete", 1, 100)).toEqual({
+        indicator: "status-icon",
+        status: "complete",
+      });
+    });
+
+    it("can be closed while it runs and has no list to fold", () => {
+      expect(controlsFor("link-import", "running")).toEqual({ toggle: false, close: true });
+    });
+
+    it("is named after its playlist whatever the playlist's state", () => {
+      expect(dockJobName(linkJob({}, { state: "done" }))).toBe("Classic Punk");
+      expect(dockJobName(linkJob({ items: [] }))).toBe("");
+    });
+
+    it("names any other job after the item it is working on", () => {
+      const job = linkJob({ kind: "library-import" }, { state: "done" });
+      expect(dockJobName(job)).toBe("");
+    });
+
+    it("counts the songs looked for while it runs", () => {
+      const subtitle = buildLinkImportSubtitle(linkJob({}, { tracks: { processed: 12, total: 41 } }), t);
+      expect(subtitle).toEqual({
+        accent: "",
+        accentTone: "sync",
+        rest: 'progressDock.subtitle.findingSongs:{"processed":12,"total":41}',
+      });
+    });
+
+    it("says it is importing before any count is known", () => {
+      expect(buildLinkImportSubtitle(linkJob(), t).rest).toBe("progressDock.itemState.importing");
+    });
+
+    it("lists what is downloading, what was already there and what was not found, skipping a zero", () => {
+      expect(buildLinkImportSubtitle(linkJob({}, { state: "done", result }), t).rest).toBe(
+        'progressDock.subtitle.songsDownloading:{"count":27} · progressDock.subtitle.songsNotFound:{"count":14}'
+      );
+      expect(
+        buildLinkImportSubtitle(linkJob({}, { state: "done", result: { ...result, queued: 0, ready: 3 } }), t).rest
+      ).toBe('progressDock.subtitle.songsInLibrary:{"count":3} · progressDock.subtitle.songsNotFound:{"count":14}');
+    });
+
+    it("gives the reason a playlist failed, in the error tone", () => {
+      expect(buildLinkImportSubtitle(linkJob({}, { state: "failed", reason: "quotaExceeded" }), t)).toEqual({
+        accent: "",
+        accentTone: "error",
+        rest: "progressDock.failureReason.quotaExceeded",
+      });
+    });
+
+    it("says a playlist that was skipped is already in the library", () => {
+      expect(buildLinkImportSubtitle(linkJob({}, { state: "skipped" }), t).rest).toBe("progressDock.itemSkippedReason");
+    });
+
+    it("says nothing for a job with no playlist", () => {
+      expect(buildLinkImportSubtitle(linkJob({ items: [] }), t).rest).toBe("");
+    });
+
+    it("fills its bar by the share of songs looked for, only while it runs", () => {
+      expect(linkImportProgress(linkJob({}, { tracks: { processed: 10, total: 40 } }))).toBe(25);
+      expect(linkImportProgress(linkJob())).toBe(0);
+      expect(linkImportProgress(linkJob({}, { tracks: { processed: 0, total: 0 } }))).toBe(0);
+      expect(linkImportProgress(linkJob({ status: "complete" }, { tracks: { processed: 40, total: 40 } }))).toBeNull();
+    });
+
+    it("links to the playlist's request once it ended with a result, and to nothing before or without one", () => {
+      expect(linkImportTarget(linkJob({ status: "complete" }, { state: "done", result }))).toBe(
+        "/requests?selected=youtube%3Aplaylist%3APL%201"
+      );
+      expect(linkImportTarget(linkJob({ status: "running" }, { state: "done", result }))).toBeNull();
+      expect(linkImportTarget(linkJob({ status: "failed" }, { state: "failed" }))).toBeNull();
+    });
+
+    it("draws the card of a running import with its wrapped line, its bar and no link", () => {
+      const model = deriveDockCardModel(linkJob({}, { tracks: { processed: 10, total: 40 } }), t);
+      expect(model.title).toBe(
+        'progressDock.title.linkImportRunning:{"provider":"progressDock.provider.youtube","name":"Classic Punk"}'
+      );
+      expect(model.wrapSubtitle).toBe(true);
+      expect(model.mobileMeta).toBe(model.subtitle.rest);
+      expect(model.progress).toBe(25);
+      expect(model.target).toBeNull();
+    });
+
+    it("draws the card of an ended import with its link, its result line and no bar", () => {
+      const model = deriveDockCardModel(linkJob({ status: "complete" }, { state: "done", result }), t);
+      expect(model.title).toBe(
+        'progressDock.title.linkImportDone:{"provider":"progressDock.provider.youtube","name":"Classic Punk"}'
+      );
+      expect(model.progress).toBeNull();
+      expect(model.target).toBe("/requests?selected=youtube%3Aplaylist%3APL%201");
+      expect(model.mobileMeta).toBe(model.subtitle.rest);
+    });
+
+    it.each(["library-import", "playlist-sync", "file-import", "review-approve", "request"] as const)(
+      "draws no bar and no link on the card of a %s job, running or ended",
+      (kind) => {
+        const running = deriveDockCardModel(linkJob({ kind }, { tracks: { processed: 10, total: 40 } }), t);
+        expect(running.progress).toBeNull();
+        expect(running.target).toBeNull();
+
+        const ended = deriveDockCardModel(linkJob({ kind, status: "complete" }, { state: "done", result }), t);
+        expect(ended.progress).toBeNull();
+        expect(ended.target).toBeNull();
+      }
+    );
+
+    it("keeps the item counter of a library import on one line, with the phone line naming the item at work", () => {
+      const model = deriveDockCardModel(linkJob({ kind: "library-import" }), t);
+      expect(model.wrapSubtitle).toBe(false);
+      expect(model.mobileMeta).toContain("progressDock.mobileMeta");
+      expect(model.mobileMeta).toContain("Classic Punk");
+    });
+
+    it("wraps the line of a request only while it runs", () => {
+      expect(deriveDockCardModel(linkJob({ kind: "request" }), t).wrapSubtitle).toBe(true);
+      expect(deriveDockCardModel(linkJob({ kind: "request", status: "complete" }), t).wrapSubtitle).toBe(false);
+    });
+  });
+
   describe("titleKey", () => {
     it("uses the queueing title while a request runs", () => {
       expect(titleKey("request", "running")).toBe("progressDock.title.queueing");
@@ -211,6 +353,17 @@ describe("ProgressDock helpers", () => {
 
     it("uses the queue-failed title for a failed request", () => {
       expect(titleKey("request", "failed")).toBe("progressDock.title.queueFailed");
+    });
+
+    it("names a playlist imported by link while it runs, once it ends, and when it could not be imported", () => {
+      expect(titleKey("link-import", "running")).toBe("progressDock.title.linkImportRunning");
+      expect(titleKey("link-import", "complete")).toBe("progressDock.title.linkImportDone");
+      expect(titleKey("link-import", "partial")).toBe("progressDock.title.linkImportDone");
+      expect(titleKey("link-import", "failed")).toBe("progressDock.title.linkImportFailed");
+    });
+
+    it("keeps the done title for a library import that failed", () => {
+      expect(titleKey("library-import", "failed")).toBe("progressDock.title.libraryImportDone");
     });
 
     it("leaves the existing kinds' titles unchanged", () => {

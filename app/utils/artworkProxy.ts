@@ -13,6 +13,7 @@ const ARTWORK_PROXY_HOSTS = [
   "assets.fanart.tv",
   "scdn.co",
   "spotifycdn.com",
+  "i.ytimg.com",
 ];
 
 function isWhitelistedHost(hostname: string): boolean {

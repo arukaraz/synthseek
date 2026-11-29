@@ -34,6 +34,7 @@ export {
 } from "./shared/progressDock";
 export type {
   DockItem,
+  DockItemResult,
   DockItemState,
   DockJob,
   DockJobKind,

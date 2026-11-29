@@ -16,7 +16,10 @@
       "queued": "{{name}} en file d'attente",
       "queueFailed": "Impossible de mettre {{name}} en file",
       "reviewApproveRunning": "Import des fichiers validés",
-      "reviewApproveDone": "Fichiers validés importés"
+      "reviewApproveDone": "Fichiers validés importés",
+      "linkImportRunning": "Importation de {{name}}",
+      "linkImportDone": "{{name}} importée",
+      "linkImportFailed": "Impossible d'importer {{name}}"
     },
     "subtitle": {
       "ofTotal": "sur {{total}}",
@@ -29,7 +32,14 @@
       "requestComplete_one": "{{count}} titre en file d'attente",
       "requestComplete_other": "{{count}} titres en file d'attente",
       "requestPartial": "Certains titres étaient indisponibles",
-      "requestFailed": "Échec de la demande"
+      "requestFailed": "Échec de la demande",
+      "findingSongs": "Recherche des titres · {{processed}} sur {{total}}",
+      "songsDownloading_one": "{{count}} titre en téléchargement",
+      "songsDownloading_other": "{{count}} titres en téléchargement",
+      "songsInLibrary_one": "{{count}} déjà dans la bibliothèque",
+      "songsInLibrary_other": "{{count}} déjà dans la bibliothèque",
+      "songsNotFound_one": "{{count}} introuvable",
+      "songsNotFound_other": "{{count}} introuvables"
     },
     "itemSkippedReason": "Déjà dans la bibliothèque",
     "mobileMeta": "{{done}} sur {{total}} · {{current}}",
@@ -60,7 +70,8 @@
     },
     "minimize": "Réduire",
     "expand": "Agrandir",
-    "dismiss": "Ignorer"
+    "dismiss": "Ignorer",
+    "viewPlaylist": "Voir la playlist"
   },
   "systemStatusBanner": {
     "label": "Problèmes du système",

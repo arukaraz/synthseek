@@ -16,7 +16,10 @@
       "queued": "Queued {{name}}",
       "queueFailed": "Couldn't queue {{name}}",
       "reviewApproveRunning": "Importing approved files",
-      "reviewApproveDone": "Approved files imported"
+      "reviewApproveDone": "Approved files imported",
+      "linkImportRunning": "Importing {{name}}",
+      "linkImportDone": "{{name}} imported",
+      "linkImportFailed": "Couldn't import {{name}}"
     },
     "subtitle": {
       "ofTotal": "of {{total}}",
@@ -29,7 +32,14 @@
       "requestComplete_one": "{{count}} track queued",
       "requestComplete_other": "{{count}} tracks queued",
       "requestPartial": "Some tracks were unavailable",
-      "requestFailed": "Request failed"
+      "requestFailed": "Request failed",
+      "findingSongs": "Finding songs · {{processed}} of {{total}}",
+      "songsDownloading_one": "{{count}} song downloading",
+      "songsDownloading_other": "{{count}} songs downloading",
+      "songsInLibrary_one": "{{count}} already in your library",
+      "songsInLibrary_other": "{{count}} already in your library",
+      "songsNotFound_one": "{{count}} not found",
+      "songsNotFound_other": "{{count}} not found"
     },
     "itemSkippedReason": "Already in library",
     "mobileMeta": "{{done}} of {{total}} · {{current}}",
@@ -60,7 +70,8 @@
     },
     "minimize": "Minimize",
     "expand": "Expand",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "viewPlaylist": "View playlist"
   },
   "systemStatusBanner": {
     "label": "System problems",

@@ -28,22 +28,17 @@ export function ConnectPrompt({ source, expired = false, inline = false }: Conne
   const kind = source.capabilities.connect;
   const viaAccount = kind === "account";
   const viaOauth = kind === "oauth";
-  const byLinkOnly = kind === "none";
 
-  const title = byLinkOnly
-    ? t("librarySource.connect.linkOnlyTitle", { provider })
-    : expired
-      ? t("librarySource.connect.expiredTitle", { provider })
-      : t("librarySource.connect.title", { provider });
-  const body = byLinkOnly
-    ? t("librarySource.connect.linkOnlyBody", { provider })
-    : expired
-      ? t("librarySource.connect.bodyExpired", { provider })
-      : viaAccount
-        ? t("librarySource.connect.bodyAccount", { provider })
-        : source.pending
-          ? t("librarySource.connect.bodyPending", { provider })
-          : t("librarySource.connect.bodyDefault", { provider });
+  const title = expired
+    ? t("librarySource.connect.expiredTitle", { provider })
+    : t("librarySource.connect.title", { provider });
+  const body = expired
+    ? t("librarySource.connect.bodyExpired", { provider })
+    : viaAccount
+      ? t("librarySource.connect.bodyAccount", { provider })
+      : source.pending
+        ? t("librarySource.connect.bodyPending", { provider })
+        : t("librarySource.connect.bodyDefault", { provider });
   const action =
     expired || source.pending
       ? t("librarySource.connect.reconnect", { provider })

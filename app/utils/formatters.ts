@@ -170,6 +170,14 @@ export function formatTrackDuration(durationMs: number): string {
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
 
+export function formatTotalDuration(durationMs: number): string {
+  const totalMinutes = Math.round(durationMs / 60000);
+  if (totalMinutes < 60) return i18n.t("common:totalDuration.minutes", { count: totalMinutes });
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return i18n.t("common:totalDuration.hoursMinutes", { hours, minutes });
+}
+
 export function titleCase(str: string): string {
   if (!str) return str;
   return str

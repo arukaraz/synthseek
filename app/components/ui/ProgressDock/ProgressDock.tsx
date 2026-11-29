@@ -8,8 +8,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
-  currentItemName,
   deriveDockCardModel,
+  dockJobName,
   orderDockJobs,
   providerLabelKey,
   selectActiveJob,
@@ -45,7 +45,7 @@ export function ProgressDock() {
     }
 
     const provider = t(providerLabelKey(activeJob.provider));
-    const name = currentItemName(activeJob);
+    const name = dockJobName(activeJob);
     const isNewJob = activeJob.id !== lastJobIdRef.current;
     if (isNewJob) {
       lastJobIdRef.current = activeJob.id;
@@ -105,6 +105,8 @@ export function ProgressDock() {
                   subtitle={model.subtitle}
                   wrapSubtitle={model.wrapSubtitle}
                   mobileMeta={model.mobileMeta}
+                  progress={model.progress}
+                  target={model.target}
                   minimized={minimized.has(job.id)}
                   reduced={reduced}
                   onToggleMinimize={() => onToggleMinimize(job.id)}

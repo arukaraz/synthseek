@@ -201,6 +201,25 @@ describe("isDuplicate ReleaseProgress", () => {
 });
 
 describe("isDuplicate ListeningNowUpdate", () => {
+  it("lets through each count of songs looked for within one import item, and drops a repeat of the same count", () => {
+    const cache = new Map<string, number>();
+    const tick = (processed: number): SubscriptionEvent => ({
+      eventType: SubscriptionEventType.LibraryImportProgress,
+      userId: "u1",
+      jobId: "job-1",
+      provider: "youtube",
+      phase: "progress",
+      item: { key: "PL1", state: "importing", tracks: { processed, total: 41 } },
+      imported: 0,
+      failed: 0,
+      total: 1,
+    });
+
+    expect(isDuplicate(tick(1), cache)).toBe(false);
+    expect(isDuplicate(tick(2), cache)).toBe(false);
+    expect(isDuplicate(tick(2), cache)).toBe(true);
+  });
+
   it("lets every announcement through, since the server's trailing one carries the last change", () => {
     const cache = new Map<string, number>();
     const event: SubscriptionEvent = { eventType: SubscriptionEventType.ListeningNowUpdate, members: [] };

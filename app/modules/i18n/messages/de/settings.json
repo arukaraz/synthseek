@@ -576,7 +576,7 @@
       },
       "songlinkKey": {
         "label": "Songlink-API-Schlüssel (optional)",
-        "helper": "Löst Titel-URLs plattformübergreifend für plattformübergreifende Playlist-Importe auf. Synthseek verwendet standardmäßig den öffentlichen Endpunkt. Lass es leer, es sei denn, du hast einen Schlüssel."
+        "helper": "Macht aus einem Link einer anderen Plattform einen Titel. Ohne Schlüssel wird Songlink nicht verwendet."
       },
       "discogsToken": {
         "label": "Discogs-Token (optional)",

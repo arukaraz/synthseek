@@ -8,7 +8,6 @@ import {
   coverageLabel,
   fetchTextFromUrl,
   filenameFromUrl,
-  formatDurationMs,
   formatFromName,
   formatFromUrl,
   generateJobId,
@@ -279,21 +278,5 @@ describe("the selection", () => {
 
   it("adds up to nothing when the listener chose nothing", () => {
     expect(selectedDurationMs(twoCollections, new Set())).toBe(0);
-  });
-});
-
-describe("formatDurationMs", () => {
-  it("reads a short playlist in minutes", () => {
-    expect(formatDurationMs(25 * 60_000)).toBe(enLibrary.jspfImport.duration.minutes.replace("{{count}}", "25"));
-  });
-
-  it("reads a long playlist in hours and minutes", () => {
-    expect(formatDurationMs(95 * 60_000)).toBe(
-      enLibrary.jspfImport.duration.hoursMinutes.replace("{{hours}}", "1").replace("{{minutes}}", "35")
-    );
-  });
-
-  it("switches to hours exactly at the hour", () => {
-    expect(formatDurationMs(60 * 60_000)).toContain("1");
   });
 });

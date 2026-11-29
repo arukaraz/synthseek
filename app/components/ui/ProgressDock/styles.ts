@@ -73,6 +73,14 @@ export const dockSubtitleCount = cva("text-status-syncing font-semibold tabular-
 
 export const dockSubtitleCountFailed = cva("text-destructive-vivid font-semibold tabular-nums");
 
+export const dockLink = cva(
+  "text-primary-400 focus-visible:ring-primary-500/40 mt-1 inline-block rounded text-xs font-medium hover:underline focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const dockProgress = cva("px-3 pb-3");
+
+export const dockProgressTrack = cva("bg-fg/10");
+
 export const dockButtons = cva("flex shrink-0 items-center gap-0.5");
 
 export const dockIconButton = cva(

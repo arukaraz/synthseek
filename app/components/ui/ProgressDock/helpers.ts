@@ -3,6 +3,7 @@ import { CheckCircle, XCircle, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import type {
+  DockItemResult,
   DockItemState,
   DockJob,
   DockJobKind,
@@ -13,9 +14,18 @@ import type {
 import type { LibrarySourceProvider } from "@hooks/api/queries/library-source/types";
 import { countDockItems } from "@hooks/api/subscriptions";
 import { resolveByCode, type CodedError } from "@modules/errors";
+import { requestLinkFor } from "@utils/request-helpers";
 
 import { REQUEST_LONG_RUN_TRACK_THRESHOLD } from "./constants";
-import type { DockCardModel, DockControls, DockCounts, DockPresentation, DockSubtitle } from "./types";
+import type {
+  DockCardModel,
+  DockCardSummary,
+  DockControls,
+  DockCounts,
+  DockPresentation,
+  DockSubtitle,
+  DockSummary,
+} from "./types";
 
 type AppShellKey = ParseKeys<"appShell">;
 
@@ -33,47 +43,59 @@ export function ringStyle(ratio: number): CSSProperties {
   return { "--dock-ring-fill": `${filled}deg` } as CSSProperties;
 }
 
-const TITLE_KEYS: Record<DockJobKind, { running: AppShellKey; done: AppShellKey }> = {
+const TITLE_KEYS: Record<DockJobKind, { running: AppShellKey; done: AppShellKey; failed: AppShellKey }> = {
   "playlist-sync": {
     running: "progressDock.title.playlistSyncRunning",
     done: "progressDock.title.playlistSyncDone",
+    failed: "progressDock.title.playlistSyncDone",
   },
   "library-import": {
     running: "progressDock.title.libraryImportRunning",
     done: "progressDock.title.libraryImportDone",
+    failed: "progressDock.title.libraryImportDone",
   },
-  "file-import": { running: "progressDock.title.fileImportRunning", done: "progressDock.title.fileImportDone" },
-  request: { running: "progressDock.title.queueing", done: "progressDock.title.queued" },
+  "link-import": {
+    running: "progressDock.title.linkImportRunning",
+    done: "progressDock.title.linkImportDone",
+    failed: "progressDock.title.linkImportFailed",
+  },
+  "file-import": {
+    running: "progressDock.title.fileImportRunning",
+    done: "progressDock.title.fileImportDone",
+    failed: "progressDock.title.fileImportDone",
+  },
+  request: {
+    running: "progressDock.title.queueing",
+    done: "progressDock.title.queued",
+    failed: "progressDock.title.queueFailed",
+  },
   "review-approve": {
     running: "progressDock.title.reviewApproveRunning",
     done: "progressDock.title.reviewApproveDone",
+    failed: "progressDock.title.reviewApproveDone",
   },
 };
 
-function requestTitleKey(status: DockJobStatus): AppShellKey {
+export function titleKey(kind: DockJobKind, status: DockJobStatus): AppShellKey {
+  const keys = TITLE_KEYS[kind];
   switch (status) {
     case "running":
-      return "progressDock.title.queueing";
+      return keys.running;
     case "complete":
     case "partial":
-      return "progressDock.title.queued";
+      return keys.done;
     case "failed":
-      return "progressDock.title.queueFailed";
+      return keys.failed;
   }
 }
 
-export function titleKey(kind: DockJobKind, status: DockJobStatus): AppShellKey {
-  if (kind === "request") return requestTitleKey(status);
-  const keys = TITLE_KEYS[kind];
-  return status === "running" ? keys.running : keys.done;
-}
-
-const KIND_BEHAVIOUR: Record<DockJobKind, { countsItems: boolean; toggle: boolean; closeWhileRunning: boolean }> = {
-  "playlist-sync": { countsItems: true, toggle: true, closeWhileRunning: true },
-  "library-import": { countsItems: true, toggle: true, closeWhileRunning: true },
-  "file-import": { countsItems: true, toggle: true, closeWhileRunning: true },
-  request: { countsItems: false, toggle: false, closeWhileRunning: false },
-  "review-approve": { countsItems: true, toggle: true, closeWhileRunning: false },
+const KIND_BEHAVIOUR: Record<DockJobKind, { summary: DockSummary; toggle: boolean; closeWhileRunning: boolean }> = {
+  "playlist-sync": { summary: "counts", toggle: true, closeWhileRunning: true },
+  "library-import": { summary: "counts", toggle: true, closeWhileRunning: true },
+  "link-import": { summary: "playlist", toggle: false, closeWhileRunning: true },
+  "file-import": { summary: "counts", toggle: true, closeWhileRunning: true },
+  request: { summary: "request", toggle: false, closeWhileRunning: false },
+  "review-approve": { summary: "counts", toggle: true, closeWhileRunning: false },
 };
 
 export function presentationFor(
@@ -82,7 +104,7 @@ export function presentationFor(
   ratio: number,
   percent: number
 ): DockPresentation {
-  if (KIND_BEHAVIOUR[kind].countsItems) return { indicator: "ring", ratio, percent };
+  if (KIND_BEHAVIOUR[kind].summary === "counts") return { indicator: "ring", ratio, percent };
   if (status === "running") return { indicator: "spinner" };
   return { indicator: "status-icon", status };
 }
@@ -144,11 +166,59 @@ export function clampRatio(value: number, max: number): number {
   return ratio;
 }
 
-export function currentItemName(job: DockJob): string {
+function currentItemName(job: DockJob): string {
   const active = job.items.find((item) => item.state === "importing");
   if (active && active.name) return active.name;
   const pending = job.items.find((item) => item.state === "pending");
   return pending?.name ?? "";
+}
+
+export function dockJobName(job: DockJob): string {
+  switch (KIND_BEHAVIOUR[job.kind].summary) {
+    case "playlist":
+      return job.items[0]?.name ?? "";
+    case "counts":
+    case "request":
+      return currentItemName(job);
+  }
+}
+
+function plainSubtitle(rest: string, accentTone: DockSubtitle["accentTone"] = "sync"): DockSubtitle {
+  return { accent: "", accentTone, rest };
+}
+
+function linkImportResultLine(result: DockItemResult, t: TFunction<"appShell">): string {
+  const parts: string[] = [];
+  if (result.queued > 0) parts.push(t("progressDock.subtitle.songsDownloading", { count: result.queued }));
+  if (result.ready > 0) parts.push(t("progressDock.subtitle.songsInLibrary", { count: result.ready }));
+  if (result.notFound > 0) parts.push(t("progressDock.subtitle.songsNotFound", { count: result.notFound }));
+  return parts.join(" · ");
+}
+
+export function buildLinkImportSubtitle(job: DockJob, t: TFunction<"appShell">): DockSubtitle {
+  const item = job.items[0];
+  if (!item) return plainSubtitle("");
+  if (item.state === "failed") return plainSubtitle(t(failureReasonKey(item.reason)), "error");
+  if (item.state === "skipped") return plainSubtitle(t("progressDock.itemSkippedReason"));
+  if (item.result) return plainSubtitle(linkImportResultLine(item.result, t));
+  if (item.tracks) {
+    return plainSubtitle(
+      t("progressDock.subtitle.findingSongs", { processed: item.tracks.processed, total: item.tracks.total })
+    );
+  }
+  return plainSubtitle(t(itemStateKey("importing")));
+}
+
+export function linkImportProgress(job: DockJob): number | null {
+  if (job.status !== "running") return null;
+  const tracks = job.items[0]?.tracks;
+  return tracks ? clampRatio(tracks.processed, tracks.total) * 100 : 0;
+}
+
+export function linkImportTarget(job: DockJob): string | null {
+  if (job.status === "running") return null;
+  const result = job.items[0]?.result;
+  return result ? requestLinkFor(result.externalId) : null;
 }
 
 export function buildRequestSubtitle(
@@ -202,31 +272,52 @@ export function buildSubtitle(counts: DockCounts, isTerminal: boolean, t: TFunct
   };
 }
 
+function summarizeDockJob(job: DockJob, counts: DockCounts, t: TFunction<"appShell">): DockCardSummary {
+  const isTerminal = job.status !== "running";
+  switch (KIND_BEHAVIOUR[job.kind].summary) {
+    case "counts":
+      return {
+        subtitle: buildSubtitle(counts, isTerminal, t),
+        wrapSubtitle: false,
+        mobileMeta: t("progressDock.mobileMeta", {
+          done: counts.done,
+          total: counts.total,
+          current: currentItemName(job),
+        }),
+        progress: null,
+        target: null,
+      };
+    case "request": {
+      const subtitle = buildRequestSubtitle(job.status, counts.total, t, job.failure);
+      return { subtitle, wrapSubtitle: !isTerminal, mobileMeta: subtitle.rest, progress: null, target: null };
+    }
+    case "playlist": {
+      const subtitle = buildLinkImportSubtitle(job, t);
+      return {
+        subtitle,
+        wrapSubtitle: true,
+        mobileMeta: subtitle.rest,
+        progress: linkImportProgress(job),
+        target: linkImportTarget(job),
+      };
+    }
+  }
+}
+
 export function deriveDockCardModel(job: DockJob, t: TFunction<"appShell">): DockCardModel {
   const counts = countDockItems(job.items);
   const resolved = counts.done + counts.skipped + counts.failed;
   const ratio = clampRatio(resolved, counts.total);
   const percent = Math.round(ratio * 100);
-  const isRequest = job.kind === "request";
-  const isTerminal = job.status !== "running";
-  const isRequestRunning = isRequest && !isTerminal;
   const title = t(titleKey(job.kind, job.status), {
     provider: t(providerLabelKey(job.provider)),
-    name: currentItemName(job),
+    name: dockJobName(job),
   });
-  const subtitle = isRequest
-    ? buildRequestSubtitle(job.status, counts.total, t, job.failure)
-    : buildSubtitle(counts, isTerminal, t);
-  const mobileMeta = isRequest
-    ? subtitle.rest
-    : t("progressDock.mobileMeta", { done: counts.done, total: counts.total, current: currentItemName(job) });
   return {
     counts,
     presentation: presentationFor(job.kind, job.status, ratio, percent),
     controls: controlsFor(job.kind, job.status),
     title,
-    subtitle,
-    wrapSubtitle: isRequestRunning,
-    mobileMeta,
+    ...summarizeDockJob(job, counts, t),
   };
 }

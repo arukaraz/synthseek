@@ -42,6 +42,7 @@ export {
 } from "./constants";
 export type {
   DockItem,
+  DockItemResult,
   DockItemState,
   DockJob,
   DockJobKind,

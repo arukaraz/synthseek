@@ -579,7 +579,7 @@
       },
       "songlinkKey": {
         "label": "Clave de API de Songlink (opcional)",
-        "helper": "Resuelve las URL de las canciones en distintas plataformas para importar listas multiplataforma. Synthseek usa el endpoint público por defecto. Déjalo en blanco a menos que tengas una clave."
+        "helper": "Convierte un enlace de otra plataforma en una canción. Sin clave, Songlink no se usa."
       },
       "discogsToken": {
         "label": "Token de Discogs (opcional)",

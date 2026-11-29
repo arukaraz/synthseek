@@ -1,9 +1,11 @@
 "use client";
 
+import { ProgressBar } from "@components/ui/ProgressBar";
 import { Spinner } from "@components/ui/Spinner";
 import { cn } from "@utils/cn";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 import { DOCK_BODY_MAX_HEIGHT } from "./constants";
@@ -17,7 +19,10 @@ import {
   dockHeader,
   dockHeaderIndicator,
   dockIconButton,
+  dockLink,
   dockMobileMeta,
+  dockProgress,
+  dockProgressTrack,
   dockStatusIcon,
   dockSubtitle,
   dockSubtitleCount,
@@ -36,6 +41,8 @@ export function ProgressDockCard({
   subtitle,
   wrapSubtitle,
   mobileMeta,
+  progress,
+  target,
   minimized,
   reduced,
   onToggleMinimize,
@@ -77,6 +84,11 @@ export function ProgressDockCard({
             </span>
             <span className={cn(dockMobileMeta(), "sm:hidden")}>{mobileMeta}</span>
           </p>
+          {target ? (
+            <Link href={target} className={dockLink()} onClick={onDismiss}>
+              {t("progressDock.viewPlaylist")}
+            </Link>
+          ) : null}
         </div>
 
         <div className={dockButtons()}>
@@ -103,6 +115,12 @@ export function ProgressDockCard({
           ) : null}
         </div>
       </div>
+
+      {progress !== null ? (
+        <div className={dockProgress()}>
+          <ProgressBar progress={progress} label={title} className={dockProgressTrack()} />
+        </div>
+      ) : null}
 
       <AnimatePresence initial={false}>
         {showBody ? (

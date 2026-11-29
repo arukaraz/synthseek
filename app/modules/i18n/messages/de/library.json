@@ -14,9 +14,28 @@
       "reconnect": "{{provider}} erneut verbinden",
       "connect": "{{provider}} verbinden",
       "bodyAccount": "Verknüpfe dein {{provider}}-Konto unter Verbindungen, damit Synthseek deine Playlists lesen kann.",
-      "linkAccount": "{{provider}} unter Verbindungen verknüpfen",
-      "linkOnlyTitle": "{{provider}}-Playlist importieren",
-      "linkOnlyBody": "Füge oben den Link zu einer öffentlichen oder nicht gelisteten {{provider}}-Playlist ein, um sie zu importieren."
+      "linkAccount": "{{provider}} unter Verbindungen verknüpfen"
+    },
+    "linkImport": {
+      "title": "{{provider}}-Playlist importieren",
+      "description": "Füge den Link zu einer öffentlichen oder nicht gelisteten Playlist ein.",
+      "linkLabel": "Playlist-Link",
+      "idle": "Die Titel der Playlist erscheinen hier, bevor etwas importiert wird.",
+      "reading": "Playlist wird gelesen…",
+      "loaded_one": "{{name}} geladen, {{count}} Titel",
+      "loaded_other": "{{name}} geladen, {{count}} Titel",
+      "songs_one": "{{count}} Titel",
+      "songs_other": "{{count}} Titel",
+      "unavailable_one": "{{count}} Titel ist nicht verfügbar und wird ausgelassen.",
+      "unavailable_other": "{{count}} Titel sind nicht verfügbar und werden ausgelassen.",
+      "firstPage_one": "Der erste Titel wird angezeigt. Der Rest wird beim Import gelesen.",
+      "firstPage_other": "Die ersten {{count}} Titel werden angezeigt. Der Rest wird beim Import gelesen.",
+      "alreadyImported": "Diese Playlist ist bereits in deiner Bibliothek.",
+      "listLabel": "Titel in {{name}}",
+      "import": "Importieren",
+      "importSongs_one": "{{count}} Titel importieren",
+      "importSongs_other": "{{count}} Titel importieren",
+      "importPlaylist": "Playlist importieren"
     },
     "link": {
       "label": "Eine Playlist über ihren Link importieren",
@@ -202,10 +221,6 @@
     "errors": {
       "fileTooLarge": "Die Datei ist zu groß für den Import",
       "fetchFailed": "URL konnte nicht abgerufen werden (HTTP {{status}})"
-    },
-    "duration": {
-      "minutes": "{{count}} Min",
-      "hoursMinutes": "{{hours}} Std {{minutes}} Min"
     }
   },
   "discoveryIntegrations": {

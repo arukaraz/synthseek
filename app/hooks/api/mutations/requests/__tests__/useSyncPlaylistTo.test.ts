@@ -7,6 +7,7 @@ import enMutations from "@modules/i18n/messages/en/mutations.json";
 interface SyncOutcome {
   success: boolean;
   waiting: number;
+  addedLater: boolean;
 }
 
 interface SyncVariables {
@@ -43,9 +44,9 @@ vi.mock("sonner", () => ({ toast: { success: spies.success } }));
 
 import { useSyncPlaylistTo } from "../useSyncPlaylistTo";
 
-function settle(waiting: number): void {
+function settle(waiting: number, addedLater = true, server = "navidrome"): void {
   renderHook(() => useSyncPlaylistTo());
-  spies.captured.options?.onSuccess?.({ success: true, waiting }, { playlistId: "pl1", server: "navidrome" });
+  spies.captured.options?.onSuccess?.({ success: true, waiting, addedLater }, { playlistId: "pl1", server });
 }
 
 beforeAll(() => {
@@ -77,6 +78,22 @@ describe("useSyncPlaylistTo", () => {
 
     expect(spies.success).toHaveBeenCalledWith("Playlist synced to Navidrome", {
       description: "1 song is not on Navidrome yet. It is added once Navidrome finds it.",
+    });
+  });
+
+  it("asks to sync again when the server adds nothing on its own later", () => {
+    settle(3, false, "plex");
+
+    expect(spies.success).toHaveBeenCalledWith("Playlist synced to Plex", {
+      description: "3 songs are not on Plex yet. Sync again once Plex has them.",
+    });
+  });
+
+  it("words a single song the server will not add later in the singular", () => {
+    settle(1, false, "plex");
+
+    expect(spies.success).toHaveBeenCalledWith("Playlist synced to Plex", {
+      description: "1 song is not on Plex yet. Sync again once Plex has it.",
     });
   });
 

@@ -32,6 +32,12 @@ describe("artworkProxySrc", () => {
     expect(artworkProxySrc(archive)).toBe(`/api/artwork?url=${encodeURIComponent(archive)}`);
   });
 
+  it("rewrites a YouTube video thumbnail, so the viewer never reaches YouTube for it", () => {
+    const url = "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg";
+    expect(artworkProxySrc(url)).toBe(`/api/artwork?url=${encodeURIComponent(url)}`);
+    expect(artworkImage(url)).toEqual({ src: `/api/artwork?url=${encodeURIComponent(url)}`, unoptimized: false });
+  });
+
   it("does NOT rewrite a suffix-collision host", () => {
     const url = "https://evilscdn.co/image/abc.jpg";
     expect(artworkProxySrc(url)).toBe(url);

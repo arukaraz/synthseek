@@ -14,9 +14,28 @@
       "reconnect": "Reconnect {{provider}}",
       "connect": "Connect {{provider}}",
       "bodyAccount": "Link your {{provider}} account under Connections so Synthseek can read your playlists.",
-      "linkAccount": "Link {{provider}} in Connections",
-      "linkOnlyTitle": "Import a {{provider}} playlist",
-      "linkOnlyBody": "Paste the link to a public or unlisted {{provider}} playlist above to import it."
+      "linkAccount": "Link {{provider}} in Connections"
+    },
+    "linkImport": {
+      "title": "Import a {{provider}} playlist",
+      "description": "Paste the link to a public or unlisted playlist.",
+      "linkLabel": "Playlist link",
+      "idle": "The songs of the playlist show up here before anything is imported.",
+      "reading": "Reading playlist…",
+      "loaded_one": "{{name}} loaded, {{count}} song",
+      "loaded_other": "{{name}} loaded, {{count}} songs",
+      "songs_one": "{{count}} song",
+      "songs_other": "{{count}} songs",
+      "unavailable_one": "{{count}} song is unavailable and is left out.",
+      "unavailable_other": "{{count}} songs are unavailable and are left out.",
+      "firstPage_one": "Showing the first song. The rest are read when you import.",
+      "firstPage_other": "Showing the first {{count}} songs. The rest are read when you import.",
+      "alreadyImported": "This playlist is already in your library.",
+      "listLabel": "Songs in {{name}}",
+      "import": "Import",
+      "importSongs_one": "Import {{count}} song",
+      "importSongs_other": "Import {{count}} songs",
+      "importPlaylist": "Import playlist"
     },
     "link": {
       "label": "Import a playlist by its link",
@@ -202,10 +221,6 @@
     "errors": {
       "fileTooLarge": "File is too large to import",
       "fetchFailed": "Could not fetch URL (HTTP {{status}})"
-    },
-    "duration": {
-      "minutes": "{{count}} min",
-      "hoursMinutes": "{{hours}}h {{minutes}}m"
     }
   },
   "discoveryIntegrations": {

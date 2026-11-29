@@ -681,15 +681,7 @@ describe("LibrarySourceModal", () => {
   describe("playlist links", () => {
     function linkSource(overrides: Partial<LibrarySourceDescription> = {}) {
       return buildSource({
-        provider: "youtube",
-        name: "YouTube",
-        capabilities: {
-          connect: "none",
-          itemTypes: ["playlist"],
-          watch: { playlists: false, savedAlbums: false },
-          streamsAudio: false,
-          playlistLinks: { accepted: true, needsConnection: false },
-        },
+        capabilities: { ...buildSource().capabilities, playlistLinks: { accepted: true, needsConnection: true } },
         ...overrides,
       });
     }
@@ -703,7 +695,7 @@ describe("LibrarySourceModal", () => {
     it("offers the link field beside the listed library of a connected source that accepts links", () => {
       sources = [linkSource()];
 
-      render(<LibrarySourceModal provider="youtube" open onOpenChange={vi.fn()} />);
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
 
       expect(screen.getByTestId("link-field")).toHaveAttribute("data-connected", "true");
       expect(screen.getByTestId("toolbar-search")).toBeInTheDocument();
@@ -713,21 +705,21 @@ describe("LibrarySourceModal", () => {
     it("opens a source that is not connected on the link field, with the connect invitation below it", () => {
       sources = [linkSource({ connected: false })];
 
-      render(<LibrarySourceModal provider="youtube" open onOpenChange={vi.fn()} />);
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
 
       expect(screen.getByTestId("topbar")).toBeInTheDocument();
       expect(screen.getByTestId("link-field")).toHaveAttribute("data-connected", "false");
-      expect(screen.getByTestId("connect-prompt")).toHaveAttribute("data-source", "youtube");
+      expect(screen.getByTestId("connect-prompt")).toHaveAttribute("data-source", "spotify");
       expect(screen.queryByTestId("toolbar-search")).not.toBeInTheDocument();
       expect(screen.queryByTestId("master-table")).not.toBeInTheDocument();
       expect(screen.queryByTestId("bottombar")).not.toBeInTheDocument();
-      expect(itemsCalls.args.at(-1)).toEqual(["youtube", false]);
+      expect(itemsCalls.args.at(-1)).toEqual(["spotify", false]);
     });
 
     it("lists a playlist loaded from a link while not connected, marks it for import and saves it like a listed one", async () => {
       sources = [linkSource({ connected: false })];
       const onOpenChange = vi.fn();
-      render(<LibrarySourceModal provider="youtube" open onOpenChange={onOpenChange} />);
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={onOpenChange} />);
 
       act(() => {
         linkFieldProps?.onLoaded(
@@ -737,7 +729,7 @@ describe("LibrarySourceModal", () => {
 
       expect(screen.getByTestId("master-table")).toHaveAttribute("data-ids", "PL9");
       expect(screen.getByTestId("detail-panel")).toHaveAttribute("data-focused", "PL9");
-      expect(screen.queryByTestId("connect-prompt")).not.toBeInTheDocument();
+      expect(screen.getByTestId("connect-prompt")).toHaveAttribute("data-inline", "true");
       expect(screen.getByTestId("bottombar")).toHaveAttribute("data-haschanges", "true");
 
       await act(async () => {
@@ -745,7 +737,7 @@ describe("LibrarySourceModal", () => {
       });
 
       const payload = saveMutateAsync.mock.calls[0][0];
-      expect(payload.provider).toBe("youtube");
+      expect(payload.provider).toBe("spotify");
       expect(payload.toImport).toEqual([expect.objectContaining({ id: "PL9", type: "playlist" })]);
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
@@ -781,7 +773,7 @@ describe("LibrarySourceModal", () => {
 
     it("carries the watch choice of a linked playlist into its import", async () => {
       sources = [linkSource({ connected: false })];
-      render(<LibrarySourceModal provider="youtube" open onOpenChange={vi.fn()} />);
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
 
       const linked = createMockLibraryItem({ id: "PL9", type: "playlist", imported: false });
       act(() => {
@@ -801,7 +793,7 @@ describe("LibrarySourceModal", () => {
 
     it("puts a linked playlist that is already listed in focus without listing it twice", () => {
       sources = [linkSource()];
-      render(<LibrarySourceModal provider="youtube" open onOpenChange={vi.fn()} />);
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
 
       act(() => {
         linkFieldProps?.onLoaded(createMockLibraryItem({ id: "a", type: "playlist", name: "Alpha", imported: false }));

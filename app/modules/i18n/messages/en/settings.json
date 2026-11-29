@@ -576,7 +576,7 @@
       },
       "songlinkKey": {
         "label": "Songlink API key (optional)",
-        "helper": "Resolves track URLs across platforms for cross-platform playlist imports. Synthseek uses the public endpoint by default. Leave blank unless you have a key."
+        "helper": "Turns a link from another platform into a track. Without a key, Songlink is not used."
       },
       "discogsToken": {
         "label": "Discogs token (optional)",

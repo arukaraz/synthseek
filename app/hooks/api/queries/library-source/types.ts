@@ -9,3 +9,4 @@ export type LibrarySourceDescription = RouterOutputs["librarySource"]["provider"
 export type LibrarySourceItem = RouterOutputs["librarySource"]["provider"]["items"][number];
 export type LibrarySourceItemDetail = RouterOutputs["librarySource"]["provider"]["itemDetail"];
 export type LibrarySourceItemType = LibrarySourceItem["type"];
+export type LibrarySourcePlaylistPreview = RouterOutputs["librarySource"]["provider"]["playlistPreviewFromLink"];

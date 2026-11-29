@@ -269,6 +269,8 @@
     "playlistSyncedTo": "Lista de reproducción sincronizada con {{server}}",
     "playlistSyncWaiting_one": "{{count}} canción aún no está en {{server}}. Se añadirá cuando {{server}} la detecte.",
     "playlistSyncWaiting_other": "{{count}} canciones aún no están en {{server}}. Se añadirán cuando {{server}} las detecte.",
+    "playlistSyncMissing_one": "{{count}} canción aún no está en {{server}}. Sincroniza de nuevo cuando {{server}} la tenga.",
+    "playlistSyncMissing_other": "{{count}} canciones aún no están en {{server}}. Sincroniza de nuevo cuando {{server}} las tenga.",
     "playlistsSyncedTo_one": "Se sincronizó {{count}} lista con {{server}} ({{failed}} fallidas)",
     "playlistsSyncedTo_other": "Se sincronizaron {{count}} listas con {{server}} ({{failed}} fallidas)",
     "noPlaylistsToSyncTo": "No hay listas para sincronizar con {{server}}",
