@@ -46,9 +46,9 @@ export function OmniDropdown({ omni, options, onSelect }: OmniDropdownProps) {
             {rows(head, 0)}
           </ul>
         ) : null}
-        <ul role="group" aria-label={t("header.omni.goTo")} className={optionList()}>
+        <ul role="group" aria-label={t("header.omni.searchIn")} className={optionList()}>
           <li role="presentation" className={groupLabel()}>
-            {t("header.omni.goTo")}
+            {t("header.omni.searchIn")}
           </li>
           {rows(gotos, head.length)}
         </ul>

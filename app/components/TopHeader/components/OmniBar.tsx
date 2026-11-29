@@ -14,8 +14,8 @@ import { useDebounce } from "@hooks/ui/useDebounce";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 
 import { HeaderTab } from "../../HeaderTab";
-import { OMNI_DEBOUNCE_MS, OMNI_GOTO_HINTS, OMNI_LIST_ID, OMNI_PANEL_EDGE_PX, OMNI_RESULT_LIMIT } from "../constants";
-import { omniOptions, optionId, resultOption, scopeTypes } from "../helpers";
+import { OMNI_DEBOUNCE_MS, OMNI_DESTINATIONS, OMNI_LIST_ID, OMNI_PANEL_EDGE_PX, OMNI_RESULT_LIMIT } from "../constants";
+import { gotoHref, omniOptions, optionId, resultOption, scopeTypes } from "../helpers";
 import {
   clearButton,
   dropdownPanel,
@@ -45,16 +45,17 @@ export function OmniBar({ omni, navItems }: OmniBarProps) {
   const gotos = useMemo(
     (): OmniOption[] => [
       ...navItems.flatMap((item): OmniOption[] => {
-        const hint = OMNI_GOTO_HINTS[item.href];
-        return hint
+        const entry = OMNI_DESTINATIONS[item.href];
+        return entry
           ? [
               {
                 kind: "goto",
                 key: `goto:${item.href}`,
                 href: item.href,
+                destination: entry.destination,
                 icon: item.icon,
                 title: item.label,
-                subtitle: t(hint),
+                subtitle: t(entry.hint),
               },
             ]
           : [];
@@ -63,6 +64,7 @@ export function OmniBar({ omni, navItems }: OmniBarProps) {
         kind: "goto",
         key: "goto:settings",
         href: settingsHomeFor(isAdmin),
+        destination: "settings",
         icon: Settings,
         title: t("header.settings"),
         subtitle: t("header.omni.goSettings"),
@@ -79,7 +81,7 @@ export function OmniBar({ omni, navItems }: OmniBarProps) {
       openForResult(option.item);
     } else if (option.kind === "goto") {
       omni.close();
-      router.push(option.href);
+      router.push(gotoHref(option, omni.draft, omni.scope));
     } else {
       omni.submit(option.query);
     }

@@ -6,12 +6,22 @@ import enSettings from "@modules/i18n/messages/en/settings.json";
 
 const state = vi.hoisted(() => {
   const push = vi.fn();
-  return { pathname: "/settings/account", isAdmin: true, isLoading: false, push, router: { push } };
+  const replace = vi.fn();
+  return {
+    pathname: "/settings/account",
+    search: "",
+    isAdmin: true,
+    isLoading: false,
+    push,
+    replace,
+    router: { push, replace },
+  };
 });
 
 vi.mock("next/navigation", () => ({
   usePathname: () => state.pathname,
   useRouter: () => state.router,
+  useSearchParams: () => new URLSearchParams(state.search),
 }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({
@@ -53,9 +63,91 @@ function renderShell(child = <p>page body</p>) {
 
 beforeEach(() => {
   state.pathname = "/settings/account";
+  state.search = "";
   state.isAdmin = true;
   state.isLoading = false;
   state.push.mockReset();
+  state.replace.mockReset();
+});
+
+function searchBox(): HTMLElement {
+  return screen.getByRole("textbox", { name: shell.search.label });
+}
+
+describe("SettingsShell search carried by a link", () => {
+  it("puts the text of the link in the search and lists what it matches", () => {
+    state.pathname = "/settings";
+    state.search = "q=theme";
+    renderShell();
+
+    expect(searchBox()).toHaveValue("theme");
+    expect(screen.queryByText(shell.sidebar.groups.you)).not.toBeInTheDocument();
+    expect(state.replace).not.toHaveBeenCalled();
+  });
+
+  it("starts empty, with the sections listed, when the link carries no text", () => {
+    renderShell();
+
+    expect(searchBox()).toHaveValue("");
+    expect(screen.getByText(shell.sidebar.groups.you)).toBeInTheDocument();
+  });
+
+  it("leaves a page's own search alone: the text is read at the settings root only", async () => {
+    state.pathname = "/settings/releases/following";
+    state.search = "q=radio";
+    renderShell();
+
+    expect(searchBox()).toHaveValue("");
+    expect(screen.getByText(shell.sidebar.groups.you)).toBeInTheDocument();
+
+    await userEvent.type(searchBox(), "plex");
+    await userEvent.clear(searchBox());
+
+    expect(state.replace).not.toHaveBeenCalled();
+  });
+
+  it("keeps the text when the root hands over to a page, as a desktop does", () => {
+    state.pathname = "/settings";
+    state.search = "q=theme";
+    const view = render(<SettingsShell>page</SettingsShell>);
+
+    state.pathname = "/settings/overview";
+    state.search = "";
+    view.rerender(<SettingsShell>page</SettingsShell>);
+
+    expect(searchBox()).toHaveValue("theme");
+  });
+
+  it("takes the text of a second link while the settings stay open", () => {
+    state.pathname = "/settings";
+    state.search = "q=theme";
+    const view = render(<SettingsShell>page</SettingsShell>);
+
+    state.search = "q=plex";
+    view.rerender(<SettingsShell>page</SettingsShell>);
+
+    expect(searchBox()).toHaveValue("plex");
+  });
+
+  it("drops the text from the address once the search is edited, so the link is not applied twice", async () => {
+    state.pathname = "/settings";
+    state.search = "q=theme";
+    renderShell();
+
+    await userEvent.clear(searchBox());
+
+    expect(searchBox()).toHaveValue("");
+    expect(state.replace).toHaveBeenCalledWith("/settings", { scroll: false });
+  });
+
+  it("leaves the address alone when the search was typed here", async () => {
+    renderShell();
+
+    await userEvent.type(searchBox(), "plex");
+
+    expect(searchBox()).toHaveValue("plex");
+    expect(state.replace).not.toHaveBeenCalled();
+  });
 });
 
 describe("SettingsShell layout", () => {

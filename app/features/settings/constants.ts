@@ -40,6 +40,8 @@ import type { JobSummary, SettingsPage, SettingsPageId, SettingsTab, SettingsTab
 
 export const SETTINGS_ROOT = "/settings";
 
+export const SETTINGS_SEARCH_PARAM = "q";
+
 export const SETTINGS_PAGE_BY_ID = {
   account: {
     id: "account",

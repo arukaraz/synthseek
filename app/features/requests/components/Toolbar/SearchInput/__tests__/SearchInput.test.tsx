@@ -153,6 +153,31 @@ describe("SearchInput", () => {
     vi.useRealTimers();
   });
 
+  it("leaves the focus alone when it opens around a search that is already there", () => {
+    vi.useFakeTimers();
+
+    render(<SearchInput {...defaultProps} value="queen" isOpen={true} />);
+    const inputs = screen.getAllByPlaceholderText("Filter...");
+
+    act(() => {
+      vi.advanceTimersByTime(60);
+    });
+
+    expect(inputs[inputs.length - 1]).not.toHaveFocus();
+
+    vi.useRealTimers();
+  });
+
+  it("stays open once the phone's field is focused, so emptying it does not collapse it", () => {
+    const onOpenChange = vi.fn();
+    render(<SearchInput {...defaultProps} value="queen" onOpenChange={onOpenChange} isOpen={true} />);
+
+    const inputs = screen.getAllByPlaceholderText("Filter...");
+    fireEvent.focus(inputs[inputs.length - 1]);
+
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
+
   describe("focus timer cleanup", () => {
     it("cleans up focus timer on unmount", () => {
       vi.useFakeTimers();

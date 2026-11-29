@@ -1,9 +1,16 @@
 import { ContentType, type FilterType, type MusicItem } from "@api/__generated__/types";
 import { getSecondaryInfo, transformResultForDisplay } from "@features/search/components/Results/helpers";
+import { SETTINGS_ROOT, SETTINGS_SEARCH_PARAM } from "@features/settings/constants";
 import i18n from "@locale";
 
-import { OMNI_LIST_ID } from "./constants";
-import type { OmniOption, OmniOptionText } from "./types";
+import {
+  OMNI_LIBRARY_PARAMS,
+  OMNI_LIBRARY_TABS,
+  OMNI_LIST_ID,
+  OMNI_REQUEST_SORTS,
+  OMNI_REQUESTS_PARAMS,
+} from "./constants";
+import type { OmniGotoOption, OmniOption, OmniOptionText } from "./types";
 
 export function scopeTypes(scope: FilterType): ContentType[] {
   return scope === "all" ? [...ContentType.options] : [scope];
@@ -48,6 +55,27 @@ export function optionText(option: OmniOption): OmniOptionText {
       };
     case "goto":
       return { title: option.title, subtitle: option.subtitle };
+  }
+}
+
+export function gotoHref(option: OmniGotoOption, draft: string, scope: FilterType): string {
+  const query = draft.trim();
+  if (!query) return option.href;
+  const params = new URLSearchParams();
+  switch (option.destination) {
+    case "library":
+      if (scope !== "all") params.set(OMNI_LIBRARY_PARAMS.tab, OMNI_LIBRARY_TABS[scope]);
+      params.set(OMNI_LIBRARY_PARAMS.query, query);
+      return `${option.href}?${params.toString()}`;
+    case "requests": {
+      params.set(OMNI_REQUESTS_PARAMS.query, query);
+      const sort = scope === "all" ? null : OMNI_REQUEST_SORTS[scope];
+      if (sort !== null) params.set(OMNI_REQUESTS_PARAMS.sort, sort);
+      return `${option.href}?${params.toString()}`;
+    }
+    case "settings":
+      params.set(SETTINGS_SEARCH_PARAM, query);
+      return `${SETTINGS_ROOT}?${params.toString()}`;
   }
 }
 

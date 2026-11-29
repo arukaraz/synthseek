@@ -113,13 +113,16 @@ describe("TopHeader", () => {
 
     expect(input()).toHaveFocus();
     expect(screen.queryByRole("link", { name: "Requests" })).not.toBeInTheDocument();
-    const scopes = screen.getAllByRole("radiogroup", { name: "Search in" })[0];
+    const scopes = screen.getAllByRole("radiogroup", { name: "Kind of result" })[0];
     expect(within(scopes).getByRole("radio", { name: "All" })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("offers the sections and the member's settings home under Go to", () => {
+  it("offers the sections and the member's settings home under Search in", () => {
     renderHeader();
     openSearch();
+
+    expect(screen.getByRole("group", { name: "Search in" })).toBeInTheDocument();
+    expect(screen.queryByRole("radiogroup", { name: "Search in" })).not.toBeInTheDocument();
 
     const options = screen.getAllByRole("option").map((option) => option.textContent);
     expect(options).toEqual([
@@ -140,6 +143,35 @@ describe("TopHeader", () => {
     fireEvent.click(screen.getAllByRole("option").at(-1) ?? document.body);
 
     expect(pushMock).toHaveBeenCalledWith("/settings/overview");
+  });
+
+  it("carries the typed text and the scope into the section that is picked", () => {
+    renderHeader();
+    openSearch();
+    type("Queen");
+    fireEvent.click(screen.getAllByRole("radio", { name: "Artists" })[0]);
+
+    fireEvent.click(screen.getByRole("option", { name: /Library/ }));
+    expect(pushMock).toHaveBeenLastCalledWith("/library?tab=artists&q=Queen");
+
+    openSearch();
+    fireEvent.click(screen.getByRole("option", { name: /Requests/ }));
+    expect(pushMock).toHaveBeenLastCalledWith("/requests?q=Queen&sort=artist");
+
+    openSearch();
+    fireEvent.click(screen.getByRole("option", { name: /Settings/ }));
+    expect(pushMock).toHaveBeenLastCalledWith("/settings?q=Queen");
+  });
+
+  it("carries the text into a section opened from the keyboard", () => {
+    renderHeader();
+    openSearch();
+    type("Queen");
+
+    fireEvent.keyDown(input(), { key: "ArrowUp" });
+    fireEvent.keyDown(input(), { key: "Enter" });
+
+    expect(pushMock).toHaveBeenCalledWith("/settings?q=Queen");
   });
 
   it("lists quick results while typing and opens the request flow for one", () => {

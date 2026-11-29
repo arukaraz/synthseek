@@ -1,10 +1,10 @@
 "use client";
 
 import { useRequestSummary } from "@hooks/api";
-import { useDebounce } from "@hooks/ui/useDebounce";
+import { useDebouncedDraft } from "@hooks/ui/useDebouncedDraft";
 import { useUrlParam } from "@hooks/ui/useUrlParam";
 import { cn } from "@utils/cn";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toolbarContainer } from "../styles";
 import { REQUESTS_URL_PARAMS } from "../../types";
 import { FilterSortMenu } from "./FilterSortMenu";
@@ -16,16 +16,10 @@ export function Toolbar() {
   const { data: summary } = useRequestSummary();
   const [urlSearchQuery, setUrlSearchQuery] = useUrlParam("q", REQUESTS_URL_PARAMS.q);
 
-  const [searchInput, setSearchInput] = useState(urlSearchQuery);
-  const debouncedSearchInput = useDebounce(searchInput, { delay: 300 });
+  const [searchInput, setSearchInput] = useDebouncedDraft(urlSearchQuery, (next) => setUrlSearchQuery(next || null));
 
-  useEffect(() => {
-    if (debouncedSearchInput !== urlSearchQuery) {
-      setUrlSearchQuery(debouncedSearchInput || null);
-    }
-  }, [debouncedSearchInput, urlSearchQuery, setUrlSearchQuery]);
-
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchOpened, setSearchOpened] = useState(false);
+  const isSearchOpen = searchOpened || searchInput.length > 0;
   const hasItems = (summary?.total ?? 0) > 0;
 
   return (
@@ -39,7 +33,7 @@ export function Toolbar() {
           value={searchInput}
           onChange={setSearchInput}
           isOpen={isSearchOpen}
-          onOpenChange={setIsSearchOpen}
+          onOpenChange={setSearchOpened}
         />
       </div>
 

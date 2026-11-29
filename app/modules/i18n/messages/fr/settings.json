@@ -770,7 +770,7 @@
     },
     "searchResults": {
       "label": "Résultats de recherche",
-      "description": "Nombre de candidats YouTube à récupérer par piste avant l'évaluation par durée et titre.",
+      "description": "Nombre maximal de candidats YouTube à récupérer à la fois avant l'évaluation par durée et titre.",
       "ariaLabel": "Résultats de recherche"
     },
     "maxDurationDelta": {
@@ -780,7 +780,7 @@
     },
     "searchTimeout": {
       "label": "Délai de recherche",
-      "description": "Durée pendant laquelle yt-dlp peut rechercher une piste sur YouTube. La recherche YouTube est plus lente que slskd, elle bénéficie donc d'une valeur par défaut plus large.",
+      "description": "Durée pendant laquelle yt-dlp peut rechercher une piste sur YouTube.",
       "ariaLabel": "Délai de recherche yt-dlp en secondes"
     }
   },
@@ -824,7 +824,7 @@
     },
     "searchResults": {
       "label": "Résultats de recherche",
-      "description": "Nombre de morceaux examinés par titre avant d'en choisir un.",
+      "description": "Nombre maximal de morceaux à récupérer à la fois avant d'en choisir un.",
       "ariaLabel": "Résultats de recherche SoundCloud"
     },
     "maxDurationDelta": {

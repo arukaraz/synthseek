@@ -1,3 +1,4 @@
+import type { ParseKeys } from "i18next";
 import type { LucideIcon } from "lucide-react";
 
 import type { ContentType, FilterType, MusicItem } from "@api/__generated__/types";
@@ -16,6 +17,23 @@ export interface SearchEmblemProps {
   onOpen: () => void;
 }
 
+export type OmniDestination = "requests" | "library" | "settings";
+
+export interface OmniDestinationEntry {
+  destination: OmniDestination;
+  hint: ParseKeys<"components">;
+}
+
+export interface OmniGotoOption {
+  kind: "goto";
+  key: string;
+  href: string;
+  destination: OmniDestination;
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
+}
+
 export type OmniOption =
   | {
       kind: "result";
@@ -28,7 +46,7 @@ export type OmniOption =
     }
   | { kind: "recent"; key: string; query: string }
   | { kind: "seeAll"; key: string; query: string }
-  | { kind: "goto"; key: string; href: string; icon: LucideIcon; title: string; subtitle: string };
+  | OmniGotoOption;
 
 export interface OmniOptionText {
   title: string;

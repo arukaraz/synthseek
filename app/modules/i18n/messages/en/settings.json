@@ -770,7 +770,7 @@
     },
     "searchResults": {
       "label": "Search results",
-      "description": "How many YouTube candidates to fetch per track before scoring by duration and title.",
+      "description": "The most YouTube candidates to fetch at a time before scoring by duration and title.",
       "ariaLabel": "Search results"
     },
     "maxDurationDelta": {
@@ -780,7 +780,7 @@
     },
     "searchTimeout": {
       "label": "Search timeout",
-      "description": "How long yt-dlp can spend searching YouTube for a track. YouTube search is slower than slskd, so it gets a wider default.",
+      "description": "How long yt-dlp can spend searching YouTube for a track.",
       "ariaLabel": "yt-dlp search timeout seconds"
     }
   },
@@ -824,7 +824,7 @@
     },
     "searchResults": {
       "label": "Search results",
-      "description": "How many uploads to consider per track before choosing one.",
+      "description": "The most uploads to fetch at a time before choosing one.",
       "ariaLabel": "SoundCloud search results"
     },
     "maxDurationDelta": {

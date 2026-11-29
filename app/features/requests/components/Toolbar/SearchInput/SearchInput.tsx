@@ -12,15 +12,16 @@ import type { SearchInputProps } from "../types";
 export function SearchInput({ value, onChange, isOpen, onOpenChange }: SearchInputProps) {
   const { t } = useTranslation("requests");
   const mobileInputRef = useRef<HTMLInputElement>(null);
+  const empty = value.length === 0;
 
   useEffect(() => {
-    if (isOpen && mobileInputRef.current) {
+    if (isOpen && empty && mobileInputRef.current) {
       const timer = setTimeout(() => {
         mobileInputRef.current?.focus();
       }, 50);
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, empty]);
 
   const handleClear = useCallback(() => {
     onChange("");
@@ -82,6 +83,7 @@ export function SearchInput({ value, onChange, isOpen, onOpenChange }: SearchInp
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
+                onFocus={() => onOpenChange(true)}
                 onKeyDown={handleKeyDown}
                 placeholder={t("searchInput.placeholder")}
                 className={searchInput()}

@@ -770,7 +770,7 @@
     },
     "searchResults": {
       "label": "Suchergebnisse",
-      "description": "Wie viele YouTube-Kandidaten pro Titel abgerufen werden, bevor sie nach Dauer und Titel bewertet werden.",
+      "description": "Wie viele YouTube-Kandidaten höchstens auf einmal abgerufen werden, bevor sie nach Dauer und Titel bewertet werden.",
       "ariaLabel": "Suchergebnisse"
     },
     "maxDurationDelta": {
@@ -780,7 +780,7 @@
     },
     "searchTimeout": {
       "label": "Such-Zeitlimit",
-      "description": "Wie lange yt-dlp damit verbringen darf, einen Titel auf YouTube zu suchen. Die YouTube-Suche ist langsamer als slskd, daher erhält sie einen großzügigeren Standardwert.",
+      "description": "Wie lange yt-dlp damit verbringen darf, einen Titel auf YouTube zu suchen.",
       "ariaLabel": "yt-dlp-Such-Zeitlimit in Sekunden"
     }
   },
@@ -824,7 +824,7 @@
     },
     "searchResults": {
       "label": "Suchergebnisse",
-      "description": "Wie viele Uploads pro Titel geprüft werden, bevor einer gewählt wird.",
+      "description": "Wie viele Uploads höchstens auf einmal abgerufen werden, bevor einer gewählt wird.",
       "ariaLabel": "SoundCloud-Suchergebnisse"
     },
     "maxDurationDelta": {

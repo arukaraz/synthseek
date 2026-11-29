@@ -197,7 +197,7 @@ When the sources above it cannot deliver a track, Synthseek can fall back to yt-
 
 Video platforms change often enough to break a downloader that stands still, so the bundled yt-dlp does not stand still. The container refreshes it on every start, and if downloads start being refused while it is running, it refreshes it again without waiting for a restart. Both refreshes need outbound network access and say what they did in the log, including when they could not reach the package index. A refresh cannot invent a fix that has not been published yet, so downloads can still fail for a while after a platform change.
 
-The fallback is deliberately conservative, because a video platform holds a great deal that is not the recording you asked for. Candidates are ranked rather than taken in the order they arrive, and one has to resemble the track you asked for on more than one count before it is accepted. How many candidates are considered, and how much slack the matching is given, are settings.
+The fallback is deliberately conservative, because a video platform holds a great deal that is not the recording you asked for. Candidates are ranked rather than taken in the order they arrive, and one has to resemble the track you asked for on more than one count before it is accepted. How many candidates are fetched at a time, and how much slack the matching is given, are settings.
 
 Everything downloaded through the fallback goes through exactly the same verification as anything else. It is not a trusted path.
 
@@ -206,7 +206,7 @@ Everything downloaded through the fallback goes through exactly the same verific
 | Setting            | Default    | What it does                                                       |
 | ------------------ | ---------- | ------------------------------------------------------------------ |
 | Enabled            | On         | Whether the fallback is used at all.                               |
-| Search results     | 15         | How many candidates are considered before one is chosen.           |
+| Search results     | 15         | The most candidates fetched at a time.                             |
 | Max duration delta | 15 seconds | How much a candidate's length may differ from the expected length. |
 | Search timeout     | 60 seconds | How long to wait for results.                                      |
 
@@ -224,7 +224,7 @@ only as a short preview, or only behind its own DRM, are left out of the search.
 | Setting            | Default    | What it does                                                     |
 | ------------------ | ---------- | ---------------------------------------------------------------- |
 | Enabled            | Off        | Whether SoundCloud is searched at all.                           |
-| Search results     | 15         | How many uploads are considered before one is chosen.            |
+| Search results     | 15         | The most uploads fetched at a time.                              |
 | Max duration delta | 10 seconds | How much an upload's length may differ from the expected length. |
 | Search timeout     | 60 seconds | How long to wait for results.                                    |
 

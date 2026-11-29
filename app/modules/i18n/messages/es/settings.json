@@ -773,7 +773,7 @@
     },
     "searchResults": {
       "label": "Resultados de búsqueda",
-      "description": "Cuántos candidatos de YouTube obtener por canción antes de puntuarlos por duración y título.",
+      "description": "Cuántos candidatos de YouTube obtener como máximo cada vez antes de puntuarlos por duración y título.",
       "ariaLabel": "Resultados de búsqueda"
     },
     "maxDurationDelta": {
@@ -783,7 +783,7 @@
     },
     "searchTimeout": {
       "label": "Tiempo de espera de búsqueda",
-      "description": "Cuánto tiempo puede dedicar yt-dlp a buscar una canción en YouTube. La búsqueda en YouTube es más lenta que slskd, por eso tiene un valor predeterminado más amplio.",
+      "description": "Cuánto tiempo puede dedicar yt-dlp a buscar una canción en YouTube.",
       "ariaLabel": "Tiempo de espera de búsqueda de yt-dlp en segundos"
     }
   },
@@ -827,7 +827,7 @@
     },
     "searchResults": {
       "label": "Resultados de búsqueda",
-      "description": "Cuántas subidas se consideran por pista antes de elegir una.",
+      "description": "Cuántas subidas obtener como máximo cada vez antes de elegir una.",
       "ariaLabel": "Resultados de búsqueda de SoundCloud"
     },
     "maxDurationDelta": {

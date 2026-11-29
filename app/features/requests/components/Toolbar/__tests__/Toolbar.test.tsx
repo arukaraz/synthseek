@@ -1,7 +1,11 @@
-import { render, screen, userEvent, waitFor } from "@test/test-utils";
+import { act, render, screen, userEvent, waitFor } from "@test/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { DRAFT_DEBOUNCE_MS } from "@hooks/ui/constants";
+
 import { Toolbar } from "../Toolbar";
+
+const SETTLE_MS = DRAFT_DEBOUNCE_MS + 150;
 
 const { replace, searchParamsRef, totalRef, toolbarMenuSpy } = vi.hoisted(() => ({
   replace: vi.fn(),
@@ -75,5 +79,37 @@ describe("Toolbar", () => {
     await waitFor(() => {
       expect(replace).toHaveBeenCalledWith("/requests?q=daft", { scroll: false });
     });
+  });
+
+  it("shows a search that arrives in the url while the page is open, and does not write it back out", async () => {
+    const { rerender } = render(<Toolbar />);
+
+    searchParamsRef.current = new URLSearchParams("q=Queen&sort=artist");
+    rerender(<Toolbar />);
+
+    await waitFor(() => {
+      expect(screen.getAllByPlaceholderText("Filter...")[0]).toHaveValue("Queen");
+    });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
+    });
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("opens the phone's search field around a search the page arrived with", () => {
+    searchParamsRef.current = new URLSearchParams("q=Queen");
+    render(<Toolbar />);
+
+    const fields = screen.getAllByPlaceholderText("Filter...");
+
+    expect(fields).toHaveLength(2);
+    expect(fields[1]).toHaveValue("Queen");
+    expect(screen.queryByRole("button", { name: "Open filter" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the phone's search field collapsed while nothing is searched", () => {
+    render(<Toolbar />);
+
+    expect(screen.getAllByPlaceholderText("Filter...")).toHaveLength(1);
   });
 });
