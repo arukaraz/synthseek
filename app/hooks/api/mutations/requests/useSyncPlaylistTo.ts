@@ -7,7 +7,16 @@ import { toast } from "sonner";
 export function useSyncPlaylistTo() {
   return trpc.requests.syncPlaylistTo.useMutation({
     onError: (error) => errorToast(error, "requests.syncPlaylistToFailed"),
-    onSuccess: (_data, variables) =>
-      toast.success(i18n.t("mutations:requests.playlistSyncedTo", { server: playbackServerName(variables.server) })),
+    onSuccess: (data, variables) => {
+      const server = playbackServerName(variables.server);
+      const synced = i18n.t("mutations:requests.playlistSyncedTo", { server });
+      if (data.waiting === 0) {
+        toast.success(synced);
+        return;
+      }
+      toast.success(synced, {
+        description: i18n.t("mutations:requests.playlistSyncWaiting", { count: data.waiting, server }),
+      });
+    },
   });
 }

@@ -40,7 +40,6 @@ export const connectPrompt = cva("flex flex-col items-center gap-4 px-6 text-cen
   variants: {
     fit: {
       fill: "h-full justify-center py-12",
-      scroll: "h-full justify-start overflow-y-auto py-8",
       inline: "py-8",
     },
   },

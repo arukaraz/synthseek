@@ -219,18 +219,6 @@
     "title": "Source unavailable",
     "description": "This source could not be read right now. Try again later."
   },
-  "LIBRARY_SOURCE_SESSION_TOO_LARGE": {
-    "title": "The pasted text is too large",
-    "description": "It is larger than a browser session can be. Paste only the contents of the exported cookie file."
-  },
-  "LIBRARY_SOURCE_SESSION_UNUSABLE": {
-    "title": "Nothing usable in the pasted text",
-    "description": "It holds no sign-in this source can use. Follow the steps under \"How do I get this?\" and paste the whole file."
-  },
-  "LIBRARY_SOURCE_SESSION_REFUSED": {
-    "title": "Session not accepted",
-    "description": "The source did not accept the pasted session. Sign in again in your browser, export a fresh cookie file and paste it."
-  },
   "LIBRARY_SOURCE_LINK_NOT_RECOGNIZED": {
     "title": "Not a playlist link",
     "description": "That is not a playlist link for this source. Copy the link from the playlist's own page."

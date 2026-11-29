@@ -1344,14 +1344,9 @@
       "managedByPlex": "Du meldest dich mit Plex an. Um ein Passwort zu nutzen, trenne Plex unter Verbindungen.",
       "managedElsewhere": "Dieses Konto hat kein Passwort: Es meldet sich mit einem verknüpften Konto an. Ein Admin kann ein Passwort dafür setzen."
     },
-    "waysIn": {
-      "title": "Anmeldemöglichkeiten",
-      "description": "Die Konten, mit denen du dich anmelden kannst. Eines muss immer bleiben.",
-      "password": "Passwort",
-      "passwordSet": "Gesetzt",
-      "passwordNone": "Nicht gesetzt",
-      "plexHint": "Verknüpfe oder trenne Plex unter Verbindungen, Dienste.",
-      "plexManage": "Dienste öffnen",
+    "signIn": {
+      "name": "Mit {{method}} anmelden",
+      "linkLabel": "{{method}} verknüpfen",
       "linkedAs": "Verknüpft als {{name}}",
       "linked": "Verknüpft",
       "notLinked": "Nicht verknüpft",
@@ -1386,15 +1381,6 @@
         "notConnected": "Nicht verbunden",
         "notConfigured": "Bitte einen Administrator, Spotify zuerst zu konfigurieren.",
         "needsReconnect": "Spotify akzeptiert diese Verbindung nicht mehr. Verbinde sie neu, damit deine Bibliothek synchron bleibt."
-      },
-      "session": {
-        "connected": "Verbunden",
-        "connectedAs": "Verbunden als {{username}}",
-        "notConnected": "Nicht verbunden",
-        "needsReconnect": "{{provider}} akzeptiert die gespeicherte Sitzung nicht mehr. Füge unten eine neue ein, um dich erneut zu verbinden.",
-        "disconnectTitle": "{{provider}} trennen?",
-        "disconnectMessage": "Die gespeicherte {{provider}}-Sitzung wird vom Server gelöscht. Bereits importierte Playlists bleiben in deiner Bibliothek.",
-        "loadFailed": "Die Quellen, die du mit einer Browsersitzung verbindest, konnten nicht geprüft werden. Lade die Seite neu, um es erneut zu versuchen."
       },
       "plex": {
         "name": "Plex",
@@ -1996,7 +1982,7 @@
       "entries": {
         "navidromeAccount": "Navidrome-Konto",
         "jellyfinAccount": "Jellyfin-Konto",
-        "youtubeAccount": "YouTube-Konto",
+        "signInAccounts": "Anmeldekonten",
         "lastfmFeeds": "Last.fm-Entdeckungsfeeds",
         "listenbrainzFeeds": "ListenBrainz-Entdeckungsfeeds",
         "listenbrainzAutoRequest": "ListenBrainz-Playlists automatisch anfragen",
@@ -2007,7 +1993,6 @@
       },
       "keywords": {
         "playbackAccount": "lautstärke normalisierung lautheit gain autoplay ähnliche titel",
-        "youtubeAccount": "cookies sitzung playlists gelikte musik importieren",
         "playbackBrowser": "equalizer kompressor crossfade gapless übergang konvertierung bitrate mp3",
         "theme": "dunkel mitternacht ozean farbe eigenes css schrift schriftart radius schatten importieren exportieren darstellung",
         "language": "englisch spanisch französisch deutsch",
@@ -2016,7 +2001,7 @@
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak aussteller client id geheimnis rückruf weiterleitung uri",
         "signInMode": "sso single sign-on anbieter zuerst weiterleitung automatisch passwortformular lokal",
         "accountCreation": "sso single sign-on jellyfin neue konten registrierung freigabe wartend",
-        "waysIn": "sso single sign-on openid jellyfin verknüpfen trennen anmeldung passwort identität",
+        "signInAccounts": "sso single sign-on openid jellyfin verknüpfen trennen anmeldung identität anmeldemöglichkeiten",
         "board": "dichte textgröße hintergrund vorlagen anordnen anordnung widgets darstellung",
         "scrobble": "scrobble wiedergaben hörverlauf",
         "privacy": "privat sichtbarkeit teilen aktuelle wiedergabe inkognito verlauf löschen name",

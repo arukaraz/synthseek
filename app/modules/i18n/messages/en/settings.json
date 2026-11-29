@@ -1344,14 +1344,9 @@
       "managedByPlex": "You sign in with Plex. To use a password instead, disconnect Plex under Connections.",
       "managedElsewhere": "This account has no password: it signs in with a linked account. An admin can set a password for it."
     },
-    "waysIn": {
-      "title": "Ways to sign in",
-      "description": "The accounts you can sign in with. One of them always has to stay.",
-      "password": "Password",
-      "passwordSet": "Set",
-      "passwordNone": "Not set",
-      "plexHint": "Link or disconnect Plex under Connections, Services.",
-      "plexManage": "Open Services",
+    "signIn": {
+      "name": "Sign in with {{method}}",
+      "linkLabel": "Link {{method}}",
       "linkedAs": "Linked as {{name}}",
       "linked": "Linked",
       "notLinked": "Not linked",
@@ -1386,15 +1381,6 @@
         "notConnected": "Not connected",
         "notConfigured": "Ask an admin to configure Spotify first.",
         "needsReconnect": "Spotify stopped accepting this connection. Reconnect to keep your library in sync."
-      },
-      "session": {
-        "connected": "Connected",
-        "connectedAs": "Connected as {{username}}",
-        "notConnected": "Not connected",
-        "needsReconnect": "{{provider}} stopped accepting the saved session. Paste a fresh one below to reconnect.",
-        "disconnectTitle": "Disconnect {{provider}}?",
-        "disconnectMessage": "The saved {{provider}} session is deleted from the server. Playlists you already imported stay in your library.",
-        "loadFailed": "Could not check the sources you connect with a browser session. Reload the page to try again."
       },
       "plex": {
         "name": "Plex",
@@ -1996,7 +1982,7 @@
       "entries": {
         "navidromeAccount": "Navidrome account",
         "jellyfinAccount": "Jellyfin account",
-        "youtubeAccount": "YouTube account",
+        "signInAccounts": "Sign-in accounts",
         "lastfmFeeds": "Last.fm discovery feeds",
         "listenbrainzFeeds": "ListenBrainz discovery feeds",
         "listenbrainzAutoRequest": "Request ListenBrainz playlists automatically",
@@ -2007,7 +1993,6 @@
       },
       "keywords": {
         "playbackAccount": "volume normalization loudness gain autoplay similar tracks",
-        "youtubeAccount": "cookies session playlists liked music import",
         "playbackBrowser": "equalizer compressor crossfade gapless transition conversion bitrate mp3",
         "theme": "dark midnight ocean color colour custom css font fonts radius shadow import export appearance",
         "language": "english spanish french german",
@@ -2016,7 +2001,7 @@
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak issuer client id secret callback redirect uri",
         "signInMode": "sso single sign-on provider first redirect automatic password form local",
         "accountCreation": "sso single sign-on jellyfin new accounts sign up provisioning approval pending",
-        "waysIn": "sso single sign-on openid jellyfin link unlink login password identity",
+        "signInAccounts": "sso single sign-on openid jellyfin link unlink login identity ways to sign in",
         "board": "density text size background templates arrange layout widgets appearance",
         "scrobble": "scrobble plays listening history",
         "privacy": "private visibility share now playing incognito history clear name",

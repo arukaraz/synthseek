@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
-import { SessionConnectForm } from "@components/SessionConnectForm";
 import { Button } from "@components/ui/Button";
 import { useConnectLibrarySource } from "@hooks/api/mutations/library-source/useConnectLibrarySource";
 import { cn } from "@utils/cn";
@@ -28,17 +27,20 @@ export function ConnectPrompt({ source, expired = false, inline = false }: Conne
   const provider = source.name;
   const kind = source.capabilities.connect;
   const viaAccount = kind === "account";
-  const viaSession = kind === "session";
   const viaOauth = kind === "oauth";
-  const title = expired
-    ? t("librarySource.connect.expiredTitle", { provider })
-    : t("librarySource.connect.title", { provider });
-  const body = expired
-    ? t("librarySource.connect.bodyExpired", { provider })
-    : viaAccount
-      ? t("librarySource.connect.bodyAccount", { provider })
-      : viaSession
-        ? t("librarySource.connect.bodySession", { provider })
+  const byLinkOnly = kind === "none";
+
+  const title = byLinkOnly
+    ? t("librarySource.connect.linkOnlyTitle", { provider })
+    : expired
+      ? t("librarySource.connect.expiredTitle", { provider })
+      : t("librarySource.connect.title", { provider });
+  const body = byLinkOnly
+    ? t("librarySource.connect.linkOnlyBody", { provider })
+    : expired
+      ? t("librarySource.connect.bodyExpired", { provider })
+      : viaAccount
+        ? t("librarySource.connect.bodyAccount", { provider })
         : source.pending
           ? t("librarySource.connect.bodyPending", { provider })
           : t("librarySource.connect.bodyDefault", { provider });
@@ -48,7 +50,7 @@ export function ConnectPrompt({ source, expired = false, inline = false }: Conne
       : t("librarySource.connect.connect", { provider });
 
   return (
-    <div className={connectPrompt({ fit: inline ? "inline" : viaSession ? "scroll" : "fill" })}>
+    <div className={connectPrompt({ fit: inline ? "inline" : "fill" })}>
       <span className={cn(connectPromptIcon(), providerTone({ provider: source.provider }))}>
         <ProviderMark provider={source.provider} size={28} />
       </span>
@@ -59,7 +61,6 @@ export function ConnectPrompt({ source, expired = false, inline = false }: Conne
           <Link href={PROFILE_ROUTE}>{t("librarySource.connect.linkAccount", { provider })}</Link>
         </Button>
       ) : null}
-      {viaSession ? <SessionConnectForm source={source} reconnect={expired} /> : null}
       {viaOauth ? (
         <Button
           onClick={() => connect.mutate({ provider: source.provider })}

@@ -298,7 +298,11 @@ export function LibrarySourceModal({ provider, open, onOpenChange }: LibrarySour
                         />
                       ) : null
                     }
-                    footer={showList ? undefined : <ConnectPrompt source={source} expired={reauthNeeded} inline />}
+                    footer={
+                      showList || source.capabilities.connect === "none" ? undefined : (
+                        <ConnectPrompt source={source} expired={reauthNeeded} inline />
+                      )
+                    }
                   />
                   <div className={detailPaneWrapper({ hiddenOnMobile: !focusedItem })}>
                     <DetailPanel

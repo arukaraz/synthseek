@@ -4,18 +4,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import "@test/mocks/next.mock";
 import type { LibrarySourceDescription } from "@hooks/api/queries/library-source/types";
-import i18n from "@locale";
-import enComponents from "@modules/i18n/messages/en/components.json";
 import enLibrary from "@modules/i18n/messages/en/library.json";
 
 const connect = vi.hoisted(() => ({ mutate: vi.fn(), isPending: false }));
 
 vi.mock("@hooks/api/mutations/library-source/useConnectLibrarySource", () => ({
   useConnectLibrarySource: () => connect,
-}));
-
-vi.mock("@hooks/api/mutations/library-source/useConnectLibrarySession", () => ({
-  useConnectLibrarySession: () => ({ mutateAsync: vi.fn(), reset: vi.fn(), isPending: false }),
 }));
 
 import { ConnectPrompt } from "../ConnectPrompt";
@@ -121,44 +115,25 @@ describe("ConnectPrompt", () => {
     expect(connect.mutate).not.toHaveBeenCalled();
   });
 
-  const sessionCapabilities: LibrarySourceDescription["capabilities"] = {
-    connect: "session",
-    itemTypes: ["playlist", "liked"],
-    watch: { playlists: true, savedAlbums: false },
+  const linkOnlyCapabilities: LibrarySourceDescription["capabilities"] = {
+    connect: "none",
+    itemTypes: ["playlist"],
+    watch: { playlists: false, savedAlbums: false },
     streamsAudio: false,
     playlistLinks: { accepted: true, needsConnection: false },
   };
 
-  it("asks a session source for its pasted session, with the account warning, instead of an authorization", () => {
+  it("tells a source reached only by link to paste a link, with nothing to connect", () => {
     render(
-      <ConnectPrompt source={source({ provider: "youtube", name: "YouTube", capabilities: sessionCapabilities })} />
+      <ConnectPrompt source={source({ provider: "youtube", name: "YouTube", capabilities: linkOnlyCapabilities })} />
     );
 
-    expect(screen.getByText(named(enLibrary.librarySource.connect.bodySession, "YouTube"))).toBeInTheDocument();
-    expect(screen.getByLabelText(enComponents.sessionConnect.label)).toBeInTheDocument();
-    expect(
-      screen.getByText(i18n.t("components:sessionConnect.warningTitle", { provider: "YouTube" }))
-    ).toBeInTheDocument();
-    const buttons = screen.getAllByRole("button");
-    expect(buttons).toHaveLength(2);
-    expect(buttons[0]).toHaveAccessibleName(enComponents.sessionConnect.guideToggle);
-    expect(buttons[1]).toHaveAttribute("type", "submit");
-    expect(buttons[1]).toBeDisabled();
-    expect(connect.mutate).not.toHaveBeenCalled();
-  });
-
-  it("offers a reconnect of the session when the saved one expired", () => {
-    render(
-      <ConnectPrompt
-        source={source({ provider: "youtube", name: "YouTube", capabilities: sessionCapabilities })}
-        expired
-      />
-    );
-
-    expect(screen.getByText(named(enLibrary.librarySource.connect.expiredTitle, "YouTube"))).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: i18n.t("components:sessionConnect.reconnect", { provider: "YouTube" }) })
-    ).toBeInTheDocument();
+    expect(screen.getByText(named(enLibrary.librarySource.connect.linkOnlyTitle, "YouTube"))).toBeInTheDocument();
+    expect(screen.getByText(named(enLibrary.librarySource.connect.linkOnlyBody, "YouTube"))).toBeInTheDocument();
+    expect(screen.queryByText(named(enLibrary.librarySource.connect.title, "YouTube"))).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("renders its words and no action for a connect kind this app does not know", () => {
@@ -172,6 +147,5 @@ describe("ConnectPrompt", () => {
     expect(screen.getByText(named(enLibrary.librarySource.connect.title, "Future"))).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(enComponents.sessionConnect.label)).not.toBeInTheDocument();
   });
 });

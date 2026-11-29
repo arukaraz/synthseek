@@ -267,6 +267,8 @@
     "albumPrioritized": "Album moved to the front of the queue",
     "playlistPrioritized": "Playlist moved to the front of the queue",
     "playlistSyncedTo": "Playlist synced to {{server}}",
+    "playlistSyncWaiting_one": "{{count}} song is not on {{server}} yet. It is added once {{server}} finds it.",
+    "playlistSyncWaiting_other": "{{count}} songs are not on {{server}} yet. They are added once {{server}} finds them.",
     "playlistsSyncedTo_one": "Synced {{count}} playlist to {{server}} ({{failed}} failed)",
     "playlistsSyncedTo_other": "Synced {{count}} playlists to {{server}} ({{failed}} failed)",
     "noPlaylistsToSyncTo": "No playlists to sync to {{server}}",

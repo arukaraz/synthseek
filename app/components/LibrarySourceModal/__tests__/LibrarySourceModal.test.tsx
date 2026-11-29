@@ -684,9 +684,9 @@ describe("LibrarySourceModal", () => {
         provider: "youtube",
         name: "YouTube",
         capabilities: {
-          connect: "session",
-          itemTypes: ["playlist", "liked"],
-          watch: { playlists: true, savedAlbums: false },
+          connect: "none",
+          itemTypes: ["playlist"],
+          watch: { playlists: false, savedAlbums: false },
           streamsAudio: false,
           playlistLinks: { accepted: true, needsConnection: false },
         },
@@ -737,7 +737,7 @@ describe("LibrarySourceModal", () => {
 
       expect(screen.getByTestId("master-table")).toHaveAttribute("data-ids", "PL9");
       expect(screen.getByTestId("detail-panel")).toHaveAttribute("data-focused", "PL9");
-      expect(screen.getByTestId("connect-prompt")).toHaveAttribute("data-inline", "true");
+      expect(screen.queryByTestId("connect-prompt")).not.toBeInTheDocument();
       expect(screen.getByTestId("bottombar")).toHaveAttribute("data-haschanges", "true");
 
       await act(async () => {
@@ -748,6 +748,35 @@ describe("LibrarySourceModal", () => {
       expect(payload.provider).toBe("youtube");
       expect(payload.toImport).toEqual([expect.objectContaining({ id: "PL9", type: "playlist" })]);
       expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+
+    it("keeps the reconnect invitation under a playlist loaded from a link once the source's authorization expires", () => {
+      sources = [
+        buildSource({
+          capabilities: { ...buildSource().capabilities, playlistLinks: { accepted: true, needsConnection: true } },
+        }),
+      ];
+      const { rerender } = render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
+
+      act(() => {
+        linkFieldProps?.onLoaded(
+          createMockLibraryItem({ id: "PL9", type: "playlist", name: "Linked", imported: false })
+        );
+      });
+      libraryItems = {
+        data: undefined,
+        isLoading: false,
+        isFetching: false,
+        isError: true,
+        error: { data: { appCode: "LIBRARY_SOURCE_REAUTH_REQUIRED" } },
+        refetch,
+      };
+      rerender(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
+
+      expect(screen.getByTestId("master-table")).toHaveAttribute("data-ids", "PL9");
+      const prompt = screen.getByTestId("connect-prompt");
+      expect(prompt).toHaveAttribute("data-inline", "true");
+      expect(prompt).toHaveAttribute("data-expired", "true");
     });
 
     it("carries the watch choice of a linked playlist into its import", async () => {

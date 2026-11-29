@@ -46,36 +46,36 @@ export function LinkJellyfinDialog({ open, onOpenChange }: LinkJellyfinDialogPro
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <DialogHeader>
-            <DialogTitle>{t("profile.waysIn.jellyfin.title")}</DialogTitle>
-            <DialogDescription>{t("profile.waysIn.jellyfin.description")}</DialogDescription>
+            <DialogTitle>{t("profile.signIn.jellyfin.title")}</DialogTitle>
+            <DialogDescription>{t("profile.signIn.jellyfin.description")}</DialogDescription>
           </DialogHeader>
 
-          <SettingsField label={t("profile.waysIn.jellyfin.usernameLabel")}>
+          <SettingsField label={t("profile.signIn.jellyfin.usernameLabel")}>
             <SettingsTextInput
               value={username}
               onChange={setUsername}
               autoComplete="username"
-              ariaLabel={t("profile.waysIn.jellyfin.usernameLabel")}
+              ariaLabel={t("profile.signIn.jellyfin.usernameLabel")}
             />
           </SettingsField>
 
-          <SettingsField label={t("profile.waysIn.jellyfin.passwordLabel")}>
+          <SettingsField label={t("profile.signIn.jellyfin.passwordLabel")}>
             <SettingsSecretInput
               value={password}
               onChange={setPassword}
               source={TYPED_SECRET}
               autoComplete="current-password"
-              ariaLabel={t("profile.waysIn.jellyfin.passwordLabel")}
+              ariaLabel={t("profile.signIn.jellyfin.passwordLabel")}
             />
           </SettingsField>
 
           <InlineError error={link.error} />
           <DialogFooter>
             <Button type="button" variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
-              {t("profile.waysIn.jellyfin.cancel")}
+              {t("profile.signIn.jellyfin.cancel")}
             </Button>
             <Button type="submit" size="sm" disabled={!canSubmit}>
-              {link.isPending ? t("profile.waysIn.jellyfin.submitting") : t("profile.waysIn.jellyfin.submit")}
+              {link.isPending ? t("profile.signIn.jellyfin.submitting") : t("profile.signIn.jellyfin.submit")}
             </Button>
           </DialogFooter>
         </form>

@@ -219,18 +219,6 @@
     "title": "Fuente no disponible",
     "description": "No se pudo leer esta fuente ahora mismo. Inténtalo más tarde."
   },
-  "LIBRARY_SOURCE_SESSION_TOO_LARGE": {
-    "title": "El texto pegado es demasiado grande",
-    "description": "Es más grande de lo que puede ser una sesión del navegador. Pega solo el contenido del archivo de cookies exportado."
-  },
-  "LIBRARY_SOURCE_SESSION_UNUSABLE": {
-    "title": "No hay nada utilizable en el texto pegado",
-    "description": "No contiene ningún inicio de sesión que esta fuente pueda usar. Sigue los pasos de \"¿Cómo lo consigo?\" y pega el archivo completo."
-  },
-  "LIBRARY_SOURCE_SESSION_REFUSED": {
-    "title": "Sesión no aceptada",
-    "description": "La fuente no aceptó la sesión pegada. Vuelve a iniciar sesión en tu navegador, exporta un archivo de cookies nuevo y pégalo."
-  },
   "LIBRARY_SOURCE_LINK_NOT_RECOGNIZED": {
     "title": "No es un enlace de lista",
     "description": "Ese no es un enlace de una lista de esta fuente. Copia el enlace desde la página de la propia lista."

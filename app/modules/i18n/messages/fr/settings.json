@@ -1344,14 +1344,9 @@
       "managedByPlex": "Vous vous connectez avec Plex. Pour utiliser un mot de passe, déconnectez Plex dans Connexions.",
       "managedElsewhere": "Ce compte n'a pas de mot de passe : il se connecte avec un compte lié. Un administrateur peut lui en définir un."
     },
-    "waysIn": {
-      "title": "Moyens de connexion",
-      "description": "Les comptes avec lesquels vous pouvez vous connecter. Il doit toujours en rester un.",
-      "password": "Mot de passe",
-      "passwordSet": "Défini",
-      "passwordNone": "Non défini",
-      "plexHint": "Liez ou déconnectez Plex dans Connexions, Services.",
-      "plexManage": "Ouvrir Services",
+    "signIn": {
+      "name": "Se connecter avec {{method}}",
+      "linkLabel": "Lier {{method}}",
       "linkedAs": "Lié en tant que {{name}}",
       "linked": "Lié",
       "notLinked": "Non lié",
@@ -1386,15 +1381,6 @@
         "notConnected": "Non connecté",
         "notConfigured": "Demandez d'abord à un administrateur de configurer Spotify.",
         "needsReconnect": "Spotify n'accepte plus cette connexion. Reconnectez-la pour garder votre bibliothèque synchronisée."
-      },
-      "session": {
-        "connected": "Connecté",
-        "connectedAs": "Connecté en tant que {{username}}",
-        "notConnected": "Non connecté",
-        "needsReconnect": "{{provider}} n'accepte plus la session enregistrée. Collez-en une nouvelle ci-dessous pour vous reconnecter.",
-        "disconnectTitle": "Déconnecter {{provider}} ?",
-        "disconnectMessage": "La session {{provider}} enregistrée est supprimée du serveur. Les playlists déjà importées restent dans votre bibliothèque.",
-        "loadFailed": "Impossible de vérifier les sources que vous connectez avec une session de navigateur. Rechargez la page pour réessayer."
       },
       "plex": {
         "name": "Plex",
@@ -1996,7 +1982,7 @@
       "entries": {
         "navidromeAccount": "Compte Navidrome",
         "jellyfinAccount": "Compte Jellyfin",
-        "youtubeAccount": "Compte YouTube",
+        "signInAccounts": "Comptes de connexion",
         "lastfmFeeds": "Flux de découverte Last.fm",
         "listenbrainzFeeds": "Flux de découverte ListenBrainz",
         "listenbrainzAutoRequest": "Demander automatiquement les playlists ListenBrainz",
@@ -2007,7 +1993,6 @@
       },
       "keywords": {
         "playbackAccount": "normalisation du volume sonie gain lecture automatique pistes similaires",
-        "youtubeAccount": "cookies session playlists musique aimée importer",
         "playbackBrowser": "égaliseur compresseur crossfade fondu gapless transition conversion débit mp3",
         "theme": "sombre minuit océan couleur personnalisé css police polices rayon ombre importer exporter apparence",
         "language": "anglais espagnol français allemand",
@@ -2016,7 +2001,7 @@
         "oidc": "sso authentification unique openid oidc authentik authelia keycloak émetteur client secret retour redirection uri",
         "signInMode": "sso authentification unique fournisseur d'abord redirection automatique formulaire mot de passe local",
         "accountCreation": "sso authentification unique jellyfin nouveaux comptes inscription validation en attente",
-        "waysIn": "sso authentification unique openid jellyfin lier délier connexion mot de passe identité",
+        "signInAccounts": "sso authentification unique openid jellyfin lier délier connexion identité moyens de connexion",
         "board": "densité taille du texte arrière-plan modèles organiser disposition widgets apparence",
         "scrobble": "scrobble écoutes historique",
         "privacy": "privé visibilité partager lecture en cours incognito historique effacer nom",

@@ -15,7 +15,8 @@
       "connect": "{{provider}} verbinden",
       "bodyAccount": "Verknüpfe dein {{provider}}-Konto unter Verbindungen, damit Synthseek deine Playlists lesen kann.",
       "linkAccount": "{{provider}} unter Verbindungen verknüpfen",
-      "bodySession": "Verbinde dein {{provider}}-Konto, um hier deine eigenen Playlists und deine gelikte Musik zu sehen."
+      "linkOnlyTitle": "{{provider}}-Playlist importieren",
+      "linkOnlyBody": "Füge oben den Link zu einer öffentlichen oder nicht gelisteten {{provider}}-Playlist ein, um sie zu importieren."
     },
     "link": {
       "label": "Eine Playlist über ihren Link importieren",

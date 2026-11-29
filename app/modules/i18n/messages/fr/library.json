@@ -15,7 +15,8 @@
       "connect": "Connecter {{provider}}",
       "bodyAccount": "Associez votre compte {{provider}} dans Connexions pour que Synthseek puisse lire vos playlists.",
       "linkAccount": "Associer {{provider}} dans Connexions",
-      "bodySession": "Connectez votre compte {{provider}} pour voir ici vos propres playlists et la musique que vous aimez."
+      "linkOnlyTitle": "Importer une playlist {{provider}}",
+      "linkOnlyBody": "Collez ci-dessus le lien d'une playlist {{provider}} publique ou non répertoriée pour l'importer."
     },
     "link": {
       "label": "Importer une playlist par son lien",

@@ -15,7 +15,8 @@
       "connect": "Conectar {{provider}}",
       "bodyAccount": "Vincula tu cuenta de {{provider}} en Conexiones para que Synthseek pueda leer tus listas de reproducción.",
       "linkAccount": "Vincular {{provider}} en Conexiones",
-      "bodySession": "Conecta tu cuenta de {{provider}} para ver aquí tus propias listas y la música que te gusta."
+      "linkOnlyTitle": "Importa una lista de {{provider}}",
+      "linkOnlyBody": "Pega arriba el enlace de una lista pública o no listada de {{provider}} para importarla."
     },
     "link": {
       "label": "Importar una lista con su enlace",

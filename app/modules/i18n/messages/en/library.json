@@ -15,7 +15,8 @@
       "connect": "Connect {{provider}}",
       "bodyAccount": "Link your {{provider}} account under Connections so Synthseek can read your playlists.",
       "linkAccount": "Link {{provider}} in Connections",
-      "bodySession": "Connect your {{provider}} account to see your own playlists and your liked music here."
+      "linkOnlyTitle": "Import a {{provider}} playlist",
+      "linkOnlyBody": "Paste the link to a public or unlisted {{provider}} playlist above to import it."
     },
     "link": {
       "label": "Import a playlist by its link",

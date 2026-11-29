@@ -113,7 +113,7 @@ Open the web interface and answer the first-run questions: an admin account, whi
 - A Discover board each member arranges, with mixes from Last.fm and ListenBrainz, sets and stations built from your own plays, charts, and artists and albums similar to what you play
 - Follow artists to see their releases on a calendar and get a notice when something new is out, with automatic requests as an option
 - Lidarr delegation, with tag and monitor-scope selection
-- Library import from Spotify and YouTube, playlist import from Plex, Navidrome or Jellyfin, and import of a Spotify or YouTube playlist from its link. YouTube can restrict an account used through automated tools, so the docs advise a secondary one
+- Library import from Spotify, playlist import from Plex, Navidrome or Jellyfin, and import of a Spotify or YouTube playlist from its link
 - Playlist import from JSPF, XSPF, or CSV, tracks from an M3U file added to a playlist you have, and export as JSPF, or as M3U with each file's path on the server
 
 [AI assistants](https://docs.synthseek.dev/ai-assistants/) · [Integrations](https://docs.synthseek.dev/integrations/)

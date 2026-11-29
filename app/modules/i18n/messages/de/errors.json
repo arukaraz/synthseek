@@ -219,18 +219,6 @@
     "title": "Quelle nicht erreichbar",
     "description": "Diese Quelle konnte gerade nicht gelesen werden. Versuche es später erneut."
   },
-  "LIBRARY_SOURCE_SESSION_TOO_LARGE": {
-    "title": "Der eingefügte Text ist zu groß",
-    "description": "Er ist größer, als eine Browsersitzung sein kann. Füge nur den Inhalt der exportierten Cookie-Datei ein."
-  },
-  "LIBRARY_SOURCE_SESSION_UNUSABLE": {
-    "title": "Nichts Verwendbares im eingefügten Text",
-    "description": "Er enthält keine Anmeldung, die diese Quelle nutzen kann. Folge den Schritten unter \"Wie bekomme ich das?\" und füge die ganze Datei ein."
-  },
-  "LIBRARY_SOURCE_SESSION_REFUSED": {
-    "title": "Sitzung nicht akzeptiert",
-    "description": "Die Quelle hat die eingefügte Sitzung nicht akzeptiert. Melde dich im Browser neu an, exportiere eine frische Cookie-Datei und füge sie ein."
-  },
   "LIBRARY_SOURCE_LINK_NOT_RECOGNIZED": {
     "title": "Kein Playlist-Link",
     "description": "Das ist kein Playlist-Link dieser Quelle. Kopiere den Link von der Seite der Playlist selbst."

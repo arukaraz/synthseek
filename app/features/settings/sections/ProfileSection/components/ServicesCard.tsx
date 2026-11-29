@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { SettingsCard } from "../../../components/SettingsCard";
 import { ConnectedAccountRows } from "./ConnectedAccountRows";
 import { ListeningServiceRows } from "./ListeningServiceRows";
-import { SessionSourceRows } from "./SessionSourceRows";
+import { SignInAccountRows } from "./SignInAccountRows";
 
 export function ServicesCard() {
   const { t } = useTranslation("settings");
@@ -13,7 +13,7 @@ export function ServicesCard() {
   return (
     <SettingsCard title={t("profile.connected.title")} description={t("profile.connected.description")}>
       <ConnectedAccountRows />
-      <SessionSourceRows />
+      <SignInAccountRows />
       <ListeningServiceRows />
     </SettingsCard>
   );

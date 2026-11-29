@@ -2,7 +2,6 @@ import type { AppRouter, PublicUser } from "@api/__generated__/types";
 import type { inferRouterOutputs } from "@trpc/server";
 import type { ReactNode } from "react";
 
-import type { LibrarySourceDescription } from "@hooks/api/queries/library-source/types";
 import type { Locale } from "@locale/config";
 import type { FriendlyError } from "@modules/errors";
 
@@ -29,10 +28,6 @@ export interface ServerAccountRowProps {
   account: SourceAccountView;
 }
 
-export interface SessionSourceRowProps {
-  source: LibrarySourceDescription;
-}
-
 export type ListeningConnectionView = inferRouterOutputs<AppRouter>["playback"]["scrobble"]["connections"][number];
 
 export type ListeningService = ListeningConnectionView["service"];
@@ -55,9 +50,10 @@ export type SignInIdentitiesView = inferRouterOutputs<AppRouter>["auth"]["signIn
 
 export type SignInIdentityView = SignInIdentitiesView["identities"][number];
 
-export interface WayInRowProps {
+export interface SignInAccountRowProps {
   name: string;
   status: string;
+  mark: ReactNode;
   children?: ReactNode;
 }
 

@@ -267,6 +267,8 @@
     "albumPrioritized": "Album an den Anfang der Warteschlange verschoben",
     "playlistPrioritized": "Playlist an den Anfang der Warteschlange verschoben",
     "playlistSyncedTo": "Playlist mit {{server}} synchronisiert",
+    "playlistSyncWaiting_one": "{{count}} Titel ist noch nicht auf {{server}}. Er wird hinzugefügt, sobald {{server}} ihn findet.",
+    "playlistSyncWaiting_other": "{{count}} Titel sind noch nicht auf {{server}}. Sie werden hinzugefügt, sobald {{server}} sie findet.",
     "playlistsSyncedTo_one": "{{count}} Playlist mit {{server}} synchronisiert ({{failed}} fehlgeschlagen)",
     "playlistsSyncedTo_other": "{{count}} Playlists mit {{server}} synchronisiert ({{failed}} fehlgeschlagen)",
     "noPlaylistsToSyncTo": "Keine Playlists zum Synchronisieren mit {{server}}",

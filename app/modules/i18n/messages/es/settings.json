@@ -1347,14 +1347,9 @@
       "managedByPlex": "Inicias sesión con Plex. Para usar una contraseña, desconecta Plex en Conexiones.",
       "managedElsewhere": "Esta cuenta no tiene contraseña: entra con una cuenta vinculada. Un administrador puede ponerle una contraseña."
     },
-    "waysIn": {
-      "title": "Formas de entrar",
-      "description": "Las cuentas con las que puedes entrar. Siempre tiene que quedar una.",
-      "password": "Contraseña",
-      "passwordSet": "Configurada",
-      "passwordNone": "Sin configurar",
-      "plexHint": "Vincula o desconecta Plex en Conexiones, Servicios.",
-      "plexManage": "Abrir Servicios",
+    "signIn": {
+      "name": "Entrar con {{method}}",
+      "linkLabel": "Vincular {{method}}",
       "linkedAs": "Vinculada como {{name}}",
       "linked": "Vinculada",
       "notLinked": "Sin vincular",
@@ -1389,15 +1384,6 @@
         "notConnected": "No conectado",
         "notConfigured": "Pide a un administrador que configure Spotify primero.",
         "needsReconnect": "Spotify dejó de aceptar esta conexión. Vuelve a conectarla para mantener tu biblioteca sincronizada."
-      },
-      "session": {
-        "connected": "Conectado",
-        "connectedAs": "Conectado como {{username}}",
-        "notConnected": "Sin conectar",
-        "needsReconnect": "{{provider}} dejó de aceptar la sesión guardada. Pega una nueva abajo para volver a conectar.",
-        "disconnectTitle": "¿Desconectar {{provider}}?",
-        "disconnectMessage": "La sesión guardada de {{provider}} se borra del servidor. Las listas que ya importaste se quedan en tu biblioteca.",
-        "loadFailed": "No se pudieron comprobar las fuentes que conectas con una sesión del navegador. Recarga la página para intentarlo de nuevo."
       },
       "plex": {
         "name": "Plex",
@@ -1999,7 +1985,7 @@
       "entries": {
         "navidromeAccount": "Cuenta de Navidrome",
         "jellyfinAccount": "Cuenta de Jellyfin",
-        "youtubeAccount": "Cuenta de YouTube",
+        "signInAccounts": "Cuentas para entrar",
         "lastfmFeeds": "Feeds de descubrimiento de Last.fm",
         "listenbrainzFeeds": "Feeds de descubrimiento de ListenBrainz",
         "listenbrainzAutoRequest": "Solicitar automáticamente las playlists de ListenBrainz",
@@ -2010,7 +1996,6 @@
       },
       "keywords": {
         "playbackAccount": "normalización de volumen sonoridad ganancia autoplay reproducción automática pistas similares",
-        "youtubeAccount": "cookies sesión listas música que te gusta importar",
         "playbackBrowser": "ecualizador compresor crossfade fundido gapless transición conversión bitrate mp3",
         "theme": "oscuro medianoche océano color personalizado css fuente fuentes radio sombra importar exportar apariencia",
         "language": "inglés español francés alemán",
@@ -2019,7 +2004,7 @@
         "oidc": "sso inicio de sesion unico openid oidc authentik authelia keycloak emisor cliente secreto retorno redireccion uri",
         "signInMode": "sso inicio de sesion unico proveedor primero redireccion automatica formulario contraseña local",
         "accountCreation": "sso inicio de sesion unico jellyfin cuentas nuevas alta registro aprobacion pendiente",
-        "waysIn": "sso inicio de sesion unico openid jellyfin vincular desvincular entrar contraseña identidad",
+        "signInAccounts": "sso inicio de sesion unico openid jellyfin vincular desvincular entrar identidad formas de entrar",
         "board": "densidad tamaño de texto fondo plantillas organizar disposición widgets apariencia",
         "scrobble": "scrobble reproducciones historial escucha",
         "privacy": "privado visibilidad compartir reproduciendo ahora incógnito historial borrar nombre",

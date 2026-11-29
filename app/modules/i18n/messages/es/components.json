@@ -97,24 +97,6 @@
     "ascending": "Ascendente",
     "descending": "Descendente"
   },
-  "sessionConnect": {
-    "intro": "Synthseek necesita usar {{provider}} como tú. Copia tu inicio de sesión de {{provider}} desde tu navegador y pégalo abajo.",
-    "kept": "Solo se conserva la parte de {{provider}}. Se guarda cifrada y no se vuelve a mostrar.",
-    "guideToggle": "¿Cómo lo consigo?",
-    "guideStep1": "En una computadora, abre tu navegador e inicia sesión en {{provider}}. Una cuenta secundaria es la opción más segura.",
-    "guideStep2": "Agrega una extensión del navegador que guarde las cookies en un archivo \"cookies.txt\". Busca \"cookies.txt\" en la tienda de extensiones de tu navegador.",
-    "guideStep3": "Entra al sitio de {{provider}}, haz clic en el icono de la extensión y guarda el archivo.",
-    "guideStep4": "Abre el archivo guardado con cualquier editor de texto, como el Bloc de notas o TextEdit, selecciona todo y cópialo.",
-    "guideStep5": "Pégalo en el cuadro de abajo y presiona el botón que está debajo.",
-    "warningTitle": "Tu cuenta de {{provider}} podría quedar restringida",
-    "warningBody": "Usar una cuenta mediante herramientas automáticas puede llevar a {{provider}} a restringirla o bloquearla, por un tiempo o para siempre. Lo prudente es usar una cuenta secundaria.",
-    "label": "Contenido del archivo de cookies",
-    "placeholder": "Pega aquí el contenido del archivo de cookies",
-    "submit": "Conectar {{provider}}",
-    "reconnect": "Volver a conectar {{provider}}",
-    "submitting": "Comprobando la sesión…",
-    "connected": "{{provider}} conectado"
-  },
   "passwordField": {
     "label": "Contraseña",
     "show": "Mostrar contraseña",

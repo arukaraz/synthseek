@@ -1,4 +1,3 @@
-import type { LibrarySourceDescription } from "@hooks/api/queries/library-source/types";
 import i18n from "@locale";
 import { resolveByCode } from "@modules/errors";
 import { formatBytes } from "@utils/formatters";
@@ -9,14 +8,6 @@ import type { ParseKeys } from "i18next";
 
 import { LOCKED_PRESET_KEYS } from "./constants";
 import type { LinkCallbackOutcome, QuotaUsageView, SignInIdentityView } from "./types";
-
-export function sessionSourcesOf(
-  sources: ReadonlyArray<LibrarySourceDescription> | undefined
-): LibrarySourceDescription[] {
-  return (sources ?? []).filter(
-    (source) => source.capabilities.connect === "session" && (source.configured || source.connected)
-  );
-}
 
 export function linkOutcomeOf(search: string): LinkCallbackOutcome {
   const coded = callbackErrorOf(search);

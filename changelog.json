@@ -232,6 +232,7 @@
             "A correct download credited to more than one artist is no longer rejected, and a request with files to review waits for you instead of failing.",
             "Downloads no longer get stuck when many tracks move to their next source at once.",
             "Requesting a playlist again retries its missing tracks, and Request missing is offered while other tracks are still downloading.",
+            "Playlists now reach Navidrome and Jellyfin once their tracks finish downloading.",
             "An album's status follows its tracks after one of them is cancelled or paused, and cancelled tracks are counted apart from failed ones.",
             "The library scan walks your whole library less often, and a file you import or restore joins the library at once.",
             "A smart playlist set that cleans up after itself only removes files its own downloads brought.",

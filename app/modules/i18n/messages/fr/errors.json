@@ -219,18 +219,6 @@
     "title": "Source indisponible",
     "description": "Cette source n'a pas pu être lue pour le moment. Réessayez plus tard."
   },
-  "LIBRARY_SOURCE_SESSION_TOO_LARGE": {
-    "title": "Le texte collé est trop volumineux",
-    "description": "Il dépasse la taille que peut avoir une session de navigateur. Collez seulement le contenu du fichier de cookies exporté."
-  },
-  "LIBRARY_SOURCE_SESSION_UNUSABLE": {
-    "title": "Rien d'utilisable dans le texte collé",
-    "description": "Il ne contient aucune connexion que cette source puisse utiliser. Suivez les étapes de \"Comment l'obtenir ?\" et collez le fichier entier."
-  },
-  "LIBRARY_SOURCE_SESSION_REFUSED": {
-    "title": "Session refusée",
-    "description": "La source n'a pas accepté la session collée. Reconnectez-vous dans votre navigateur, exportez un nouveau fichier de cookies et collez-le."
-  },
   "LIBRARY_SOURCE_LINK_NOT_RECOGNIZED": {
     "title": "Pas un lien de playlist",
     "description": "Ce n'est pas un lien de playlist de cette source. Copiez le lien depuis la page de la playlist elle-même."

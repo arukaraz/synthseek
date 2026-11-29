@@ -59,13 +59,6 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "language",
     keywordsKey: "shell.search.keywords.language",
   },
-  {
-    labelKey: "profile.waysIn.title",
-    page: "account",
-    href: "/settings/account",
-    anchor: "waysIn",
-    keywordsKey: "shell.search.keywords.waysIn",
-  },
   { labelKey: "profile.password.title", page: "account", href: "/settings/account", anchor: "password" },
   {
     labelKey: "profile.account.logout",
@@ -257,12 +250,12 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     placeKey: "shell.tabs.connections.services",
   },
   {
-    labelKey: "shell.search.entries.youtubeAccount",
+    labelKey: "shell.search.entries.signInAccounts",
     page: "connections",
     href: "/settings/connections/services",
-    anchor: "youtube",
+    anchor: "signIn",
     placeKey: "shell.tabs.connections.services",
-    keywordsKey: "shell.search.keywords.youtubeAccount",
+    keywordsKey: "shell.search.keywords.signInAccounts",
   },
   {
     labelKey: "profile.listening.lastfm.name",

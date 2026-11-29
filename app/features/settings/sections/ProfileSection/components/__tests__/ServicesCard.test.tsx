@@ -13,19 +13,19 @@ vi.mock("../ListeningServiceRows", () => ({
   ListeningServiceRows: () => <div data-testid="services-rows">listening</div>,
 }));
 
-vi.mock("../SessionSourceRows", () => ({
-  SessionSourceRows: () => <div data-testid="services-rows">sessions</div>,
+vi.mock("../SignInAccountRows", () => ({
+  SignInAccountRows: () => <div data-testid="services-rows">sign-in</div>,
 }));
 
 import { ServicesCard } from "../ServicesCard";
 
 describe("ServicesCard", () => {
-  it("names the card and lists the account rows, then the session sources, before the listening rows", () => {
+  it("names the card and lists the account rows, then the accounts to sign in with, before the listening rows", () => {
     render(<ServicesCard />);
     expect(screen.getByRole("heading", { name: new RegExp(enSettings.profile.connected.title) })).toBeInTheDocument();
     expect(screen.getAllByTestId("services-rows").map((rows) => rows.textContent)).toEqual([
       "accounts",
-      "sessions",
+      "sign-in",
       "listening",
     ]);
   });

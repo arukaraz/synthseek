@@ -7,7 +7,9 @@ export const PLEX_SOURCE_KEY = "plex";
 
 export const NO_LINK_OUTCOME: LinkCallbackOutcome = { linked: false, failure: null };
 
-export const PLEX_SERVICES_HREF = "/settings/connections/services#plex";
+export const SERVICES_HREF = "/settings/connections/services";
+
+export const SIGN_IN_ANCHOR = "signIn";
 
 export const LOCKED_PRESET_KEYS: Readonly<Record<RequestPresetOrigin, ParseKeys<"settings">>> = {
   user: "requestPreset.locked.byAdmin",

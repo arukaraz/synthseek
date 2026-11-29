@@ -28,9 +28,9 @@ function source(overrides: Partial<LibrarySourceDescription["capabilities"]["pla
     needsReconnect: false,
     externalUsername: null,
     capabilities: {
-      connect: "session",
-      itemTypes: ["playlist", "liked"],
-      watch: { playlists: true, savedAlbums: false },
+      connect: "none",
+      itemTypes: ["playlist"],
+      watch: { playlists: false, savedAlbums: false },
       streamsAudio: false,
       playlistLinks: { accepted: true, needsConnection: false, ...overrides },
     },
