@@ -18,11 +18,7 @@ export const todayButton = cva(
   "text-fg/80 border-fg/15 hover:bg-fg/10 focus-visible:ring-primary-400 inline-flex h-9 cursor-pointer items-center rounded-lg border px-3 text-sm font-medium outline-none focus-visible:ring-2"
 );
 
-export const countText = cva("text-fg-muted text-sm");
-
 export const typesStrip = cva("flex flex-wrap items-center gap-2");
-
-export const typesLabel = cva("text-fg/70 text-sm font-medium");
 
 export const typeChip = cva(
   "focus-visible:ring-primary-400 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none focus-visible:ring-2",
@@ -72,7 +68,7 @@ export const dayNumber = cva("inline-flex size-6 items-center justify-center rou
 export const chipList = cva("flex min-w-0 flex-col gap-0.5");
 
 export const chip = cva(
-  "bg-fg/[0.06] hover:bg-fg/10 focus-visible:ring-primary-400 flex min-w-0 cursor-pointer items-center gap-1.5 rounded-md py-0.5 pe-1.5 ps-1 text-start text-xs outline-none focus-visible:ring-2",
+  "bg-fg/[0.06] hover:bg-fg/10 focus-visible:ring-primary-400 flex min-w-0 cursor-pointer items-start gap-1.5 rounded-md py-0.5 pe-1.5 ps-1 text-start text-xs outline-none focus-visible:ring-2",
   {
     variants: { dim: { true: "text-fg/60", false: "text-fg" } },
     defaultVariants: { dim: false },
@@ -81,7 +77,9 @@ export const chip = cva(
 
 export const chipAccent = cva("type-text-album h-4 w-0.5 shrink-0 rounded-full bg-current");
 
-export const chipText = cva("min-w-0 flex-1 truncate");
+export const chipText = cva("min-w-0 flex-1 break-words");
+
+export const showChipGlyph = cva("text-secondary-400 mt-0.5 size-3 shrink-0");
 
 export const chipGlyph = cva("text-fg-muted shrink-0 [&_svg]:size-3");
 
@@ -91,7 +89,10 @@ export const moreButton = cva(
 
 export const dotRow = cva("flex items-center gap-0.5");
 
-export const dot = cva("type-text-album size-1.5 rounded-full bg-current");
+export const dot = cva("size-1.5 rounded-full", {
+  variants: { kind: { release: "type-text-album bg-current", show: "bg-secondary-400" } },
+  defaultVariants: { kind: "release" },
+});
 
 export const dayPanel = cva("flex w-80 max-w-full flex-col gap-3 p-1");
 
@@ -105,9 +106,89 @@ export const releaseCover = cva("bg-fg/10 relative size-12 shrink-0 overflow-hid
 
 export const releaseCopy = cva("flex min-w-0 flex-1 flex-col gap-0.5");
 
-export const releaseTitle = cva("text-fg truncate text-sm font-semibold");
+export const releaseTitle = cva("text-fg text-sm font-semibold break-words");
 
-export const releaseMeta = cva("text-fg-muted truncate text-xs");
+export const releaseMeta = cva("text-fg-muted text-xs break-words");
+
+export const showCover = cva("bg-fg/10 relative size-12 shrink-0 overflow-hidden rounded-full");
+
+export const showDistance = cva("inline-flex items-center gap-1 text-xs [&_svg]:size-3 [&_svg]:shrink-0", {
+  variants: { far: { true: "text-fg-muted", false: "text-secondary-400" } },
+  defaultVariants: { far: false },
+});
+
+export const showEntry = cva("", {
+  variants: { far: { true: "opacity-60", false: "" } },
+  defaultVariants: { far: false },
+});
+
+export const filterChips = cva("flex flex-wrap items-center gap-2");
+
+export const filterChip = cva(
+  "border-fg/15 hover:bg-fg/10 focus-visible:ring-primary-400 inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-2.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 aria-expanded:bg-fg/[0.06] [&_svg]:size-4",
+  {
+    variants: { on: { true: "text-fg", false: "text-fg/60" } },
+    defaultVariants: { on: true },
+  }
+);
+
+export const filterChipBar = cva("h-4 w-0.5 shrink-0 rounded-full", {
+  variants: {
+    tone: { release: "type-text-album bg-current", show: "bg-secondary-400", off: "bg-fg/15" },
+  },
+  defaultVariants: { tone: "release" },
+});
+
+export const filterChipCount = cva("text-fg tabular-nums font-semibold");
+
+export const filterChipOff = cva("text-fg-muted text-xs");
+
+export const filterMenu = cva("flex w-72 max-w-full flex-col gap-4 p-1");
+
+export const filterMenuPopover = cva("max-w-none p-3 text-sm");
+
+export const switchRow = cva("flex items-center justify-between gap-4");
+
+export const switchRowCopy = cva("flex min-w-0 flex-col");
+
+export const switchRowTitle = cva("text-fg text-sm font-medium");
+
+export const menuGroup = cva("flex flex-col gap-1.5");
+
+export const menuGroupLabel = cva("text-fg/70 text-xs font-semibold");
+
+export const cityRow = cva("flex flex-wrap items-center gap-2");
+
+export const cityName = cva(
+  "text-fg inline-flex min-w-0 items-center gap-1.5 text-sm break-words [&_svg]:size-4 [&_svg]:shrink-0"
+);
+
+export const textButton = cva(
+  "text-fg/80 border-fg/15 hover:bg-fg/10 focus-visible:ring-primary-400 inline-flex h-8 cursor-pointer items-center rounded-lg border px-2.5 text-xs font-medium outline-none focus-visible:ring-2"
+);
+
+export const radiusChip = cva(
+  "focus-visible:ring-primary-400 inline-flex h-8 cursor-pointer items-center rounded-full border px-3 text-xs font-medium outline-none focus-visible:ring-2",
+  {
+    variants: {
+      on: {
+        true: "text-secondary-400 border-secondary-400/40 bg-secondary-400/10",
+        false: "text-fg/60 border-fg/15 hover:bg-fg/10",
+      },
+    },
+    defaultVariants: { on: false },
+  }
+);
+
+export const showsNotice = cva(
+  "border-fg/10 text-fg-muted flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-dashed px-3 py-2.5 text-xs [&_svg]:size-4 [&_svg]:shrink-0"
+);
+
+export const showsNoticeCopy = cva("min-w-0 flex-1 basis-56");
+
+export const showsNoticeTitle = cva("text-fg font-medium");
+
+export const footerRow = cva("text-fg-muted flex flex-wrap items-center gap-x-2 gap-y-1 text-xs");
 
 export const releaseActions = cva("flex shrink-0 items-center gap-1");
 
@@ -119,7 +200,7 @@ export const listDayHeader = cva(
 
 export const listRow = cva("hover:bg-fg/[0.04] flex min-w-0 items-center gap-3 px-2 py-2");
 
-export const listColumn = cva("text-fg-muted min-w-0 shrink-0 truncate text-xs", {
+export const listColumn = cva("text-fg-muted min-w-0 shrink-0 text-xs break-words", {
   variants: {
     width: { sm: "w-16", md: "w-36", lg: "w-52" },
   },

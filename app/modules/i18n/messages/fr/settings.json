@@ -185,6 +185,7 @@
       "media_server_sync": "Playlists du serveur multimédia synchronisées",
       "review_new": "Nouvelles importations à réviser",
       "release_new": "Nouvelles sorties des artistes que vous suivez",
+      "shows_new": "Nouveaux concerts près de chez vous des artistes que vous suivez",
       "duplicates_new": "Nouvelles copies en double",
       "unidentified_new": "Fichiers non reconnus",
       "quarantine_new": "Fichiers mis en quarantaine",
@@ -582,9 +583,9 @@
         "label": "Jeton Discogs (facultatif)",
         "helper": "Ajoute genres, labels et détails d'édition depuis Discogs. Laissez vide pour ne pas utiliser Discogs."
       },
-      "bandsintownAppId": {
-        "label": "App id Bandsintown (facultatif)",
-        "helper": "Remplit le widget des concerts à venir avec ceux de vos artistes. Bandsintown le fournit gratuitement."
+      "ticketmasterApiKey": {
+        "label": "Clé d'API Ticketmaster (facultatif)",
+        "helper": "Lit les concerts des artistes suivis par les membres, pour le calendrier, la page de l'artiste et le widget des concerts à venir. Ticketmaster la fournit gratuitement."
       }
     },
     "librarySources": {
@@ -1730,6 +1731,10 @@
         "name": "Veille des sorties",
         "description": "Vérifie deux fois par jour si les artistes suivis par les membres ont sorti du nouveau."
       },
+      "concert-watch": {
+        "name": "Veille des concerts",
+        "description": "Vérifie une fois par jour les concerts des artistes suivis par les membres."
+      },
       "sign-in-background": {
         "name": "Arrière-plan de connexion",
         "description": "Compose l'arrière-plan de l'écran de connexion à partir d'un échantillon récent des pochettes de cette bibliothèque. Ne s'exécute que lorsque cette option est activée."
@@ -1989,7 +1994,8 @@
         "releaseTypes": "Types de sortie",
         "followedArtists": "Artistes suivis",
         "followAutoRequest": "Demander automatiquement les nouvelles sorties",
-        "followMostPlayed": "Suivre mes artistes les plus écoutés"
+        "followMostPlayed": "Suivre mes artistes les plus écoutés",
+        "showsNearYou": "Concerts près de chez vous"
       },
       "keywords": {
         "playbackAccount": "normalisation du volume sonie gain lecture automatique pistes similaires",
@@ -2015,6 +2021,7 @@
         "timeout": "délai expiration timeout attente",
         "logout": "déconnexion se déconnecter logout session",
         "following": "calendrier",
+        "showsNearYou": "concerts tournée ville distance billets shows",
         "accessibility": "accessibilité mode lecteur d'écran clavier voir plus facile vision",
         "accessibilityMotion": "mouvement animation animations réduire apaiser",
         "accessibilityTransparency": "transparence flou verre translucide",

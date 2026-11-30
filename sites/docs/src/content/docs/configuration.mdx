@@ -106,7 +106,7 @@ Each plain member's row also sets that member's request preset. The sign-in scre
 
 Available to every member. Each member sets up their own destinations and picks what each one receives.
 
-Everyone can send to Discord, ntfy and Telegram. Administrators can also send JSON to a webhook, or reach other services through an Apprise server. A member picks from their own downloads, their discovery mixes and new releases, and their account. Administrators also get members, library, maintenance and system notifications, and can include every member's downloads.
+Everyone can send to Discord, ntfy and Telegram. Administrators can also send JSON to a webhook, or reach other services through an Apprise server. A member picks from their own downloads, their discovery mixes, new releases and new shows near them, and their account. Administrators also get members, library, maintenance and system notifications, and can include every member's downloads.
 
 Messages are written in the member's language.
 
@@ -119,6 +119,8 @@ On Discord, ntfy and Telegram, a download notice shows the cover art when there 
 ### Releases
 
 Available to every member. **Calendar** sets which release types count: albums, EPs and singles, with at least one kept on. The choice decides which new releases you are told about and which are requested automatically. **Following** lists the artists you follow and turns automatic requests on or off for each. [Follow artists](/features#follow-artists) says what following does.
+
+When an administrator has added a Ticketmaster key, **Calendar** also lists the shows Ticketmaster has for the artists you follow. **Shows** takes your city and how far you would travel. The two decide which shows are marked as near you and which ones you are told about. Every show stays listed. With a distance chosen and no city set, no show counts as near. City names come from [GeoNames](https://www.geonames.org/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Download
 
@@ -249,7 +251,7 @@ Administrators only. All optional:
 | Last.fm shared secret     | Lets members send their plays to Last.fm. Issued with the API key.                                                                                                                     |
 | Songlink                  | Turning a link from another platform, such as Spotify, into a track.                                                                                                                   |
 | Discogs                   | Additional metadata depth on the content detail views.                                                                                                                                 |
-| Bandsintown app ID        | Upcoming shows for your artists in a Discover widget.                                                                                                                                  |
+| Ticketmaster API key      | The shows of the artists members follow: in the release calendar, on the artist page and in a board widget. Without it, shows are not listed anywhere.                                 |
 
 ### Maintenance
 

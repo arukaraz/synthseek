@@ -11,6 +11,7 @@ import { comboEmpty, comboHint, comboIcon, comboInput, comboLabel, comboList, co
 import type { SearchComboboxOption, SearchComboboxProps } from "./types";
 
 export function SearchCombobox({
+  inputRef,
   label,
   placeholder,
   selected,
@@ -59,6 +60,7 @@ export function SearchCombobox({
     <div className={comboRoot()}>
       <Search className={comboIcon()} aria-hidden />
       <Input
+        ref={inputRef}
         role="combobox"
         autoComplete="off"
         aria-label={label}

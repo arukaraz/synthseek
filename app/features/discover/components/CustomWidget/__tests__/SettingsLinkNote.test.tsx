@@ -18,7 +18,7 @@ import type { SettingsLinkNoteProps } from "../types";
 const NEEDS: FeedNeed[] = [
   "lastfm",
   "listenbrainz",
-  "bandsintown",
+  "concerts",
   "mediaServer",
   "plex",
   "jellyfin",
@@ -26,10 +26,7 @@ const NEEDS: FeedNeed[] = [
   "lidarr",
 ];
 
-const NOTES: SettingsLinkNoteProps[] = [
-  ...NEEDS.map(feedNeedNote),
-  { i18nKey: "customWidget.events.refused", href: FEED_NEED_HREFS.bandsintown },
-];
+const NOTES: SettingsLinkNoteProps[] = NEEDS.map(feedNeedNote);
 
 beforeEach(async () => {
   auth.isAdmin = true;

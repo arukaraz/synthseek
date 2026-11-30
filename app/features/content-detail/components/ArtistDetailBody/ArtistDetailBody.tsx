@@ -11,10 +11,13 @@ import { useDetailPlayback } from "../../hooks/useDetailPlayback";
 import {
   ArtistDiscographyWidget,
   ArtistIdentityWidget,
+  ArtistShowsWidget,
   ArtistSimilarWidget,
   ArtistStatsWidget,
+  ArtistSupportLinksWidget,
   ArtistTopTracksWidget,
 } from "../../widgets";
+import { ArtistTourChip } from "../ArtistShows";
 import { DetailHero } from "../DetailHero/DetailHero";
 import { FollowControl } from "../FollowControl";
 import { buildSocialLinks } from "../DetailHero/helpers";
@@ -74,6 +77,7 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
         socials={socials}
         statsSlot={statsSlot}
         followSlot={<FollowControl catalogArtistId={target.id} artistName={target.name} />}
+        badgeSlot={<ArtistTourChip catalogArtistId={target.id} />}
       />
 
       <div className={modalScrollArea()}>
@@ -85,6 +89,8 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
           <div className={modalSide()}>
             <ArtistStatsWidget catalogArtistId={target.id} artistName={target.artistName} mbid={mbid} slot="about" />
             <ArtistIdentityWidget catalogArtistId={target.id} artistName={target.artistName} />
+            <ArtistShowsWidget catalogArtistId={target.id} />
+            <ArtistSupportLinksWidget catalogArtistId={target.id} artistName={target.artistName} />
           </div>
         </div>
 

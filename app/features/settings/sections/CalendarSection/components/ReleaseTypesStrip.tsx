@@ -1,19 +1,19 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSetFollowPreferences } from "@hooks/api/mutations/artist-follow/useSetFollowPreferences";
 import type { FollowTypeKey } from "@hooks/api/queries/artist-follow/types";
 import { useFollowPreferences } from "@hooks/api/queries/artist-follow/useFollowPreferences";
-import { cn } from "@utils/cn";
 
 import { FOLLOW_TYPE_LABEL_KEYS, FOLLOW_TYPE_ORDER } from "@utils/follow-format";
 
-import { hintText, typeChip, typesLabel, typesStrip } from "../styles";
-import type { ReleaseTypesStripProps } from "./types";
+import { hintText, menuGroup, menuGroupLabel, typeChip, typesStrip } from "../styles";
 
-export function ReleaseTypesStrip({ className }: ReleaseTypesStripProps) {
+export function ReleaseTypesStrip() {
   const { t } = useTranslation("follows");
+  const hintId = useId();
   const preferences = useFollowPreferences();
   const save = useSetFollowPreferences();
   const types = preferences.data?.types;
@@ -28,9 +28,9 @@ export function ReleaseTypesStrip({ className }: ReleaseTypesStripProps) {
   };
 
   return (
-    <div className={cn("flex flex-col gap-1", className)} data-anchor-target="release-types">
+    <div className={menuGroup()}>
+      <span className={menuGroupLabel()}>{t("releases.typesLabel")}</span>
       <div className={typesStrip()} role="group" aria-label={t("releases.typesLabel")}>
-        <span className={typesLabel()}>{t("releases.typesLabel")}</span>
         {FOLLOW_TYPE_ORDER.map((key) => {
           const on = types?.[key] ?? false;
           const locked = on && lastOne;
@@ -41,7 +41,7 @@ export function ReleaseTypesStrip({ className }: ReleaseTypesStripProps) {
               className={typeChip({ on, locked })}
               aria-pressed={on}
               aria-disabled={locked || types === undefined}
-              aria-describedby={locked ? "release-types-hint" : undefined}
+              aria-describedby={locked ? hintId : undefined}
               onClick={() => toggle(key)}
             >
               {t(FOLLOW_TYPE_LABEL_KEYS[key])}
@@ -50,11 +50,11 @@ export function ReleaseTypesStrip({ className }: ReleaseTypesStripProps) {
         })}
       </div>
       {preferences.isError && types === undefined ? (
-        <p id="release-types-hint" className={hintText()} role="alert">
+        <p id={hintId} className={hintText()} role="alert">
           {t("releases.typesLoadError")}
         </p>
       ) : (
-        <p id="release-types-hint" className={hintText()}>
+        <p id={hintId} className={hintText()}>
           {lastOne ? t("releases.keepOne") : t("releases.typesHint")}
         </p>
       )}

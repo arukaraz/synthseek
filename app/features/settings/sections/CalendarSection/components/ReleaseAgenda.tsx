@@ -19,9 +19,10 @@ import {
   releaseMeta,
   releaseTitle,
 } from "../styles";
+import { ShowAgendaRow } from "./ShowAgendaRow";
 import type { ReleaseAgendaProps } from "./types";
 
-export function ReleaseAgenda({ groups, today, month, width }: ReleaseAgendaProps) {
+export function ReleaseAgenda({ groups, hasCity, today, month, width }: ReleaseAgendaProps) {
   const { t } = useTranslation("follows");
   const showState = width >= MEDIUM_LIST_MIN_WIDTH;
   const showType = width >= WIDE_LIST_MIN_WIDTH;
@@ -66,6 +67,9 @@ export function ReleaseAgenda({ groups, today, month, width }: ReleaseAgendaProp
                 />
               </span>
             </div>
+          ))}
+          {group.shows.map((show) => (
+            <ShowAgendaRow key={show.id} show={show} hasCity={hasCity} layout={layout} />
           ))}
         </section>
       ))}

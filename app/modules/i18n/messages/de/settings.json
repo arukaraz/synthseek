@@ -185,6 +185,7 @@
       "media_server_sync": "Media-Server-Playlists synchronisiert",
       "review_new": "Neue Importe zu prüfen",
       "release_new": "Neue Veröffentlichungen von Künstlern, denen du folgst",
+      "shows_new": "Neue Konzerte in deiner Nähe von Künstlern, denen du folgst",
       "duplicates_new": "Neue doppelte Kopien",
       "unidentified_new": "Nicht erkannte Dateien",
       "quarantine_new": "Dateien in Quarantäne",
@@ -582,9 +583,9 @@
         "label": "Discogs-Token (optional)",
         "helper": "Ergänzt Genres, Labels und Release-Details von Discogs. Leer lassen, um Discogs nicht zu nutzen."
       },
-      "bandsintownAppId": {
-        "label": "Bandsintown-App-ID (optional)",
-        "helper": "Füllt das Widget für kommende Konzerte mit Konzerten deiner Artists. Bandsintown stellt sie kostenlos aus."
+      "ticketmasterApiKey": {
+        "label": "Ticketmaster-API-Schlüssel (optional)",
+        "helper": "Liest die Konzerte der Künstler, denen Nutzer folgen, für den Kalender, die Künstlerseite und das Widget für kommende Konzerte. Ticketmaster stellt ihn kostenlos aus."
       }
     },
     "librarySources": {
@@ -1730,6 +1731,10 @@
         "name": "Veröffentlichungen im Blick",
         "description": "Prüft zweimal täglich, ob die Künstler, denen Nutzer folgen, Neues veröffentlicht haben."
       },
+      "concert-watch": {
+        "name": "Konzerte im Blick",
+        "description": "Prüft einmal täglich die Konzerte der Künstler, denen Nutzer folgen."
+      },
       "sign-in-background": {
         "name": "Hintergrund der Anmeldung",
         "description": "Erstellt den Hintergrund der Anmeldeseite aus einer frischen Auswahl der Albumcover dieser Bibliothek. Läuft nur, solange diese Option aktiv ist."
@@ -1989,7 +1994,8 @@
         "releaseTypes": "Veröffentlichungstypen",
         "followedArtists": "Gefolgte Künstler",
         "followAutoRequest": "Neue Veröffentlichungen automatisch anfragen",
-        "followMostPlayed": "Meine meistgespielten folgen"
+        "followMostPlayed": "Meine meistgespielten folgen",
+        "showsNearYou": "Konzerte in deiner Nähe"
       },
       "keywords": {
         "playbackAccount": "lautstärke normalisierung lautheit gain autoplay ähnliche titel",
@@ -2015,6 +2021,7 @@
         "timeout": "zeitlimit timeout wartezeit warten",
         "logout": "abmelden ausloggen logout sitzung",
         "following": "kalender",
+        "showsNearYou": "konzerte tour stadt entfernung tickets live shows",
         "accessibility": "barrierefreiheit modus screenreader tastatur sehen leichter sehhilfe",
         "accessibilityMotion": "bewegung animation animationen reduzieren beruhigen",
         "accessibilityTransparency": "transparenz unschärfe glas durchsichtig",

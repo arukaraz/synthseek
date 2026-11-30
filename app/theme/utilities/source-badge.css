@@ -35,7 +35,7 @@
     --source-color: var(--brand-lidarr);
   }
 
-  .source-dot[data-source="bandsintown"] {
-    --source-color: var(--brand-bandsintown);
+  .source-dot[data-source="ticketmaster"] {
+    --source-color: var(--brand-ticketmaster);
   }
 }

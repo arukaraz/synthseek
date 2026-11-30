@@ -60,6 +60,18 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
   });
 
   it.each([
+    ["en", "concerts"],
+    ["es", "conciertos"],
+    ["fr", "tournée"],
+    ["de", "konzerte"],
+  ])("finds where the city of the shows is set in %s by searching for %s", (locale, query) => {
+    const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, i18n.getFixedT(locale, "settings"), false);
+    expect(results.map((result) => `${result.entry.href}#${result.entry.anchor}`)).toContain(
+      "/settings/releases/calendar#shows-near-you"
+    );
+  });
+
+  it.each([
     ["en", "appearance"],
     ["es", "apariencia"],
     ["fr", "apparence"],

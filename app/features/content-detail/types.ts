@@ -95,6 +95,19 @@ export interface AlbumCreditsWidgetProps {
   length: string | null;
 }
 
+export interface ArtistShowsWidgetProps {
+  catalogArtistId: string;
+}
+
+export interface AlbumPurchaseLinksWidgetProps {
+  catalogAlbumId: string;
+}
+
+export interface ArtistSupportLinksWidgetProps {
+  catalogArtistId: string;
+  artistName: string;
+}
+
 export interface MoreFromArtistWidgetProps {
   artistExternalId: string | null;
   artistName: string;

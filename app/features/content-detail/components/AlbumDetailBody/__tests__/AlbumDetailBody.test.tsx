@@ -69,6 +69,9 @@ vi.mock("../../DetailHero/DetailHero", () => ({
 vi.mock("../../../widgets", () => ({
   AlbumCreditsWidget: () => <div data-testid="credits" />,
   AlbumDetailWidget: () => <div data-testid="tracklist" />,
+  AlbumPurchaseLinksWidget: ({ catalogAlbumId }: { catalogAlbumId: string }) => (
+    <div data-testid="where-to-buy" data-album={catalogAlbumId} />
+  ),
   AlbumStatsWidget: (props: { slot: string; artistName: string; albumName: string; catalogAlbumId: string }) => {
     api.statsArgs({ artistName: props.artistName, albumName: props.albumName, catalogAlbumId: props.catalogAlbumId });
     return <div data-testid={`stats-${props.slot}`} />;
@@ -130,6 +133,15 @@ describe("what the album page shows", () => {
     expect(screen.getByTestId("credits")).toBeInTheDocument();
     expect(screen.getByTestId("stats-about")).toBeInTheDocument();
     expect(screen.getByTestId("more-from-artist")).toBeInTheDocument();
+  });
+
+  it("lists where to buy the album on screen right after its credits", () => {
+    renderBody();
+
+    const credits = screen.getByTestId("credits");
+    const buy = screen.getByTestId("where-to-buy");
+    expect(buy).toHaveAttribute("data-album", "album-1");
+    expect(credits.compareDocumentPosition(buy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("offers a request while the album loads and after it loaded, and none once the load failed", () => {

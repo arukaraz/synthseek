@@ -551,6 +551,10 @@
     "title": "This board template cannot be used",
     "description": "The template is not a Synthseek board template this version can read, so nothing was changed. Check the preview for what is wrong."
   },
+  "SHOWS_CITY_UNKNOWN": {
+    "title": "City not found",
+    "description": "That city is not in the list. Search again and pick one of the results."
+  },
   "THEME_NOT_FOUND": {
     "title": "No custom theme yet",
     "description": "This account has no custom theme. Choose Custom in Settings to create one."

@@ -1,4 +1,5 @@
 import type { FollowedArtist, FollowRelease } from "@hooks/api/queries/artist-follow/types";
+import type { Show, ShowsLocation } from "@hooks/api/queries/concerts/types";
 import i18n from "@locale";
 
 import type { ReleaseAlbumRef, ReleaseArtistRef } from "@components/ReleaseActions";
@@ -15,7 +16,7 @@ import {
   WEEK_INFO_SCHEMA,
   WEEK_LENGTH,
 } from "./constants";
-import type { DayGroup, GridDay, GridKey, MonthGridInput, MonthRef } from "./types";
+import type { DayGroup, GridDay, GridKey, KindSwitch, MonthGridInput, MonthRef } from "./types";
 
 function pad(value: number, length = 2): string {
   return String(value).padStart(length, "0");
@@ -102,15 +103,35 @@ function compareReleases(left: FollowRelease, right: FollowRelease): number {
   );
 }
 
-export function buildMonthGrid({ ref, firstDay, releases, today }: MonthGridInput): GridDay[][] {
-  const first = isoOf(ref.year, ref.month, 1);
-  const offset = (weekdayOf(first) - (firstDay % WEEK_LENGTH) + WEEK_LENGTH) % WEEK_LENGTH;
-  const weeks = Math.ceil((offset + daysInMonth(ref)) / WEEK_LENGTH);
+function compareShows(left: Show, right: Show): number {
+  return (
+    Number(right.near) - Number(left.near) ||
+    left.artistName.localeCompare(right.artistName) ||
+    (left.time ?? "").localeCompare(right.time ?? "")
+  );
+}
+
+function releasesByDay(releases: readonly FollowRelease[]): Map<string, FollowRelease[]> {
   const byDay = new Map<string, FollowRelease[]>();
   for (const release of releases) {
     const key = releaseDayOf(release);
     byDay.set(key, [...(byDay.get(key) ?? []), release]);
   }
+  return byDay;
+}
+
+function showsByDay(shows: readonly Show[]): Map<string, Show[]> {
+  const byDay = new Map<string, Show[]>();
+  for (const show of shows) byDay.set(show.date, [...(byDay.get(show.date) ?? []), show]);
+  return byDay;
+}
+
+export function buildMonthGrid({ ref, firstDay, releases, shows, today }: MonthGridInput): GridDay[][] {
+  const first = isoOf(ref.year, ref.month, 1);
+  const offset = (weekdayOf(first) - (firstDay % WEEK_LENGTH) + WEEK_LENGTH) % WEEK_LENGTH;
+  const weeks = Math.ceil((offset + daysInMonth(ref)) / WEEK_LENGTH);
+  const byDay = releasesByDay(releases);
+  const showsOn = showsByDay(shows);
   const start = addDays(first, -offset);
   return Array.from({ length: weeks }, (_week, weekIndex) =>
     Array.from({ length: WEEK_LENGTH }, (_day, dayIndex) => {
@@ -122,26 +143,71 @@ export function buildMonthGrid({ ref, firstDay, releases, today }: MonthGridInpu
         inMonth,
         isToday: iso === today,
         releases: inMonth ? [...(byDay.get(iso) ?? [])].sort(compareReleases) : [],
+        shows: inMonth ? [...(showsOn.get(iso) ?? [])].sort(compareShows) : [],
       };
     })
   );
 }
 
-export function groupByDay(releases: readonly FollowRelease[]): DayGroup[] {
-  const byDay = new Map<string, FollowRelease[]>();
-  for (const release of releases) {
-    const key = releaseDayOf(release);
-    byDay.set(key, [...(byDay.get(key) ?? []), release]);
-  }
-  return [...byDay.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([iso, items]) => ({ iso, releases: [...items].sort(compareReleases) }));
+export function groupByDay(releases: readonly FollowRelease[], shows: readonly Show[]): DayGroup[] {
+  const byDay = releasesByDay(releases);
+  const showsOn = showsByDay(shows);
+  return [...new Set([...byDay.keys(), ...showsOn.keys()])]
+    .sort((left, right) => left.localeCompare(right))
+    .map((iso) => ({
+      iso,
+      releases: [...(byDay.get(iso) ?? [])].sort(compareReleases),
+      shows: [...(showsOn.get(iso) ?? [])].sort(compareShows),
+    }));
 }
 
 export function selectedDayOf(grid: readonly (readonly GridDay[])[], today: string | null): string | null {
   const days = grid.flat().filter((day) => day.inMonth);
   const current = days.find((day) => day.iso === today);
-  return current?.iso ?? days.find((day) => day.releases.length > 0)?.iso ?? days[0]?.iso ?? null;
+  return current?.iso ?? days.find((day) => day.releases.length + day.shows.length > 0)?.iso ?? days[0]?.iso ?? null;
+}
+
+export function isKindSwitch(raw: string): raw is KindSwitch {
+  return raw === "on" || raw === "off";
+}
+
+export function showsScopeLabel(location: ShowsLocation | undefined): string {
+  if (location === undefined) return i18n.t("follows:filters.shows");
+  if (location.radiusKm === null) return i18n.t("follows:shows.scopeAnywhere");
+  if (location.city === null) return i18n.t("follows:shows.noCitySet");
+  return i18n.t("follows:shows.scopeWithin", { km: location.radiusKm, city: location.city.name });
+}
+
+function entryCounts(releases: number, shows: number): string {
+  const showCount = i18n.t("follows:shows.count", { count: shows });
+  const parts = releases === 0 ? [showCount] : [i18n.t("follows:releases.count", { count: releases }), showCount];
+  return new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(parts);
+}
+
+export function dayCellLabel(day: GridDay): string {
+  const date = fullDateLabel(day.iso);
+  const count = day.releases.length;
+  if (day.shows.length === 0) {
+    return day.isToday
+      ? i18n.t("follows:releases.cellToday", { date, count })
+      : i18n.t("follows:releases.cell", { date, count });
+  }
+  const entries = entryCounts(count, day.shows.length);
+  return day.isToday
+    ? i18n.t("follows:shows.cellToday", { date, entries })
+    : i18n.t("follows:shows.cell", { date, entries });
+}
+
+export function monthAnnouncement(month: MonthRef, releases: number, shows: number): string {
+  return shows === 0
+    ? i18n.t("follows:releases.announce", { month: monthLabel(month), count: releases })
+    : i18n.t("follows:shows.announce", { month: monthLabel(month), entries: entryCounts(releases, shows) });
+}
+
+export function dayTitle(iso: string, releases: number, shows: number): string {
+  const date = fullDateLabel(iso);
+  if (shows === 0) return i18n.t("follows:releases.dayTitle", { date });
+  return releases === 0 ? i18n.t("follows:shows.dayTitle", { date }) : i18n.t("follows:shows.dayTitleBoth", { date });
 }
 
 export function moveGridFocus(iso: string, key: GridKey, firstDay: number): string {
@@ -179,7 +245,7 @@ export function weekdayLabel(iso: string, width: "short" | "long"): string {
   return formatUtc(iso, { weekday: width });
 }
 
-export function fullDateLabel(iso: string): string {
+function fullDateLabel(iso: string): string {
   return formatUtc(iso, { weekday: "long", month: "long", day: "numeric" });
 }
 

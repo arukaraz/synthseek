@@ -764,12 +764,6 @@ export function customWidgetNote({
   if (result?.type === "feed" && result.dataset === "items" && result.failure !== null) {
     return i18n.t(`discover:customWidget.news.${result.failure}`);
   }
-  if (result?.type === "feed" && result.dataset === "events" && result.failure === "refused") {
-    return { i18nKey: "customWidget.events.refused", href: FEED_NEED_HREFS.bandsintown };
-  }
-  if (result?.type === "feed" && result.dataset === "events" && result.failure !== null) {
-    return i18n.t(`discover:customWidget.events.${result.failure}`);
-  }
   const story = storyNoteOf(result);
   if (story) return story;
   if (result?.type === "recipe" && result.privacy !== null) {

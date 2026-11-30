@@ -122,7 +122,7 @@
     "--brand-catalog": "oklch(0.76 0.14 300)",
     "--brand-wikipedia": "oklch(0.86 0.015 275)",
     "--brand-lidarr": "oklch(0.81 0.15 155)",
-    "--brand-bandsintown": "oklch(0.83 0.11 190)",
+    "--brand-ticketmaster": "oklch(0.68 0.16 255)",
     "--brand-website": "oklch(0.85 0.14 195)"
   },
   "midnight": {
@@ -248,7 +248,7 @@
     "--brand-catalog": "oklch(0.76 0.14 300)",
     "--brand-wikipedia": "oklch(0.86 0.015 275)",
     "--brand-lidarr": "oklch(0.81 0.15 155)",
-    "--brand-bandsintown": "oklch(0.83 0.11 190)",
+    "--brand-ticketmaster": "oklch(0.68 0.16 255)",
     "--brand-website": "oklch(0.85 0.14 195)"
   },
   "ocean": {
@@ -374,7 +374,7 @@
     "--brand-catalog": "oklch(0.76 0.14 300)",
     "--brand-wikipedia": "oklch(0.86 0.015 275)",
     "--brand-lidarr": "oklch(0.81 0.15 155)",
-    "--brand-bandsintown": "oklch(0.83 0.11 190)",
+    "--brand-ticketmaster": "oklch(0.68 0.16 255)",
     "--brand-website": "oklch(0.85 0.14 195)"
   }
 }

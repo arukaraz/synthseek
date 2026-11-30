@@ -144,6 +144,21 @@
     "less": "Weniger anzeigen",
     "readOn": "Auf {{source}} lesen"
   },
+  "purchase": {
+    "whyOrder": "Warum diese Reihenfolge",
+    "order": "Bandcamp steht an erster Stelle, weil es seine Gebühr veröffentlicht: Nach eigenen Angaben gehen im Schnitt 82 % eines Verkaufs an den Künstler oder sein Label. Die anderen Shops veröffentlichen ihre nicht, deshalb folgen sie in fester Reihenfolge, und ein Link, der nur eine Suche öffnet, steht zuletzt. Keiner dieser Links zahlt diesem Server oder Synthseek etwas.",
+    "searchOn": "Auf {{store}} suchen",
+    "officialWebsite": "Offizielle Website",
+    "bought": "Schon gekauft?",
+    "boughtHint": "Füge die Dateien deiner Bibliothek hinzu",
+    "kinds": {
+      "album": "Albumseite",
+      "free": "Kostenloser Download",
+      "physical": "CD oder Vinyl",
+      "artist": "Künstlerseite",
+      "search": "Suchergebnisse"
+    }
+  },
   "stats": {
     "listeners": "Hörer",
     "plays": "Wiedergaben",
@@ -164,7 +179,10 @@
     "similar": "Ähnliche Künstler",
     "moreFrom": "Mehr von {{name}}",
     "tracklist": "Titelliste",
-    "credits": "Mitwirkende"
+    "credits": "Mitwirkende",
+    "whereToBuy": "Wo kaufen",
+    "supportArtist": "Künstler unterstützen",
+    "shows": "Konzerte"
   },
   "details": {
     "type": "Typ",

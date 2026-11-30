@@ -144,6 +144,21 @@
     "less": "Voir moins",
     "readOn": "Lire sur {{source}}"
   },
+  "purchase": {
+    "whyOrder": "Pourquoi cet ordre",
+    "order": "Bandcamp passe en premier parce qu'il publie sa commission : selon ses propres chiffres, 82 % d'une vente en moyenne revient à l'artiste ou à son label. Les autres boutiques ne publient pas la leur, elles suivent donc dans un ordre fixe, et un lien qui n'ouvre qu'une recherche passe en dernier. Aucun de ces liens ne rémunère ce serveur ni Synthseek.",
+    "searchOn": "Rechercher sur {{store}}",
+    "officialWebsite": "Site officiel",
+    "bought": "Déjà acheté ?",
+    "boughtHint": "Ajoutez les fichiers à votre bibliothèque",
+    "kinds": {
+      "album": "Page de l'album",
+      "free": "Téléchargement gratuit",
+      "physical": "CD ou vinyle",
+      "artist": "Page de l'artiste",
+      "search": "Résultats de recherche"
+    }
+  },
   "stats": {
     "listeners": "Auditeurs",
     "plays": "Écoutes",
@@ -164,7 +179,10 @@
     "similar": "Artistes similaires",
     "moreFrom": "Plus de {{name}}",
     "tracklist": "Liste des pistes",
-    "credits": "Crédits"
+    "credits": "Crédits",
+    "whereToBuy": "Où acheter",
+    "supportArtist": "Soutenir l'artiste",
+    "shows": "Concerts"
   },
   "details": {
     "type": "Type",

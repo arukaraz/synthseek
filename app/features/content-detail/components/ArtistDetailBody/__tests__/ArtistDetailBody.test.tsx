@@ -72,6 +72,12 @@ vi.mock("../../../widgets", () => ({
     </button>
   ),
   ArtistIdentityWidget: () => <div data-testid="identity" />,
+  ArtistShowsWidget: ({ catalogArtistId }: { catalogArtistId: string }) => (
+    <div data-testid="shows" data-artist={catalogArtistId} />
+  ),
+  ArtistSupportLinksWidget: ({ catalogArtistId, artistName }: { catalogArtistId: string; artistName: string }) => (
+    <div data-testid="support" data-artist={catalogArtistId} data-name={artistName} />
+  ),
   ArtistSimilarWidget: ({ onSelectArtist }: { onSelectArtist: (target: DetailTarget) => void }) => (
     <button
       type="button"
@@ -116,6 +122,23 @@ describe("what the artist page shows", () => {
     expect(screen.getByTestId("discography")).toBeInTheDocument();
     expect(screen.getByTestId("similar")).toBeInTheDocument();
     expect(screen.getByTestId("stats-about")).toBeInTheDocument();
+  });
+
+  it("puts the artist's shows before the ways to support them, both for the artist on screen", () => {
+    renderBody();
+
+    const shows = screen.getByTestId("shows");
+    const support = screen.getByTestId("support");
+    expect(shows).toHaveAttribute("data-artist", "artist-1");
+    expect(support).toHaveAttribute("data-artist", "artist-1");
+    expect(support).toHaveAttribute("data-name", "Daft Punk");
+    expect(shows.compareDocumentPosition(support) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("hands the hero an on-tour chip for the artist on screen", () => {
+    renderBody();
+
+    expect(hero.props?.badgeSlot).toMatchObject({ props: { catalogArtistId: "artist-1" } });
   });
 
   it("prefers the picture the catalog returned over the one the caller had", () => {

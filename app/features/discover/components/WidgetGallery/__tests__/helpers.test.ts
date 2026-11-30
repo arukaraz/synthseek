@@ -138,6 +138,10 @@ describe("gallery sources", () => {
     expect(cardPillsOf("mediaServer", [])).toEqual([]);
   });
 
+  it("marks a card that reads stored shows with the concert source", () => {
+    expect(cardPillsOf("concerts", [])).toEqual([{ source: "ticketmaster", label: "Ticketmaster" }]);
+  });
+
   it("labels a preset with the period or range it reads, and nothing for one without", () => {
     const feedPreset = (query: Extract<WidgetPreset["draft"]["query"], { type: "feed" }>) =>
       createWidgetPreset({ draft: { ...createWidgetPreset().draft, query } });

@@ -39,7 +39,7 @@ const initial: ConnectionsEnrichment = {
   acoustidApiKey: "",
   musicbrainzEmail: "",
   discogsToken: "",
-  bandsintownAppId: "",
+  ticketmasterApiKey: "",
 };
 
 function secretInputFor(label: string): HTMLInputElement {
@@ -61,7 +61,7 @@ describe("EnrichmentCard", () => {
           lastfmApiSecret: SECRET_SENTINEL,
           songlinkApiKey: SECRET_SENTINEL,
           discogsToken: SECRET_SENTINEL,
-          bandsintownAppId: SECRET_SENTINEL,
+          ticketmasterApiKey: SECRET_SENTINEL,
         }}
       />
     );
@@ -75,7 +75,7 @@ describe("EnrichmentCard", () => {
       { section: "connections.enrichment", field: "lastfmApiSecret" },
       { section: "connections.enrichment", field: "songlinkApiKey" },
       { section: "connections.enrichment", field: "discogsToken" },
-      { section: "connections.enrichment", field: "bandsintownAppId" },
+      { section: "connections.enrichment", field: "ticketmasterApiKey" },
     ]);
   });
 

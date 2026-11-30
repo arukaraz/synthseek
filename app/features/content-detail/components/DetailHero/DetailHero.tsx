@@ -56,6 +56,7 @@ function DetailHeroComponent({
   socials,
   statsSlot,
   followSlot,
+  badgeSlot,
   onRequest,
   onCustomizeRequest,
   onPlay,
@@ -109,6 +110,7 @@ function DetailHeroComponent({
           <div className={heroIdentity()}>
             <div className={heroBadgeRow()}>
               <span className={`type-badge type-badge-overlay type-badge-${badgeType}`}>{t(`badge.${badgeType}`)}</span>
+              {badgeSlot}
             </div>
 
             <h2 className={heroName({ size: isPlaylist ? "compact" : "default" })}>{name}</h2>

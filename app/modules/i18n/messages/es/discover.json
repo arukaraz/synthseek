@@ -596,16 +596,12 @@
     "needs": {
       "lastfm": "Conecta <field>Last.fm</field> para llenar este widget.",
       "listenbrainz": "Añade tu <field>usuario de ListenBrainz</field> para llenar este widget.",
-      "bandsintown": "Añade un <field>app id de Bandsintown</field> para llenar este widget.",
+      "concerts": "Añade una <field>fuente de conciertos</field> para llenar este widget.",
       "mediaServer": "Vincula tu <field>cuenta del servidor de medios</field> para llenar este widget, cuando haya un servidor de medios conectado para la casa.",
       "plex": "Vincula tu <field>cuenta de Plex</field> para llenar este widget, cuando Plex esté conectado para la casa.",
       "jellyfin": "Vincula tu <field>cuenta de Jellyfin</field> para llenar este widget, cuando Jellyfin esté conectado para la casa.",
       "navidrome": "Vincula tu <field>cuenta de Navidrome</field> para llenar este widget, cuando Navidrome esté conectado para la casa.",
       "lidarr": "Configura <field>Lidarr</field> para llenar este widget. Solo los administradores y los miembros de confianza pueden leerlo."
-    },
-    "events": {
-      "refused": "Bandsintown rechazó el app id. Revisa el <field>app id de Bandsintown</field>.",
-      "unreachable": "No se pudo contactar con Bandsintown en este momento."
     },
     "news": {
       "unreachable": "No se pudo llegar al feed en este momento.",

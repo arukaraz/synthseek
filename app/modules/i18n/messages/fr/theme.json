@@ -191,7 +191,7 @@
     "--brand-catalog": { "label": "Catalogue", "hint": "Le badge du catalogue musical" },
     "--brand-wikipedia": { "label": "Wikipedia", "hint": "Le badge Wikipedia sous une biographie" },
     "--brand-lidarr": { "label": "Lidarr", "hint": "Le badge Lidarr" },
-    "--brand-bandsintown": { "label": "Bandsintown", "hint": "Le badge Bandsintown" },
+    "--brand-ticketmaster": { "label": "Ticketmaster", "hint": "Le badge Ticketmaster" },
     "--brand-website": { "label": "Site web", "hint": "Le lien vers le site propre d'un artiste" }
   },
   "parts": {

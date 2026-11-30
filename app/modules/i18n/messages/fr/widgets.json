@@ -515,7 +515,7 @@
         "curated": "Actualités musicales"
       },
       "events": {
-        "upcoming": "Concerts à venir (Bandsintown)"
+        "upcoming": "Concerts à venir"
       },
       "mediaServer": {
         "recentlyAdded": "Ajouts récents (mon serveur multimédia)",
@@ -585,7 +585,7 @@
     "needs": {
       "lastfm": "Nécessite Last.fm",
       "listenbrainz": "Nécessite votre utilisateur ListenBrainz",
-      "bandsintown": "Nécessite un app id Bandsintown",
+      "concerts": "Nécessite une source de concerts",
       "mediaServer": "Nécessite votre compte de serveur multimédia associé",
       "plex": "Nécessite votre compte Plex associé",
       "jellyfin": "Nécessite votre compte Jellyfin associé",

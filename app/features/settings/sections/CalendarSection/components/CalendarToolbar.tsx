@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 import { SegmentedControl } from "@components/ui/SegmentedControl";
 
 import { monthLabel, shiftMonth } from "../helpers";
-import { countText, toolbar, toolbarButton, toolbarEnd, toolbarGroup, toolbarMonth, todayButton } from "../styles";
+import { toolbar, toolbarButton, toolbarEnd, toolbarGroup, toolbarMonth, todayButton } from "../styles";
 import type { CalendarToolbarProps } from "./types";
 
-export function CalendarToolbar({ month, view, count, onMonthChange, onToday, onViewChange }: CalendarToolbarProps) {
+export function CalendarToolbar({ month, view, filters, onMonthChange, onToday, onViewChange }: CalendarToolbarProps) {
   const { t } = useTranslation("follows");
 
   return (
@@ -37,7 +37,7 @@ export function CalendarToolbar({ month, view, count, onMonthChange, onToday, on
         {t("releases.today")}
       </button>
       <div className={toolbarEnd()}>
-        <span className={countText()}>{t("releases.count", { count })}</span>
+        {filters}
         <SegmentedControl
           value={view}
           onChange={onViewChange}

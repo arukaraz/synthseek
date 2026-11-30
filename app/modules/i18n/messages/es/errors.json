@@ -551,6 +551,10 @@
     "title": "No se puede usar esta plantilla de board",
     "description": "La plantilla no es una plantilla de board de Synthseek que esta versión pueda leer, así que no se cambió nada. Revisa la vista previa para ver qué falla."
   },
+  "SHOWS_CITY_UNKNOWN": {
+    "title": "Ciudad no encontrada",
+    "description": "Esa ciudad no está en la lista. Busca de nuevo y elige uno de los resultados."
+  },
   "THEME_NOT_FOUND": {
     "title": "Aún no hay tema personalizado",
     "description": "Esta cuenta no tiene un tema personalizado. Elige Personalizado en Ajustes para crear uno."

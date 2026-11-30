@@ -8,23 +8,23 @@ import { PHONE_QUERY } from "@hooks/ui/constants";
 import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
 import { COMPACT_GRID_MAX_WIDTH } from "../constants";
-import { buildMonthGrid, fullDateLabel, monthLabel, weekdayLabel } from "../helpers";
+import { buildMonthGrid, dayTitle, monthAnnouncement, weekdayLabel } from "../helpers";
 import { useGridFocus } from "../hooks/useGridFocus";
-import { gridHeaderCell, gridHeaderRow, gridRoot, gridWeek, hintText, srOnly, calendarStack } from "../styles";
+import { gridHeaderCell, gridHeaderRow, gridRoot, gridWeek, srOnly, calendarStack } from "../styles";
+import type { EntryFocus, OpenDay } from "../types";
 import { DayCell } from "./DayCell";
 import { DayPanel } from "./DayPanel";
-import { ReleaseCards } from "./ReleaseCards";
 import type { MonthGridProps } from "./types";
 
-export function MonthGrid({ month, firstDay, releases, today, width, onMonthChange }: MonthGridProps) {
+export function MonthGrid({ month, firstDay, releases, shows, hasCity, today, width, onMonthChange }: MonthGridProps) {
   const { t } = useTranslation("follows");
   const phone = useMediaQuery(PHONE_QUERY);
-  const [open, setOpen] = useState<{ iso: string; releaseId: string | null } | null>(null);
+  const [open, setOpen] = useState<OpenDay | null>(null);
   const compact = width > 0 && width < COMPACT_GRID_MAX_WIDTH;
   const headerWidth = compact ? "short" : "long";
   const grid = useMemo(
-    () => buildMonthGrid({ ref: month, firstDay, releases, today }),
-    [month, firstDay, releases, today]
+    () => buildMonthGrid({ ref: month, firstDay, releases, shows, today }),
+    [month, firstDay, releases, shows, today]
   );
   const { containerRef, activeIso, onKeyDown, setFocusIso } = useGridFocus({
     ref: month,
@@ -33,15 +33,17 @@ export function MonthGrid({ month, firstDay, releases, today, width, onMonthChan
     grid,
     onMonthChange,
   });
-  const selectedDay = grid.flat().find((day) => day.iso === activeIso);
-  const total = grid.flat().reduce((sum, day) => sum + day.releases.length, 0);
+  const days = grid.flat();
+  const selectedDay = days.find((day) => day.iso === activeIso);
+  const releaseTotal = days.reduce((sum, day) => sum + day.releases.length, 0);
+  const showTotal = days.reduce((sum, day) => sum + day.shows.length, 0);
 
-  const handleOpen = (iso: string, releaseId: string | null) => {
+  const handleOpen = (iso: string, focus: EntryFocus | null) => {
     setFocusIso(iso);
-    if (!compact) setOpen({ iso, releaseId });
+    if (!compact) setOpen({ iso, focus });
   };
 
-  const sheetDay = open === null ? undefined : grid.flat().find((day) => day.iso === open.iso);
+  const sheetDay = open === null ? undefined : days.find((day) => day.iso === open.iso);
 
   return (
     <div className={calendarStack()}>
@@ -63,6 +65,7 @@ export function MonthGrid({ month, firstDay, releases, today, width, onMonthChan
                 selected={compact && day.iso === activeIso}
                 compact={compact}
                 popover={!compact && !phone}
+                hasCity={hasCity}
                 today={today}
                 open={open}
                 onKeyDown={onKeyDown}
@@ -75,30 +78,35 @@ export function MonthGrid({ month, firstDay, releases, today, width, onMonthChan
         ))}
       </div>
       <div className={srOnly()} role="status" aria-live="polite">
-        {t("releases.announce", { month: monthLabel(month), count: total })}
+        {monthAnnouncement(month, releaseTotal, showTotal)}
       </div>
       {compact && selectedDay ? (
-        <section aria-label={t("releases.selectedDay", { date: fullDateLabel(selectedDay.iso) })}>
-          <h3 className={hintText()}>{t("releases.selectedDay", { date: fullDateLabel(selectedDay.iso) })}</h3>
-          {selectedDay.releases.length === 0 ? (
-            <p className={hintText()}>{t("releases.noneOnDay")}</p>
-          ) : (
-            <ReleaseCards releases={selectedDay.releases} today={today} />
-          )}
+        <section aria-label={dayTitle(selectedDay.iso, selectedDay.releases.length, selectedDay.shows.length)}>
+          <DayPanel
+            iso={selectedDay.iso}
+            focus={null}
+            releases={selectedDay.releases}
+            shows={selectedDay.shows}
+            hasCity={hasCity}
+            today={today}
+            heading="hint"
+          />
         </section>
       ) : null}
       {phone && !compact ? (
         <BottomSheet open={open !== null} onOpenChange={(next) => (next ? undefined : setOpen(null))} size="compact">
           {open !== null && sheetDay ? (
             <>
-              <BottomSheetHeader title={t("releases.dayTitle", { date: fullDateLabel(open.iso) })} />
+              <BottomSheetHeader title={dayTitle(open.iso, sheetDay.releases.length, sheetDay.shows.length)} />
               <div className={bottomSheetBody()}>
                 <DayPanel
                   iso={open.iso}
-                  releaseId={open.releaseId}
+                  focus={open.focus}
                   releases={sheetDay.releases}
+                  shows={sheetDay.shows}
+                  hasCity={hasCity}
                   today={today}
-                  showTitle={false}
+                  heading="none"
                 />
               </div>
             </>

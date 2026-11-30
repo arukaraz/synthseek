@@ -7,7 +7,13 @@ import { useContentDetailActions } from "../../ContentDetailActionsContext";
 import { EMPTY_GENRES, EMPTY_SOCIALS, EMPTY_TRACKS } from "../../constants";
 import { artistTarget, computeRequestState, deriveTrackStatusCounts, failedToLoad } from "../../helpers";
 import { useDetailPlayback } from "../../hooks/useDetailPlayback";
-import { AlbumCreditsWidget, AlbumDetailWidget, AlbumStatsWidget, MoreFromArtistWidget } from "../../widgets";
+import {
+  AlbumCreditsWidget,
+  AlbumDetailWidget,
+  AlbumPurchaseLinksWidget,
+  AlbumStatsWidget,
+  MoreFromArtistWidget,
+} from "../../widgets";
 import { DetailHero } from "../DetailHero/DetailHero";
 import { modalFullRow, modalGrid, modalLayout, modalMain, modalScrollArea, modalSide } from "../../styles";
 import type { RequestIntent } from "../../types";
@@ -109,6 +115,7 @@ function AlbumDetailBodyComponent({ target, onClose, onNavigate, showInLibraryPi
               recordType={album?.recordType ?? null}
               length={album?.length ?? null}
             />
+            <AlbumPurchaseLinksWidget catalogAlbumId={target.id} />
           </div>
         </div>
 

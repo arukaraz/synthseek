@@ -530,7 +530,6 @@ describe("CustomWidget", () => {
         needs: null,
         shape: "ranked",
         dataset: "events",
-        failure: null,
         total: 1,
         rows: [
           {
@@ -538,11 +537,11 @@ describe("CustomWidget", () => {
             rank: 1,
             artist: "Alpha",
             title: "Alpha",
-            date: "2026-11-14T20:00:00.000Z",
+            date: "2026-11-14T20:00:00",
             venue: "Hall",
             city: "Monterrey",
             country: "Mexico",
-            url: "https://www.bandsintown.test/e/1",
+            url: "https://tickets.example.test/e/1",
             image: null,
           },
         ],
@@ -551,41 +550,23 @@ describe("CustomWidget", () => {
     );
     expect(screen.getByText("Hall · Monterrey · Mexico")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Alpha/ }));
-    expect(opened).toHaveBeenCalledWith("https://www.bandsintown.test/e/1", "_blank", "noopener,noreferrer");
+    expect(opened).toHaveBeenCalledWith("https://tickets.example.test/e/1", "_blank", "noopener,noreferrer");
     opened.mockRestore();
   });
 
-  it("asks for a Bandsintown app id before it can list shows", () => {
+  it("asks for a concert source before it can list shows", () => {
     show("calendar", "M", {
       type: "feed",
       source: "events.upcoming",
-      needs: "bandsintown",
+      needs: "concerts",
       shape: "ranked",
       dataset: "events",
-      failure: null,
       total: 0,
       rows: [],
     });
-    const link = screen.getByRole("link", { name: "Bandsintown app id" });
-    expect(link).toHaveAttribute("href", "/settings/metadata#connections.enrichment.bandsintownAppId");
-    expect(link.closest("p")).toHaveTextContent(/^Add a Bandsintown app id to fill this widget\.$/);
-  });
-
-  it("links a refused Bandsintown app id to its field", () => {
-    show("calendar", "M", {
-      type: "feed",
-      source: "events.upcoming",
-      needs: null,
-      shape: "ranked",
-      dataset: "events",
-      failure: "refused",
-      total: 0,
-      rows: [],
-    });
-    expect(screen.getByRole("link", { name: "Bandsintown app id" })).toHaveAttribute(
-      "href",
-      "/settings/metadata#connections.enrichment.bandsintownAppId"
-    );
+    const link = screen.getByRole("link", { name: "concert source" });
+    expect(link).toHaveAttribute("href", "/settings/metadata#connections.enrichment.ticketmasterApiKey");
+    expect(link.closest("p")).toHaveTextContent(/^Add a concert source to fill this widget\.$/);
   });
 
   it("says why a news feed has nothing to show", () => {

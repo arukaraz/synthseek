@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 export interface SearchComboboxOption {
   value: string;
   label: string;
@@ -5,6 +7,7 @@ export interface SearchComboboxOption {
 }
 
 export interface SearchComboboxProps {
+  inputRef?: Ref<HTMLInputElement>;
   label: string;
   placeholder: string;
   selected?: string;

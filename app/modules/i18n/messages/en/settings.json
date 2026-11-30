@@ -185,6 +185,7 @@
       "media_server_sync": "Media server playlists synced",
       "review_new": "New imports to review",
       "release_new": "New releases from artists you follow",
+      "shows_new": "New shows near you from artists you follow",
       "duplicates_new": "New duplicate copies",
       "unidentified_new": "Unrecognized files",
       "quarantine_new": "Files quarantined",
@@ -582,9 +583,9 @@
         "label": "Discogs token (optional)",
         "helper": "Adds genres, labels and release details from Discogs. Leave blank to skip Discogs."
       },
-      "bandsintownAppId": {
-        "label": "Bandsintown app id (optional)",
-        "helper": "Fills the upcoming shows widget with concerts by your artists. Bandsintown gives one for free."
+      "ticketmasterApiKey": {
+        "label": "Ticketmaster API key (optional)",
+        "helper": "Reads the shows of the artists people follow, for the calendar, the artist page and the upcoming shows widget. Ticketmaster gives one for free."
       }
     },
     "librarySources": {
@@ -1730,6 +1731,10 @@
         "name": "Release Watch",
         "description": "Checks the artists people follow for new releases twice a day."
       },
+      "concert-watch": {
+        "name": "Concert Watch",
+        "description": "Checks the artists people follow for shows once a day."
+      },
       "sign-in-background": {
         "name": "Sign-in background",
         "description": "Builds the sign-in screen's background from a fresh sample of this library's album covers. It runs only while that option is on."
@@ -1989,7 +1994,8 @@
         "releaseTypes": "Release types",
         "followedArtists": "Followed artists",
         "followAutoRequest": "Request new releases automatically",
-        "followMostPlayed": "Follow my most played"
+        "followMostPlayed": "Follow my most played",
+        "showsNearYou": "Shows near you"
       },
       "keywords": {
         "playbackAccount": "volume normalization loudness gain autoplay similar tracks",
@@ -2015,6 +2021,7 @@
         "timeout": "timeout time limit wait",
         "logout": "logout log out sign out signout session",
         "following": "calendar",
+        "showsNearYou": "concerts tour city distance tickets live",
         "accessibility": "accessibility mode screen reader keyboard easier to see vision",
         "accessibilityMotion": "motion animation animations reduce calm movement",
         "accessibilityTransparency": "transparency blur glass see-through translucent",

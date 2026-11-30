@@ -13,6 +13,8 @@ export function invalidateFollowViews(utils: Utils): void {
   void utils.artistFollow.list.invalidate();
   void utils.artistFollow.calendar.invalidate();
   void utils.artistFollow.mostPlayed.invalidate();
+  void utils.concerts.calendar.invalidate();
+  void utils.concerts.forArtist.invalidate();
   void utils.widgets.data.invalidate();
 }
 

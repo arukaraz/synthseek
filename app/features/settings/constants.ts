@@ -277,6 +277,7 @@ export const JOB_NAME_KEYS: Record<JobSummary["id"], ParseKeys<"settings">> = {
   "playback-source-links": "jobs.registry.playback-source-links.name",
   "smart-playlists": "jobs.registry.smart-playlists.name",
   "release-watch": "jobs.registry.release-watch.name",
+  "concert-watch": "jobs.registry.concert-watch.name",
   "sign-in-background": "jobs.registry.sign-in-background.name",
 };
 
@@ -293,6 +294,7 @@ export const JOB_DESCRIPTION_KEYS: Record<JobSummary["id"], ParseKeys<"settings"
   "playback-source-links": "jobs.registry.playback-source-links.description",
   "smart-playlists": "jobs.registry.smart-playlists.description",
   "release-watch": "jobs.registry.release-watch.description",
+  "concert-watch": "jobs.registry.concert-watch.description",
   "sign-in-background": "jobs.registry.sign-in-background.description",
 };
 

@@ -22,6 +22,14 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     placeKey: "shell.tabs.releases.calendar",
   },
   {
+    labelKey: "shell.search.entries.showsNearYou",
+    page: "releases",
+    href: "/settings/releases/calendar",
+    anchor: "shows-near-you",
+    placeKey: "shell.tabs.releases.calendar",
+    keywordsKey: "shell.search.keywords.showsNearYou",
+  },
+  {
     labelKey: "shell.search.entries.followedArtists",
     page: "releases",
     href: "/settings/releases/following",
@@ -1181,10 +1189,10 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "connections.enrichment.discogsToken",
   },
   {
-    labelKey: "metadata.enrichment.bandsintownAppId.label",
+    labelKey: "metadata.enrichment.ticketmasterApiKey.label",
     page: "metadata",
     href: "/settings/metadata",
-    anchor: "connections.enrichment.bandsintownAppId",
+    anchor: "connections.enrichment.ticketmasterApiKey",
   },
 
   {

@@ -220,7 +220,8 @@ export function cardPillsOf(integration: FeedIntegration | undefined, servers: r
     case "jellyfin":
     case "navidrome":
       return [serverPill(integration)];
-    case "bandsintown":
+    case "concerts":
+      return [{ source: "ticketmaster", label: SOURCE_NAMES.ticketmaster }];
     case "lidarr":
       return [{ source: integration, label: SOURCE_NAMES[integration] }];
   }

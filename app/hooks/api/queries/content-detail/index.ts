@@ -1,11 +1,13 @@
 export { useAlbumCredits } from "./useAlbumCredits";
 export { useAlbumDetail } from "./useAlbumDetail";
+export { useAlbumPurchaseLinks } from "./useAlbumPurchaseLinks";
 export { useAlbumStats } from "./useAlbumStats";
 export { useArtistDiscography } from "./useArtistDiscography";
 export { useArtistIdentity } from "./useArtistIdentity";
 export { useArtistImage } from "./useArtistImage";
 export { useArtistSimilar } from "./useArtistSimilar";
 export { useArtistStats } from "./useArtistStats";
+export { useArtistSupportLinks } from "./useArtistSupportLinks";
 export { useArtistTopTracks } from "./useArtistTopTracks";
 export { useCatalogPlaylistTracks } from "./useCatalogPlaylistTracks";
 export { usePlaylistDetail } from "./usePlaylistDetail";

@@ -5,10 +5,11 @@ import { useTranslation } from "react-i18next";
 import { Popover, PopoverAnchor, PopoverContent } from "@components/ui/Popover";
 
 import { CHIPS_PER_DAY, DOTS_PER_DAY } from "../constants";
-import { fullDateLabel } from "../helpers";
+import { dayCellLabel } from "../helpers";
 import { chipList, dayCell, dayNumber, dot, dotRow, moreButton } from "../styles";
 import { DayPanel } from "./DayPanel";
 import { ReleaseChip } from "./ReleaseChip";
+import { ShowChip } from "./ShowChip";
 import type { DayCellProps } from "./types";
 
 export function DayCell({
@@ -17,6 +18,7 @@ export function DayCell({
   selected,
   compact,
   popover,
+  hasCity,
   today,
   open,
   onKeyDown,
@@ -25,12 +27,14 @@ export function DayCell({
   onClose,
 }: DayCellProps) {
   const { t } = useTranslation("follows");
-  const count = day.releases.length;
-  const date = fullDateLabel(day.iso);
-  const label = day.isToday ? t("releases.cellToday", { date, count }) : t("releases.cell", { date, count });
+  const count = day.releases.length + day.shows.length;
+  const label = dayCellLabel(day);
   const isOpen = open !== null && open.iso === day.iso;
-  const shown = day.releases.slice(0, CHIPS_PER_DAY);
-  const hidden = count - shown.length;
+  const shownReleases = day.releases.slice(0, CHIPS_PER_DAY);
+  const shownShows = day.shows.slice(0, CHIPS_PER_DAY - shownReleases.length);
+  const hidden = count - shownReleases.length - shownShows.length;
+  const releaseDots = day.releases.slice(0, DOTS_PER_DAY);
+  const showDots = day.shows.slice(0, DOTS_PER_DAY - releaseDots.length);
 
   const cell = (
     <div
@@ -60,15 +64,21 @@ export function DayCell({
       {compact ? (
         count > 0 ? (
           <span className={dotRow()} aria-hidden>
-            {day.releases.slice(0, DOTS_PER_DAY).map((release) => (
-              <span key={release.releaseId} className={dot()} />
+            {releaseDots.map((release) => (
+              <span key={release.releaseId} className={dot({ kind: "release" })} />
+            ))}
+            {showDots.map((show) => (
+              <span key={show.id} className={dot({ kind: "show" })} />
             ))}
           </span>
         ) : null
       ) : (
         <span className={chipList()}>
-          {shown.map((release) => (
+          {shownReleases.map((release) => (
             <ReleaseChip key={release.releaseId} release={release} iso={day.iso} onOpen={onOpen} />
+          ))}
+          {shownShows.map((show) => (
+            <ShowChip key={show.id} show={show} iso={day.iso} hasCity={hasCity} onOpen={onOpen} />
           ))}
           {hidden > 0 ? (
             <button type="button" tabIndex={-1} className={moreButton()} onClick={() => onOpen(day.iso, null)}>
@@ -86,7 +96,14 @@ export function DayCell({
     <Popover open={isOpen} onOpenChange={(next) => (next ? undefined : onClose())}>
       <PopoverAnchor asChild>{cell}</PopoverAnchor>
       <PopoverContent align="start" className="max-w-none p-3" aria-label={label}>
-        <DayPanel iso={day.iso} releaseId={open?.releaseId ?? null} releases={day.releases} today={today} />
+        <DayPanel
+          iso={day.iso}
+          focus={open?.focus ?? null}
+          releases={day.releases}
+          shows={day.shows}
+          hasCity={hasCity}
+          today={today}
+        />
       </PopoverContent>
     </Popover>
   );

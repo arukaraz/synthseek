@@ -19,7 +19,7 @@ import type { StoryPage } from "../WidgetStory/types";
 import type { WidgetRowCoverAction } from "../WidgetRow/types";
 
 export interface SettingsLinkNoteProps {
-  i18nKey: `customWidget.needs.${FeedNeed}` | "customWidget.events.refused";
+  i18nKey: `customWidget.needs.${FeedNeed}`;
   href: string;
 }
 

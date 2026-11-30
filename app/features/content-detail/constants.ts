@@ -15,6 +15,10 @@ export const PLAYS_HUNDRED_K = 100_000;
 
 export const EMPTY_SOCIALS: SocialLink[] = [];
 
+export const ARTIST_SHOWS_PREVIEW = 3;
+
+export const ARTIST_SHOWS_SECTION_ID = "artist-shows";
+
 export const EMPTY_GENRES: string[] = [];
 
 export const EMPTY_TRACKS: TracklistTrack[] = [];

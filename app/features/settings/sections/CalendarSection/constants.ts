@@ -2,11 +2,25 @@ import { z } from "zod";
 
 import type { FollowFilter, FollowReleaseType, FollowSort } from "@hooks/api/queries/artist-follow/types";
 
-import type { CalendarView, GridKey } from "./types";
+import type { CalendarView, GridKey, KindSwitch } from "./types";
 
 export const CALENDAR_VIEW_STORAGE_KEY = "synthseek.calendar.view";
 
 export const DEFAULT_CALENDAR_VIEW: CalendarView = "month";
+
+export const CALENDAR_RELEASES_STORAGE_KEY = "synthseek.calendar.releases";
+
+export const CALENDAR_SHOWS_STORAGE_KEY = "synthseek.calendar.shows";
+
+export const DEFAULT_KIND_SWITCH: KindSwitch = "on";
+
+export const RADIUS_CHOICES: readonly (number | null)[] = [100, 300, 500, null];
+
+export const RELEASE_TYPES_ANCHOR = "release-types";
+
+export const SHOWS_ANCHOR = "shows-near-you";
+
+export const SHOWS_SETTINGS_HREF = "/settings/metadata#connections.enrichment.ticketmasterApiKey";
 
 export const WEEK_LENGTH = 7;
 

@@ -8,5 +8,5 @@ export const SOURCE_NAMES: Record<NamedSource, string> = {
   jellyfin: "Jellyfin",
   navidrome: "Navidrome",
   lidarr: "Lidarr",
-  bandsintown: "Bandsintown",
+  ticketmaster: "Ticketmaster",
 };

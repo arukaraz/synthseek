@@ -14,7 +14,7 @@ const enrichment = {
   acoustidApiKey: "ac",
   musicbrainzEmail: "",
   discogsToken: "dg",
-  bandsintownAppId: "bt",
+  ticketmasterApiKey: "tm",
 };
 
 const api = vi.hoisted(() => ({

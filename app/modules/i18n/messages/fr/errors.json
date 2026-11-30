@@ -551,6 +551,10 @@
     "title": "Impossible d'utiliser ce modèle de board",
     "description": "Ce modèle n'est pas un modèle de board Synthseek que cette version sait lire, rien n'a donc été modifié. Consultez l'aperçu pour voir ce qui ne va pas."
   },
+  "SHOWS_CITY_UNKNOWN": {
+    "title": "Ville introuvable",
+    "description": "Cette ville n'est pas dans la liste. Relancez la recherche et choisissez l'un des résultats."
+  },
   "THEME_NOT_FOUND": {
     "title": "Pas encore de thème personnalisé",
     "description": "Ce compte n'a pas de thème personnalisé. Choisissez Personnalisé dans les Réglages pour en créer un."

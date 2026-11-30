@@ -240,7 +240,7 @@ export const FALLBACK_WIDGET_ICON: LucideIcon = Sparkles;
 export const FEED_NEED_HREFS: Record<FeedNeed, string> = {
   lastfm: "/settings/connections/services#lastfm",
   listenbrainz: "/settings/connections/services#listenbrainz",
-  bandsintown: "/settings/metadata#connections.enrichment.bandsintownAppId",
+  concerts: "/settings/metadata#connections.enrichment.ticketmasterApiKey",
   mediaServer: "/settings/connections/services",
   plex: "/settings/connections/services#plex",
   jellyfin: "/settings/connections/services#jellyfin",

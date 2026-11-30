@@ -39,6 +39,7 @@ export interface DetailHeroProps {
   socials: SocialLink[];
   statsSlot?: ReactNode;
   followSlot?: ReactNode;
+  badgeSlot?: ReactNode;
   onRequest?: () => void;
   onCustomizeRequest?: () => void;
   onPlay?: () => Promise<void>;

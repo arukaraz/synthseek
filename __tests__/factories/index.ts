@@ -44,6 +44,8 @@ export { createPlayerActions, createPlayerDevice, createPlayerTrack, createPlaye
 
 export { createLibraryController, createLibraryShell } from "./library.factory";
 
+export { createShow, createShowCity } from "./show.factory";
+
 export {
   createMockImage,
   createMockArtistSimplified,

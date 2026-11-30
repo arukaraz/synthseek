@@ -350,6 +350,92 @@ export const bioSourceLink = cva(
   "focus-visible:ring-primary-400 rounded-full opacity-90 transition-opacity outline-none hover:opacity-100 focus-visible:ring-2"
 );
 
+export const purchaseRoot = cva("flex flex-col gap-3");
+
+export const purchaseList = cva("flex flex-col gap-1");
+
+export const purchaseRow = cva(
+  "text-fg hover:bg-fg/5 focus-visible:ring-primary-400 flex min-w-0 items-center gap-3 rounded-xl border px-2.5 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none",
+  {
+    variants: {
+      first: {
+        true: "border-secondary-400/35 bg-secondary-400/10",
+        false: "border-transparent",
+      },
+    },
+    defaultVariants: { first: false },
+  }
+);
+
+export const purchaseMark = cva(
+  "bg-fg/10 text-fg/80 grid size-8 shrink-0 place-items-center rounded-lg text-xs font-bold"
+);
+
+export const purchaseRowText = cva("flex min-w-0 flex-1 flex-col");
+
+export const purchaseName = cva("text-sm break-words", {
+  variants: {
+    search: {
+      true: "text-fg/80 font-medium",
+      false: "text-fg font-semibold",
+    },
+  },
+  defaultVariants: { search: false },
+});
+
+export const purchaseCaption = cva("text-fg/60 text-xs break-words");
+
+export const purchaseRowIcon = cva("text-fg/50 size-4 shrink-0");
+
+export const purchaseOrderNote = cva("border-fg/15 text-fg/70 border-l-2 pl-2.5 text-xs leading-relaxed");
+
+export const purchaseOrderLink = cva(
+  "text-accent-400 hover:text-accent-500 focus-visible:ring-primary-400 self-start rounded text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const purchaseAfterBuy = cva(
+  "border-fg/10 bg-fg/5 hover:bg-fg/10 focus-visible:ring-primary-400 flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const purchaseAfterBuyText = cva("flex min-w-0 flex-1 flex-col");
+
+export const purchaseAfterBuyTitle = cva("text-fg text-sm font-semibold");
+
+export const purchaseAfterBuyHint = cva("text-fg/60 text-xs");
+
+export const tourChip = cva(
+  "border-secondary-400/35 text-secondary-400 hover:bg-secondary-400/10 focus-visible:ring-primary-400 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none [&_svg]:size-3.5"
+);
+
+export const showList = cva("flex flex-col gap-1");
+
+export const showRow = cva("flex min-w-0 items-center gap-3 rounded-xl py-1.5", {
+  variants: { far: { true: "opacity-60", false: "" } },
+  defaultVariants: { far: false },
+});
+
+export const showDateBlock = cva(
+  "border-secondary-400/35 bg-secondary-400/10 flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-xl border leading-tight"
+);
+
+export const showDateMonth = cva("text-secondary-400 text-10 font-bold tracking-wider uppercase");
+
+export const showDateDay = cva("text-fg text-lg font-semibold tabular-nums");
+
+export const showCopy = cva("flex min-w-0 flex-1 flex-col");
+
+export const showVenue = cva("text-fg text-sm font-semibold break-words");
+
+export const showMeta = cva("text-fg/60 text-xs break-words");
+
+export const showsMore = cva(
+  "text-accent-400 hover:text-accent-500 focus-visible:ring-primary-400 self-start rounded text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const showsSourceNote = cva(
+  "text-fg/50 flex items-start gap-1.5 text-xs [&_svg]:mt-0.5 [&_svg]:size-3.5 [&_svg]:shrink-0"
+);
+
 export const railWrap = cva("group/rail relative min-w-0");
 
 export const railTrack = cva("scrollbar-hide flex gap-4 overflow-x-auto scroll-smooth pb-2");

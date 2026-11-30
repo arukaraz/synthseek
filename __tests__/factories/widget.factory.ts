@@ -295,7 +295,7 @@ export function createWidgetCatalog(): WidgetCatalog {
           key: "events.upcoming",
           dataset: "events",
           shape: "ranked",
-          integration: "bandsintown",
+          integration: "concerts",
           params: ["seed", "country", "days"],
           rules: [],
           pickBy: ["rank", "releaseDate"],
@@ -494,7 +494,6 @@ export function createFeedEventResult(rows: FeedEventRow[]): FeedWidgetResult {
     shape: "ranked",
     total: rows.length,
     dataset: "events",
-    failure: null,
     rows,
   };
 }

@@ -24,7 +24,7 @@ export function ReleaseChip({ release, iso, onOpen }: ReleaseChipProps) {
         type: release.reissue ? `${type}, ${t("releases.reissue")}` : type,
         state: t(info.labelKey),
       })}
-      onClick={() => onOpen(iso, release.releaseId)}
+      onClick={() => onOpen(iso, { kind: "release", id: release.releaseId })}
     >
       <span className={chipAccent()} aria-hidden />
       <span className={chipText()}>

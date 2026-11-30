@@ -293,7 +293,7 @@ A feed starts from an outside source. You then narrow it with [rules](#rules) an
 | `listenbrainz.freshReleases`   | Albums    | `days`, 1 to 90, and `window`, `recent` when left out           | Nothing                    |
 | `feed.rss`                     | Headlines | `url`, an RSS or Atom address                                   | Nothing                    |
 | `feed.curated`                 | Headlines | `feed`                                                          | Nothing                    |
-| `events.upcoming`              | Shows     | `seed`, `country` or `null`, `days` 1 to 180                    | A Bandsintown app ID       |
+| `events.upcoming`              | Shows     | `seed`, `country` or `null`, `days` 1 to 180                    | A Ticketmaster API key     |
 | `mediaServer.recentlyAdded`    | Albums    | `server`                                                        | Your linked account        |
 | `mediaServer.mostPlayed`       | Albums    | `server`                                                        | Your linked account        |
 | `mediaServer.nowPlaying`       | Tracks    | `server`                                                        | Your linked account        |
@@ -331,6 +331,8 @@ What you can put in `pick.by` depends on what the source returns.
 | `releaseDate`                      | Albums, headlines, shows                       |
 
 `follows.releases` with `window` set to `both` keeps its own order, upcoming releases first and then the latest ones.
+
+`events.upcoming` lists shows only for artists of its `seed` that someone on the server follows.
 
 Headlines give headlines results. Everything else gives ranked results.
 

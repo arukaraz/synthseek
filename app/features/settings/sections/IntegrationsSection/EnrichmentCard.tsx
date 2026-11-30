@@ -133,16 +133,16 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
       </SettingsField>
 
       <SettingsField
-        label={t("metadata.enrichment.bandsintownAppId.label")}
-        helper={t("metadata.enrichment.bandsintownAppId.helper")}
-        anchor="connections.enrichment.bandsintownAppId"
+        label={t("metadata.enrichment.ticketmasterApiKey.label")}
+        helper={t("metadata.enrichment.ticketmasterApiKey.helper")}
+        anchor="connections.enrichment.ticketmasterApiKey"
       >
         <SettingsSecretInput
-          value={draft.bandsintownAppId}
-          onChange={(v) => setField("bandsintownAppId", v)}
+          value={draft.ticketmasterApiKey}
+          onChange={(v) => setField("ticketmasterApiKey", v)}
           source={{
             kind: "stored",
-            reveal: () => reveal({ section: "connections.enrichment", field: "bandsintownAppId" }),
+            reveal: () => reveal({ section: "connections.enrichment", field: "ticketmasterApiKey" }),
           }}
         />
       </SettingsField>

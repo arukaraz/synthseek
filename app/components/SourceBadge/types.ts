@@ -8,7 +8,7 @@ export type BadgeSource =
   | "jellyfin"
   | "navidrome"
   | "lidarr"
-  | "bandsintown";
+  | "ticketmaster";
 
 export type NamedSource = Exclude<BadgeSource, "catalog" | "mediaServer">;
 

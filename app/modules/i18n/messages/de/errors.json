@@ -551,6 +551,10 @@
     "title": "Diese Board-Vorlage kann nicht verwendet werden",
     "description": "Die Vorlage ist keine Synthseek-Board-Vorlage, die diese Version lesen kann, daher wurde nichts geändert. In der Vorschau steht, was nicht passt."
   },
+  "SHOWS_CITY_UNKNOWN": {
+    "title": "Stadt nicht gefunden",
+    "description": "Diese Stadt steht nicht in der Liste. Suche erneut und wähle eines der Ergebnisse."
+  },
   "THEME_NOT_FOUND": {
     "title": "Noch kein eigenes Theme",
     "description": "Dieses Konto hat kein eigenes Theme. Wähle Eigenes in den Einstellungen, um eines anzulegen."

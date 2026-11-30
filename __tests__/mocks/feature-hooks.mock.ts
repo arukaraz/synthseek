@@ -35,7 +35,7 @@ export function createMockSettings(overrides: Partial<SettingsOutput> = {}): Set
         acoustidApiKey: "",
         musicbrainzEmail: "",
         discogsToken: "",
-        bandsintownAppId: "",
+        ticketmasterApiKey: "",
       },
       spotify: { enabled: false, clientId: "", publicBaseUrl: "" },
       oidc: {

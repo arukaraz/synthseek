@@ -1,9 +1,12 @@
 export { AlbumCreditsWidget } from "./AlbumCreditsWidget";
 export { AlbumDetailWidget } from "./AlbumDetailWidget";
+export { AlbumPurchaseLinksWidget } from "./AlbumPurchaseLinksWidget";
 export { AlbumStatsWidget } from "./AlbumStatsWidget";
 export { ArtistDiscographyWidget } from "./ArtistDiscographyWidget";
 export { ArtistIdentityWidget } from "./ArtistIdentityWidget";
+export { ArtistShowsWidget } from "./ArtistShowsWidget";
 export { ArtistSimilarWidget } from "./ArtistSimilarWidget";
 export { ArtistStatsWidget } from "./ArtistStatsWidget";
+export { ArtistSupportLinksWidget } from "./ArtistSupportLinksWidget";
 export { ArtistTopTracksWidget } from "./ArtistTopTracksWidget";
 export { MoreFromArtistWidget } from "./MoreFromArtistWidget";
