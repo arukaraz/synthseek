@@ -10,8 +10,14 @@ vi.mock("react-i18next", () => ({
 
 const useLibraryCountsMock = vi.hoisted(() => vi.fn());
 
+const useStationsMock = vi.hoisted(() => vi.fn());
+
 vi.mock("@hooks/api", () => ({
   useLibraryCounts: useLibraryCountsMock,
+}));
+
+vi.mock("@hooks/api/queries/internet-radio/useInternetRadioStations", () => ({
+  useInternetRadioStations: useStationsMock,
 }));
 
 interface CapturedProps {
@@ -48,15 +54,19 @@ describe("LibraryFilterSortMenu", () => {
   beforeEach(() => {
     captured.props = undefined;
     useLibraryCountsMock.mockReset();
+    useStationsMock.mockReset();
+    useStationsMock.mockReturnValue({ data: undefined });
   });
 
   it("wires the live counts into the per-view options", () => {
     useLibraryCountsMock.mockReturnValue({ data: { tracks: 12, albums: 3, artists: 7, playlists: 2 } });
+    useStationsMock.mockReturnValue({ data: [{ id: "a" }, { id: "b" }] });
 
     renderWithProviders(<LibraryFilterSortMenu controller={makeController()} onViewChange={vi.fn()} />);
 
     expect(screen.getByTestId("view-tracks")).toHaveTextContent("tracks:12");
     expect(screen.getByTestId("view-artists")).toHaveTextContent("artists:7");
+    expect(screen.getByTestId("view-stations")).toHaveTextContent("stations:2");
   });
 
   it("leaves the counts undefined while they are still loading", () => {

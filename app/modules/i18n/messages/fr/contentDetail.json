@@ -145,8 +145,6 @@
     "readOn": "Lire sur {{source}}"
   },
   "purchase": {
-    "whyOrder": "Pourquoi cet ordre",
-    "order": "Bandcamp passe en premier parce qu'il publie sa commission : selon ses propres chiffres, 82 % d'une vente en moyenne revient à l'artiste ou à son label. Les autres boutiques ne publient pas la leur, elles suivent donc dans un ordre fixe, et un lien qui n'ouvre qu'une recherche passe en dernier. Aucun de ces liens ne rémunère ce serveur ni Synthseek.",
     "searchOn": "Rechercher sur {{store}}",
     "officialWebsite": "Site officiel",
     "bought": "Déjà acheté ?",

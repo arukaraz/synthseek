@@ -141,6 +141,7 @@ function savedTrack(id: string, overrides: Partial<SavedTrack> = {}): SavedTrack
 
 function sessionState(overrides: Partial<PlayerSessionState> = {}): PlayerSessionState {
   return {
+    live: null,
     queue: [],
     index: 0,
     playing: false,

@@ -17,6 +17,7 @@ export interface ShelfTitleBarProps {
   controller: LibraryUrlController;
   total: number;
   collapsed: boolean;
+  onAddStation?: () => void;
 }
 
 export interface ShelfViewPillsProps {

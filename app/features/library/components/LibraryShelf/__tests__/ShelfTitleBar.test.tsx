@@ -51,6 +51,28 @@ describe("ShelfTitleBar", () => {
     expect(name).toHaveClass(collapsed ? "opacity-100" : "opacity-0");
   });
 
+  it("shows an Add station icon button only when the view supplies one, and calls it", async () => {
+    const onAddStation = vi.fn();
+    const stations = createLibraryController({ view: "stations", config: VIEW_CONFIG.stations });
+    const { user, rerender } = renderWithProviders(
+      <ShelfTitleBar controller={stations} total={2} collapsed={false} onAddStation={onAddStation} />
+    );
+
+    await user.click(screen.getByRole("button", { name: enLibrary.stations.add.button }));
+    expect(onAddStation).toHaveBeenCalledTimes(1);
+
+    rerender(<ShelfTitleBar controller={stations} total={2} collapsed={false} />);
+    expect(screen.queryByRole("button", { name: enLibrary.stations.add.button })).not.toBeInTheDocument();
+  });
+
+  it("counts stations and names the Live radio view", () => {
+    const controller = createLibraryController({ view: "stations", config: VIEW_CONFIG.stations });
+    renderWithProviders(<ShelfTitleBar controller={controller} total={2} collapsed />);
+
+    expect(screen.getByText("2 stations")).toBeInTheDocument();
+    expect(document.querySelector("[data-shelf-view]")).toHaveTextContent(page.tabs.stations);
+  });
+
   it("speaks of matches once a filter narrows the view", () => {
     const controller = createLibraryController({
       view: "albums",

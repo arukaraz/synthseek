@@ -130,7 +130,7 @@
     "emptyNear": "Aucun concert à venir. Une destination dans Notifications peut vous prévenir quand un concert est annoncé près de {{city}}.",
     "emptyPlain": "Aucun concert à venir.",
     "emptyAnywhere": "Aucun concert à venir. Une destination dans Notifications peut vous prévenir quand un concert est annoncé.",
-    "emptyNoCity": "Aucun concert à venir. Choisissez votre ville dans Sorties, et une destination dans Notifications peut vous prévenir quand un concert est annoncé près de vous."
+    "emptyNoCity": "Aucun concert à venir. Choisissez votre ville dans Calendrier, et une destination dans Notifications peut vous prévenir quand un concert est annoncé près de vous."
   },
   "state": {
     "announced": "Annoncé",

@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 
-import { MODE_MENU_ICON, RESTORE_MODE_ICON } from "./constants";
+import { LIVE_HIDDEN_MENU_ENTRIES, LIVE_LOCKED_MENU_ENTRIES, MODE_MENU_ICON, RESTORE_MODE_ICON } from "./constants";
 import type { MoreMenuEntry, MoreMenuGroup, MoreMenuLayout, PlayerActions, PlayerView } from "./types";
 
 function trackEntries(view: PlayerView, actions: PlayerActions, t: TFunction<"player">): MoreMenuEntry[] {
@@ -216,12 +216,51 @@ function sessionEntries(
     : [scrobbling, privateSession, listening];
 }
 
+function liveGroups(groups: MoreMenuGroup[], t: TFunction<"player">): MoreMenuGroup[] {
+  return groups
+    .map((group) => ({
+      ...group,
+      entries: group.entries.flatMap((entry): MoreMenuEntry[] => {
+        if (LIVE_HIDDEN_MENU_ENTRIES.has(entry.key)) {
+          return [];
+        }
+        if (!LIVE_LOCKED_MENU_ENTRIES.has(entry.key)) {
+          return [entry];
+        }
+        return [
+          {
+            kind: "action",
+            key: entry.key,
+            icon: entry.icon,
+            label: entry.label,
+            state: { text: entry.key === "lyrics" ? t("live.noLyrics") : t("live.unavailable"), tone: "muted" },
+            disabled: true,
+            keepOpen: false,
+            onSelect: () => undefined,
+          },
+        ];
+      }),
+    }))
+    .filter((group) => group.entries.length > 0);
+}
+
 export function moreMenuGroups(
   view: PlayerView,
   actions: PlayerActions,
   t: TFunction<"player">,
   docked: boolean,
   layout: MoreMenuLayout = "narrow"
+): MoreMenuGroup[] {
+  const groups = trackMoreMenuGroups(view, actions, t, docked, layout);
+  return view.live === null ? groups : liveGroups(groups, t);
+}
+
+function trackMoreMenuGroups(
+  view: PlayerView,
+  actions: PlayerActions,
+  t: TFunction<"player">,
+  docked: boolean,
+  layout: MoreMenuLayout
 ): MoreMenuGroup[] {
   if (layout === "stage") {
     return [

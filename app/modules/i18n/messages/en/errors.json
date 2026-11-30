@@ -662,5 +662,23 @@
   "JELLYFIN_ALREADY_LINKED": {
     "title": "This Jellyfin account is already linked",
     "description": "It belongs to another account on this server. Unlink it there first."
+  },
+  "INTERNET_RADIO_STATION_NOT_FOUND": {
+    "title": "Station not found",
+    "description": "This station is no longer in your list."
+  },
+  "INTERNET_RADIO_ALREADY_IN_LIST": {
+    "title": "Already in your list",
+    "description": "This station is already in your list."
+  },
+  "INTERNET_RADIO_NOT_FROM_DIRECTORY": {
+    "title": "No directory entry",
+    "description": "This station was added by address, so there is no directory entry to refresh it from."
+  },
+  "INTERNET_RADIO_RATE_LIMITED": {
+    "title": "Too many checks",
+    "description": "Too many checks in a short time. Try again in a moment.",
+    "description_one": "Too many checks in a short time. Try again in {{retryAfterSeconds}} second.",
+    "description_other": "Too many checks in a short time. Try again in {{retryAfterSeconds}} seconds."
   }
 }

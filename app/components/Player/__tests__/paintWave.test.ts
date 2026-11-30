@@ -10,11 +10,13 @@ interface Recorder {
   surface: WaveSurface;
   strokedY: number[];
   filledY: number[];
+  arcs: number[];
 }
 
 function recorder(): Recorder {
   const strokedY: number[] = [];
   const filledY: number[] = [];
+  const arcs: number[] = [];
   let pending: number[] = [];
   const gradient: WaveGradient = { addColorStop: () => undefined };
   const surface: WaveSurface = {
@@ -45,6 +47,7 @@ function recorder(): Recorder {
       pending.push(y);
     },
     arc: (_x, y, radius) => {
+      arcs.push(radius);
       filledY.push(y - radius, y + radius);
     },
     roundRect: (_x, y, _width, height) => {
@@ -60,7 +63,7 @@ function recorder(): Recorder {
     drawImage: () => undefined,
     setLineDash: () => undefined,
   };
-  return { surface, strokedY, filledY };
+  return { surface, strokedY, filledY, arcs };
 }
 
 function offscreenOf(inner: WaveSurface): WaveCanvas {
@@ -69,6 +72,7 @@ function offscreenOf(inner: WaveSurface): WaveCanvas {
 
 function paintOf(height: number, energy: number, dragging: boolean): WavePaint {
   return {
+    live: false,
     phase: 0.7,
     progress: 0.4,
     origin: null,
@@ -141,5 +145,16 @@ describe("paintWave", () => {
     const back = recorder();
     paintWave(front.surface, offscreenOf(back.surface), { ...paintOf(0, 1, false), width: 0 });
     expect(front.strokedY).toHaveLength(0);
+  });
+
+  it("draws a playhead for a track and none for a live station, which has no position", () => {
+    const track = recorder();
+    paintWave(track.surface, offscreenOf(recorder().surface), paintOf(36, 1, false));
+    const station = recorder();
+    paintWave(station.surface, offscreenOf(recorder().surface), { ...paintOf(36, 1, false), live: true });
+
+    expect(track.arcs.length).toBeGreaterThan(0);
+    expect(station.arcs).toHaveLength(0);
+    expect(station.strokedY.length).toBeGreaterThan(0);
   });
 });

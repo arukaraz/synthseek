@@ -229,6 +229,7 @@ function track(overrides: Partial<PlayerTrack> = {}): PlayerTrack {
 
 function sessionState(overrides: Partial<PlayerSessionState> = {}): PlayerSessionState {
   return {
+    live: null,
     queue: [track()],
     index: 0,
     playing: false,

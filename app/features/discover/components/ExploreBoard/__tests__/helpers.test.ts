@@ -141,6 +141,23 @@ describe("BOARD_WIDGETS", () => {
   it("starts the default board without any widget that needs Last.fm", () => {
     expect(DEFAULT_BOARD.filter((item) => BOARD_WIDGETS[item.widget].integration === "lastfm")).toEqual([]);
   });
+
+  it("registers Live radio in the library category, extra large, with no provider, integration or lock", () => {
+    const live = BOARD_WIDGETS.liveRadio;
+
+    expect(live.category).toBe("library");
+    expect(live.defaultSize).toBe("XL");
+    expect(live.provider).toBeUndefined();
+    expect(live.integration).toBeUndefined();
+    expect(live.lockedTo).toBeUndefined();
+    expect(allowedSizesOf({ kind: "builtin", id: "r", widget: "liveRadio", size: "XL" }, NO_CUSTOM)).toEqual(
+      EVERY_SIZE
+    );
+  });
+
+  it("keeps Live radio off the default board, so a member adds it from the gallery", () => {
+    expect(DEFAULT_BOARD.some((item) => item.widget === "liveRadio")).toBe(false);
+  });
 });
 
 describe("boardKeyAction", () => {

@@ -1164,3 +1164,21 @@ export const listeningNotice = cva(
 );
 
 export const listeningNoticeLead = cva("text-fg-muted truncate text-11");
+
+export const liveLine = cva("flex min-w-0 items-center gap-1.5");
+
+export const liveLineText = cva("min-w-0 truncate");
+
+export const liveBadge = cva(
+  "bg-destructive-vivid/15 text-destructive-vivid tracking-caps inline-flex shrink-0 items-center rounded-full px-1.5 text-10 leading-4 font-semibold"
+);
+
+export const liveNotResponding = cva(
+  "bg-warning-vivid/15 text-warning-vivid inline-flex shrink-0 items-center rounded-full px-1.5 text-10 leading-4 font-semibold"
+);
+
+export const liveRetry = cva(
+  "text-fg hover:bg-fg/8 focus-visible:ring-primary-500 ml-auto shrink-0 cursor-pointer rounded-full px-3 py-1 text-12 font-semibold focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const lockedControl = cva("opacity-50 hover:text-fg-muted");

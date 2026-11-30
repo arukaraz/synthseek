@@ -360,6 +360,7 @@
       "anniversaries": "Álbumes de tu biblioteca que salieron alrededor de esta fecha en años anteriores.",
       "landed": "Álbumes descargados en los últimos 7 días, con la fuente y lo que tardaron.",
       "serverPlaylists": "Tus listas más recientes y los servidores multimedia con los que están sincronizadas.",
+      "liveRadio": "Tus emisoras de Radio en vivo, un toque para reproducir.",
       "leaderboard": "El tamaño de tu biblioteca y los artistas y géneros que más la llenan."
     }
   },
@@ -529,6 +530,17 @@
     "tracks_other": "{{count}} canciones",
     "synced": "Sincronizada {{when}}",
     "notSynced": "Sin sincronizar"
+  },
+  "liveRadio": {
+    "title": "Radio en vivo",
+    "subtitle": "Tus emisoras",
+    "rail": "Tus emisoras, desplázate hacia un lado",
+    "seeAllAriaLabel": "Ver todas las emisoras de Radio en vivo",
+    "empty": "Aún no hay emisoras.",
+    "add": "Añade emisoras en Biblioteca",
+    "play": "Reproducir {{name}}",
+    "stop": "Detener {{name}}",
+    "noSignal": "Sin señal"
   },
   "smartList": {
     "description": "Las pistas, las que salieron y las versiones anteriores de esta lista.",

@@ -17,14 +17,14 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   {
     labelKey: "shell.search.entries.releaseTypes",
     page: "releases",
-    href: "/settings/releases/calendar",
+    href: "/settings/calendar/calendar",
     anchor: "release-types",
     placeKey: "shell.tabs.releases.calendar",
   },
   {
     labelKey: "shell.search.entries.showsNearYou",
     page: "releases",
-    href: "/settings/releases/calendar",
+    href: "/settings/calendar/calendar",
     anchor: "shows-near-you",
     placeKey: "shell.tabs.releases.calendar",
     keywordsKey: "shell.search.keywords.showsNearYou",
@@ -32,7 +32,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   {
     labelKey: "shell.search.entries.followedArtists",
     page: "releases",
-    href: "/settings/releases/following",
+    href: "/settings/calendar/following",
     anchor: "followed-artists",
     placeKey: "shell.tabs.releases.following",
     keywordsKey: "shell.search.keywords.following",
@@ -40,7 +40,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   {
     labelKey: "shell.search.entries.followAutoRequest",
     page: "releases",
-    href: "/settings/releases/following",
+    href: "/settings/calendar/following",
     anchor: "followed-artists",
     placeKey: "shell.tabs.releases.following",
     keywordsKey: "shell.search.keywords.following",
@@ -48,7 +48,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   {
     labelKey: "shell.search.entries.followMostPlayed",
     page: "releases",
-    href: "/settings/releases/following",
+    href: "/settings/calendar/following",
     anchor: "followed-artists",
     placeKey: "shell.tabs.releases.following",
     keywordsKey: "shell.search.keywords.following",

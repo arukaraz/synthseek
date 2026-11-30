@@ -142,6 +142,17 @@ export function getCountryByCode(code: string): Country | undefined {
   return data ? toCountry(data) : undefined;
 }
 
+export function countryLabelFor(code: string): string {
+  const known = getCountryByCode(code.toUpperCase());
+  if (known) return known.name;
+  try {
+    return new Intl.DisplayNames([i18n.language], { type: "region" }).of(code.toUpperCase()) ?? code;
+  } catch (error) {
+    if (error instanceof RangeError) return code;
+    throw error;
+  }
+}
+
 export function isValidCountryCode(code: string): boolean {
   return COUNTRY_DATA.some((c) => c.code === code);
 }

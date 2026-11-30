@@ -29,6 +29,7 @@ export function LibraryViewLayout<TItem>({
   isRefreshing = false,
   content,
   shell,
+  emptyAction,
 }: LibraryViewLayoutProps<TItem>) {
   const { t } = useTranslation("library");
   const { config } = controller;
@@ -78,8 +79,9 @@ export function LibraryViewLayout<TItem>({
           <div className={stateWrap()}>
             <EmptyState
               icon={config.icon}
-              title={t(config.emptyTitleKey)}
+              title={t(narrowed ? config.emptyTitleKey : (config.emptyLibraryTitleKey ?? config.emptyTitleKey))}
               description={t(narrowed ? config.emptyDescriptionKey : config.emptyLibraryDescriptionKey)}
+              action={narrowed ? undefined : emptyAction}
             />
           </div>
         ) : (
@@ -106,6 +108,8 @@ export function LibraryViewLayout<TItem>({
                       emptyMessage={t(config.emptyTitleKey)}
                       selection={content.selection}
                       rows={content.rows}
+                      onRowClick={content.onRowClick}
+                      rowAttrs={content.rowAttrs}
                     />
                     <LibraryLoadMore
                       scrollRoot={scrollRoot}

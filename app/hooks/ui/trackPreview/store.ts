@@ -1,4 +1,5 @@
 import { playerActions, playerSnapshot, subscribePlayer } from "@hooks/ui/player";
+import { isPlayerSounding } from "@hooks/ui/player/helpers";
 
 import { TRACK_PREVIEW } from "./constants";
 import { clockOf, isSounding } from "./helpers";
@@ -29,7 +30,7 @@ function onDismissKey(event: KeyboardEvent): void {
 
 function onPlayerChange(): void {
   const player = playerSnapshot();
-  const playing = player.playing;
+  const playing = isPlayerSounding(player);
   if (element !== null && clip !== null) {
     element.muted = player.muted;
     element.volume = player.volume;
@@ -44,7 +45,7 @@ function onPlayerChange(): void {
 
 function watch(): void {
   if (unwatch !== null) return;
-  playerWasPlaying = playerSnapshot().playing;
+  playerWasPlaying = isPlayerSounding(playerSnapshot());
   const stopWatchingPlayer = subscribePlayer(onPlayerChange);
   window.addEventListener("keydown", onDismissKey, true);
   unwatch = () => {
@@ -121,7 +122,7 @@ export function togglePreview(next: PreviewClip): void {
   }
 
   const player = playerSnapshot();
-  if (player.playing) {
+  if (isPlayerSounding(player)) {
     playerActions.pauseHere();
     heldPlayer = true;
   }

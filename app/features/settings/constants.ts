@@ -102,7 +102,7 @@ export const SETTINGS_PAGE_BY_ID = {
   releases: {
     id: "releases",
     group: "you",
-    href: "/settings/releases",
+    href: "/settings/calendar",
     labelKey: "shell.pages.releases.title",
     descriptionKey: "shell.pages.releases.description",
     icon: CalendarDays,
@@ -204,8 +204,8 @@ export const SETTINGS_TABS: Readonly<Record<SettingsTabbedPageId, readonly Setti
     { href: "/settings/library/scan", labelKey: "shell.tabs.library.scan", icon: ScanSearch },
   ],
   releases: [
-    { href: "/settings/releases/calendar", labelKey: "shell.tabs.releases.calendar", icon: CalendarDays },
-    { href: "/settings/releases/following", labelKey: "shell.tabs.releases.following", icon: UserCheck },
+    { href: "/settings/calendar/calendar", labelKey: "shell.tabs.releases.calendar", icon: CalendarDays },
+    { href: "/settings/calendar/following", labelKey: "shell.tabs.releases.following", icon: UserCheck },
   ],
   maintenance: [
     {

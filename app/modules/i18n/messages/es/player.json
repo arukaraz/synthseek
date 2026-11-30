@@ -53,6 +53,18 @@
   "problem": {
     "playback": "No se pudo reproducir esta pista."
   },
+  "live": {
+    "title": "Radio en vivo",
+    "badge": "EN VIVO",
+    "previous": "Emisora anterior",
+    "next": "Emisora siguiente",
+    "unavailable": "No disponible en la radio en vivo",
+    "noLyrics": "La radio en vivo no tiene letras",
+    "notResponding": "Sin respuesta",
+    "problem": "{{name}} no responde. Puede que esté fuera del aire.",
+    "tryAgain": "Reintentar",
+    "relay": "Relé en vivo"
+  },
   "queueMove": {
     "moved": "{{title}} pasó a la posición {{position}} de {{total}}",
     "up": "Subir",

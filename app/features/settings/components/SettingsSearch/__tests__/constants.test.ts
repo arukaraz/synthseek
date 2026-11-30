@@ -56,7 +56,7 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
     ["de", "kalender"],
   ])("still finds the followed artists in %s by searching for %s", (locale, query) => {
     const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, i18n.getFixedT(locale, "settings"), false);
-    expect(results.some((result) => result.entry.href === "/settings/releases/following")).toBe(true);
+    expect(results.some((result) => result.entry.href === "/settings/calendar/following")).toBe(true);
   });
 
   it.each([
@@ -67,7 +67,7 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
   ])("finds where the city of the shows is set in %s by searching for %s", (locale, query) => {
     const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, i18n.getFixedT(locale, "settings"), false);
     expect(results.map((result) => `${result.entry.href}#${result.entry.anchor}`)).toContain(
-      "/settings/releases/calendar#shows-near-you"
+      "/settings/calendar/calendar#shows-near-you"
     );
   });
 

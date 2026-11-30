@@ -9,4 +9,5 @@ export interface LibraryToolbarProps {
   onViewChange: (view: LibraryView) => void;
   onOpenFilters: () => void;
   activeFilterCount: number;
+  onAddStation?: () => void;
 }

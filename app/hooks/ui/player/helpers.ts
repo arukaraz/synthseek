@@ -191,6 +191,15 @@ export function streamUrlFor(
   return text.length === 0 ? base : `${base}?${text}`;
 }
 
+export function isPlayerSounding(state: Pick<PlayerSessionState, "playing" | "live">): boolean {
+  return state.playing || state.live?.status === "connecting" || state.live?.status === "playing";
+}
+
+export function liveStreamUrlFor(stationId: string, connection: string): string {
+  const query = new URLSearchParams({ connection });
+  return `/api/v1/internet-radio/${encodeURIComponent(stationId)}/stream?${query.toString()}`;
+}
+
 export function needsConversion(format: string, canPlay: (mimeType: string) => boolean): boolean {
   const mimeType = PLAYBACK_MIME_BY_FORMAT[format.toLowerCase()];
   if (mimeType === undefined) return true;

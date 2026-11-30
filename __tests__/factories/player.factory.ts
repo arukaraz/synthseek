@@ -34,6 +34,7 @@ export const createPlayerView = (overrides: Partial<PlayerView> = {}): PlayerVie
   const track = overrides.track ?? createPlayerTrack();
   const here = createPlayerDevice();
   return {
+    live: null,
     track,
     positionSeconds: 30,
     scrubSeconds: null,

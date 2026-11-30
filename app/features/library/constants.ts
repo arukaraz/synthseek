@@ -1,5 +1,5 @@
 import { ContentType, RequestStatus } from "@api/__generated__/types";
-import { Disc3, ListMusic, Music, User } from "lucide-react";
+import { Disc3, ListMusic, Music, RadioTower, User } from "lucide-react";
 
 import type {
   AlbumsViewConfig,
@@ -9,11 +9,12 @@ import type {
   PlaylistsViewConfig,
   SortDirection,
   SortOptionDef,
+  StationsViewConfig,
   TracksViewConfig,
   ViewConfigMap,
 } from "./types";
 
-export const LIBRARY_VIEWS: readonly LibraryView[] = ["tracks", "albums", "artists", "playlists"];
+export const LIBRARY_VIEWS: readonly LibraryView[] = ["tracks", "albums", "artists", "playlists", "stations"];
 
 export const LIBRARY_DENSITY_STORAGE_KEY = "synthseek.library.density";
 
@@ -88,6 +89,8 @@ export const LIBRARY_ALL_FILTER_KEYS = [
   "owner",
   "libraryPath",
   "orphan",
+  "country",
+  "tag",
   EVERYONE_FILTER_KEY,
 ] as const;
 
@@ -227,11 +230,36 @@ const PLAYLISTS_CONFIG: PlaylistsViewConfig = {
   ],
 };
 
+const STATIONS_CONFIG: StationsViewConfig = {
+  view: "stations",
+  labelKey: "page.tabs.stations",
+  icon: RadioTower,
+  layout: "table",
+  interactive: false,
+  searchPlaceholderKey: "page.toolbar.searchStations",
+  emptyTitleKey: "page.empty.stationsTitle",
+  emptyDescriptionKey: "page.empty.stationsDescription",
+  emptyLibraryTitleKey: "page.empty.stationsNothingYetTitle",
+  emptyLibraryDescriptionKey: "page.empty.stationsNothingYet",
+  defaultSort: "name",
+  sortOptions: [
+    { value: "name", labelKey: "page.sort.aToZ", defaultDirection: "asc" },
+    { value: "recent", labelKey: "page.sort.recentlyAdded", defaultDirection: "desc" },
+    { value: "country", labelKey: "page.sort.country", defaultDirection: "asc" },
+  ],
+  filterParamKeys: ["country", "tag"],
+  facets: [
+    { key: "country", labelKey: "page.facets.country", searchable: false },
+    { key: "tag", labelKey: "page.facets.tag", searchable: false },
+  ],
+};
+
 export const VIEW_CONFIG: ViewConfigMap = {
   tracks: TRACKS_CONFIG,
   albums: ALBUMS_CONFIG,
   artists: ARTISTS_CONFIG,
   playlists: PLAYLISTS_CONFIG,
+  stations: STATIONS_CONFIG,
 };
 
 export const SHELF_COLLAPSE_AFTER_PX = 24;

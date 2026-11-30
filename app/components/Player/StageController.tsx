@@ -1,26 +1,17 @@
 "use client";
 
 import { cn } from "@utils/cn";
-import {
-  Info,
-  MoreVertical,
-  Repeat,
-  Repeat1,
-  Shuffle,
-  SkipBack,
-  SkipForward,
-  Square,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
+import { Info, MoreVertical, Repeat, Repeat1, Shuffle, Square, Volume2, VolumeX } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { LockedControl } from "./LockedControl";
 import { PlayGlyph } from "./PlayGlyph";
 import { PlayerVolume } from "./PlayerVolume";
+import { SkipButton } from "./SkipButton";
 import { StageActions } from "./StageActions";
 import { StageDrawer } from "./StageDrawer";
 import { PLAYBACK_PROBLEM_ID } from "./constants";
-import { labelled, labelledOnHover } from "./helpers";
+import { labelled, labelledOnHover, playControlLabel } from "./helpers";
 import {
   iconButton,
   moreBadge,
@@ -39,6 +30,7 @@ import { useMoreAttention } from "./useMoreAttention";
 export function StageController({ view, actions, drawer, onToggle }: StageControllerProps) {
   const { t } = useTranslation("player");
   const more = useMoreAttention(view);
+  const live = view.live !== null;
   const infoName = view.chain.transcoding
     ? `${t("controls.info")}: ${t("chain.serverConverting")}`
     : t("controls.info");
@@ -56,50 +48,62 @@ export function StageController({ view, actions, drawer, onToggle }: StageContro
           <Info className="size-5" />
           {view.chain.transcoding ? <span className={cn(moreBadge({ tone: "notice" }), "top-1.5 right-1.5")} /> : null}
         </button>
-        <button
-          type="button"
-          className={cn(stageCorner({ active: view.shuffle }), stageArea({ area: "shuffle" }))}
-          onClick={actions.toggleShuffle}
-          {...labelled(t("controls.shuffle"))}
-          aria-pressed={view.shuffle}
-        >
-          <Shuffle className="size-4.5" />
-        </button>
+        {live ? (
+          <LockedControl
+            icon={Shuffle}
+            label={t("controls.shuffle")}
+            shape="corner"
+            className={stageArea({ area: "shuffle" })}
+            iconClassName="size-4.5"
+          />
+        ) : (
+          <button
+            type="button"
+            className={cn(stageCorner({ active: view.shuffle }), stageArea({ area: "shuffle" }))}
+            onClick={actions.toggleShuffle}
+            {...labelled(t("controls.shuffle"))}
+            aria-pressed={view.shuffle}
+          >
+            <Shuffle className="size-4.5" />
+          </button>
+        )}
         <div className={stageRing()} data-names-area="ring">
-          <button
-            type="button"
-            className={cn(iconButton({ size: "stage" }), stageRingSlot({ at: "top" }))}
-            onClick={actions.stop}
-            disabled={view.stopped}
-            {...labelled(t("controls.stop"))}
-          >
-            <Square className="size-4 fill-current" />
-          </button>
-          <button
-            type="button"
-            className={cn(iconButton({ size: "stage" }), stageRingSlot({ at: "left" }))}
-            onClick={actions.previous}
-            {...labelled(t("controls.previous"))}
-          >
-            <SkipBack className="size-5 fill-current" />
-          </button>
+          {live ? null : (
+            <button
+              type="button"
+              className={cn(iconButton({ size: "stage" }), stageRingSlot({ at: "top" }))}
+              onClick={actions.stop}
+              disabled={view.stopped}
+              {...labelled(t("controls.stop"))}
+            >
+              <Square className="size-4 fill-current" />
+            </button>
+          )}
+          <SkipButton
+            view={view}
+            actions={actions}
+            direction="previous"
+            size="stage"
+            className={stageRingSlot({ at: "left" })}
+            iconClassName="size-5"
+          />
           <button
             type="button"
             className={cn(playButton({ size: "ring" }), stageRingSlot({ at: "center" }))}
             onClick={actions.togglePlay}
             aria-describedby={view.failing ? PLAYBACK_PROBLEM_ID : undefined}
-            {...labelledOnHover(view.playing ? t("controls.pause") : t("controls.play"))}
+            {...labelledOnHover(playControlLabel(view, t))}
           >
             <PlayGlyph view={view} spin="size-5" face="size-5" />
           </button>
-          <button
-            type="button"
-            className={cn(iconButton({ size: "stage" }), stageRingSlot({ at: "right" }))}
-            onClick={actions.next}
-            {...labelled(t("controls.next"))}
-          >
-            <SkipForward className="size-5 fill-current" />
-          </button>
+          <SkipButton
+            view={view}
+            actions={actions}
+            direction="next"
+            size="stage"
+            className={stageRingSlot({ at: "right" })}
+            iconClassName="size-5"
+          />
           <button
             type="button"
             className={cn(
@@ -139,14 +143,24 @@ export function StageController({ view, actions, drawer, onToggle }: StageContro
             </div>
           </StageDrawer>
         </div>
-        <button
-          type="button"
-          className={cn(stageCorner({ active: view.repeat !== "off" }), stageArea({ area: "repeat" }))}
-          onClick={actions.cycleRepeat}
-          {...labelled(t(`controls.repeat.${view.repeat}`))}
-        >
-          {view.repeat === "one" ? <Repeat1 className="size-4.5" /> : <Repeat className="size-4.5" />}
-        </button>
+        {live ? (
+          <LockedControl
+            icon={Repeat}
+            label={t("controls.repeat.off")}
+            shape="corner"
+            className={stageArea({ area: "repeat" })}
+            iconClassName="size-4.5"
+          />
+        ) : (
+          <button
+            type="button"
+            className={cn(stageCorner({ active: view.repeat !== "off" }), stageArea({ area: "repeat" }))}
+            onClick={actions.cycleRepeat}
+            {...labelled(t(`controls.repeat.${view.repeat}`))}
+          >
+            {view.repeat === "one" ? <Repeat1 className="size-4.5" /> : <Repeat className="size-4.5" />}
+          </button>
+        )}
       </div>
     </div>
   );

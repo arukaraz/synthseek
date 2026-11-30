@@ -2,8 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import enContentDetail from "@modules/i18n/messages/en/contentDetail.json";
-
 import type { PurchaseLink } from "../../components/PurchaseLinks/types";
 
 interface LinksAnswer {
@@ -53,12 +51,6 @@ const SEARCH: PurchaseLink = {
 };
 const WEBSITE: PurchaseLink = { store: "other", label: "daftpunk.com", url: "https://daftpunk.com", kind: "website" };
 
-function sectionOf(heading: string): HTMLElement {
-  const section = screen.getByRole("heading", { name: heading }).closest("section");
-  if (!(section instanceof HTMLElement)) throw new Error(`no section holds the heading ${heading}`);
-  return section;
-}
-
 beforeEach(() => {
   vi.clearAllMocks();
   api.album = undefined;
@@ -105,21 +97,13 @@ describe("where to buy an album", () => {
     );
   });
 
-  it("explains the order on request, from the text link or the section's button, and hides it again", async () => {
+  it("offers the stores and the import row, and no other control", () => {
     api.album = { links: [BANDCAMP], pending: false };
-    const user = renderAlbum();
+    renderAlbum();
 
-    expect(screen.queryByText(enContentDetail.purchase.order)).not.toBeInTheDocument();
-    const toggles = screen.getAllByRole("button", { name: "Why this order" });
-    expect(toggles).toHaveLength(2);
-
-    await user.click(toggles[1] ?? toggles[0]!);
-    expect(screen.getByText(enContentDetail.purchase.order)).toBeInTheDocument();
-    const toggle = screen.getByRole("button", { name: "Why this order" });
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-
-    await user.click(toggle);
-    expect(screen.queryByText(enContentDetail.purchase.order)).not.toBeInTheDocument();
+    const buttons = screen.getAllByRole("button");
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toHaveAccessibleName(/Already bought it\?/);
   });
 
   it("opens the file import from the row for someone who already bought it", async () => {
@@ -176,27 +160,12 @@ describe("supporting an artist", () => {
     expect(screen.queryByRole("button", { name: /Already bought it/ })).not.toBeInTheDocument();
   });
 
-  it("gives each section on one page a note of its own for its button to control", async () => {
-    api.album = { links: [BANDCAMP], pending: false };
+  it("shows links only, with no button in the section", () => {
     api.artist = { links: [{ ...BANDCAMP, kind: "artist" }], pending: false };
-    const user = userEvent.setup();
-    render(
-      <>
-        <AlbumPurchaseLinksWidget catalogAlbumId="album-1" />
-        <ArtistSupportLinksWidget catalogArtistId="artist-1" artistName="Daft Punk" />
-      </>
-    );
-    const album = within(sectionOf("Where to buy"));
-    const artist = within(sectionOf("Support the artist"));
 
-    await user.click(album.getAllByRole("button", { name: "Why this order" })[0]!);
-    await user.click(artist.getAllByRole("button", { name: "Why this order" })[0]!);
+    renderArtist();
 
-    const albumNote = album.getByText(enContentDetail.purchase.order);
-    const artistNote = artist.getByText(enContentDetail.purchase.order);
-    expect(albumNote.id).not.toBe(artistNote.id);
-    expect(album.getByRole("button", { name: "Why this order" })).toHaveAttribute("aria-controls", albumNote.id);
-    expect(artist.getByRole("button", { name: "Why this order" })).toHaveAttribute("aria-controls", artistNote.id);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("leaves the section out for an artist with no known page", () => {

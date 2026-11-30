@@ -93,7 +93,7 @@ describe("SettingsShell search carried by a link", () => {
   });
 
   it("leaves a page's own search alone: the text is read at the settings root only", async () => {
-    state.pathname = "/settings/releases/following";
+    state.pathname = "/settings/calendar/following";
     state.search = "q=radio";
     renderShell();
 

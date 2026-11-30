@@ -1,18 +1,18 @@
 "use client";
 
 import { FilterSortDropdown } from "@components/ui/FilterSortDropdown";
-import { useLibraryCounts } from "@hooks/api";
 import { Library } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { LIBRARY_VIEWS, VIEW_CONFIG } from "../../constants";
 import { viewCountFor } from "../../helpers";
+import { useLibraryViewCounts } from "../../hooks/useLibraryViewCounts";
 import type { LibraryView } from "../../types";
 import type { LibraryFilterSortMenuProps } from "./types";
 
 export function LibraryFilterSortMenu({ controller, onViewChange }: LibraryFilterSortMenuProps) {
   const { t } = useTranslation("library");
-  const { data: counts } = useLibraryCounts();
+  const counts = useLibraryViewCounts();
   const { config, view, sort, effectiveDirection } = controller;
 
   const viewOptions = LIBRARY_VIEWS.map((value) => ({

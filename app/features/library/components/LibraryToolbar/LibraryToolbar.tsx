@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { ImportLibraryMenu } from "../ImportLibraryMenu";
 import { LibraryFilterSortMenu } from "../LibraryFilterSortMenu";
+import { AddStationButton } from "../StationsViewMode/AddStationButton";
 import { controlButton, filtersBadge, searchBox, searchField, searchIcon, toolbarRow } from "./styles";
 import type { LibraryToolbarProps } from "./types";
 
@@ -18,6 +19,7 @@ export function LibraryToolbar({
   onViewChange,
   onOpenFilters,
   activeFilterCount,
+  onAddStation,
 }: LibraryToolbarProps) {
   const { t } = useTranslation("library");
   const [input, setInput] = useDebouncedDraft(searchValue, onSearchChange);
@@ -37,6 +39,8 @@ export function LibraryToolbar({
           aria-label={t("page.toolbar.searchAria")}
         />
       </div>
+
+      {onAddStation ? <AddStationButton onClick={onAddStation} /> : null}
 
       <ImportLibraryMenu />
 

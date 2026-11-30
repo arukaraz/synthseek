@@ -12,8 +12,6 @@ import {
   purchaseList,
   purchaseMark,
   purchaseName,
-  purchaseOrderLink,
-  purchaseOrderNote,
   purchaseRoot,
   purchaseRow,
   purchaseRowIcon,
@@ -22,7 +20,7 @@ import {
 import { leadsWithBandcamp, linkCaption, linkName, storeMark } from "./helpers";
 import type { PurchaseLinksProps } from "./types";
 
-export function PurchaseLinks({ links, noteId, explained, onToggleExplained, onImport }: PurchaseLinksProps) {
+export function PurchaseLinks({ links, onImport }: PurchaseLinksProps) {
   const { t } = useTranslation("contentDetail");
   const highlighted = leadsWithBandcamp(links);
 
@@ -54,16 +52,6 @@ export function PurchaseLinks({ links, noteId, explained, onToggleExplained, onI
           );
         })}
       </ul>
-
-      {explained ? (
-        <p id={noteId} className={purchaseOrderNote()}>
-          {t("purchase.order")}
-        </p>
-      ) : (
-        <button type="button" className={purchaseOrderLink()} onClick={onToggleExplained}>
-          {t("purchase.whyOrder")}
-        </button>
-      )}
 
       {onImport ? (
         <button type="button" className={purchaseAfterBuy()} onClick={onImport}>

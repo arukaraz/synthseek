@@ -95,6 +95,7 @@ Open the web interface and answer the first-run questions: an admin account, whi
 - On a larger screen, the player can shrink into the top bar, or pop out into a small floating window where your browser supports one
 - Your queue and position are kept on the server, so they survive a reload and are the same ones your phone picks up
 - With autoplay on, the queue does not run out: the player adds the closest tracks your library has to what you chose, and you can start a radio from any track, album or artist
+- Live radio: each member keeps a list of internet radio stations, found in an open directory or added by address, and plays them in the same player
 - An equalizer, a preamp, a compressor and gapless or blended transitions in the player, with presets or curves of your own, kept per browser
 - Volume evened out between tracks
 - Once you turn it on, play your library in Subsonic and OpenSubsonic apps such as Feishin and Symfonium, with no media server in between

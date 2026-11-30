@@ -7,6 +7,7 @@ import {
   usePlayerSessionSync,
   usePlayPauseShortcut,
   useRemoteQueueCommands,
+  useStationTitle,
 } from "@hooks/ui/player";
 
 export function PlayerDock() {
@@ -14,6 +15,7 @@ export function PlayerDock() {
   usePlayerDiagnostics();
   usePlayerSessionSync();
   useRemoteQueueCommands();
+  useStationTitle();
   usePlayPauseShortcut(view === null ? null : actions.togglePlay);
 
   if (view === null) return null;

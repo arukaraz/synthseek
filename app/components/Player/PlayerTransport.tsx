@@ -1,13 +1,15 @@
 "use client";
 
 import { cn } from "@utils/cn";
-import { Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Square } from "lucide-react";
+import { Repeat, Repeat1, Shuffle, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { LockedControl } from "./LockedControl";
 import { PlayGlyph } from "./PlayGlyph";
 import { PlayStopBadge } from "./PlayStopBadge";
+import { SkipButton } from "./SkipButton";
 import { PLAYBACK_PROBLEM_ID, TRANSPORT_METRICS } from "./constants";
-import { labelled, labelledBelow } from "./helpers";
+import { labelled, labelledBelow, playControlLabel } from "./helpers";
 import { iconButton, playButton, transportSide } from "./styles";
 import type { PlayerTransportProps } from "./types";
 
@@ -16,20 +18,31 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
   const metrics = TRANSPORT_METRICS[size];
   const badgeSize = size === "bar" ? "bar" : size === "stage" ? "stage" : null;
   const pill = joined ? badgeSize : null;
+  const live = view.live !== null;
 
   return (
     <>
       <div className={transportSide({ layout: metrics.sides, at: "start" })}>
-        <button
-          type="button"
-          className={cn(iconButton({ tone: view.shuffle ? "active" : "muted", size: metrics.side }), metrics.folds)}
-          onClick={actions.toggleShuffle}
-          {...labelled(t("controls.shuffle"))}
-          aria-pressed={view.shuffle}
-        >
-          <Shuffle className={metrics.mark} />
-        </button>
-        {pill === null ? (
+        {live ? (
+          <LockedControl
+            icon={Shuffle}
+            label={t("controls.shuffle")}
+            size={metrics.side}
+            className={metrics.folds}
+            iconClassName={metrics.mark}
+          />
+        ) : (
+          <button
+            type="button"
+            className={cn(iconButton({ tone: view.shuffle ? "active" : "muted", size: metrics.side }), metrics.folds)}
+            onClick={actions.toggleShuffle}
+            {...labelled(t("controls.shuffle"))}
+            aria-pressed={view.shuffle}
+          >
+            <Shuffle className={metrics.mark} />
+          </button>
+        )}
+        {pill === null && !live ? (
           <button
             type="button"
             className={cn(iconButton({ size: metrics.side }), metrics.folds)}
@@ -40,14 +53,14 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
             <Square className={cn(metrics.mark, "fill-current")} />
           </button>
         ) : null}
-        <button
-          type="button"
-          className={cn(iconButton({ size: metrics.skip }), metrics.folds)}
-          onClick={actions.previous}
-          {...labelled(t("controls.previous"))}
-        >
-          <SkipBack className={cn(metrics.arrow, "fill-current")} />
-        </button>
+        <SkipButton
+          view={view}
+          actions={actions}
+          direction="previous"
+          size={metrics.skip}
+          className={metrics.folds}
+          iconClassName={metrics.arrow}
+        />
       </div>
       {pill === null ? (
         <button
@@ -55,7 +68,7 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
           className={playButton({ size: metrics.play })}
           onClick={actions.togglePlay}
           aria-describedby={view.failing ? PLAYBACK_PROBLEM_ID : undefined}
-          {...labelledBelow(view.playing ? t("controls.pause") : t("controls.play"))}
+          {...labelledBelow(playControlLabel(view, t))}
         >
           <PlayGlyph view={view} spin={metrics.arrow} face={metrics.face} />
         </button>
@@ -70,25 +83,28 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
         />
       )}
       <div className={transportSide({ layout: metrics.sides, at: "end" })}>
-        <button
-          type="button"
-          className={iconButton({ size: metrics.skip })}
-          onClick={actions.next}
-          {...labelled(t("controls.next"))}
-        >
-          <SkipForward className={cn(metrics.arrow, "fill-current")} />
-        </button>
-        <button
-          type="button"
-          className={cn(
-            iconButton({ tone: view.repeat === "off" ? "muted" : "active", size: metrics.side }),
-            metrics.folds
-          )}
-          onClick={actions.cycleRepeat}
-          {...labelled(t(`controls.repeat.${view.repeat}`))}
-        >
-          {view.repeat === "one" ? <Repeat1 className={metrics.mark} /> : <Repeat className={metrics.mark} />}
-        </button>
+        <SkipButton view={view} actions={actions} direction="next" size={metrics.skip} iconClassName={metrics.arrow} />
+        {live ? (
+          <LockedControl
+            icon={Repeat}
+            label={t("controls.repeat.off")}
+            size={metrics.side}
+            className={metrics.folds}
+            iconClassName={metrics.mark}
+          />
+        ) : (
+          <button
+            type="button"
+            className={cn(
+              iconButton({ tone: view.repeat === "off" ? "muted" : "active", size: metrics.side }),
+              metrics.folds
+            )}
+            onClick={actions.cycleRepeat}
+            {...labelled(t(`controls.repeat.${view.repeat}`))}
+          >
+            {view.repeat === "one" ? <Repeat1 className={metrics.mark} /> : <Repeat className={metrics.mark} />}
+          </button>
+        )}
       </div>
     </>
   );

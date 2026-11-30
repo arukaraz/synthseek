@@ -295,13 +295,15 @@
       "tracks": "Tracks",
       "albums": "Albums",
       "artists": "Artists",
-      "playlists": "Playlists"
+      "playlists": "Playlists",
+      "stations": "Live radio"
     },
     "toolbar": {
       "searchTracks": "Search tracks…",
       "searchAlbums": "Search albums…",
       "searchArtists": "Search artists…",
       "searchPlaylists": "Search playlists…",
+      "searchStations": "Search stations…",
       "searchAria": "Search the library",
       "sort": "Sort",
       "sortAria": "Sort results",
@@ -328,7 +330,10 @@
       "albums": "Albums",
       "lastPlayed": "Recently played",
       "myPlays": "Most played (by you)",
-      "allPlays": "Most played (by everyone)"
+      "allPlays": "Most played (by everyone)",
+      "aToZ": "A to Z",
+      "recentlyAdded": "Recently added",
+      "country": "Country"
     },
     "columns": {
       "track": "Track",
@@ -345,7 +350,11 @@
       "year": "Year",
       "owner": "Owner",
       "source": "Source",
-      "libraryPath": "Library path"
+      "libraryPath": "Library path",
+      "station": "Station",
+      "tags": "Tags",
+      "country": "Country",
+      "format": "Format"
     },
     "counts": {
       "tracks_one": "{{count}} track",
@@ -355,7 +364,9 @@
       "artists_one": "{{count}} artist",
       "artists_other": "{{count}} artists",
       "playlists_one": "{{count}} playlist",
-      "playlists_other": "{{count}} playlists"
+      "playlists_other": "{{count}} playlists",
+      "stations_one": "{{count}} station",
+      "stations_other": "{{count}} stations"
     },
     "shelf": {
       "title": "Library",
@@ -367,7 +378,9 @@
         "artists_one": "{{count}} artist matches",
         "artists_other": "{{count}} artists match",
         "playlists_one": "{{count}} playlist matches",
-        "playlists_other": "{{count}} playlists match"
+        "playlists_other": "{{count}} playlists match",
+        "stations_one": "{{count}} station matches",
+        "stations_other": "{{count}} stations match"
       },
       "clearSearch": "Clear search",
       "density": "Layout",
@@ -401,6 +414,8 @@
       "playlist": "Playlist",
       "year": "Year",
       "owner": "Owner",
+      "country": "Country",
+      "tag": "Tag",
       "searchPlaceholder": "Type to search…",
       "noValues": "No options",
       "searching": "Searching options",
@@ -445,7 +460,11 @@
       "tracksNothingYet": "Your library has no tracks yet. They show up here after a download or a library scan.",
       "albumsNothingYet": "Your library has no albums yet. They show up here after a download or a library scan.",
       "artistsNothingYet": "Your library has no artists yet. They show up here after a download or a library scan.",
-      "playlistsNothingYet": "There are no playlists yet."
+      "playlistsNothingYet": "There are no playlists yet.",
+      "stationsTitle": "No stations found",
+      "stationsDescription": "Nothing matches the current filters or search. Try clearing a filter.",
+      "stationsNothingYetTitle": "No stations yet",
+      "stationsNothingYet": "Search the open directory or paste a stream address."
     },
     "error": {
       "title": "Could not load the library",
@@ -462,6 +481,106 @@
       "moveToPath": "Move to path…",
       "deleteFile": "Delete file",
       "deleteFiles": "Delete files"
+    }
+  },
+  "stations": {
+    "add": {
+      "title": "Add a station",
+      "description": "Search the open directory or paste a stream address.",
+      "button": "Add station",
+      "tabs": {
+        "label": "How to add a station",
+        "directory": "Directory",
+        "address": "Paste an address"
+      },
+      "queryPlaceholder": "Search stations by name",
+      "queryLabel": "Search the directory",
+      "countryLabel": "Country",
+      "countrySearch": "Search countries",
+      "countryEmpty": "No country found",
+      "anyCountry": "Any country",
+      "hint": "Type a name or pick a country.",
+      "loading": "Searching the directory",
+      "noResults": "No stations match.",
+      "directoryUnavailable": "The directory is not answering. Try again in a moment, or paste the station's address.",
+      "directoryNote": "From radio-browser.info, an open directory. Stations that only stream in HLS are not listed.",
+      "resultsLabel": "Directory results",
+      "rowAdd": "Add",
+      "addNamed": "Add {{name}}",
+      "inList": "In your list",
+      "address": {
+        "label": "Station address",
+        "placeholder": "https://… (a stream, or a .pls or .m3u file)",
+        "check": "Check",
+        "checking": "Checking",
+        "found": "Audio stream found",
+        "nameLabel": "Name",
+        "submit": "Add station"
+      }
+    },
+    "edit": {
+      "title": "Edit station",
+      "description": "Change the name or the address of this station.",
+      "name": "Name",
+      "address": "Address",
+      "save": "Save",
+      "detach": "Changing the address detaches this station from the directory."
+    },
+    "remove": {
+      "title": "Remove this station?",
+      "message": "{{name}} will be removed from your list. If it is on air, it stops.",
+      "confirm": "Remove station"
+    },
+    "refusal": {
+      "invalidAddress": {
+        "title": "This is not a web address",
+        "text": "Paste an address that starts with http:// or https://."
+      },
+      "privateNetwork": {
+        "title": "This address is on a private network",
+        "text": "Synthseek only opens stations that are on the public internet, so this one cannot be added."
+      },
+      "notAudio": {
+        "title": "No audio stream found at this address",
+        "text": "The address answered, but not with audio Synthseek can play."
+      },
+      "hls": {
+        "title": "This station streams in HLS",
+        "text": "Synthseek cannot play HLS stations yet."
+      },
+      "unreachable": {
+        "title": "The station did not answer",
+        "text": "It may be off the air, or the address may be wrong."
+      },
+      "tooManyStations": {
+        "title": "Your list is full",
+        "text": "A list holds up to 200 stations. Remove one to add another."
+      }
+    },
+    "menu": {
+      "play": "Play",
+      "stop": "Stop",
+      "website": "Open station website",
+      "edit": "Edit name and address",
+      "refresh": "Refresh address",
+      "remove": "Remove station",
+      "trigger": "Actions for {{name}}"
+    },
+    "actions": {
+      "playNamed": "Play {{name}}",
+      "stopNamed": "Stop {{name}}"
+    },
+    "format": {
+      "full": "{{codec}} {{bitrate}} kbps",
+      "short": "{{codec}} {{bitrate}}k",
+      "bitrate": "{{bitrate}} kbps",
+      "bitrateShort": "{{bitrate}}k"
+    },
+    "toast": {
+      "added": "Station added",
+      "refreshed": "Address updated from the directory.",
+      "unchanged": "The directory has the same address.",
+      "notInDirectory": "The directory no longer lists this station."
     }
   },
   "files": {

@@ -10,6 +10,7 @@ export interface ErrorMeta {
   matchers?: ReadonlyArray<RegExp>;
   spotifyReason?: string;
   params?: Readonly<Record<string, ErrorParamFormat>>;
+  countParam?: string;
 }
 
 const QUOTA_NOTICE_MS = 12000;
@@ -72,6 +73,7 @@ export const ERROR_META: Partial<Record<AppErrorCode, ErrorMeta>> = {
   QUOTA_REQUEST_TOO_LARGE: { severity: "warning", duration: QUOTA_NOTICE_MS },
   QUOTA_STORAGE_EXCEEDED: { severity: "warning", duration: QUOTA_NOTICE_MS, params: STORAGE_PARAMS },
   QUOTA_LIBRARY_FULL: { severity: "warning", duration: QUOTA_NOTICE_MS, params: STORAGE_PARAMS },
+  INTERNET_RADIO_RATE_LIMITED: { severity: "warning", countParam: "retryAfterSeconds" },
 };
 
 const ALL_CODES: ReadonlyArray<AppErrorCode> = Object.keys(ERROR_META).filter((code): code is AppErrorCode =>

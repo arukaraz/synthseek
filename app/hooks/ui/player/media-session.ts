@@ -2,6 +2,7 @@ import type { PlayerTrack } from "@components/Player";
 import { artworkProxySrc } from "@utils/artworkProxy";
 
 import { ARTWORK_SIZES } from "./constants";
+import type { LiveSessionHandlers } from "./types";
 
 interface MediaHandlers {
   play: () => void;
@@ -44,9 +45,29 @@ export function publishMediaSession(track: PlayerTrack, handlers: MediaHandlers)
   });
 }
 
-function register(media: MediaSession, action: MediaSessionAction, handler: MediaSessionActionHandler): void {
+function register(media: MediaSession, action: MediaSessionAction, handler: MediaSessionActionHandler | null): void {
   try {
     media.setActionHandler(action, handler);
+  } catch {
+    return;
+  }
+}
+
+export function publishStationSession(stationName: string, title: string | null, handlers: LiveSessionHandlers): void {
+  const media = session();
+  if (media === null) return;
+
+  media.metadata = new MediaMetadata({ title: title ?? stationName, artist: stationName, album: "", artwork: [] });
+
+  register(media, "play", handlers.play);
+  register(media, "pause", handlers.pause);
+  register(media, "stop", handlers.stop);
+  register(media, "nexttrack", handlers.next);
+  register(media, "previoustrack", handlers.previous);
+  register(media, "seekto", null);
+  if (typeof media.setPositionState !== "function") return;
+  try {
+    media.setPositionState();
   } catch {
     return;
   }

@@ -25,6 +25,8 @@ export function LibraryTable<TItem>({
   emptyMessage,
   selection,
   rows,
+  onRowClick,
+  rowAttrs,
 }: LibraryTableProps<TItem>) {
   const { t } = useTranslation("library");
   const { isAdmin } = useAuthContext();
@@ -191,8 +193,10 @@ export function LibraryTable<TItem>({
           fixedLayout
           totalRows={total}
           stickyOffset={barHeight}
+          onRowClick={onRowClick}
           rowAttrs={(item) => ({
             "data-range-preview": previewTone !== "none" && previewIds.has(getRowId(item)) ? previewTone : undefined,
+            ...rowAttrs?.(item),
           })}
         />
       )}

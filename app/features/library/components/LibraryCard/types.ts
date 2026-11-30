@@ -51,6 +51,7 @@ export interface LibraryListRowProps {
   openLabel: string;
   artwork: ReactNode;
   round?: boolean;
+  highlighted?: boolean;
   onOpen?: () => void;
   trailing?: ReactNode;
   selection?: CardSelection;

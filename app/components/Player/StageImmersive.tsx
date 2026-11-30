@@ -11,6 +11,7 @@ import { artworkImage } from "@utils/artworkProxy";
 
 import { FavouriteButton } from "./FavouriteButton";
 import { ListeningAvatars } from "./ListeningAvatars";
+import { LockedControl } from "./LockedControl";
 import { LyricsAutoScrollSwitch } from "./LyricsAutoScrollSwitch";
 import { PlayerLyrics } from "./PlayerLyrics";
 import { PlayerMoreMenu } from "./PlayerMoreMenu";
@@ -19,9 +20,10 @@ import { PlayerVolume } from "./PlayerVolume";
 import { QueueBody } from "./QueueBody";
 import { QueueHeader } from "./QueueHeader";
 import { StageChips } from "./StageChips";
+import { StageLines } from "./StageLines";
 import { StageScrub } from "./StageScrub";
 import { TrackCover } from "./TrackCover";
-import { labelled, stageSide, trackInitials } from "./helpers";
+import { labelled, stageSide, viewInitials } from "./helpers";
 import {
   iconButton,
   immersiveArt,
@@ -35,8 +37,6 @@ import {
   immersiveQueue,
   immersiveQueueTitle,
   immersiveVeil,
-  stageAlbum,
-  stageArtist,
   stageBackdrop,
   stageDeviceLine,
   stageFooter,
@@ -85,25 +85,40 @@ export function StageImmersive({ view, actions }: PlayerProps) {
         {side === "lyrics" && view.lyrics?.synced === true && view.lyrics.lines.length > 0 ? (
           <LyricsAutoScrollSwitch on={autoScroll} onChange={setAutoScroll} />
         ) : null}
-        <button
-          type="button"
-          className={iconButton({ tone: side === "lyrics" ? "active" : "muted", size: "stage" })}
-          onClick={actions.toggleLyrics}
-          {...labelled(t("controls.lyrics"))}
-          aria-pressed={side === "lyrics"}
-        >
-          <Mic2 className="size-4" />
-        </button>
-        <button
-          type="button"
-          className={iconButton({ tone: view.queueOpen ? "active" : "muted", size: "stage" })}
-          onClick={actions.toggleQueue}
-          {...labelled(t("queue.title"))}
-          aria-pressed={view.queueOpen}
-          data-player-queue-toggle
-        >
-          <ListMusic className="size-4" />
-        </button>
+        {view.live === null ? (
+          <>
+            <button
+              type="button"
+              className={iconButton({ tone: side === "lyrics" ? "active" : "muted", size: "stage" })}
+              onClick={actions.toggleLyrics}
+              {...labelled(t("controls.lyrics"))}
+              aria-pressed={side === "lyrics"}
+            >
+              <Mic2 className="size-4" />
+            </button>
+            <button
+              type="button"
+              className={iconButton({ tone: view.queueOpen ? "active" : "muted", size: "stage" })}
+              onClick={actions.toggleQueue}
+              {...labelled(t("queue.title"))}
+              aria-pressed={view.queueOpen}
+              data-player-queue-toggle
+            >
+              <ListMusic className="size-4" />
+            </button>
+          </>
+        ) : (
+          <>
+            <LockedControl
+              icon={Mic2}
+              label={t("controls.lyrics")}
+              reason="noLyrics"
+              size="stage"
+              iconClassName="size-4"
+            />
+            <LockedControl icon={ListMusic} label={t("queue.title")} size="stage" iconClassName="size-4" />
+          </>
+        )}
         <FavouriteButton view={view} actions={actions} size="stage" />
         <button
           type="button"
@@ -132,7 +147,7 @@ export function StageImmersive({ view, actions }: PlayerProps) {
           <motion.section layout className={immersiveColumn({ lyrics: beside })}>
             <motion.div layout>
               <TrackCover
-                initials={trackInitials(view.track.album)}
+                initials={viewInitials(view)}
                 tone={view.track.tone}
                 size={beside ? "immersiveSide" : grow ? "immersiveIdle" : "immersive"}
                 artworkUrl={artworkUrl}
@@ -140,8 +155,7 @@ export function StageImmersive({ view, actions }: PlayerProps) {
             </motion.div>
             <motion.div layout="position" className={immersiveMeta({ grow })}>
               <h2 className={stageTitle()}>{view.track.title}</h2>
-              <p className={stageArtist()}>{view.track.artist}</p>
-              <p className={stageAlbum()}>{view.track.album}</p>
+              <StageLines view={view} />
               {view.activeDevice.local ? null : (
                 <p className={stageDeviceLine()}>
                   <MonitorSpeaker className="size-3.5 shrink-0" />

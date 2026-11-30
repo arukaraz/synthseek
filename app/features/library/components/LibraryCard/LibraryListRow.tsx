@@ -16,6 +16,7 @@ export function LibraryListRow({
   openLabel,
   artwork,
   round = false,
+  highlighted = false,
   onOpen,
   trailing,
   selection,
@@ -34,7 +35,7 @@ export function LibraryListRow({
   return (
     <li
       {...listPositionAttributes(position)}
-      className={listRow({ selected: selection?.selected === true })}
+      className={listRow({ selected: selection?.selected === true || highlighted })}
       onClick={activates ? onOwnClick(activate) : undefined}
       {...longPress}
     >

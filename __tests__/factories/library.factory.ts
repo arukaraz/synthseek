@@ -2,6 +2,7 @@ import { vi } from "vitest";
 
 import { VIEW_CONFIG } from "@features/library/constants";
 import type { LibraryUrlController } from "@features/library/hooks/useLibraryUrlState";
+import type { RadioStation } from "@hooks/api/queries/internet-radio/types";
 import type { LibraryViewShell } from "@features/library/types";
 
 export const createLibraryShell = (overrides: Partial<LibraryViewShell> = {}): LibraryViewShell => ({
@@ -36,3 +37,22 @@ export const createLibraryController = (overrides: Partial<LibraryUrlController>
   clearFilters: vi.fn(),
   ...overrides,
 });
+
+let stationCounter = 0;
+
+export const createRadioStation = (overrides: Partial<RadioStation> = {}): RadioStation => {
+  stationCounter += 1;
+  return {
+    id: `station-${stationCounter}`,
+    name: `Station ${stationCounter}`,
+    streamUrl: `https://stream.example.com/${stationCounter}`,
+    homepageUrl: null,
+    codec: null,
+    bitrateKbps: null,
+    tags: [],
+    country: null,
+    fromDirectory: false,
+    addedAt: "2026-01-01T00:00:00.000Z",
+    ...overrides,
+  };
+};

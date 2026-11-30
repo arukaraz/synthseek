@@ -20,6 +20,7 @@ export type {
   PlayerDeviceKind,
   PlayerEqualizer,
   PlayerListeningMember,
+  PlayerLive,
   PlayerLoudness,
   PlayerLyrics,
   PlayerLyricsLine,

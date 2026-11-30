@@ -3,7 +3,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PlayerTrack } from "@components/Player";
 
 import { ARTWORK_SIZES } from "../constants";
-import { clearMediaSession, publishMediaSession, publishPlaybackState, publishPosition } from "../media-session";
+import {
+  clearMediaSession,
+  publishMediaSession,
+  publishPlaybackState,
+  publishPosition,
+  publishStationSession,
+} from "../media-session";
 
 vi.mock("@utils/artworkProxy", () => ({ artworkProxySrc: (value: string) => `proxy:${value}` }));
 
@@ -287,5 +293,57 @@ describe("clearMediaSession", () => {
     install(null);
 
     expect(() => clearMediaSession()).not.toThrow();
+  });
+});
+
+describe("publishStationSession", () => {
+  const stationHandlers = { play: vi.fn(), pause: vi.fn(), stop: vi.fn(), next: vi.fn(), previous: vi.fn() };
+
+  it("names the title and the station, with no album and no artwork", () => {
+    const session = fakeSession();
+    install(session);
+
+    publishStationSession("Radio Nova", "Giant Steps", stationHandlers);
+
+    expect(session.metadata).toMatchObject({ title: "Giant Steps", artist: "Radio Nova", album: "", artwork: [] });
+  });
+
+  it("falls back to the station name when the stream sends no title", () => {
+    const session = fakeSession();
+    install(session);
+
+    publishStationSession("Radio Nova", null, stationHandlers);
+
+    expect(session.metadata).toMatchObject({ title: "Radio Nova", artist: "Radio Nova" });
+  });
+
+  it("reports no position and removes the seek handler, then restores it for a track", () => {
+    const session = fakeSession();
+    install(session);
+
+    publishStationSession("Radio Nova", null, stationHandlers);
+
+    expect(session.setPositionState).toHaveBeenCalledWith();
+    expect(session.setActionHandler).toHaveBeenCalledWith("seekto", null);
+    for (const action of ["play", "pause", "stop", "nexttrack", "previoustrack"]) {
+      expect(typeof handlerFor(session, action)).toBe("function");
+    }
+    expect(session.setActionHandler.mock.calls.some(([name]) => name === "seekbackward")).toBe(false);
+
+    publishMediaSession(track(), handlers);
+    const last = session.setActionHandler.mock.calls.filter(([name]) => name === "seekto").at(-1);
+    expect(typeof last?.[1]).toBe("function");
+  });
+
+  it("wires the transport handlers to the station controls", () => {
+    const session = fakeSession();
+    install(session);
+
+    publishStationSession("Radio Nova", null, stationHandlers);
+    handlerFor(session, "nexttrack")({});
+    handlerFor(session, "pause")({});
+
+    expect(stationHandlers.next).toHaveBeenCalledTimes(1);
+    expect(stationHandlers.pause).toHaveBeenCalledTimes(1);
   });
 });

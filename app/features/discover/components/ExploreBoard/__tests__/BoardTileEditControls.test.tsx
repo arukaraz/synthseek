@@ -288,6 +288,15 @@ describe("BoardTileEditControls", () => {
     expect(screen.queryByRole("menuitem", { name: "Customize" })).toBeNull();
   });
 
+  it("offers no Customize on the Live radio tile, which has no preset behind it", async () => {
+    renderControls({ kind: "builtin", id: "r", widget: "liveRadio", size: "XL" });
+
+    await openSettings();
+
+    expect(screen.queryByRole("menuitem", { name: "Customize" })).toBeNull();
+    expect(menuItem("Move earlier")).toBeInTheDocument();
+  });
+
   it("keeps the focus off the tile behind a dialog an entry opens, and hands it back after any other", async () => {
     renderControls(ITEM);
     const settings = screen.getByRole("button", { name: "Settings for Tile" });

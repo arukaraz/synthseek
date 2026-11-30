@@ -242,7 +242,7 @@ describe("follow rows in a widget", () => {
     expect(screen.getByText(/Follow artists to see their releases here/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Start with your most played" })).toHaveAttribute(
       "href",
-      "/settings/releases/following"
+      "/settings/calendar/following"
     );
   });
 });

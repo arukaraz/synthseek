@@ -1,0 +1,3 @@
+export const NOW_PLAYING_POLL_MS = 10_000;
+
+export const DIRECTORY_SEARCH_STALE_MS = 60_000;

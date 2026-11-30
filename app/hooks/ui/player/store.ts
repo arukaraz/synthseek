@@ -85,6 +85,8 @@ import {
   withoutQueuePositions,
   withoutRepeats,
 } from "./helpers";
+import { applyLiveVolume } from "./live-engine";
+import { createLiveSession } from "./live-session";
 import { clearMediaSession, publishMediaSession, publishPlaybackState, publishPosition } from "./media-session";
 import { silenceOf } from "./silence";
 import {
@@ -107,6 +109,7 @@ import type {
   LoudnessPreferences,
   PlayerFailureReason,
   PlayerSessionState,
+  LiveStation,
   PlayerUpcomingStage,
   QueueAddOutcome,
   RemotePlayback,
@@ -154,6 +157,7 @@ let state: PlayerSessionState = {
   halt: null,
   sourceChoice: null,
   failedSources: null,
+  live: null,
 };
 
 export const EMPTY_STATE: PlayerSessionState = state;
@@ -167,9 +171,37 @@ let loudness: LoudnessPreferences = { enabled: true, preAmpDb: 0 };
 let activeLoudnessMode: LoudnessMode = "track";
 
 function publish(next: Partial<PlayerSessionState>): void {
-  state = { ...state, ...next };
+  const leavingLive = state.live !== null && next.queue !== undefined && next.queue.length > 0;
+  if (leavingLive) liveSession.release();
+  state = { ...state, ...next, ...(leavingLive ? { live: null } : {}) };
   listeners.forEach((listener) => listener());
 }
+
+function haltTracks(): void {
+  clearTimeout(skipTimer);
+  playRequested = false;
+  stop();
+}
+
+const liveSession = createLiveSession({
+  read: () => state,
+  write: publish,
+  prepare: () => {
+    silenceOtherAudio();
+    if (state.remote !== null) actions.forgetRemote();
+    actions.clearQueue();
+    haltTracks();
+  },
+  handlers: () => ({
+    play: () => {
+      if (state.live?.status === "stopped" || state.live?.status === "failed") liveSession.toggle();
+    },
+    pause: () => liveSession.stop(),
+    stop: () => liveSession.stop(),
+    next: () => liveSession.move(1),
+    previous: () => liveSession.move(-1),
+  }),
+});
 
 export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
@@ -431,9 +463,7 @@ function resumePlayback(): void {
 }
 
 function stopPlayback(): void {
-  clearTimeout(skipTimer);
-  playRequested = false;
-  stop();
+  haltTracks();
   publish({
     halt: "stopped",
     playing: false,
@@ -673,7 +703,7 @@ export const actions = {
     autoplayTrackIds: readonly string[],
     playOrder: readonly string[] | null
   ): void {
-    if (state.started || tracks.length === 0) return;
+    if (state.started || state.live !== null || tracks.length === 0) return;
     const found = tracks.findIndex((track) => track.id === currentTrackId);
     const index = Math.max(0, found);
     const track = tracks[index];
@@ -822,7 +852,23 @@ export const actions = {
     });
     return additions.outcome;
   },
+  playStations(stations: readonly LiveStation[], index: number): void {
+    liveSession.play(stations, index);
+  },
+  stopStation(): void {
+    liveSession.end();
+  },
+  forgetStation(stationId: string): void {
+    liveSession.forget(stationId);
+  },
+  setStationTitle(stationId: string, title: string | null): void {
+    liveSession.setTitle(stationId, title);
+  },
   togglePlay(): void {
+    if (state.live !== null) {
+      liveSession.toggle();
+      return;
+    }
     const track = currentTrack();
     if (track === null) return;
     if (!state.started) {
@@ -845,14 +891,16 @@ export const actions = {
     resumePlayback();
   },
   stop(): void {
+    if (state.live !== null) {
+      liveSession.stop();
+      return;
+    }
     if (state.halt === "stopped" || currentTrack() === null) return;
     stopPlayback();
   },
   clearQueue(): void {
     if (state.queue.length === 0 || isMirroring(state)) return;
-    clearTimeout(skipTimer);
-    playRequested = false;
-    stop();
+    haltTracks();
     publish({
       ...NO_PANEL_OPEN,
       queue: [],
@@ -878,6 +926,10 @@ export const actions = {
     queueClearedHandler?.();
   },
   next(): void {
+    if (state.live !== null) {
+      liveSession.move(1);
+      return;
+    }
     reportEarlySkip();
     recordUserSkip(currentTrack(), state.positionSeconds, "next");
     advance(false);
@@ -917,6 +969,10 @@ export const actions = {
     publish({ queue: [...state.queue.slice(0, state.index + 1), ...tail] });
   },
   previous(): void {
+    if (state.live !== null) {
+      liveSession.move(-1);
+      return;
+    }
     if (shouldRestart(state.positionSeconds)) {
       seekWithin(0);
       return;
@@ -930,33 +986,40 @@ export const actions = {
     playAt(previous, 0, fadeTowards(previous));
   },
   seekTo(seconds: number): void {
+    if (state.live !== null) return;
     seekWithin(seconds);
   },
   scrubTo(seconds: number | null): void {
+    if (state.live !== null) return;
     publish({ scrubSeconds: seconds });
   },
   setVolume(volume: number): void {
     const clamped = Math.min(1, Math.max(0, volume));
     applyVolume(clamped, false);
+    if (state.live !== null) applyLiveVolume(clamped, false);
     publish({ volume: clamped, muted: false });
     if (typeof window !== "undefined") window.localStorage.setItem(VOLUME_STORAGE_KEY, String(clamped));
   },
   toggleMute(): void {
     const muted = !state.muted;
     applyVolume(state.volume, muted);
+    if (state.live !== null) applyLiveVolume(state.volume, muted);
     publish({ muted });
   },
   toggleShuffle(): void {
+    if (state.live !== null) return;
     const shuffle = !state.shuffle;
     publish({ shuffle, shuffleOrder: shuffle ? shuffledOrder(state.queue, state.index, state.autoplayIds) : [] });
   },
   cycleRepeat(): void {
+    if (state.live !== null) return;
     publish({ repeat: nextRepeat(state.repeat) });
   },
   toggleChain(): void {
     publish({ chainVisible: !state.chainVisible });
   },
   toggleDevices(): void {
+    if (state.live !== null) return;
     publish({ ...NO_PANEL_OPEN, devicesOpen: !state.devicesOpen });
   },
   toggleSettings(): void {
@@ -1023,9 +1086,11 @@ export const actions = {
     publish({ ...NO_PANEL_OPEN, modesOpen: !state.modesOpen });
   },
   toggleQueue(): void {
+    if (state.live !== null) return;
     publish({ ...NO_PANEL_OPEN, queueOpen: !state.queueOpen, lyricsOpen: state.queueOpen && state.lyricsOpen });
   },
   toggleRoom(): void {
+    if (state.live !== null) return;
     publish({ ...NO_PANEL_OPEN, roomOpen: !state.roomOpen });
   },
   selectMode(mode: PlayerMode): void {
@@ -1052,12 +1117,15 @@ export const actions = {
     publish({ fullscreen: true, modesOpen: false, lyricsOpen: false });
   },
   openLyrics(): void {
+    if (state.live !== null) return;
     publish({ fullscreen: true, lyricsOpen: true, queueOpen: false, devicesOpen: false, modesOpen: false });
   },
   toggleLyrics(): void {
+    if (state.live !== null) return;
     publish({ lyricsOpen: !state.lyricsOpen, queueOpen: state.lyricsOpen && state.queueOpen, devicesOpen: false });
   },
   applyRemoteState(remote: RemotePlayback): void {
+    if (state.live !== null) return;
     if (remote.playing) {
       pausePlayback();
       cancelPrime();
@@ -1128,7 +1196,7 @@ export const actions = {
     autoplayTrackIds: readonly string[],
     playOrder: readonly string[] | null
   ): void {
-    if (state.playing || tracks.length === 0) return;
+    if (state.playing || state.live !== null || tracks.length === 0) return;
     const index = Math.max(
       0,
       tracks.findIndex((track) => track.id === currentTrackId)
@@ -1144,6 +1212,10 @@ export const actions = {
     });
   },
   resumeHere(): void {
+    if (state.live !== null) {
+      if (state.live.status === "stopped") liveSession.toggle();
+      return;
+    }
     if (state.playing) return;
     if (state.remote !== null) {
       clearInterval(mirrorTimer);
@@ -1155,6 +1227,10 @@ export const actions = {
     notify(lastMessages.deviceGone, "warning");
   },
   pauseHere(): void {
+    if (state.live !== null) {
+      liveSession.stop();
+      return;
+    }
     if (!state.playing) return;
     pausePlayback();
   },

@@ -136,7 +136,7 @@ describe("an artist's shows", () => {
 
     render(<ArtistShowsWidget catalogArtistId="artist-1" />);
 
-    expect(screen.getByText(/Set your city in Releases/)).toBeInTheDocument();
+    expect(screen.getByText(/Set your city in Calendar/)).toBeInTheDocument();
   });
 
   it("points a member who chose Anywhere to Notifications for any show", () => {

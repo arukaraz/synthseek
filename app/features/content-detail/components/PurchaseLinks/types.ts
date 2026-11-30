@@ -5,14 +5,5 @@ export type PurchaseLink = inferRouterOutputs<AppRouter>["contentDetail"]["album
 
 export interface PurchaseLinksProps {
   links: readonly PurchaseLink[];
-  noteId: string;
-  explained: boolean;
-  onToggleExplained: () => void;
   onImport?: () => void;
-}
-
-export interface PurchaseLinksToggleProps {
-  noteId: string;
-  explained: boolean;
-  onToggle: () => void;
 }

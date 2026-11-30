@@ -12,7 +12,8 @@ import { ListeningAvatars } from "./ListeningAvatars";
 import { ListeningArrival } from "./ListeningArrival";
 import { ListeningRoom } from "./ListeningRoom";
 import { HeaderProgress } from "./HeaderProgress";
-import { panelOpen } from "./helpers";
+import { announcementOf, panelOpen } from "./helpers";
+import { LiveProblem } from "./LiveProblem";
 import { MiniPlayer } from "./MiniPlayer";
 import { PlaybackProblem } from "./PlaybackProblem";
 import { PlayerBar } from "./PlayerBar";
@@ -35,16 +36,17 @@ export function Player({ view, actions }: PlayerProps) {
   const docked = target === null && masthead === null;
   const { mode: accessibilityMode } = useAccessibility();
   const dockedProblem = view.failing && docked && !view.fullscreen;
-  useTrackAnnouncement({
-    id: view.track.id,
-    title: view.track.title,
-    artist: view.track.artist,
-    playing: view.playing,
-  });
+  useTrackAnnouncement(announcementOf(view));
+  const problem = (visible: boolean) =>
+    view.live === null ? (
+      <PlaybackProblem visible={visible} />
+    ) : (
+      <LiveProblem live={view.live} onRetry={actions.togglePlay} visible={visible} />
+    );
 
   return (
     <>
-      {view.failing && !dockedProblem ? <PlaybackProblem visible={false} /> : null}
+      {view.failing && !dockedProblem ? problem(false) : null}
       {view.fullscreen ? <PlayerStage view={view} actions={actions} /> : null}
       <AnimatePresence>
         {view.chainVisible && hanging ? (
@@ -98,7 +100,7 @@ export function Player({ view, actions }: PlayerProps) {
             <AnimatePresence>
               {view.chainVisible ? <SignalChain key="chain" view={view} actions={actions} /> : null}
             </AnimatePresence>
-            {dockedProblem ? <PlaybackProblem visible={accessibilityMode} /> : null}
+            {dockedProblem ? problem(accessibilityMode || view.live !== null) : null}
             <PlayerBar view={view} actions={actions} />
           </div>
           {panelOpen(view) ? null : <ListeningAvatars view={view} actions={actions} placement="dock" />}

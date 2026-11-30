@@ -50,6 +50,7 @@ vi.mock("../../Gaps/Gaps", () => ({ Gaps: stub("gaps") }));
 vi.mock("../../Anniversaries/Anniversaries", () => ({ Anniversaries: stub("anniversaries") }));
 vi.mock("../../Landed/Landed", () => ({ Landed: stub("landed") }));
 vi.mock("../../ServerPlaylists/ServerPlaylists", () => ({ ServerPlaylists: stub("serverPlaylists") }));
+vi.mock("../../LiveRadio/LiveRadio", () => ({ LiveRadio: stub("liveRadio") }));
 vi.mock("../../LibraryLeaderboard", () => ({ LibraryLeaderboard: stub("leaderboard") }));
 
 const { saveWidget, savePlaylist, removeWidget, myWidgets, integrations, refetchCatalog } = vi.hoisted(() => ({
@@ -243,7 +244,7 @@ describe("WidgetsDialog gallery", () => {
   it("lists every widget in the suggested order with a scaled live preview at the default size", () => {
     renderGallery();
 
-    expect(cardTitles()).toHaveLength(31);
+    expect(cardTitles()).toHaveLength(32);
     expect(cardTitles().slice(0, 3)).toEqual(["Trending now", "Continue listening", "Jump back in"]);
     expect(screen.queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
     expect(document.querySelector("[data-preview='mixes']")).toHaveAttribute("data-size", "XL");
@@ -253,7 +254,7 @@ describe("WidgetsDialog gallery", () => {
     integrations.off = ["lastfm"];
     renderGallery();
 
-    expect(cardTitles()).toHaveLength(27);
+    expect(cardTitles()).toHaveLength(28);
     expect(cardTitles()).toContain("Recent Scrobbles");
     expect(cardTitles()).not.toContain("Loved on Last.fm, not here");
     expect(cardTitles().filter((title) => title === "Charts")).toHaveLength(1);
@@ -315,7 +316,7 @@ describe("WidgetsDialog gallery", () => {
     expect(groups.indexOf("Source")).toBe(groups.indexOf("Category") + 1);
     expect(groups.indexOf("Board")).toBe(groups.indexOf("Source") + 1);
     const rows = source.getAllByRole("menuitemradio").map((row) => row.textContent);
-    expect(rows).toEqual(["All sources31", "Synthseek18", "Last.fm5", "ListenBrainz7", "Jellyfin1"]);
+    expect(rows).toEqual(["All sources32", "Synthseek19", "Last.fm5", "ListenBrainz7", "Jellyfin1"]);
   });
 
   it("filters by a source, names it in the trigger, and counts the categories within it", async () => {
@@ -468,7 +469,7 @@ describe("WidgetsDialog gallery", () => {
 
     const [[saved]] = handlers.onSave.mock.calls;
     expect(saved.lists?.items).toEqual(ON_BOARD);
-    expect(saved.lists?.mobile.filter((item) => item.kind === "builtin")).toHaveLength(31);
+    expect(saved.lists?.mobile.filter((item) => item.kind === "builtin")).toHaveLength(32);
     expect(saved.lists?.mobile.slice(0, 2)).toEqual(ON_BOARD);
   });
 
@@ -664,6 +665,18 @@ describe("WidgetsDialog gallery", () => {
     );
   });
 
+  it("offers Live radio to add under Library, with its description, no source badge and no Customize", () => {
+    integrations.servers = [];
+    integrations.off = ["lastfm", "listenbrainz"];
+    renderGallery();
+    const card = cardOf("Live radio");
+
+    expect(within(card).getByRole("button", { name: "Add Live radio" })).toBeInTheDocument();
+    expect(within(card).getByText("Library")).toBeInTheDocument();
+    expect(card.querySelector("[data-source-badge]")).toBeNull();
+    expect(within(card).queryByRole("button", { name: "Customize Live radio" })).toBeNull();
+  });
+
   it("customizes a builtin widget into a new widget based on it and goes back to the widget list", () => {
     renderGallery();
     expect(screen.queryByRole("button", { name: "Customize Stations" })).not.toBeInTheDocument();
@@ -679,7 +692,7 @@ describe("WidgetsDialog gallery", () => {
     expect(saveWidget.mock.calls[0]?.[0]).not.toHaveProperty("id");
 
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(cardTitles()).toHaveLength(31);
+    expect(cardTitles()).toHaveLength(32);
   });
 
   it("customizes the charts on the detected country, which the factory widget leaves unset", () => {
@@ -713,7 +726,7 @@ describe("WidgetsDialog gallery", () => {
   it("stays on the gallery when the widget the board asked for is gone", () => {
     renderGallery(ON_BOARD, { kind: "custom", widgetId: "w_gone" });
 
-    expect(cardTitles()).toHaveLength(31);
+    expect(cardTitles()).toHaveLength(32);
   });
 
   it("puts the filter first, the search after it and the tabs last", () => {

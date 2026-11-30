@@ -130,7 +130,7 @@
     "emptyNear": "Keine kommenden Konzerte gelistet. Ein Ziel unter Benachrichtigungen kann dir Bescheid geben, wenn eines in der Nähe von {{city}} angekündigt wird.",
     "emptyPlain": "Keine kommenden Konzerte gelistet.",
     "emptyAnywhere": "Keine kommenden Konzerte gelistet. Ein Ziel unter Benachrichtigungen kann dir Bescheid geben, wenn eines angekündigt wird.",
-    "emptyNoCity": "Keine kommenden Konzerte gelistet. Lege unter Veröffentlichungen deine Stadt fest, dann kann dir ein Ziel unter Benachrichtigungen Bescheid geben, wenn eines in deiner Nähe angekündigt wird."
+    "emptyNoCity": "Keine kommenden Konzerte gelistet. Lege unter Kalender deine Stadt fest, dann kann dir ein Ziel unter Benachrichtigungen Bescheid geben, wenn eines in deiner Nähe angekündigt wird."
   },
   "state": {
     "announced": "Angekündigt",

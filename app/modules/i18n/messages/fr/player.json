@@ -53,6 +53,18 @@
   "problem": {
     "playback": "Cette piste n'a pas pu être lue."
   },
+  "live": {
+    "title": "Radio en direct",
+    "badge": "EN DIRECT",
+    "previous": "Station précédente",
+    "next": "Station suivante",
+    "unavailable": "Indisponible sur la radio en direct",
+    "noLyrics": "La radio en direct n'a pas de paroles",
+    "notResponding": "Ne répond pas",
+    "problem": "{{name}} ne répond pas. La station est peut-être hors antenne.",
+    "tryAgain": "Réessayer",
+    "relay": "Relais en direct"
+  },
   "queueMove": {
     "moved": "{{title}} est passé à la position {{position}} sur {{total}}",
     "up": "Monter",

@@ -302,12 +302,21 @@ describe("resolveEffectiveDirection", () => {
 
 describe("viewCountFor", () => {
   it("returns undefined while counts are loading", () => {
-    expect(viewCountFor("albums", undefined)).toBeUndefined();
+    expect(
+      viewCountFor("albums", {
+        tracks: undefined,
+        albums: undefined,
+        artists: undefined,
+        playlists: undefined,
+        stations: undefined,
+      })
+    ).toBeUndefined();
   });
 
   it("reads the count for the requested view", () => {
-    const counts = { tracks: 12, albums: 3, artists: 7, playlists: 2 };
+    const counts = { tracks: 12, albums: 3, artists: 7, playlists: 2, stations: 5 };
     expect(viewCountFor("artists", counts)).toBe(7);
+    expect(viewCountFor("stations", counts)).toBe(5);
   });
 });
 

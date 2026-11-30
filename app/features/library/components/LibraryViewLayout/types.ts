@@ -1,5 +1,5 @@
 import type { AlphabetIndexEntry } from "@components/ui/AlphabetIndex";
-import type { ColumnDef } from "@components/ui/Table";
+import type { ColumnDef, RowAttrs } from "@components/ui/Table";
 import type { LibraryFacetValue } from "@hooks/api/queries/library/types";
 import type { KeyboardEvent, ReactNode } from "react";
 
@@ -16,6 +16,8 @@ interface TableContent<TItem> {
   fetchNextPage: () => void;
   selection?: TrackSelectionConfig;
   rows?: ReactNode;
+  onRowClick?: (item: TItem) => void;
+  rowAttrs?: (item: TItem) => RowAttrs;
 }
 
 interface GridContent<TItem> {
@@ -53,4 +55,5 @@ export interface LibraryViewLayoutProps<TItem> {
   isRefreshing?: boolean;
   content: LibraryViewContent<TItem>;
   shell: LibraryViewShell;
+  emptyAction?: ReactNode;
 }

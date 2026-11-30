@@ -86,4 +86,25 @@ describe("LibraryToolbar", () => {
     const searchBox = screen.getByLabelText("page.toolbar.searchAria").parentElement;
     expect(searchBox?.nextElementSibling).toBe(screen.getByTestId("import-library-menu"));
   });
+
+  it("offers no Add station button unless the view supplies one", () => {
+    renderWithProviders(<LibraryToolbar {...makeProps()} />);
+
+    expect(screen.queryByRole("button", { name: "stations.add.button" })).not.toBeInTheDocument();
+  });
+
+  it("puts the Add station button between the search box and the import menu, and calls it", () => {
+    const onAddStation = vi.fn();
+    renderWithProviders(<LibraryToolbar {...makeProps({ onAddStation })} />);
+
+    const add = screen.getByRole("button", { name: "stations.add.button" });
+    const searchBox = screen.getByLabelText("page.toolbar.searchAria").parentElement;
+    expect(searchBox?.nextElementSibling).toBe(add);
+    expect(add.nextElementSibling).toBe(screen.getByTestId("import-library-menu"));
+
+    act(() => {
+      add.click();
+    });
+    expect(onAddStation).toHaveBeenCalledTimes(1);
+  });
 });

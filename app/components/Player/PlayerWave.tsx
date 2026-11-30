@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@utils/cn";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -91,6 +92,7 @@ export function PlayerWave({ view, actions, size }: PlayerWaveProps) {
       dragging,
       playing: view.playing,
       loading: view.loading,
+      live: view.live !== null,
       label: formatClock(view.scrubSeconds ?? view.positionSeconds),
     };
     wakeRef.current?.();
@@ -139,10 +141,10 @@ export function PlayerWave({ view, actions, size }: PlayerWaveProps) {
       const travelling = pending.playing && !pending.loading && !still;
       const jumped = Math.abs(pending.progress - shownRef.current) > PROGRESS_SNAP_FRACTION;
       shownRef.current =
-        pending.dragging || still || jumped
+        pending.dragging || still || jumped || pending.live
           ? pending.progress
           : followed(shownRef.current, pending.progress, sinceLast, PROGRESS_FOLLOW_MS);
-      const steady = still || !reactiveRef.current;
+      const steady = still || !reactiveRef.current || pending.live;
       const heard = steady ? 1 : audioEnergy();
       const swell = heard > energyRef.current ? ENERGY_ATTACK_MS : ENERGY_RELEASE_MS;
       energyRef.current = steady ? 1 : followed(energyRef.current, heard, sinceLast, swell);
@@ -184,6 +186,14 @@ export function PlayerWave({ view, actions, size }: PlayerWaveProps) {
       frame = 0;
     };
   }, []);
+
+  if (view.live !== null) {
+    return (
+      <div ref={trackRef} aria-hidden className={cn(waveTrack({ size }), "cursor-default")}>
+        <canvas ref={canvasRef} className={waveCanvas()} aria-hidden />
+      </div>
+    );
+  }
 
   return (
     <div

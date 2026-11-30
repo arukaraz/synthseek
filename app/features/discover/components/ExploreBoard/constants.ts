@@ -19,6 +19,7 @@ import {
   PackageCheck,
   PlayCircle,
   Radio,
+  RadioTower,
   RotateCcw,
   Smartphone,
   Trophy,
@@ -52,6 +53,7 @@ import { JumpBackIn } from "../JumpBackIn/JumpBackIn";
 import { Landed } from "../Landed/Landed";
 import { LibraryLeaderboard } from "../LibraryLeaderboard";
 import { LastYear } from "../LastYear/LastYear";
+import { LiveRadio } from "../LiveRadio/LiveRadio";
 import { LovedNotHere } from "../LovedNotHere/LovedNotHere";
 import { NewInLibrary } from "../NewInLibrary/NewInLibrary";
 import { Orbit } from "../Orbit/Orbit";
@@ -141,6 +143,7 @@ export const BOARD_WIDGET_ORDER: readonly BoardWidgetKey[] = [
   "requests",
   "landed",
   "serverPlaylists",
+  "liveRadio",
 ];
 
 export const BOARD_WIDGETS: Record<BoardWidgetKey, BoardWidgetDefinition> = {
@@ -418,6 +421,14 @@ export const BOARD_WIDGETS: Record<BoardWidgetKey, BoardWidgetDefinition> = {
     descriptionKey: "board.widgets.serverPlaylists",
     defaultSize: "M",
     integration: "mediaServer",
+  },
+  liveRadio: {
+    component: LiveRadio,
+    category: "library",
+    icon: RadioTower,
+    titleKey: "liveRadio.title",
+    descriptionKey: "board.widgets.liveRadio",
+    defaultSize: "XL",
   },
 };
 

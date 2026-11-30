@@ -360,6 +360,7 @@
       "anniversaries": "Alben in deiner Bibliothek, die in früheren Jahren um dieses Datum erschienen sind.",
       "landed": "In den letzten 7 Tagen heruntergeladene Alben, mit Quelle und Dauer.",
       "serverPlaylists": "Deine neuesten Playlists und die Medienserver, mit denen sie synchronisiert sind.",
+      "liveRadio": "Deine Live-Radio-Sender, ein Tipp zum Abspielen.",
       "leaderboard": "Wie groß deine Bibliothek ist und welche Künstler und Genres sie am meisten füllen."
     }
   },
@@ -529,6 +530,17 @@
     "tracks_other": "{{count}} Titel",
     "synced": "Synchronisiert {{when}}",
     "notSynced": "Nicht synchronisiert"
+  },
+  "liveRadio": {
+    "title": "Live-Radio",
+    "subtitle": "Deine Sender",
+    "rail": "Deine Sender, seitlich scrollen",
+    "seeAllAriaLabel": "Alle Live-Radio-Sender anzeigen",
+    "empty": "Noch keine Sender.",
+    "add": "Sender in der Bibliothek hinzufügen",
+    "play": "{{name}} abspielen",
+    "stop": "{{name}} stoppen",
+    "noSignal": "Kein Signal"
   },
   "smartList": {
     "description": "Die Titel, die herausgefallenen und die älteren Versionen dieser Liste.",

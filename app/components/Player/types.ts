@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 
-import type { SourcePickerRequest } from "@hooks/ui/player";
+import type { LiveStation, LiveStationStatus, SourcePickerRequest } from "@hooks/ui/player";
 
 export type PlayerTone = "primary" | "secondary" | "accent";
 
@@ -214,7 +214,16 @@ export interface ListeningMemberProps {
   member: PlayerListeningMember;
 }
 
+export interface PlayerLive {
+  station: LiveStation;
+  status: LiveStationStatus;
+  title: string | null;
+  canSkip: boolean;
+  formatLabel: string | null;
+}
+
 export interface PlayerView {
+  live: PlayerLive | null;
   track: PlayerTrack;
   positionSeconds: number;
   scrubSeconds: number | null;
@@ -456,6 +465,39 @@ export interface PlaybackProblemProps {
   visible: boolean;
 }
 
+export interface LiveProblemProps {
+  live: PlayerLive;
+  onRetry: () => void;
+  visible: boolean;
+}
+
+export interface StageLinesProps {
+  view: PlayerView;
+}
+
+export interface LiveLineProps {
+  live: PlayerLive;
+  text: string;
+  textClassName?: string;
+}
+
+export interface SkipButtonProps extends PlayerProps {
+  direction: "previous" | "next";
+  size?: LockedControlProps["size"];
+  className?: string;
+  iconClassName?: string;
+}
+
+export interface LockedControlProps {
+  icon: LucideIcon;
+  label: string;
+  reason?: "unavailable" | "noLyrics";
+  size?: "compact" | "inline" | "transport" | "stage";
+  shape?: "round" | "corner";
+  className?: string;
+  iconClassName?: string;
+}
+
 export interface PlayerWaveProps extends PlayerProps {
   size: "bar" | "stage";
 }
@@ -523,6 +565,7 @@ export interface WaveSnapshot {
   dragging: boolean;
   playing: boolean;
   loading: boolean;
+  live: boolean;
   label: string;
 }
 

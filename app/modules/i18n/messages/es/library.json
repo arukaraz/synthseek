@@ -295,13 +295,15 @@
       "tracks": "Canciones",
       "albums": "Álbumes",
       "artists": "Artistas",
-      "playlists": "Listas"
+      "playlists": "Listas",
+      "stations": "Radio en vivo"
     },
     "toolbar": {
       "searchTracks": "Buscar canciones…",
       "searchAlbums": "Buscar álbumes…",
       "searchArtists": "Buscar artistas…",
       "searchPlaylists": "Buscar listas…",
+      "searchStations": "Buscar emisoras…",
       "searchAria": "Buscar en la biblioteca",
       "sort": "Ordenar",
       "sortAria": "Ordenar resultados",
@@ -328,7 +330,10 @@
       "albums": "Álbumes",
       "lastPlayed": "Escuchado recientemente",
       "myPlays": "Más escuchado (por ti)",
-      "allPlays": "Más escuchado (por todos)"
+      "allPlays": "Más escuchado (por todos)",
+      "aToZ": "De la A a la Z",
+      "recentlyAdded": "Añadidas recientemente",
+      "country": "País"
     },
     "columns": {
       "track": "Canción",
@@ -345,7 +350,11 @@
       "year": "Año",
       "owner": "Propietario",
       "source": "Origen",
-      "libraryPath": "Ruta de biblioteca"
+      "libraryPath": "Ruta de biblioteca",
+      "station": "Emisora",
+      "tags": "Etiquetas",
+      "country": "País",
+      "format": "Formato"
     },
     "counts": {
       "tracks_one": "{{count}} canción",
@@ -355,7 +364,9 @@
       "artists_one": "{{count}} artista",
       "artists_other": "{{count}} artistas",
       "playlists_one": "{{count}} playlist",
-      "playlists_other": "{{count}} playlists"
+      "playlists_other": "{{count}} playlists",
+      "stations_one": "{{count}} emisora",
+      "stations_other": "{{count}} emisoras"
     },
     "shelf": {
       "title": "Biblioteca",
@@ -367,7 +378,9 @@
         "artists_one": "{{count}} artista coincide",
         "artists_other": "{{count}} artistas coinciden",
         "playlists_one": "{{count}} playlist coincide",
-        "playlists_other": "{{count}} playlists coinciden"
+        "playlists_other": "{{count}} playlists coinciden",
+        "stations_one": "{{count}} emisora coincide",
+        "stations_other": "{{count}} emisoras coinciden"
       },
       "clearSearch": "Borrar búsqueda",
       "density": "Vista",
@@ -410,7 +423,9 @@
       "orphanOnly": "Solo canciones que no están en una lista",
       "everyone": "Miembros",
       "everyoneAll": "Las playlists de todos los miembros",
-      "libraryPath": "Ruta de biblioteca"
+      "libraryPath": "Ruta de biblioteca",
+      "country": "País",
+      "tag": "Etiqueta"
     },
     "filters": {
       "title": "Filtros",
@@ -445,7 +460,11 @@
       "tracksNothingYet": "Tu biblioteca aún no tiene canciones. Aparecerán aquí tras una descarga o un escaneo de la biblioteca.",
       "albumsNothingYet": "Tu biblioteca aún no tiene álbumes. Aparecerán aquí tras una descarga o un escaneo de la biblioteca.",
       "artistsNothingYet": "Tu biblioteca aún no tiene artistas. Aparecerán aquí tras una descarga o un escaneo de la biblioteca.",
-      "playlistsNothingYet": "Aún no hay listas."
+      "playlistsNothingYet": "Aún no hay listas.",
+      "stationsTitle": "No se encontraron emisoras",
+      "stationsDescription": "Nada coincide con los filtros o la búsqueda actuales. Prueba a quitar un filtro.",
+      "stationsNothingYetTitle": "Aún no hay emisoras",
+      "stationsNothingYet": "Busca en el directorio abierto o pega la dirección de una emisión."
     },
     "error": {
       "title": "No se pudo cargar la biblioteca",
@@ -462,6 +481,106 @@
       "moveToPath": "Mover a otra ruta…",
       "deleteFile": "Eliminar archivo",
       "deleteFiles": "Eliminar archivos"
+    }
+  },
+  "stations": {
+    "add": {
+      "title": "Añadir una emisora",
+      "description": "Busca en el directorio abierto o pega la dirección de una emisión.",
+      "button": "Añadir emisora",
+      "tabs": {
+        "label": "Cómo añadir una emisora",
+        "directory": "Directorio",
+        "address": "Pegar una dirección"
+      },
+      "queryPlaceholder": "Buscar emisoras por nombre",
+      "queryLabel": "Buscar en el directorio",
+      "countryLabel": "País",
+      "countrySearch": "Buscar países",
+      "countryEmpty": "No se encontró ningún país",
+      "anyCountry": "Cualquier país",
+      "hint": "Escribe un nombre o elige un país.",
+      "loading": "Buscando en el directorio",
+      "noResults": "Ninguna emisora coincide.",
+      "directoryUnavailable": "El directorio no responde. Inténtalo de nuevo en un momento o pega la dirección de la emisora.",
+      "directoryNote": "De radio-browser.info, un directorio abierto. No se muestran las emisoras que solo emiten en HLS.",
+      "resultsLabel": "Resultados del directorio",
+      "rowAdd": "Añadir",
+      "addNamed": "Añadir {{name}}",
+      "inList": "En tu lista",
+      "address": {
+        "label": "Dirección de la emisora",
+        "placeholder": "https://… (una emisión o un archivo .pls o .m3u)",
+        "check": "Comprobar",
+        "checking": "Comprobando",
+        "found": "Emisión de audio encontrada",
+        "nameLabel": "Nombre",
+        "submit": "Añadir emisora"
+      }
+    },
+    "edit": {
+      "title": "Editar emisora",
+      "description": "Cambia el nombre o la dirección de esta emisora.",
+      "name": "Nombre",
+      "address": "Dirección",
+      "save": "Guardar",
+      "detach": "Si cambias la dirección, esta emisora se desvincula del directorio."
+    },
+    "remove": {
+      "title": "¿Quitar esta emisora?",
+      "message": "{{name}} se quitará de tu lista. Si está en el aire, se detiene.",
+      "confirm": "Quitar emisora"
+    },
+    "refusal": {
+      "invalidAddress": {
+        "title": "Esto no es una dirección web",
+        "text": "Pega una dirección que empiece por http:// o https://."
+      },
+      "privateNetwork": {
+        "title": "Esta dirección está en una red privada",
+        "text": "Synthseek solo abre emisoras que están en internet público, así que esta no se puede añadir."
+      },
+      "notAudio": {
+        "title": "No hay ninguna emisión de audio en esta dirección",
+        "text": "La dirección respondió, pero no con audio que Synthseek pueda reproducir."
+      },
+      "hls": {
+        "title": "Esta emisora emite en HLS",
+        "text": "Synthseek aún no puede reproducir emisoras en HLS."
+      },
+      "unreachable": {
+        "title": "La emisora no respondió",
+        "text": "Puede que esté fuera del aire o que la dirección sea incorrecta."
+      },
+      "tooManyStations": {
+        "title": "Tu lista está llena",
+        "text": "Una lista admite hasta 200 emisoras. Quita una para añadir otra."
+      }
+    },
+    "menu": {
+      "play": "Reproducir",
+      "stop": "Detener",
+      "website": "Abrir el sitio web de la emisora",
+      "edit": "Editar nombre y dirección",
+      "refresh": "Actualizar la dirección",
+      "remove": "Quitar emisora",
+      "trigger": "Acciones de {{name}}"
+    },
+    "actions": {
+      "playNamed": "Reproducir {{name}}",
+      "stopNamed": "Detener {{name}}"
+    },
+    "format": {
+      "full": "{{codec}} {{bitrate}} kbps",
+      "short": "{{codec}} {{bitrate}}k",
+      "bitrate": "{{bitrate}} kbps",
+      "bitrateShort": "{{bitrate}}k"
+    },
+    "toast": {
+      "added": "Emisora añadida",
+      "refreshed": "Dirección actualizada desde el directorio.",
+      "unchanged": "El directorio tiene la misma dirección.",
+      "notInDirectory": "El directorio ya no incluye esta emisora."
     }
   },
   "files": {

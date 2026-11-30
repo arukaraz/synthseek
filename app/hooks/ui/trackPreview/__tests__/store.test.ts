@@ -2,11 +2,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const player = vi.hoisted(() => {
   const listeners = new Set<() => void>();
-  const state: { playing: boolean; volume: number; muted: boolean; remote: object | null } = {
+  const state: {
+    playing: boolean;
+    volume: number;
+    muted: boolean;
+    remote: object | null;
+    live: { status: "connecting" | "playing" | "stopped" | "failed" } | null;
+  } = {
     playing: false,
     volume: 0.8,
     muted: false,
     remote: null,
+    live: null,
   };
   return {
     state,
@@ -15,6 +22,10 @@ const player = vi.hoisted(() => {
     resumeHere: vi.fn(),
     set(playing: boolean): void {
       state.playing = playing;
+      listeners.forEach((listener) => listener());
+    },
+    tune(status: "connecting" | "playing" | "stopped" | "failed"): void {
+      state.live = { status };
       listeners.forEach((listener) => listener());
     },
   };
@@ -53,6 +64,7 @@ beforeEach(() => {
   player.state.volume = 0.8;
   player.state.muted = false;
   player.state.remote = null;
+  player.state.live = null;
   player.listeners.clear();
   player.pauseHere.mockReset();
   player.resumeHere.mockReset();
@@ -175,6 +187,29 @@ describe("the preview store", () => {
       title: "One More Time",
       resumesPlayer: true,
     });
+  });
+
+  it("quiets a live station for the preview and hands it back when the preview ends", () => {
+    player.state.live = { status: "playing" };
+
+    togglePreview(ONE);
+    expect(player.pauseHere).toHaveBeenCalledTimes(1);
+
+    player.tune("stopped");
+    element().emit("playing");
+    element().emit("ended");
+
+    expect(player.resumeHere).toHaveBeenCalledTimes(1);
+  });
+
+  it("ends the preview when a live station starts over it", () => {
+    togglePreview(ONE);
+    element().emit("playing");
+
+    player.tune("connecting");
+
+    expect(getSnapshot()).toMatchObject({ key: null, notice: { kind: "interrupted", resumesPlayer: false } });
+    expect(element().paused).toBe(true);
   });
 
   it("leaves a player that was not playing alone when the preview ends", () => {

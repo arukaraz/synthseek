@@ -109,6 +109,63 @@ export interface PlayerSessionState {
   halt: PlayerHalt | null;
   sourceChoice: SourceChoice | null;
   failedSources: FailedSources | null;
+  live: LiveSession | null;
+}
+
+export interface LiveStation {
+  id: string;
+  name: string;
+  codec: string | null;
+  bitrateKbps: number | null;
+  tags: readonly string[];
+  country: string | null;
+  homepageUrl: string | null;
+}
+
+export type LiveStationStatus = "connecting" | "playing" | "stopped" | "failed";
+
+export interface LiveSession {
+  stations: readonly LiveStation[];
+  index: number;
+  status: LiveStationStatus;
+  title: string | null;
+}
+
+export interface LiveStationSnapshot {
+  stationId: string;
+  status: LiveStationStatus;
+}
+
+export interface LiveEngineCallbacks {
+  onPlaying: () => void;
+  onPaused: () => void;
+  onFailure: () => void;
+}
+
+export interface LiveSessionHandlers {
+  play: () => void;
+  pause: () => void;
+  stop: () => void;
+  next: () => void;
+  previous: () => void;
+}
+
+export interface LiveHost {
+  read: () => PlayerSessionState;
+  write: (patch: Partial<PlayerSessionState>) => void;
+  prepare: () => void;
+  handlers: () => LiveSessionHandlers;
+}
+
+export interface LiveControls {
+  play: (stations: readonly LiveStation[], index: number) => void;
+  toggle: () => void;
+  stop: () => void;
+  move: (step: 1 | -1) => void;
+  setTitle: (stationId: string, title: string | null) => void;
+  forget: (stationId: string) => void;
+  end: () => void;
+  release: () => void;
 }
 
 export type PlayerHalt = "stopped" | "queueEnd";

@@ -15,6 +15,7 @@ import {
   galleryGroups,
   gallerySourceRows,
   matchesQuery,
+  presetFor,
   presetPeriodOf,
   previewFrame,
   problemText,
@@ -44,6 +45,13 @@ describe("availableEntries", () => {
   it("hides a widget whose third party is not set up, and leaves the ones that need none", () => {
     expect(shown(["listenbrainz"])).toEqual(["trending", "mixes", "requests"]);
     expect(shown(["lastfm"])).toEqual(["trending", "topTracks", "scrobbles", "requests"]);
+  });
+
+  it("offers Live radio to every member, before the server has answered and with no integration active", () => {
+    const live = [entry("liveRadio", "Live radio")];
+
+    expect(availableEntries(live, undefined, NOT_PLACED).map((item) => item.widget)).toEqual(["liveRadio"]);
+    expect(availableEntries(live, [], NOT_PLACED).map((item) => item.widget)).toEqual(["liveRadio"]);
   });
 
   it("shows every widget once all their third parties are active", () => {
@@ -288,6 +296,16 @@ describe("countInCategory", () => {
   it("counts the entries of one category", () => {
     expect(countInCategory(ENTRIES, "history")).toBe(2);
     expect(countInCategory(ENTRIES, "now")).toBe(1);
+  });
+});
+
+describe("presetFor", () => {
+  const PRESETS = [createWidgetPreset({ key: "trending", builtin: "trending" })];
+
+  it("finds the preset behind a built-in and none behind Live radio, so the gallery offers no Customize on it", () => {
+    expect(presetFor(PRESETS, "trending")?.key).toBe("trending");
+    expect(presetFor(PRESETS, "liveRadio")).toBeUndefined();
+    expect(presetFor(undefined, "liveRadio")).toBeUndefined();
   });
 });
 

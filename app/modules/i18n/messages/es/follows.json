@@ -130,7 +130,7 @@
     "emptyNear": "No hay próximos conciertos. Un destino en Notificaciones puede avisarte cuando se anuncie uno cerca de {{city}}.",
     "emptyPlain": "No hay próximos conciertos.",
     "emptyAnywhere": "No hay próximos conciertos. Un destino en Notificaciones puede avisarte cuando se anuncie uno.",
-    "emptyNoCity": "No hay próximos conciertos. Elige tu ciudad en Lanzamientos, y un destino en Notificaciones puede avisarte cuando se anuncie uno cerca de ti."
+    "emptyNoCity": "No hay próximos conciertos. Elige tu ciudad en Calendario, y un destino en Notificaciones puede avisarte cuando se anuncie uno cerca de ti."
   },
   "state": {
     "announced": "Anunciado",

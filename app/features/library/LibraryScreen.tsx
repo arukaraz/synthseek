@@ -13,6 +13,7 @@ import { ArtistsViewMode } from "./components/ArtistsViewMode";
 import { LibraryFileFlow } from "./components/LibraryFileFlow";
 import { LibraryToolbar } from "./components/LibraryToolbar/LibraryToolbar";
 import { PlaylistsViewMode } from "./components/PlaylistsViewMode";
+import { AddStationDialog, StationsViewMode } from "./components/StationsViewMode";
 import { TracksViewMode } from "./components/TracksViewMode";
 import { LIBRARY_DENSITY_STORAGE_KEY } from "./constants";
 import { countActiveFilters, isLibraryDensity, spendsSelection } from "./helpers";
@@ -33,6 +34,8 @@ export function LibraryScreen() {
   const phone = useMediaQuery(PHONE_QUERY);
   const { isAdmin } = useAuthContext();
   const [selectMode, setSelectMode] = useState(false);
+  const [addingStation, setAddingStation] = useState(false);
+  const onAddStation = controller.view === "stations" ? () => setAddingStation(true) : undefined;
 
   const clearSelections = () => {
     trackSelection.clear();
@@ -61,6 +64,7 @@ export function LibraryScreen() {
     admin: isAdmin,
     selectMode: phone && selectMode,
     onSelectModeChange: handleSelectModeChange,
+    onAddStation,
   };
   const viewProps = { controller, shell };
 
@@ -75,6 +79,7 @@ export function LibraryScreen() {
           onViewChange={handleViewChange}
           onOpenFilters={() => setFiltersOpen(true)}
           activeFilterCount={activeFilterCount}
+          onAddStation={onAddStation}
         />
       </div>
 
@@ -87,7 +92,12 @@ export function LibraryScreen() {
         ) : null}
         {controller.view === "artists" ? <ArtistsViewMode {...viewProps} /> : null}
         {controller.view === "playlists" ? <PlaylistsViewMode {...viewProps} /> : null}
+        {controller.view === "stations" ? <StationsViewMode {...viewProps} /> : null}
       </div>
+
+      {controller.view === "stations" ? (
+        <AddStationDialog open={addingStation} onOpenChange={setAddingStation} />
+      ) : null}
 
       <LibraryFileFlow
         {...fileRequest.flowProps}

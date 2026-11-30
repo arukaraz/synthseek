@@ -1,10 +1,10 @@
 import type { PlaybackStatePayload, PlayerCommandPayload } from "@api/__generated__/types";
 
-import { NO_ALBUM_ID, NO_REPLAY_GAIN, NO_SOURCES } from "./constants";
+import { LIVE_IGNORED_COMMANDS, NO_ALBUM_ID, NO_REPLAY_GAIN, NO_SOURCES } from "./constants";
 import { deviceIdentity } from "./device";
 import { toneFor } from "./helpers";
 import { applyRemoteSettings, applyRemoteView } from "./remote-settings";
-import { actions } from "./store";
+import { actions, getSnapshot } from "./store";
 
 export type QueueCommandPayload = Extract<
   PlayerCommandPayload,
@@ -53,6 +53,7 @@ export function noteCommandIssued(issuedAt: number): void {
 }
 
 export function adoptSharedQueue(trackId: string): void {
+  if (getSnapshot().live !== null) return;
   unknownTrackHandler?.(trackId);
 }
 
@@ -60,6 +61,7 @@ export function applyPlayerCommand(command: PlayerCommandPayload): void {
   if (command.deviceId !== deviceIdentity().id) return;
   if (command.issuedAt < lastCommandAt) return;
   lastCommandAt = command.issuedAt;
+  if (getSnapshot().live !== null && LIVE_IGNORED_COMMANDS.has(command.command)) return;
 
   switch (command.command) {
     case "handOver":
@@ -148,5 +150,5 @@ export function applyPlaybackState(state: PlaybackStatePayload): void {
     updatedAt: Date.now(),
   });
 
-  if (state.playing && state.track !== null) unknownTrackHandler?.(state.track.id);
+  if (state.playing && state.track !== null) adoptSharedQueue(state.track.id);
 }

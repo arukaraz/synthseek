@@ -10,7 +10,7 @@ import type { LibraryShelfHeaderProps } from "./types";
 export function LibraryShelfHeader({ controller, total, facets, shell, collapsed }: LibraryShelfHeaderProps) {
   return (
     <div className={shelfHeader()}>
-      <ShelfTitleBar controller={controller} total={total} collapsed={collapsed} />
+      <ShelfTitleBar controller={controller} total={total} collapsed={collapsed} onAddStation={shell.onAddStation} />
       <div className={shelfFold({ collapsed })} inert={collapsed} data-shelf-fold>
         <div className={shelfFoldInner()}>
           <ShelfViewPills view={controller.view} onViewChange={shell.onViewChange} />

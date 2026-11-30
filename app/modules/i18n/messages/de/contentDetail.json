@@ -145,8 +145,6 @@
     "readOn": "Auf {{source}} lesen"
   },
   "purchase": {
-    "whyOrder": "Warum diese Reihenfolge",
-    "order": "Bandcamp steht an erster Stelle, weil es seine Gebühr veröffentlicht: Nach eigenen Angaben gehen im Schnitt 82 % eines Verkaufs an den Künstler oder sein Label. Die anderen Shops veröffentlichen ihre nicht, deshalb folgen sie in fester Reihenfolge, und ein Link, der nur eine Suche öffnet, steht zuletzt. Keiner dieser Links zahlt diesem Server oder Synthseek etwas.",
     "searchOn": "Auf {{store}} suchen",
     "officialWebsite": "Offizielle Website",
     "bought": "Schon gekauft?",

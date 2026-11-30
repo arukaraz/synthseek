@@ -290,3 +290,14 @@ export const QUEUE_MOVE_SHORTCUTS = "Alt+ArrowUp Alt+ArrowDown Alt+Shift+ArrowUp
 export const QUEUE_TRACK_SELECTOR = "[data-queue-track]";
 
 export const QUEUE_MOVE_ICONS = { top: ChevronsUp, up: ArrowUp, down: ArrowDown, bottom: ChevronsDown } as const;
+
+export const LIVE_LOCKED_MENU_ENTRIES: ReadonlySet<string> = new Set([
+  "queue",
+  "lyrics",
+  "radio",
+  "shuffle",
+  "repeat",
+  "devices",
+]);
+
+export const LIVE_HIDDEN_MENU_ENTRIES: ReadonlySet<string> = new Set(["upgrade", "scrobbling", "listening"]);

@@ -295,13 +295,15 @@
       "tracks": "Titel",
       "albums": "Alben",
       "artists": "Künstler",
-      "playlists": "Playlists"
+      "playlists": "Playlists",
+      "stations": "Live-Radio"
     },
     "toolbar": {
       "searchTracks": "Titel suchen…",
       "searchAlbums": "Alben suchen…",
       "searchArtists": "Künstler suchen…",
       "searchPlaylists": "Playlists suchen…",
+      "searchStations": "Sender suchen…",
       "searchAria": "In der Bibliothek suchen",
       "sort": "Sortieren",
       "sortAria": "Ergebnisse sortieren",
@@ -328,7 +330,10 @@
       "albums": "Alben",
       "lastPlayed": "Zuletzt gehört",
       "myPlays": "Meistgehört (von dir)",
-      "allPlays": "Meistgehört (von allen)"
+      "allPlays": "Meistgehört (von allen)",
+      "aToZ": "A bis Z",
+      "recentlyAdded": "Zuletzt hinzugefügt",
+      "country": "Land"
     },
     "columns": {
       "track": "Titel",
@@ -345,7 +350,11 @@
       "year": "Jahr",
       "owner": "Eigentümer",
       "source": "Quelle",
-      "libraryPath": "Bibliothekspfad"
+      "libraryPath": "Bibliothekspfad",
+      "station": "Sender",
+      "tags": "Tags",
+      "country": "Land",
+      "format": "Format"
     },
     "counts": {
       "tracks_one": "{{count}} Titel",
@@ -355,7 +364,9 @@
       "artists_one": "{{count}} Künstler",
       "artists_other": "{{count}} Künstler",
       "playlists_one": "{{count}} Playlist",
-      "playlists_other": "{{count}} Playlists"
+      "playlists_other": "{{count}} Playlists",
+      "stations_one": "{{count}} Sender",
+      "stations_other": "{{count}} Sender"
     },
     "shelf": {
       "title": "Bibliothek",
@@ -367,7 +378,9 @@
         "artists_one": "{{count}} Künstler passt",
         "artists_other": "{{count}} Künstler passen",
         "playlists_one": "{{count}} Playlist passt",
-        "playlists_other": "{{count}} Playlists passen"
+        "playlists_other": "{{count}} Playlists passen",
+        "stations_one": "{{count}} Sender passt",
+        "stations_other": "{{count}} Sender passen"
       },
       "clearSearch": "Suche löschen",
       "density": "Ansicht",
@@ -410,7 +423,9 @@
       "orphanOnly": "Nur Titel, die in keiner Playlist sind",
       "everyone": "Mitglieder",
       "everyoneAll": "Playlists aller Mitglieder",
-      "libraryPath": "Bibliothekspfad"
+      "libraryPath": "Bibliothekspfad",
+      "country": "Land",
+      "tag": "Tag"
     },
     "filters": {
       "title": "Filter",
@@ -445,7 +460,11 @@
       "tracksNothingYet": "Deine Bibliothek enthält noch keine Titel. Sie erscheinen hier nach einem Download oder einem Bibliotheksscan.",
       "albumsNothingYet": "Deine Bibliothek enthält noch keine Alben. Sie erscheinen hier nach einem Download oder einem Bibliotheksscan.",
       "artistsNothingYet": "Deine Bibliothek enthält noch keine Künstler. Sie erscheinen hier nach einem Download oder einem Bibliotheksscan.",
-      "playlistsNothingYet": "Es gibt noch keine Playlists."
+      "playlistsNothingYet": "Es gibt noch keine Playlists.",
+      "stationsTitle": "Keine Sender gefunden",
+      "stationsDescription": "Nichts passt zu den aktuellen Filtern oder zur Suche. Versuche, einen Filter zu entfernen.",
+      "stationsNothingYetTitle": "Noch keine Sender",
+      "stationsNothingYet": "Durchsuche das offene Verzeichnis oder füge eine Stream-Adresse ein."
     },
     "error": {
       "title": "Die Bibliothek konnte nicht geladen werden",
@@ -462,6 +481,106 @@
       "moveToPath": "In anderen Pfad verschieben…",
       "deleteFile": "Datei löschen",
       "deleteFiles": "Dateien löschen"
+    }
+  },
+  "stations": {
+    "add": {
+      "title": "Sender hinzufügen",
+      "description": "Durchsuche das offene Verzeichnis oder füge eine Stream-Adresse ein.",
+      "button": "Sender hinzufügen",
+      "tabs": {
+        "label": "So fügst du einen Sender hinzu",
+        "directory": "Verzeichnis",
+        "address": "Adresse einfügen"
+      },
+      "queryPlaceholder": "Sender nach Namen suchen",
+      "queryLabel": "Im Verzeichnis suchen",
+      "countryLabel": "Land",
+      "countrySearch": "Länder suchen",
+      "countryEmpty": "Kein Land gefunden",
+      "anyCountry": "Jedes Land",
+      "hint": "Gib einen Namen ein oder wähle ein Land.",
+      "loading": "Das Verzeichnis wird durchsucht",
+      "noResults": "Kein Sender passt.",
+      "directoryUnavailable": "Das Verzeichnis antwortet nicht. Versuche es gleich noch einmal oder füge die Adresse des Senders ein.",
+      "directoryNote": "Von radio-browser.info, einem offenen Verzeichnis. Sender, die nur in HLS streamen, werden nicht angezeigt.",
+      "resultsLabel": "Verzeichnisergebnisse",
+      "rowAdd": "Hinzufügen",
+      "addNamed": "{{name}} hinzufügen",
+      "inList": "In deiner Liste",
+      "address": {
+        "label": "Adresse des Senders",
+        "placeholder": "https://… (ein Stream oder eine .pls- oder .m3u-Datei)",
+        "check": "Prüfen",
+        "checking": "Wird geprüft",
+        "found": "Audio-Stream gefunden",
+        "nameLabel": "Name",
+        "submit": "Sender hinzufügen"
+      }
+    },
+    "edit": {
+      "title": "Sender bearbeiten",
+      "description": "Ändere den Namen oder die Adresse dieses Senders.",
+      "name": "Name",
+      "address": "Adresse",
+      "save": "Speichern",
+      "detach": "Wenn du die Adresse änderst, wird dieser Sender vom Verzeichnis getrennt."
+    },
+    "remove": {
+      "title": "Diesen Sender entfernen?",
+      "message": "{{name}} wird aus deiner Liste entfernt. Läuft er gerade, wird er gestoppt.",
+      "confirm": "Sender entfernen"
+    },
+    "refusal": {
+      "invalidAddress": {
+        "title": "Das ist keine Webadresse",
+        "text": "Füge eine Adresse ein, die mit http:// oder https:// beginnt."
+      },
+      "privateNetwork": {
+        "title": "Diese Adresse liegt in einem privaten Netzwerk",
+        "text": "Synthseek öffnet nur Sender im öffentlichen Internet, daher kann dieser nicht hinzugefügt werden."
+      },
+      "notAudio": {
+        "title": "Unter dieser Adresse wurde kein Audio-Stream gefunden",
+        "text": "Die Adresse hat geantwortet, aber nicht mit Audio, das Synthseek abspielen kann."
+      },
+      "hls": {
+        "title": "Dieser Sender streamt in HLS",
+        "text": "Synthseek kann HLS-Sender noch nicht abspielen."
+      },
+      "unreachable": {
+        "title": "Der Sender hat nicht geantwortet",
+        "text": "Vielleicht sendet er nicht mehr, oder die Adresse ist falsch."
+      },
+      "tooManyStations": {
+        "title": "Deine Liste ist voll",
+        "text": "Eine Liste fasst bis zu 200 Sender. Entferne einen, um einen weiteren hinzuzufügen."
+      }
+    },
+    "menu": {
+      "play": "Abspielen",
+      "stop": "Stoppen",
+      "website": "Website des Senders öffnen",
+      "edit": "Name und Adresse bearbeiten",
+      "refresh": "Adresse aktualisieren",
+      "remove": "Sender entfernen",
+      "trigger": "Aktionen für {{name}}"
+    },
+    "actions": {
+      "playNamed": "{{name}} abspielen",
+      "stopNamed": "{{name}} stoppen"
+    },
+    "format": {
+      "full": "{{codec}} {{bitrate}} kbit/s",
+      "short": "{{codec}} {{bitrate}}k",
+      "bitrate": "{{bitrate}} kbit/s",
+      "bitrateShort": "{{bitrate}}k"
+    },
+    "toast": {
+      "added": "Sender hinzugefügt",
+      "refreshed": "Adresse aus dem Verzeichnis aktualisiert.",
+      "unchanged": "Das Verzeichnis hat dieselbe Adresse.",
+      "notInDirectory": "Das Verzeichnis führt diesen Sender nicht mehr."
     }
   },
   "files": {

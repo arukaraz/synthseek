@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { countActiveFilters } from "../../helpers";
 import { ImportLibraryMenu } from "../ImportLibraryMenu";
+import { AddStationButton } from "../StationsViewMode/AddStationButton";
 import {
   shelfCount,
   shelfIconButton,
@@ -24,7 +25,7 @@ import {
 } from "./styles";
 import type { ShelfTitleBarProps } from "./types";
 
-export function ShelfTitleBar({ controller, total, collapsed }: ShelfTitleBarProps) {
+export function ShelfTitleBar({ controller, total, collapsed, onAddStation }: ShelfTitleBarProps) {
   const { t } = useTranslation(["library", "common"]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [input, setInput] = useDebouncedDraft(controller.search, controller.setSearch);
@@ -61,6 +62,7 @@ export function ShelfTitleBar({ controller, total, collapsed }: ShelfTitleBarPro
               : t(`page.counts.${controller.view}`, { count: total })}
           </span>
         </div>
+        {onAddStation ? <AddStationButton appearance="icon" onClick={onAddStation} /> : null}
         <ImportLibraryMenu appearance="icon" />
         <button
           type="button"

@@ -13,7 +13,8 @@ import { PlayerWave } from "./PlayerWave";
 import { QueueBody } from "./QueueBody";
 import { TrackCover } from "./TrackCover";
 import { UpgradeButton } from "./UpgradeButton";
-import { formatClock, labelled, trackInitials } from "./helpers";
+import { formatClock, labelled, viewInitials } from "./helpers";
+import { LiveLine } from "./LiveLine";
 import { ensureMiniHeight } from "./miniWindow";
 import {
   clock,
@@ -48,14 +49,18 @@ export function MiniPlayer({ view, actions, placement = "window" }: MiniPlayerPr
     <div className={miniRoot({ placement })}>
       <div className={miniHeader({ placement })}>
         <TrackCover
-          initials={trackInitials(view.track.album)}
+          initials={viewInitials(view)}
           tone={view.track.tone}
           size={inWindow ? "row" : "sideways"}
           artworkUrl={view.track.artworkUrl}
         />
         <span className={miniTextColumn({ placement })}>
           <span className={miniTitle({ placement })}>{view.track.title}</span>
-          <span className={miniArtist({ placement })}>{view.track.artist}</span>
+          {view.live === null ? (
+            <span className={miniArtist({ placement })}>{view.track.artist}</span>
+          ) : (
+            <LiveLine live={view.live} text={view.track.artist} textClassName={miniArtist({ placement })} />
+          )}
         </span>
         <FavouriteButton view={view} actions={actions} size={inWindow ? undefined : "stage"} />
         <UpgradeButton view={view} actions={actions} size={inWindow ? undefined : "stage"} />
@@ -66,11 +71,15 @@ export function MiniPlayer({ view, actions, placement = "window" }: MiniPlayerPr
       </div>
 
       <div className={miniProgress({ placement })}>
-        <span className={clock({ size: inWindow ? "bar" : "stage", align: "right" })}>
-          {formatClock(view.positionSeconds)}
-        </span>
+        {view.live === null ? (
+          <span className={clock({ size: inWindow ? "bar" : "stage", align: "right" })}>
+            {formatClock(view.positionSeconds)}
+          </span>
+        ) : null}
         <PlayerWave view={view} actions={actions} size={inWindow ? "bar" : "stage"} />
-        <span className={clock({ size: inWindow ? "bar" : "stage" })}>{formatClock(view.track.durationSeconds)}</span>
+        {view.live === null ? (
+          <span className={clock({ size: inWindow ? "bar" : "stage" })}>{formatClock(view.track.durationSeconds)}</span>
+        ) : null}
       </div>
 
       <div className={miniChevronRow()}>
@@ -93,7 +102,7 @@ export function MiniPlayer({ view, actions, placement = "window" }: MiniPlayerPr
 
       {inWindow ? (
         <>
-          <QueueBody view={view} actions={actions} />
+          {view.live === null ? <QueueBody view={view} actions={actions} /> : null}
           <div className={miniFooter()}>
             <button
               type="button"

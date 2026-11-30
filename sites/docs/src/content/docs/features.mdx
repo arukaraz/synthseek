@@ -185,6 +185,16 @@ What you play can reach Last.fm and ListenBrainz. Connect either under **Setting
 
 Most music apps scrobble on their own, so Synthseek sends nothing from them unless you tick that app under the service you connected.
 
+### Live radio
+
+**Live radio**, in the library, is your own list of internet radio stations. **Add station** searches an open station directory, or takes a stream address you paste. Each member keeps their own list.
+
+Playing a station replaces your queue, and playing anything else stops the station. The next and previous buttons move between your stations. The player shows what is on air when the station announces it.
+
+In the web player, the sound passes through your server, so the station sees your server's address and not your browser's. HLS stations are not supported, and a station at a private or local network address cannot be added.
+
+The board has a **Live radio** widget for the same list.
+
 ### Play it in a music app
 
 Synthseek speaks the Subsonic API, so apps built for that ecosystem, Feishin, Symfonium, DSub and others, can browse and play your library directly, without a media server in between. Turn it on in **Settings**, then **Connections**, under **Apps & API keys**. It is off until you do.
@@ -193,7 +203,9 @@ Each person creates their own credential and pastes it into their app with the a
 
 What the app does sticks. Favourites, playlists you create and reorder, what you played, and the queue you left behind are the same ones the web app shows. Deleting a playlist, from a music app or the web app, deletes only the playlist, never the music in it, and removing the tracks themselves stays in the web app.
 
-An app that offers a radio or a mix from a track, an album or an artist gets one from your library.
+An app that offers a radio or a mix from a track, an album or an artist gets one from your library. An app that asks for tracks that sound like one, or for a path between two songs, gets them from the tracks the audio analysis has reached.
+
+An app that lists internet radio stations shows your [Live radio](#live-radio) list and connects to each station itself. The list is edited in the web app.
 
 Playback is original quality by default. If your app asks for a particular format or caps the bitrate, Synthseek converts on the fly and sends that instead, and it can be switched off in settings. A converted stream cannot be seeked mid-track.
 
@@ -209,7 +221,7 @@ Discover is a board of widgets that each member arranges. Some show what is tren
 
 ### Follow artists
 
-Press **Follow** on an artist to keep track of what they release. **Settings**, then **Releases**, has two tabs. **Calendar** shows what is out and what is announced, by month or as a list, and picks which release types count. **Following** lists the artists you follow, and **Follow my most played** adds your top artists in one step.
+Press **Follow** on an artist to keep track of what they release. **Settings**, then **Calendar**, has two tabs. The **Calendar** tab shows what is out and what is announced, by month or as a list, and picks which release types count. **Following** lists the artists you follow, and **Follow my most played** adds your top artists in one step.
 
 Synthseek tells you when a followed artist releases something new, at the destinations you chose under **Notifications**. Turn on **Request new releases** for an artist and a release that comes out after that is requested for you. Your approval setting and request quota apply to it as to any request, and a release skipped for the quota is marked as skipped. A release Synthseek recognizes as a reissue of earlier music is labeled **Reissue** in the calendar. From then on you are not told about it and no request is sent for it. A board widget can list the releases from the artists you follow.
 

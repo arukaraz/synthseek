@@ -17,7 +17,7 @@ import type { LibraryUrlController } from "./hooks/useLibraryUrlState";
 
 export type LibraryKey = ParseKeys<"library">;
 
-export type LibraryView = "tracks" | "albums" | "artists" | "playlists";
+export type LibraryView = "tracks" | "albums" | "artists" | "playlists" | "stations";
 
 export type LibraryLayout = "table" | "grid";
 
@@ -28,6 +28,7 @@ export type AlbumSort = NonNullable<LibraryAlbumsInput["sort"]>;
 export type ArtistSort = NonNullable<LibraryArtistsInput["sort"]>;
 export type PlaylistSort = NonNullable<LibraryPlaylistsInput["sort"]>;
 export type PlaySort = Extract<TrackSort, "lastPlayed" | "myPlays" | "allPlays">;
+export type StationSort = "name" | "recent" | "country";
 
 export type LibraryDensity = "comfortable" | "compact" | "list";
 
@@ -45,7 +46,9 @@ export type FacetKey =
   | "playlist"
   | "year"
   | "owner"
-  | "libraryPath";
+  | "libraryPath"
+  | "country"
+  | "tag";
 
 export interface FacetDef {
   key: FacetKey;
@@ -67,7 +70,6 @@ interface BaseViewConfig<TSort extends string> {
   view: LibraryView;
   labelKey: LibraryKey;
   icon: LucideIcon;
-  contentType: ContentType;
   layout: LibraryLayout;
   facets: FacetDef[];
   sortOptions: SortOptionDef<TSort>[];
@@ -78,39 +80,57 @@ interface BaseViewConfig<TSort extends string> {
   emptyTitleKey: LibraryKey;
   emptyDescriptionKey: LibraryKey;
   emptyLibraryDescriptionKey: LibraryKey;
+  emptyLibraryTitleKey?: LibraryKey;
 }
 
-export interface TracksViewConfig extends BaseViewConfig<TrackSort> {
+interface ContentViewConfig<TSort extends string> extends BaseViewConfig<TSort> {
+  contentType: ContentType;
+}
+
+export interface TracksViewConfig extends ContentViewConfig<TrackSort> {
   view: "tracks";
   layout: "table";
 }
 
-export interface AlbumsViewConfig extends BaseViewConfig<AlbumSort> {
+export interface AlbumsViewConfig extends ContentViewConfig<AlbumSort> {
   view: "albums";
   layout: "grid";
   getCardId: (item: LibraryAlbumItem) => string;
 }
 
-export interface ArtistsViewConfig extends BaseViewConfig<ArtistSort> {
+export interface ArtistsViewConfig extends ContentViewConfig<ArtistSort> {
   view: "artists";
   layout: "grid";
   getCardId: (item: LibraryArtistItem) => string;
 }
 
-export interface PlaylistsViewConfig extends BaseViewConfig<PlaylistSort> {
+export interface PlaylistsViewConfig extends ContentViewConfig<PlaylistSort> {
   view: "playlists";
   layout: "grid";
   getCardId: (item: LibraryPlaylistItem) => string;
 }
 
-export type ViewConfig = TracksViewConfig | AlbumsViewConfig | ArtistsViewConfig | PlaylistsViewConfig;
+export interface StationsViewConfig extends BaseViewConfig<StationSort> {
+  view: "stations";
+  layout: "table";
+}
+
+export type ViewConfig =
+  | TracksViewConfig
+  | AlbumsViewConfig
+  | ArtistsViewConfig
+  | PlaylistsViewConfig
+  | StationsViewConfig;
 
 export interface ViewConfigMap {
   tracks: TracksViewConfig;
   albums: AlbumsViewConfig;
   artists: ArtistsViewConfig;
   playlists: PlaylistsViewConfig;
+  stations: StationsViewConfig;
 }
+
+export type LibraryViewCounts = Record<LibraryView, number | undefined>;
 
 export type FilterParamMap = Partial<Record<string, string[]>>;
 
@@ -167,6 +187,7 @@ export interface LibraryViewShell {
   admin: boolean;
   selectMode: boolean;
   onSelectModeChange: (on: boolean) => void;
+  onAddStation?: () => void;
 }
 
 export interface LibraryViewModeProps {

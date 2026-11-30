@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { MODE_MENU_ICON, RESTORE_MODE_ICON } from "./constants";
 import { labelled } from "./helpers";
+import { LockedControl } from "./LockedControl";
 import { PlayerVolume } from "./PlayerVolume";
 import { PrivateSessionStatus } from "./PrivateSessionStatus";
 import { ScrobbleStatus } from "./ScrobbleStatus";
@@ -20,10 +21,26 @@ export function PlayerExtraControls({
   besideMoreMenu = false,
 }: PlayerExtraControlsProps) {
   const { t } = useTranslation("player");
+  const live = view.live !== null;
 
   return (
     <>
-      {omitTransport ? null : (
+      {omitTransport ? null : live ? (
+        <>
+          <LockedControl
+            icon={Shuffle}
+            label={t("controls.shuffle")}
+            className="@player:hidden"
+            iconClassName="size-5"
+          />
+          <LockedControl
+            icon={Repeat}
+            label={t("controls.repeat.off")}
+            className="@player:hidden"
+            iconClassName="size-5"
+          />
+        </>
+      ) : (
         <>
           <button
             type="button"
@@ -47,21 +64,32 @@ export function PlayerExtraControls({
       {besideMoreMenu ? null : (
         <PrivateSessionStatus active={view.privateSession} size="bar" onEnd={actions.endPrivateSession} />
       )}
-      <ScrobbleStatus
-        state={view.scrobble}
-        actionable={view.scrobbleActionable}
-        lock={view.scrobbleLock}
-        size="bar"
-        onToggle={actions.toggleScrobbling}
-      />
-      <button
-        type="button"
-        className={iconButton({ tone: view.lyricsOpen ? "active" : "muted" })}
-        onClick={actions.openLyrics}
-        {...labelled(t("controls.lyrics"))}
-      >
-        <Mic2 className="@player:size-4 size-5" />
-      </button>
+      {live ? null : (
+        <ScrobbleStatus
+          state={view.scrobble}
+          actionable={view.scrobbleActionable}
+          lock={view.scrobbleLock}
+          size="bar"
+          onToggle={actions.toggleScrobbling}
+        />
+      )}
+      {live ? (
+        <LockedControl
+          icon={Mic2}
+          label={t("controls.lyrics")}
+          reason="noLyrics"
+          iconClassName="@player:size-4 size-5"
+        />
+      ) : (
+        <button
+          type="button"
+          className={iconButton({ tone: view.lyricsOpen ? "active" : "muted" })}
+          onClick={actions.openLyrics}
+          {...labelled(t("controls.lyrics"))}
+        >
+          <Mic2 className="@player:size-4 size-5" />
+        </button>
+      )}
       {view.mode === "mini" ? null : (
         <button
           type="button"
@@ -75,7 +103,9 @@ export function PlayerExtraControls({
         </button>
       )}
       <PlayerVolume view={view} actions={actions} size="bar" />
-      {view.mode === "mini" || onStage ? null : (
+      {view.mode === "mini" || onStage ? null : live ? (
+        <LockedControl icon={ListMusic} label={t("queue.title")} iconClassName="@player:size-4 size-5" />
+      ) : (
         <button
           type="button"
           className={iconButton({ tone: view.queueOpen ? "active" : "muted" })}
@@ -87,7 +117,9 @@ export function PlayerExtraControls({
           <ListMusic className="@player:size-4 size-5" />
         </button>
       )}
-      {besideMoreMenu ? null : (
+      {besideMoreMenu ? null : live ? (
+        <LockedControl icon={MonitorSpeaker} label={t("controls.devices")} iconClassName="@player:size-4 size-5" />
+      ) : (
         <button
           type="button"
           className={iconButton({ tone: view.activeDevice.local ? "muted" : "remote" })}

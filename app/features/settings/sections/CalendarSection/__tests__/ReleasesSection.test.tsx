@@ -10,7 +10,7 @@ const session = vi.hoisted(() => ({ isAdmin: false }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
-  usePathname: () => "/settings/releases/calendar",
+  usePathname: () => "/settings/calendar/calendar",
   useSearchParams: () => new URLSearchParams("month=2026-11"),
 }));
 

@@ -4,7 +4,7 @@ import { cn } from "@utils/cn";
 import { motion } from "framer-motion";
 import type { EmptyStateProps } from "./types";
 
-export function EmptyState({ icon: Icon, title, description, className }: EmptyStateProps) {
+export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
     <motion.div
       className={cn("flex h-full flex-col items-center justify-center p-8 text-center", className)}
@@ -16,6 +16,7 @@ export function EmptyState({ icon: Icon, title, description, className }: EmptyS
       </div>
       <h3 className="text-fg/80 mb-2 text-lg font-semibold">{title}</h3>
       <p className="text-fg/50 max-w-xs text-sm">{description}</p>
+      {action ? <div className="mt-5">{action}</div> : null}
     </motion.div>
   );
 }

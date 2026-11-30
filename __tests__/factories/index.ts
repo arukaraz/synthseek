@@ -42,7 +42,7 @@ export {
 
 export { createPlayerActions, createPlayerDevice, createPlayerTrack, createPlayerView } from "./player.factory";
 
-export { createLibraryController, createLibraryShell } from "./library.factory";
+export { createLibraryController, createLibraryShell, createRadioStation } from "./library.factory";
 
 export { createShow, createShowCity } from "./show.factory";
 

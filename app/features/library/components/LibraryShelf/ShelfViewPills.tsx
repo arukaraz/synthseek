@@ -1,18 +1,18 @@
 "use client";
 
-import { useLibraryCounts } from "@hooks/api";
 import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { LIBRARY_VIEWS, VIEW_CONFIG } from "../../constants";
 import { viewCountFor } from "../../helpers";
+import { useLibraryViewCounts } from "../../hooks/useLibraryViewCounts";
 import { revealSelectedTab } from "./helpers";
 import { shelfPillsScroll, shelfTab, shelfTabCount, shelfTabs } from "./styles";
 import type { ShelfViewPillsProps } from "./types";
 
 export function ShelfViewPills({ view, onViewChange }: ShelfViewPillsProps) {
   const { t } = useTranslation("library");
-  const { data: counts } = useLibraryCounts();
+  const counts = useLibraryViewCounts();
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {

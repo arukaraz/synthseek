@@ -1,3 +1,4 @@
+import type { PlayerCommandPayload } from "@api/__generated__/types";
 import type {
   CompressorPresetId,
   EqualizerPresetId,
@@ -29,6 +30,22 @@ export const MAX_CONSECUTIVE_FAILURES = 3;
 export const FAILURES_FORGIVEN_AFTER_SECONDS = 10;
 
 export const SKIP_DELAY_MS = 1200;
+
+export const LIVE_CONNECT_TIMEOUT_MS = 15000;
+
+export const LIVE_STALL_TIMEOUT_MS = 10000;
+
+export const LIVE_WATCH_INTERVAL_MS = 1000;
+
+export const LIVE_RECONNECT_ATTEMPTS = 3;
+
+export const LIVE_RECONNECT_PAUSE_MS = 2000;
+
+export const LIVE_STABLE_MS = 30000;
+
+export const LIVE_IGNORED_COMMANDS: ReadonlySet<PlayerCommandPayload["command"]> = new Set<
+  PlayerCommandPayload["command"]
+>(["play", "pause", "stop", "next", "previous", "seek", "toggleShuffle", "cycleRepeat", "toggleMute", "setVolume"]);
 
 export const MEDIA_ERROR_NAMES: Readonly<Record<number, string>> = {
   1: "aborted",

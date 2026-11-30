@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SubscriptionEventType } from "@api/__generated__/types";
 
 const store = vi.hoisted(() => ({
+  getSnapshot: vi.fn((): { live: object | null } => ({ live: null })),
   actions: {
     resumeHere: vi.fn(),
     pauseHere: vi.fn(),
@@ -51,7 +52,30 @@ function command(overrides: Partial<Parameters<typeof applyPlayerCommand>[0]>) {
 
 beforeEach(() => {
   for (const fn of Object.values(store.actions)) fn.mockReset();
+  store.getSnapshot.mockReturnValue({ live: null });
   setTakeOverHandler(null);
+});
+
+describe("applyPlayerCommand while a station is live", () => {
+  it("drops the commands that move a track, and still takes a hand-over", () => {
+    store.getSnapshot.mockReturnValue({ live: {} });
+    const takeOver = vi.fn();
+    setTakeOverHandler(takeOver);
+
+    applyPlayerCommand(command({ command: "play", issuedAt: 1 }));
+    applyPlayerCommand(command({ command: "pause", issuedAt: 2 }));
+    applyPlayerCommand(command({ command: "next", issuedAt: 3 }));
+    applyPlayerCommand(command({ command: "seek", seekSeconds: 5, issuedAt: 4 }));
+    applyPlayerCommand(command({ command: "toggleShuffle", issuedAt: 5 }));
+    applyPlayerCommand(command({ command: "handOver", issuedAt: 6 }));
+
+    expect(store.actions.resumeHere).not.toHaveBeenCalled();
+    expect(store.actions.pauseHere).not.toHaveBeenCalled();
+    expect(store.actions.next).not.toHaveBeenCalled();
+    expect(store.actions.seekTo).not.toHaveBeenCalled();
+    expect(store.actions.toggleShuffle).not.toHaveBeenCalled();
+    expect(takeOver).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("applyPlayerCommand", () => {

@@ -95,6 +95,7 @@ vi.mock("../../Gaps/Gaps", () => ({ Gaps: stub("gaps") }));
 vi.mock("../../Anniversaries/Anniversaries", () => ({ Anniversaries: stub("anniversaries") }));
 vi.mock("../../Landed/Landed", () => ({ Landed: stub("landed") }));
 vi.mock("../../ServerPlaylists/ServerPlaylists", () => ({ ServerPlaylists: stub("serverPlaylists") }));
+vi.mock("../../LiveRadio/LiveRadio", () => ({ LiveRadio: stub("liveRadio") }));
 
 const TWO_TILES: BoardLayout = {
   schemaVersion: 5,

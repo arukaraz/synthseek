@@ -66,6 +66,7 @@ function libraryItem(id: string) {
 
 function sessionState(overrides: Partial<PlayerSessionState> = {}): PlayerSessionState {
   return {
+    live: null,
     queue: [track("a")],
     index: 0,
     playing: true,

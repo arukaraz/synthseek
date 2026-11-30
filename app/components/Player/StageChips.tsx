@@ -8,6 +8,20 @@ import type { StageChipsProps } from "./types";
 export function StageChips({ view, align = "start" }: StageChipsProps) {
   const { t } = useTranslation("player");
 
+  if (view.live !== null) {
+    return (
+      <div className={stageChips({ align })}>
+        {view.live.formatLabel === null ? null : (
+          <span className={stageChip({ tone: "muted" })}>{view.live.formatLabel}</span>
+        )}
+        <span className={stageChip({ tone: "success" })}>{t("live.relay")}</span>
+        <span className={stageChip({ tone: view.chain.equalizerActive ? "success" : "muted" })}>
+          {t("stage.equalizerChip", { value: view.chain.equalizerLabel })}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className={stageChips({ align })}>
       <span

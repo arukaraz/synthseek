@@ -130,7 +130,7 @@
     "emptyNear": "No upcoming shows listed. A destination under Notifications can tell you when one is announced near {{city}}.",
     "emptyPlain": "No upcoming shows listed.",
     "emptyAnywhere": "No upcoming shows listed. A destination under Notifications can tell you when one is announced.",
-    "emptyNoCity": "No upcoming shows listed. Set your city in Releases, and a destination under Notifications can tell you when one is announced near you."
+    "emptyNoCity": "No upcoming shows listed. Set your city in Calendar, and a destination under Notifications can tell you when one is announced near you."
   },
   "state": {
     "announced": "Announced",

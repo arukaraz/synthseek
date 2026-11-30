@@ -50,6 +50,18 @@
   "problem": {
     "playback": "This track could not be played."
   },
+  "live": {
+    "title": "Live radio",
+    "badge": "LIVE",
+    "previous": "Previous station",
+    "next": "Next station",
+    "unavailable": "Not available on live radio",
+    "noLyrics": "Live radio has no lyrics",
+    "notResponding": "Not responding",
+    "problem": "{{name}} is not responding. It may be off the air.",
+    "tryAgain": "Try again",
+    "relay": "Live relay"
+  },
   "queueMove": {
     "moved": "{{title}} moved to position {{position}} of {{total}}",
     "up": "Move up",

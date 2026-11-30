@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
 import { FavouriteButton } from "./FavouriteButton";
+import { LiveLine } from "./LiveLine";
 import { PlayerExtraControls } from "./PlayerExtraControls";
 import { PlayerMoreMenu } from "./PlayerMoreMenu";
 import { PlayerTransport } from "./PlayerTransport";
@@ -14,7 +15,7 @@ import { PlayerWave } from "./PlayerWave";
 import { TrackCover } from "./TrackCover";
 import { UpgradeButton } from "./UpgradeButton";
 import { TOUCH_SHORT_LANDSCAPE_QUERY } from "./constants";
-import { formatClock, labelled, labelledAfterContent, percentOf, trackInitials } from "./helpers";
+import { formatClock, labelled, labelledAfterContent, percentOf, viewInitials } from "./helpers";
 import {
   bar,
   barTop,
@@ -48,7 +49,7 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
 
   return (
     <div className={bar({ placement })} data-part="player-bar" data-placement={placement}>
-      {placement === "dock" ? (
+      {placement === "dock" && view.live === null ? (
         <div className={barMobileProgress()} style={progressVars(progress)}>
           <div className={barMobileProgressFill()} />
         </div>
@@ -61,12 +62,12 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
             className={barCoverButton()}
             onClick={actions.toggleFullscreen}
             {...labelledAfterContent(t("controls.openTrack"), [
-              view.track.artworkUrl === null ? trackInitials(view.track.album) : null,
+              view.track.artworkUrl === null ? viewInitials(view) : null,
             ])}
             data-player-open-track
           >
             <TrackCover
-              initials={trackInitials(view.track.album)}
+              initials={viewInitials(view)}
               tone={view.track.tone}
               size="bar"
               artworkUrl={view.track.artworkUrl}
@@ -93,10 +94,14 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
               ) : null}
             </span>
             <span className={cn(barSubtitleRow(), view.activeDevice.local ? undefined : "hidden")}>
-              <span className={barSubtitle()}>
-                {view.track.artist}
-                <span className={barSubtitleAlbum()}> · {view.track.album}</span>
-              </span>
+              {view.live === null ? (
+                <span className={barSubtitle()}>
+                  {view.track.artist}
+                  <span className={barSubtitleAlbum()}> · {view.track.album}</span>
+                </span>
+              ) : (
+                <LiveLine live={view.live} text={view.track.artist} textClassName={barSubtitle()} />
+              )}
               {view.chain.source !== null && !view.chain.source.local ? (
                 <span className={barSourceChip()} title={`${t("chain.source")} · ${view.chain.source.label}`}>
                   {view.chain.source.label}
@@ -138,9 +143,11 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
       </div>
 
       <div className={barProgress()}>
-        <span className={clock({ align: "right" })}>{formatClock(view.positionSeconds)}</span>
+        {view.live === null ? (
+          <span className={clock({ align: "right" })}>{formatClock(view.positionSeconds)}</span>
+        ) : null}
         <PlayerWave view={view} actions={actions} size="bar" />
-        <span className={clock()}>{formatClock(view.track.durationSeconds)}</span>
+        {view.live === null ? <span className={clock()}>{formatClock(view.track.durationSeconds)}</span> : null}
       </div>
     </div>
   );

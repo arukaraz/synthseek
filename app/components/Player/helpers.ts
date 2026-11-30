@@ -1,6 +1,8 @@
 import { EQUALIZER_MAX_DB, EQUALIZER_MIN_DB } from "@hooks/ui/player/constants";
 import { clampGainDb, steppedGainDb } from "@hooks/ui/player/equalizer";
+import type { TrackAnnouncementSubject } from "@hooks/ui/player/types";
 import { nameAfterVisibleText } from "@utils/accessibleName";
+import type { TFunction } from "i18next";
 
 import {
   ALL_PLAYER_MODES,
@@ -183,15 +185,17 @@ export function paintWave(context: WaveSurface, offscreen: WaveCanvas, paint: Wa
   played.setTransform(paint.ratio, 0, 0, paint.ratio, 0, 0);
   played.clearRect(0, 0, paint.width, paint.height);
   strokeLobes(played, paint, gain, WAVE.PLAYED_ALPHA, paint.colors.lobes);
-  const fade = Math.max(WAVE.MIN_FADE_PX, paint.width * WAVE.FADE_SHARE);
-  const mask = played.createLinearGradient(headX - fade, 0, headX + fade, 0);
-  mask.addColorStop(0, "rgba(0, 0, 0, 1)");
-  mask.addColorStop(0.5, `rgba(0, 0, 0, ${WAVE.FADE_MIDPOINT_ALPHA})`);
-  mask.addColorStop(1, "rgba(0, 0, 0, 0)");
-  played.globalCompositeOperation = "destination-in";
-  played.fillStyle = mask;
-  played.fillRect(0, 0, paint.width, paint.height);
-  played.globalCompositeOperation = "source-over";
+  if (!paint.live) {
+    const fade = Math.max(WAVE.MIN_FADE_PX, paint.width * WAVE.FADE_SHARE);
+    const mask = played.createLinearGradient(headX - fade, 0, headX + fade, 0);
+    mask.addColorStop(0, "rgba(0, 0, 0, 1)");
+    mask.addColorStop(0.5, `rgba(0, 0, 0, ${WAVE.FADE_MIDPOINT_ALPHA})`);
+    mask.addColorStop(1, "rgba(0, 0, 0, 0)");
+    played.globalCompositeOperation = "destination-in";
+    played.fillStyle = mask;
+    played.fillRect(0, 0, paint.width, paint.height);
+    played.globalCompositeOperation = "source-over";
+  }
   context.drawImage(offscreen, 0, 0, paint.width, paint.height);
 
   if (paint.dragging && paint.origin !== null) {
@@ -209,14 +213,16 @@ export function paintWave(context: WaveSurface, offscreen: WaveCanvas, paint: Wa
 
   if (paint.hover !== null && !paint.dragging) paintTag(context, paint, paint.hover * paint.width, false);
 
-  const scale = paint.dragging ? WAVE.DRAG_HEAD_SCALE : paint.hover !== null ? WAVE.HOVER_HEAD_SCALE : 1;
-  context.fillStyle = paint.colors.foreground;
-  context.shadowColor = paint.colors.primary;
-  context.shadowBlur = WAVE.HEAD_GLOW_PX * scale;
-  context.beginPath();
-  context.arc(headX, middle + 0.5, Math.max(WAVE.MIN_HEAD_PX, paint.height * WAVE.HEAD_SHARE) * scale, 0, TURN);
-  context.fill();
-  context.shadowBlur = 0;
+  if (!paint.live) {
+    const scale = paint.dragging ? WAVE.DRAG_HEAD_SCALE : paint.hover !== null ? WAVE.HOVER_HEAD_SCALE : 1;
+    context.fillStyle = paint.colors.foreground;
+    context.shadowColor = paint.colors.primary;
+    context.shadowBlur = WAVE.HEAD_GLOW_PX * scale;
+    context.beginPath();
+    context.arc(headX, middle + 0.5, Math.max(WAVE.MIN_HEAD_PX, paint.height * WAVE.HEAD_SHARE) * scale, 0, TURN);
+    context.fill();
+    context.shadowBlur = 0;
+  }
 
   if (paint.dragging) paintTag(context, paint, headX, true);
   played.restore();
@@ -240,6 +246,35 @@ export function trackInitials(album: string): string {
     .filter(Boolean);
   const initials = words.slice(0, 2).map((word) => word.slice(0, 1).toUpperCase());
   return initials.join("") || "?";
+}
+
+export function viewInitials(view: PlayerView): string {
+  return trackInitials(view.live === null ? view.track.album : view.live.station.name);
+}
+
+export function playControlLabel(view: PlayerView, t: TFunction<"player">): string {
+  if (view.live === null) return view.playing ? t("controls.pause") : t("controls.play");
+  if (view.live.status === "failed") return t("live.tryAgain");
+  return view.live.status === "stopped" ? t("controls.play") : t("controls.stop");
+}
+
+export function liveStateText(view: PlayerView, t: TFunction<"player">): string | null {
+  if (view.live === null) return null;
+  return view.live.status === "failed" ? t("live.notResponding") : t("live.badge");
+}
+
+export function liveDetailsOf(view: PlayerView): string | null {
+  if (view.live === null) return null;
+  const { tags, country } = view.live.station;
+  const parts = [tags.length > 0 ? tags.join(", ") : null, country].filter(
+    (part): part is string => part !== null && part.length > 0
+  );
+  return parts.length === 0 ? null : parts.join(" · ");
+}
+
+export function announcementOf(view: PlayerView): TrackAnnouncementSubject {
+  const id = view.live === null ? view.track.id : `${view.live.station.id}:${view.live.title ?? ""}`;
+  return { id, title: view.track.title, artist: view.track.artist, playing: view.playing };
 }
 
 export function fractionOf(seconds: number, durationSeconds: number): number {

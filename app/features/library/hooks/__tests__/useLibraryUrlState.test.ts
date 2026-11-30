@@ -177,6 +177,33 @@ describe("useLibraryUrlState", () => {
     expect(lastReplacedParams().get("libraryPath")).toBeNull();
   });
 
+  it("opens the live radio view from the address and reads its country and tag filters", () => {
+    currentSearch = "tab=stations&country=DE,US&tag=jazz";
+    const { result } = renderHook(() => useLibraryUrlState());
+
+    expect(result.current.view).toBe("stations");
+    expect(result.current.filters.country).toEqual(["DE", "US"]);
+    expect(result.current.filters.tag).toEqual(["jazz"]);
+    expect(result.current.sort).toBe("name");
+  });
+
+  it("ignores the country filter on a view that does not own it", () => {
+    currentSearch = "tab=tracks&country=DE";
+    const { result } = renderHook(() => useLibraryUrlState());
+
+    expect(result.current.filters.country).toBeUndefined();
+  });
+
+  it("writes a country choice to the URL on the live radio view", () => {
+    currentSearch = "tab=stations";
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
+
+    act(() => result.current.setFilterValues("country", ["DE"]));
+    rerender();
+
+    expect(lastReplacedParams().get("country")).toBe("DE");
+  });
+
   it("reads the play-count sort from the URL", () => {
     currentSearch = "sort=allPlays";
     const { result } = renderHook(() => useLibraryUrlState());

@@ -17,14 +17,13 @@ import { StageActions } from "./StageActions";
 import { StageChips } from "./StageChips";
 import { StageController } from "./StageController";
 import { StageDrawer } from "./StageDrawer";
+import { StageLines } from "./StageLines";
 import { StageScrub } from "./StageScrub";
 import { TrackCover } from "./TrackCover";
-import { labelled, trackInitials } from "./helpers";
+import { labelled, viewInitials } from "./helpers";
 import {
   iconButton,
   stageActions,
-  stageAlbum,
-  stageArtist,
   stageBackdrop,
   stageCoverSlot,
   stageDeviceLine,
@@ -49,7 +48,7 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
   const [drawer, setDrawer] = useState<StageDrawerName | null>(null);
   const cover = (
     <TrackCover
-      initials={trackInitials(view.track.album)}
+      initials={viewInitials(view)}
       tone={view.track.tone}
       size={wide ? "stage" : "fluid"}
       artworkUrl={view.track.artworkUrl}
@@ -111,8 +110,7 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
                     {wide ? cover : <div className={stageCoverSlot()}>{cover}</div>}
                     <div className={stageMeta()}>
                       <h2 className={stageTitle()}>{view.track.title}</h2>
-                      <p className={stageArtist()}>{view.track.artist}</p>
-                      <p className={stageAlbum()}>{view.track.album}</p>
+                      <StageLines view={view} />
                       {view.activeDevice.local ? null : (
                         <p className={stageDeviceLine()}>
                           <MonitorSpeaker className="size-3.5 shrink-0" />

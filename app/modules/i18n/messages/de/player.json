@@ -50,6 +50,18 @@
   "problem": {
     "playback": "Dieser Titel konnte nicht abgespielt werden."
   },
+  "live": {
+    "title": "Live-Radio",
+    "badge": "LIVE",
+    "previous": "Vorheriger Sender",
+    "next": "Nächster Sender",
+    "unavailable": "Beim Live-Radio nicht verfügbar",
+    "noLyrics": "Das Live-Radio hat keine Songtexte",
+    "notResponding": "Keine Antwort",
+    "problem": "{{name}} antwortet nicht. Der Sender ist möglicherweise nicht mehr auf Sendung.",
+    "tryAgain": "Erneut versuchen",
+    "relay": "Live-Relay"
+  },
   "queueMove": {
     "moved": "{{title}} ist jetzt auf Position {{position}} von {{total}}",
     "up": "Nach oben",

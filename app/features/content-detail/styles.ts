@@ -387,12 +387,6 @@ export const purchaseCaption = cva("text-fg/60 text-xs break-words");
 
 export const purchaseRowIcon = cva("text-fg/50 size-4 shrink-0");
 
-export const purchaseOrderNote = cva("border-fg/15 text-fg/70 border-l-2 pl-2.5 text-xs leading-relaxed");
-
-export const purchaseOrderLink = cva(
-  "text-accent-400 hover:text-accent-500 focus-visible:ring-primary-400 self-start rounded text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
-);
-
 export const purchaseAfterBuy = cva(
   "border-fg/10 bg-fg/5 hover:bg-fg/10 focus-visible:ring-primary-400 flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:outline-none"
 );

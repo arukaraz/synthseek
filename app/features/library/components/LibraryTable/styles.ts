@@ -26,7 +26,7 @@ export const pathCellText = cva("text-fg/70 block truncate text-sm");
 export const pathCellEmpty = cva("text-fg/45 font-mono text-xs");
 
 export const tableWrap = cva(
-  "min-w-0 [&_tr[data-range-preview=clear]]:bg-fg/10 [&_tr[data-range-preview=select]]:bg-primary-500/10"
+  "min-w-0 [&_tr[data-range-preview=clear]]:bg-fg/10 [&_tr[data-range-preview=select]]:bg-primary-500/10 [&_tr[data-live=true]]:bg-primary-500/10"
 );
 
 export const primaryCellArtwork = cva("relative size-10 shrink-0 overflow-hidden rounded-md");

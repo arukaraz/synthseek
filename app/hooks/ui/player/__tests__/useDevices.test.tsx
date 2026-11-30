@@ -119,6 +119,7 @@ import { usePlayerDevices } from "../useDevices";
 
 function sessionState(overrides: Partial<PlayerSessionState> = {}): PlayerSessionState {
   return {
+    live: null,
     queue: [],
     index: 0,
     playing: false,

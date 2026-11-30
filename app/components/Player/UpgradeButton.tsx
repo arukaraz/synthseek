@@ -10,6 +10,7 @@ import type { PlayerTrackButtonProps } from "./types";
 
 export function UpgradeButton({ view, actions, size, className }: PlayerTrackButtonProps) {
   const { t } = useTranslation("player");
+  if (view.live !== null) return null;
 
   return (
     <button

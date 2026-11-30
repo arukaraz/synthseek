@@ -360,6 +360,7 @@
       "anniversaries": "Albums in your library released around this date in past years.",
       "landed": "Albums downloaded in the last 7 days, with the source and how long they took.",
       "serverPlaylists": "Your latest playlists and the media servers they are synced to.",
+      "liveRadio": "Your Live radio stations, one press to play.",
       "leaderboard": "How big your library is, and the artists and genres that fill it most."
     }
   },
@@ -529,6 +530,17 @@
     "tracks_other": "{{count}} tracks",
     "synced": "Synced {{when}}",
     "notSynced": "Not synced"
+  },
+  "liveRadio": {
+    "title": "Live radio",
+    "subtitle": "Your stations",
+    "rail": "Your stations, scroll sideways",
+    "seeAllAriaLabel": "See all Live radio stations",
+    "empty": "No stations yet.",
+    "add": "Add stations in Library",
+    "play": "Play {{name}}",
+    "stop": "Stop {{name}}",
+    "noSignal": "No signal"
   },
   "smartList": {
     "description": "The tracks, the ones that left and the older versions of this list.",

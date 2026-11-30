@@ -145,8 +145,6 @@
     "readOn": "Read on {{source}}"
   },
   "purchase": {
-    "whyOrder": "Why this order",
-    "order": "Bandcamp goes first because it publishes its fee: by its own figures, an average of 82% of a sale reaches the artist or their label. The other stores don't publish theirs, so they follow in a fixed order, and a link that only opens a search goes last. None of these links pays this server or Synthseek.",
     "searchOn": "Search on {{store}}",
     "officialWebsite": "Official website",
     "bought": "Already bought it?",

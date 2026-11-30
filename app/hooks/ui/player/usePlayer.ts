@@ -14,6 +14,7 @@ import {
 import { useSetPlaybackProfile } from "@hooks/api/mutations/auth/useSetPlaybackProfile";
 import { useRefreshCurrentUser } from "@hooks/api/queries/useRefreshCurrentUser";
 import { useNow } from "@hooks/ui/useNow";
+import { announce } from "@utils/announcer";
 import { privateSessionActive } from "@utils/private-session";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { resolveFriendlyError } from "@modules/errors";
@@ -38,6 +39,8 @@ import {
   sourceOptionFrom,
   upcomingQueueIds,
 } from "./helpers";
+import { liveStationOf } from "./live-session";
+import { liveHeadingOf, liveViewOf } from "./liveView";
 import { playerSettingsActionsOf, playerSettingsViewOf } from "./settingsSlice";
 import {
   actions,
@@ -49,6 +52,7 @@ import {
   setMessages,
   subscribe,
 } from "./store";
+import { equalizerLabelOf } from "./viewLabels";
 import { useAutoplayFill } from "./useAutoplayFill";
 import { useListeningRoom } from "./useListeningRoom";
 import { useTrackSilence } from "./useTrackSilence";
@@ -62,7 +66,7 @@ const EMPTY_QUEUED_IDS: ReadonlySet<string> = new Set<string>();
 
 function dockSnapshot(): PlayerDockState {
   const session = getSnapshot();
-  if (!session.started) return "hidden";
+  if (!session.started && session.live === null) return "hidden";
   return session.chainVisible ? "chain" : "bar";
 }
 
@@ -139,6 +143,7 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
   const { t } = useTranslation("player");
   const { currentUser } = useAuthContext();
   const session = usePlayerSession();
+  const liveStation = liveStationOf(session.live);
   const { devices: known, handOverTo, commandActive } = usePlayerDevices();
   usePlayReporter();
   useAutoplayFill();
@@ -250,8 +255,22 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
   const playingOn = session.remote;
   const sounding = mirroring && playingOn !== null ? playingOn.playing : session.playing;
 
+  const liveHeading =
+    session.live === null || liveStation === null ? null : liveHeadingOf(session.live, liveStation, t);
+  const failedStationName = session.live?.status === "failed" ? (liveStation?.name ?? null) : null;
+
+  useEffect(() => {
+    if (failedStationName !== null) announce(t("live.problem", { name: failedStationName }));
+  }, [failedStationName, t]);
+
   usePlayerDocumentTitle(
-    sounding && track !== null ? t("nowPlaying", { title: track.title, artist: track.artist }) : null
+    liveHeading !== null
+      ? session.live?.status === "playing"
+        ? t("nowPlaying", liveHeading)
+        : null
+      : sounding && track !== null
+        ? t("nowPlaying", { title: track.title, artist: track.artist })
+        : null
   );
 
   const mirrored: PlayerDevice | null =
@@ -360,24 +379,29 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
     handOverTo,
   };
 
+  if (session.live !== null && liveStation !== null) {
+    const liveSettings = playerSettingsViewOf(session, currentUser);
+    return {
+      view: liveViewOf({
+        session,
+        live: session.live,
+        station: liveStation,
+        settings: liveSettings,
+        equalizerLabel: equalizerLabelOf(session, liveSettings, t),
+        device: here,
+        privateSession,
+        t,
+      }),
+      actions: playerActions,
+    };
+  }
+
   if (track === null || !session.started) return { view: null, actions: playerActions };
 
   const activeDevice = mirroring && mirrored !== null ? mirrored : here;
   const chainTranscoding = mirroring && playingOn !== null ? playingOn.transcoding : session.transcoding;
   const settings = playerSettingsViewOf(session, currentUser);
-  const equalizerPreset = settings.equalizer.preset;
-  const headroomDb = settings.equalizer.headroomDb;
-  const presetName =
-    equalizerPreset === null
-      ? t("equalizer.custom")
-      : equalizerPreset.kind === "builtIn"
-        ? t(`equalizer.presets.${equalizerPreset.id}`)
-        : equalizerPreset.name;
-  const equalizerLabel = !session.equalizer.enabled
-    ? t("chain.equalizerOff")
-    : headroomDb < 0
-      ? t("chain.equalizerHeadroom", { preset: presetName, headroom: headroomDb.toFixed(1) })
-      : presetName;
+  const equalizerLabel = equalizerLabelOf(session, settings, t);
   const conversionBitrate = session.conversion.enabled ? session.conversion.bitrateKbps : CONVERTED_BITRATE_KBPS;
   const serverLabel = !chainTranscoding
     ? t("chain.serverDirect")
@@ -395,6 +419,7 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
   );
 
   const view: PlayerView = {
+    live: null,
     track: shown,
     positionSeconds:
       playingOn !== null && !session.playing ? mirroredPositionSeconds(playingOn, Date.now()) : session.positionSeconds,

@@ -28,6 +28,7 @@ import type {
   AlbumSort,
   ArtistSort,
   PlaylistSort,
+  StationSort,
   TrackSort,
   FacetSearchState,
   FilterParamMap,
@@ -36,6 +37,7 @@ import type {
   LibraryDensity,
   LibraryFileTarget,
   LibraryView,
+  LibraryViewCounts,
   LibraryViewShell,
   SelectionShortcutTarget,
   SortDirection,
@@ -204,13 +206,19 @@ function resolvePlaylistSort(sort: string): PlaylistSort {
   return pickSort(sort, VIEW_CONFIG.playlists);
 }
 
+export function resolveStationSort(sort: string): StationSort {
+  return pickSort(sort, VIEW_CONFIG.stations);
+}
+
 export function topFacetValues(values: LibraryFacetValue[], topN: number, hasSearch: boolean): LibraryFacetValue[] {
   if (hasSearch) return values;
   return values.slice(0, topN);
 }
 
 export function isLibraryView(value: string | undefined): value is LibraryView {
-  return value === "tracks" || value === "albums" || value === "artists" || value === "playlists";
+  return (
+    value === "tracks" || value === "albums" || value === "artists" || value === "playlists" || value === "stations"
+  );
 }
 
 export function scrollChildToTop(root: HTMLElement, index: number): boolean {
@@ -233,8 +241,20 @@ export function isLibraryDensity(value: string): value is LibraryDensity {
   return value === "comfortable" || value === "compact" || value === "list";
 }
 
-export function viewCountFor(view: LibraryView, counts: LibraryCountsResult | undefined): number | undefined {
-  if (!counts) return undefined;
+export function viewCountsOf(
+  counts: LibraryCountsResult | undefined,
+  stationCount: number | undefined
+): LibraryViewCounts {
+  return {
+    tracks: counts?.tracks,
+    albums: counts?.albums,
+    artists: counts?.artists,
+    playlists: counts?.playlists,
+    stations: stationCount,
+  };
+}
+
+export function viewCountFor(view: LibraryView, counts: LibraryViewCounts): number | undefined {
   return counts[view];
 }
 

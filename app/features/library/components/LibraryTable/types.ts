@@ -1,4 +1,4 @@
-import type { ColumnDef } from "@components/ui/Table";
+import type { ColumnDef, RowAttrs } from "@components/ui/Table";
 import type { ReactNode } from "react";
 
 import type { LibrarySelection } from "../../hooks/useLibrarySelection";
@@ -21,6 +21,8 @@ export interface LibraryTableProps<TItem> {
   emptyMessage: string;
   selection?: TrackSelectionConfig;
   rows?: ReactNode;
+  onRowClick?: (item: TItem) => void;
+  rowAttrs?: (item: TItem) => RowAttrs;
 }
 
 export interface TrackSelectionConfig {
