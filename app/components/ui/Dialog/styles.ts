@@ -15,7 +15,7 @@ export const dialogContent = cva(
     variants: {
       animation: {
         default:
-          "left-[50%] grid max-w-lg translate-x-[-50%] gap-6 rounded-2xl p-6 top-4 max-h-[calc(100dvh-1rem-env(safe-area-inset-bottom,0px))] overflow-y-auto sm:top-[50%] sm:max-h-[90vh] sm:translate-y-[-50%] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          "left-[50%] grid grid-cols-1 max-w-lg translate-x-[-50%] gap-6 rounded-2xl p-6 top-4 max-h-[calc(100dvh-1rem-env(safe-area-inset-bottom,0px))] overflow-y-auto sm:top-[50%] sm:max-h-[90vh] sm:translate-y-[-50%] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         panel:
           "inset-0 flex h-[100dvh] max-h-[100dvh] flex-col gap-0 overflow-hidden p-0 sm:inset-auto sm:left-[50%] sm:top-[50%] sm:translate-x-[-50%] sm:translate-y-[-50%] sm:rounded-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
         sheet:

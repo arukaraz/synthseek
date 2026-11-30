@@ -7,6 +7,10 @@ describe("dialogContent default variant", () => {
     expect(dialogContent({ animation: "default" })).toContain("z-50");
   });
 
+  it("keeps its one column as wide as the dialog, so a long unbroken line cannot widen it past the screen", () => {
+    expect(dialogContent({ animation: "default" }).split(" ")).toContain("grid-cols-1");
+  });
+
   it("drives enter and exit with the tw-animate-css classes", () => {
     const result = dialogContent({ animation: "default" });
     expect(result).toContain("data-[state=open]:animate-in");
