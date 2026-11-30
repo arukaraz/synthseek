@@ -26,7 +26,9 @@ export const nodeCover = cva("bg-surface-sunken relative aspect-square w-full ov
 
 export const nodeTitle = cva("text-fg mt-2 truncate text-12 font-medium");
 
-export const nodeArtist = cva("text-fg/60 truncate text-11");
+export const nodeArtist = cva(
+  "text-fg/60 hover:text-fg focus-visible:text-fg max-w-full self-start truncate text-left text-11 outline-none transition-colors hover:underline focus-visible:underline"
+);
 
 export const timelineScroller = cva("-mx-1");
 
@@ -52,7 +54,9 @@ export const timelineCopy = cva("flex min-w-0 flex-col");
 
 export const timelineTitle = cva("text-fg truncate text-13 font-medium");
 
-export const timelineArtist = cva("text-fg/60 truncate text-11");
+export const timelineArtist = cva(
+  "text-fg/60 hover:text-fg focus-visible:text-fg max-w-full self-start truncate text-left text-11 outline-none transition-colors hover:underline focus-visible:underline"
+);
 
 export const skeletonRow = cva("bg-fg/5 h-12 w-full shrink-0 animate-pulse rounded-lg");
 

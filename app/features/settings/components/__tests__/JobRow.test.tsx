@@ -61,13 +61,30 @@ describe("JobRow", () => {
   });
 
   it("tells the listener how much of the library the loudness job has covered", () => {
-    render(<JobRow job={{ ...job, id: "library-loudness", progress: { done: 3402, total: 8410 } }} />);
+    render(
+      <JobRow
+        job={{ ...job, id: "library-loudness", progress: { done: 3402, total: 8410, skipped: 0, unit: "tracks" } }}
+      />
+    );
 
     expect(screen.getByText("3,402 of 8,410 tracks done")).toBeInTheDocument();
   });
 
+  it("counts artists, not tracks, for a job that walks the followed artists", () => {
+    render(
+      <JobRow job={{ ...job, id: "concert-watch", progress: { done: 2, total: 6, skipped: 0, unit: "artists" } }} />
+    );
+
+    expect(screen.getByText("2 of 6 artists done")).toBeInTheDocument();
+    expect(screen.queryByText(/tracks done/)).not.toBeInTheDocument();
+  });
+
   it("says how many tracks it gave up on, so a counter short of the total explains itself", () => {
-    render(<JobRow job={{ ...job, id: "library-loudness", progress: { done: 8353, total: 8410, skipped: 57 } }} />);
+    render(
+      <JobRow
+        job={{ ...job, id: "library-loudness", progress: { done: 8353, total: 8410, skipped: 57, unit: "tracks" } }}
+      />
+    );
 
     expect(screen.getByText("8,353 of 8,410 tracks done")).toBeInTheDocument();
     expect(screen.getByText("· 57 skipped")).toBeInTheDocument();
@@ -75,16 +92,26 @@ describe("JobRow", () => {
   });
 
   it("counts one skipped track in the singular, and formats a large count like the rest of the line", () => {
-    render(<JobRow job={{ ...job, id: "library-loudness", progress: { done: 10, total: 11, skipped: 1 } }} />);
+    render(
+      <JobRow job={{ ...job, id: "library-loudness", progress: { done: 10, total: 11, skipped: 1, unit: "tracks" } }} />
+    );
     expect(screen.getByText("· 1 skipped")).toBeInTheDocument();
 
     cleanup();
-    render(<JobRow job={{ ...job, id: "library-loudness", progress: { done: 10, total: 2345, skipped: 2335 } }} />);
+    render(
+      <JobRow
+        job={{ ...job, id: "library-loudness", progress: { done: 10, total: 2345, skipped: 2335, unit: "tracks" } }}
+      />
+    );
     expect(screen.getByText("· 2,335 skipped")).toBeInTheDocument();
   });
 
   it("stays quiet about skipped tracks when there are none, rather than showing a zero", () => {
-    render(<JobRow job={{ ...job, id: "library-loudness", progress: { done: 8410, total: 8410, skipped: 0 } }} />);
+    render(
+      <JobRow
+        job={{ ...job, id: "library-loudness", progress: { done: 8410, total: 8410, skipped: 0, unit: "tracks" } }}
+      />
+    );
 
     expect(screen.queryByText(/skipped/)).not.toBeInTheDocument();
     expect(

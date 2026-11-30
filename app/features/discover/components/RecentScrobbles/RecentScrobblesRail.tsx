@@ -11,7 +11,7 @@ import { RecentScrobbleNode } from "./RecentScrobbleNode";
 import { axisLine, rail, railWrap } from "./styles";
 import type { RecentScrobblesRailProps } from "./types";
 
-export function RecentScrobblesRail({ scrobbles }: RecentScrobblesRailProps) {
+export function RecentScrobblesRail({ scrobbles, onOpenArtist }: RecentScrobblesRailProps) {
   const { t } = useTranslation("discover");
   const edges = useScrollEdges<HTMLDivElement>("x");
   const scroller = edges.node;
@@ -32,7 +32,7 @@ export function RecentScrobblesRail({ scrobbles }: RecentScrobblesRailProps) {
       <span className={axisLine()} aria-hidden />
       <div ref={edges.ref} className={rail()} role="region" tabIndex={0} aria-label={t("recentScrobbles.railLabel")}>
         {scrobbles.map((s) => (
-          <RecentScrobbleNode key={s.id} scrobble={s} />
+          <RecentScrobbleNode key={s.id} scrobble={s} onOpenArtist={onOpenArtist} />
         ))}
       </div>
       <ScrollEdge

@@ -209,6 +209,18 @@ describe("ReleasesSection", () => {
     );
   });
 
+  it("reads each day of the list view as a list of its own, with every row an item of it", async () => {
+    window.localStorage.setItem(CALENDAR_VIEW_STORAGE_KEY, "list");
+    renderSection(serverWith(() => WITH_SOURCE));
+
+    const day = await screen.findByRole("region", { name: "Fri, Nov 20" });
+    const rows = within(day).getAllByRole("listitem");
+
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(row.parentElement).toHaveAttribute("role", "list");
+    expect(day.parentElement).not.toHaveAttribute("role", "list");
+  });
+
   it("keeps the filters within reach of a member who follows nobody yet", async () => {
     renderSection(serverWith(() => WITH_SOURCE, 0));
 

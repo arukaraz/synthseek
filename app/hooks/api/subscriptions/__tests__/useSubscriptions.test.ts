@@ -73,6 +73,11 @@ const utilsStub = vi.hoisted(() => ({
     history: { invalidate: vi.fn() },
     fonts: { invalidate: vi.fn() },
   },
+  contentDetail: {
+    albumPurchaseLinks: { invalidate: vi.fn() },
+    artistSupportLinks: { invalidate: vi.fn() },
+    artistDiscography: { invalidate: vi.fn() },
+  },
   library: {
     getAlbums: { invalidate: vi.fn() },
     getArtists: { invalidate: vi.fn() },
@@ -116,6 +121,9 @@ const everyPushFedInvalidate = [
   utilsStub.theme.files.invalidate,
   utilsStub.theme.history.invalidate,
   utilsStub.theme.fonts.invalidate,
+  utilsStub.contentDetail.albumPurchaseLinks.invalidate,
+  utilsStub.contentDetail.artistSupportLinks.invalidate,
+  utilsStub.contentDetail.artistDiscography.invalidate,
   utilsStub.library.getAlbums.invalidate,
   utilsStub.library.getArtists.invalidate,
   utilsStub.library.getPlaylists.invalidate,
@@ -168,10 +176,14 @@ vi.mock("../handlers/system", async () => {
   const actual = await vi.importActual<typeof import("../handlers/system/listeningNowUpdate")>(
     "../handlers/system/listeningNowUpdate"
   );
+  const contentDetail = await vi.importActual<typeof import("../handlers/system/contentDetailUpdate")>(
+    "../handlers/system/contentDetailUpdate"
+  );
   return {
     handleSettingsUpdate: vi.fn(),
     handleVersionUpdate: vi.fn(),
     handleListeningNowUpdate: actual.handleListeningNowUpdate,
+    handleContentDetailUpdate: contentDetail.handleContentDetailUpdate,
   };
 });
 
@@ -378,6 +390,20 @@ describe("useSubscriptions", () => {
     expect(utilsStub.playback.listeningNow.setData).toHaveBeenNthCalledWith(1, undefined, [member("u_ana")]);
     expect(utilsStub.playback.listeningNow.setData).toHaveBeenNthCalledWith(2, undefined, []);
     expect(utilsStub.playback.listeningNow.invalidate).not.toHaveBeenCalled();
+  });
+
+  it("reads a detail section again when the server says what it was gathering is ready", () => {
+    renderHookWithProviders(() => useSubscriptions());
+
+    captured.onData?.({
+      eventType: SubscriptionEventType.ContentDetailUpdate,
+      userId: "u_self",
+      section: { kind: "albumPurchaseLinks", catalogAlbumId: "a1" },
+    });
+
+    expect(utilsStub.contentDetail.albumPurchaseLinks.invalidate.mock.calls).toEqual([[{ catalogAlbumId: "a1" }]]);
+    expect(utilsStub.contentDetail.artistSupportLinks.invalidate).not.toHaveBeenCalled();
+    expect(utilsStub.contentDetail.artistDiscography.invalidate).not.toHaveBeenCalled();
   });
 
   it("asks the server instead when it cannot tell which roster row is the viewer's own", () => {

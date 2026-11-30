@@ -1663,7 +1663,10 @@
       "inProgress": "En curso",
       "lastRunFailed": "La última ejecución falló",
       "nextRunFallback": "Inactiva",
-      "progress": "{{done}} de {{total}} pistas hechas",
+      "progress": {
+        "tracks": "{{done}} de {{total}} pistas hechas",
+        "artists": "{{done}} de {{total}} artistas hechos"
+      },
       "runNow": "Ejecutar {{name}} ahora",
       "running": "Ejecutando {{name}}",
       "skipped_one": "· {{value}} omitida",

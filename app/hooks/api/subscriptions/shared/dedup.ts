@@ -1,4 +1,4 @@
-import { SubscriptionEventType, type SubscriptionEvent } from "@api/__generated__/types";
+import { SubscriptionEventType, type ContentDetailSection, type SubscriptionEvent } from "@api/__generated__/types";
 
 const DEDUP_WINDOW_MS = 1000;
 const DEDUP_MAX_ENTRIES = 100;
@@ -12,6 +12,12 @@ type StateCarryingEvent = Extract<
       | SubscriptionEventType.DropImportUpdate;
   }
 >;
+
+function sectionSubject(section: ContentDetailSection): string {
+  return section.kind === "albumPurchaseLinks"
+    ? section.catalogAlbumId
+    : `${section.catalogArtistId}:${section.artistName}`;
+}
 
 function eventKey(event: Exclude<SubscriptionEvent, StateCarryingEvent>): string {
   switch (event.eventType) {
@@ -39,6 +45,8 @@ function eventKey(event: Exclude<SubscriptionEvent, StateCarryingEvent>): string
       return `${event.eventType}:${event.deviceId}:${event.issuedAt}:${event.command}`;
     case SubscriptionEventType.PlaybackState:
       return `${event.eventType}:${event.deviceId}:${event.issuedAt}:${event.playing}:${event.track?.id ?? ""}:${event.positionSeconds}`;
+    case SubscriptionEventType.ContentDetailUpdate:
+      return `${event.eventType}:${event.section.kind}:${sectionSubject(event.section)}`;
     case SubscriptionEventType.ReleaseProgress:
       return `${event.eventType}:${event.userId}:${event.source}:${event.releaseKey}:${event.release?.state ?? "gone"}:${event.release?.percent ?? ""}:${event.release?.title ?? ""}:${event.release?.etaMinutes === null ? "no-eta" : "eta"}:${event.release?.trackRequestIds.join(",") ?? ""}`;
   }

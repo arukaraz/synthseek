@@ -23,15 +23,34 @@ vi.mock("@hooks/api/queries/analytics/useListenedTracks", () => ({
   useListenedTracks: (provider: ListeningProvider) => useListenedTracksMock(provider),
 }));
 
+const openArtist = vi.hoisted(() => vi.fn());
+
+vi.mock("@hooks/ui/useResolveArtistAndOpen", () => ({
+  useResolveArtistAndOpen: () => openArtist,
+}));
+
+interface LayoutProps {
+  scrobbles: ListenedTrack[];
+  onOpenArtist: (name: string) => void;
+}
+
 vi.mock("../RecentScrobblesRail", () => ({
-  RecentScrobblesRail: ({ scrobbles }: { scrobbles: ListenedTrack[] }) => (
-    <div data-testid="rail" data-count={scrobbles.length} />
+  RecentScrobblesRail: ({ scrobbles, onOpenArtist }: LayoutProps) => (
+    <div data-testid="rail" data-count={scrobbles.length}>
+      <button type="button" onClick={() => onOpenArtist(scrobbles[0].artist)}>
+        artist of the rail
+      </button>
+    </div>
   ),
 }));
 
 vi.mock("../RecentScrobblesTimeline", () => ({
-  RecentScrobblesTimeline: ({ scrobbles }: { scrobbles: ListenedTrack[] }) => (
-    <div data-testid="timeline" data-count={scrobbles.length} />
+  RecentScrobblesTimeline: ({ scrobbles, onOpenArtist }: LayoutProps) => (
+    <div data-testid="timeline" data-count={scrobbles.length}>
+      <button type="button" onClick={() => onOpenArtist(scrobbles[0].artist)}>
+        artist of the timeline
+      </button>
+    </div>
   ),
 }));
 
@@ -138,6 +157,20 @@ describe("RecentScrobbles", () => {
 
     expect(screen.getByTestId("timeline")).toHaveAttribute("data-count", "1");
     expect(screen.queryByTestId("rail")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["L", "lastfm", "artist of the rail"],
+    ["M", "lastfm", "artist of the timeline"],
+    ["L", "listenbrainz", "artist of the rail"],
+    ["M", "listenbrainz", "artist of the timeline"],
+  ] as const)("opens the artist's page from a name pressed at size %s of %s", async (size, provider, control) => {
+    useListenedTracksMock.mockReturnValue(ready([createScrobble({ artist: "Massive Attack" })]));
+
+    const { user } = renderWithProviders(<RecentScrobbles size={size} info="Your latest plays" provider={provider} />);
+    await user.click(screen.getByRole("button", { name: control }));
+
+    expect(openArtist.mock.calls).toEqual([["Massive Attack"]]);
   });
 
   it("shows the widget description in an info tooltip trigger", () => {

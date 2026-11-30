@@ -20,7 +20,15 @@ export const comboOption = cva("flex min-w-0 items-baseline gap-2 rounded-md px-
   defaultVariants: { active: false },
 });
 
-export const comboLabel = cva("min-w-0 truncate");
+export const comboLabel = cva("min-w-0", {
+  variants: {
+    whole: {
+      true: "break-words",
+      false: "truncate",
+    },
+  },
+  defaultVariants: { whole: false },
+});
 
 export const comboHint = cva("text-fg/50 min-w-0 truncate text-xs");
 

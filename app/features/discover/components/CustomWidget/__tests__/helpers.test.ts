@@ -461,6 +461,22 @@ describe("widgetItemsOf for feed rows", () => {
     });
   });
 
+  it.each([
+    ["cancelled", "Cancelled · Artist E"],
+    ["postponed", "Postponed · Artist E"],
+    ["rescheduled", "Rescheduled · Artist E"],
+  ] as const)("says in the title that a show is %s, the one line every look draws", (status, title) => {
+    const item = onlyItem(widgetItemsOf(createFeedEventResult([createFeedEventRow({ status })]), undefined));
+
+    expect(item.title).toBe(title);
+  });
+
+  it("keeps the mark of a show that is off when the title is bound to another field", () => {
+    const event = createFeedEventResult([createFeedEventRow({ status: "cancelled" })]);
+
+    expect(onlyItem(widgetItemsOf(event, { title: "title" })).title).toBe("Cancelled · Live");
+  });
+
   it("dates a news item only when it says when it was published", () => {
     const row = {
       id: "n1",

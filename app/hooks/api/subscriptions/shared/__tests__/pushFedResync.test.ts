@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi, beforeEach } from "vitest";
+import { z } from "zod";
 
 import { trpc } from "@utils/trpc";
 
@@ -16,21 +17,28 @@ vi.mock("../../../queries/requests/requestListCache", async (importOriginal) => 
 
 const recorder = vi.hoisted(() => {
   const invalidated: string[] = [];
+  const filters = new Map<string, unknown>();
 
   const probe = (trail: string[]): unknown =>
     new Proxy(() => undefined, {
       get: (_target, key) => (typeof key === "string" ? probe([...trail, key]) : undefined),
-      apply: () => {
-        invalidated.push(trail.slice(0, -1).join("."));
+      apply: (_target, _self, args: unknown[]) => {
+        const path = trail.slice(0, -1).join(".");
+        invalidated.push(path);
+        filters.set(path, args[1]);
       },
     });
 
-  return { invalidated, probe };
+  return { invalidated, filters, probe };
 });
 
 vi.mock("@utils/trpc", () => ({
   trpc: { useUtils: () => recorder.probe([]) },
 }));
+
+const PendingFilterSchema = z.object({
+  predicate: z.custom<(query: { state: { data: unknown } }) => boolean>((value) => typeof value === "function"),
+});
 
 const SUBSCRIPTIONS_DIR = join(process.cwd(), "app", "hooks", "api", "subscriptions");
 
@@ -85,5 +93,19 @@ describe("resyncPushFedQueries", () => {
     expect(handlerWrites).toContain("import.getBatch");
     expect(resyncedQueryPaths()).toEqual(expect.arrayContaining(handlerWrites));
     expect(resyncedQueryPaths()).toEqual(expect.arrayContaining(["requests.list", "requests.summary"]));
+  });
+
+  it.each([
+    ["contentDetail.albumPurchaseLinks", { pending: true }, { pending: false }],
+    ["contentDetail.artistSupportLinks", { pending: true }, { pending: false }],
+    ["contentDetail.artistDiscography", { releaseTypesPending: true }, { releaseTypesPending: false }],
+  ])("asks %s again only where the answer was still being gathered", (path, waiting, settled) => {
+    resyncedQueryPaths();
+
+    const refetches = PendingFilterSchema.parse(recorder.filters.get(path)).predicate;
+
+    expect(refetches({ state: { data: waiting } })).toBe(true);
+    expect(refetches({ state: { data: settled } })).toBe(false);
+    expect(refetches({ state: { data: undefined } })).toBe(false);
   });
 });

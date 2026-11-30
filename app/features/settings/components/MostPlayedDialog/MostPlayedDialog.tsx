@@ -13,7 +13,7 @@ export function MostPlayedDialog({ open, onOpenChange }: MostPlayedDialogProps) 
   const run = useFollowMostPlayed();
 
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} size="compact" className="sm:max-w-lg">
+    <BottomSheet open={open} onOpenChange={onOpenChange} size="compact" className="sm:max-w-lg" showClose={false}>
       <BottomSheetHeader title={t("mostPlayed.title")} subtitle={t("mostPlayed.description")} />
       <MostPlayedBody
         follow={run.follow}

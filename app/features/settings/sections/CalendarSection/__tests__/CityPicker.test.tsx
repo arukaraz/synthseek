@@ -56,6 +56,15 @@ describe("CityPicker", () => {
     expect(await screen.findByRole("option", { name: "Monterrey, Nuevo León, MX" })).toBeInTheDocument();
     await user.click(screen.getByRole("option", { name: "Monterrey, Casanare, CO" }));
 
-    expect(onPick).toHaveBeenCalledWith("3530597");
+    expect(onPick).toHaveBeenCalledWith("3530597", "pointer");
+  });
+
+  it("writes each city out whole, never cut short with an ellipsis", async () => {
+    const { user } = renderPicker(true);
+
+    await user.type(screen.getByRole("combobox"), "monte");
+    const city = await screen.findByText("Monterrey, Nuevo León, MX");
+
+    expect(city).not.toHaveClass("truncate");
   });
 });

@@ -94,7 +94,12 @@ export function MonthGrid({ month, firstDay, releases, shows, hasCity, today, wi
         </section>
       ) : null}
       {phone && !compact ? (
-        <BottomSheet open={open !== null} onOpenChange={(next) => (next ? undefined : setOpen(null))} size="compact">
+        <BottomSheet
+          open={open !== null}
+          onOpenChange={(next) => (next ? undefined : setOpen(null))}
+          size="compact"
+          showClose={false}
+        >
           {open !== null && sheetDay ? (
             <>
               <BottomSheetHeader title={dayTitle(open.iso, sheetDay.releases.length, sheetDay.shows.length)} />

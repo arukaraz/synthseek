@@ -22,6 +22,7 @@ import {
   handleTrackUpdate,
 } from "./handlers/requests";
 import {
+  handleContentDetailUpdate,
   handleListeningNowUpdate,
   handleMaintenanceUpdate,
   handleSettingsUpdate,
@@ -134,6 +135,9 @@ export function useSubscriptions() {
           break;
         case SubscriptionEventType.ListeningNowUpdate:
           handleListeningNowUpdate(event, utils, viewerId);
+          break;
+        case SubscriptionEventType.ContentDetailUpdate:
+          handleContentDetailUpdate(event, utils);
           break;
         default: {
           const _unhandledEventType: never = event;

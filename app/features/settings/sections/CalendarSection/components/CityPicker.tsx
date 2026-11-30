@@ -28,9 +28,10 @@ export function CityPicker({ onPick }: CityPickerProps) {
       options={options}
       query={query}
       onQueryChange={setQuery}
-      onPick={(option) => onPick(option.value)}
+      onPick={(option, source) => onPick(option.value, source)}
       emptyText={t("shows.noCity")}
       loading={search.isFetching || wanted !== query}
+      wholeLabels
     />
   );
 }

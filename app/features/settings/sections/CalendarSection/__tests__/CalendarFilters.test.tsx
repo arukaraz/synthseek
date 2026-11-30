@@ -156,6 +156,31 @@ describe("CalendarFilters", () => {
     expect(screen.queryByRole("combobox", { name: "Search a city" })).not.toBeInTheDocument();
   });
 
+  it("leaves the keyboard on the city button once a city is picked, since the search it was in is gone", async () => {
+    const { user } = renderFilters();
+
+    await user.click(screen.getByRole("button", { name: "Shows 2" }));
+    await user.click(screen.getByRole("button", { name: "Change city" }));
+    await user.type(screen.getByRole("combobox", { name: "Search a city" }), "guada");
+    await screen.findByRole("option", { name: "Guadalajara, Jalisco, MX" });
+    await user.keyboard("{Enter}");
+
+    expect(screen.queryByRole("combobox", { name: "Search a city" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change city" })).toHaveFocus();
+  });
+
+  it("leaves focus alone when the city was picked with a pointer, so no focus ring appears that was not there", async () => {
+    const { user } = renderFilters();
+
+    await user.click(screen.getByRole("button", { name: "Shows 2" }));
+    await user.click(screen.getByRole("button", { name: "Change city" }));
+    await user.type(screen.getByRole("combobox", { name: "Search a city" }), "guada");
+    await user.click(await screen.findByRole("option", { name: "Guadalajara, Jalisco, MX" }));
+
+    expect(screen.queryByRole("combobox", { name: "Search a city" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change city" })).not.toHaveFocus();
+  });
+
   it("asks a member with no city to set one", async () => {
     const { user } = renderFilters({ location: { city: null, radiusKm: 300 } });
 

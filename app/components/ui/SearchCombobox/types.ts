@@ -6,6 +6,8 @@ export interface SearchComboboxOption {
   hint?: string;
 }
 
+export type SearchComboboxPickSource = "keyboard" | "pointer";
+
 export interface SearchComboboxProps {
   inputRef?: Ref<HTMLInputElement>;
   label: string;
@@ -14,7 +16,8 @@ export interface SearchComboboxProps {
   options: readonly SearchComboboxOption[];
   query: string;
   onQueryChange: (query: string) => void;
-  onPick: (option: SearchComboboxOption) => void;
+  onPick: (option: SearchComboboxOption, source: SearchComboboxPickSource) => void;
   emptyText?: string;
   loading?: boolean;
+  wholeLabels?: boolean;
 }

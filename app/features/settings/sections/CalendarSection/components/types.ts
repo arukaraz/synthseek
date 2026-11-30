@@ -1,5 +1,6 @@
 import type { KeyboardEvent, ReactNode } from "react";
 
+import type { SearchComboboxPickSource } from "@components/ui/SearchCombobox";
 import type { FollowedArtist, FollowFilter, FollowRelease, FollowSort } from "@hooks/api/queries/artist-follow/types";
 import type { Show, ShowsLocation } from "@hooks/api/queries/concerts/types";
 import type { Selection } from "@hooks/ui/useSelection";
@@ -59,7 +60,7 @@ export interface ShowsMenuProps extends ReleasesMenuProps {
 }
 
 export interface CityPickerProps {
-  onPick: (cityId: string) => void;
+  onPick: (cityId: string, source: SearchComboboxPickSource) => void;
 }
 
 export interface CalendarFiltersProps {

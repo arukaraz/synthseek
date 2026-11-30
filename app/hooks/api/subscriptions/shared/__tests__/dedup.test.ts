@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { SubscriptionEventType, type SubscriptionEvent } from "@api/__generated__/types";
+import { SubscriptionEventType, type ContentDetailSection, type SubscriptionEvent } from "@api/__generated__/types";
 import { isDuplicate } from "../dedup";
 
 function playlistUpdate(
@@ -197,6 +197,33 @@ describe("isDuplicate ReleaseProgress", () => {
 
     expect(isDuplicate(releaseProgress(10), cache)).toBe(false);
     expect(isDuplicate(releaseProgress(10), cache)).toBe(true);
+  });
+});
+
+describe("isDuplicate ContentDetailUpdate", () => {
+  const ready = (section: ContentDetailSection): SubscriptionEvent => ({
+    eventType: SubscriptionEventType.ContentDetailUpdate,
+    userId: "u1",
+    section,
+  });
+
+  it("keeps apart two sections that became ready in the same second, even of the same artist", () => {
+    const cache = new Map<string, number>();
+    const artist = { catalogArtistId: "27", artistName: "Khruangbin" };
+
+    expect(isDuplicate(ready({ kind: "artistSupportLinks", ...artist }), cache)).toBe(false);
+    expect(isDuplicate(ready({ kind: "artistDiscography", ...artist }), cache)).toBe(false);
+    expect(isDuplicate(ready({ kind: "albumPurchaseLinks", catalogAlbumId: "a1" }), cache)).toBe(false);
+    expect(isDuplicate(ready({ kind: "albumPurchaseLinks", catalogAlbumId: "a2" }), cache)).toBe(false);
+    expect(isDuplicate(ready({ kind: "artistDiscography", ...artist, artistName: "KHRUANGBIN" }), cache)).toBe(false);
+  });
+
+  it("drops the same section announced twice, since one new read is enough", () => {
+    const cache = new Map<string, number>();
+    const section: ContentDetailSection = { kind: "albumPurchaseLinks", catalogAlbumId: "a1" };
+
+    expect(isDuplicate(ready(section), cache)).toBe(false);
+    expect(isDuplicate(ready(section), cache)).toBe(true);
   });
 });
 

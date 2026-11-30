@@ -1660,7 +1660,10 @@
       "inProgress": "In progress",
       "lastRunFailed": "Last run failed",
       "nextRunFallback": "Idle",
-      "progress": "{{done}} of {{total}} tracks done",
+      "progress": {
+        "tracks": "{{done}} of {{total}} tracks done",
+        "artists": "{{done}} of {{total}} artists done"
+      },
       "runNow": "Run {{name}} now",
       "running": "Running {{name}}",
       "skipped_one": "· {{value}} skipped",

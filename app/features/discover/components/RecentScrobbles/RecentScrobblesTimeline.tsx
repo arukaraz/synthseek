@@ -18,7 +18,7 @@ import {
 } from "./styles";
 import type { RecentScrobblesTimelineProps } from "./types";
 
-export function RecentScrobblesTimeline({ scrobbles }: RecentScrobblesTimelineProps) {
+export function RecentScrobblesTimeline({ scrobbles, onOpenArtist }: RecentScrobblesTimelineProps) {
   const nowMs = Date.now();
 
   return (
@@ -35,7 +35,9 @@ export function RecentScrobblesTimeline({ scrobbles }: RecentScrobblesTimelinePr
             </span>
             <span className={timelineCopy()}>
               <span className={timelineTitle()}>{scrobble.title}</span>
-              <span className={timelineArtist()}>{scrobble.artist}</span>
+              <button type="button" className={timelineArtist()} onClick={() => onOpenArtist(scrobble.artist)}>
+                {scrobble.artist}
+              </button>
             </span>
           </li>
         ))}

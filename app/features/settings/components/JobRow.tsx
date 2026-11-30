@@ -49,7 +49,7 @@ export function JobRow({ job }: JobRowProps) {
         <span className={jobDescription()}>{t(JOB_DESCRIPTION_KEYS[job.id])}</span>
         {job.progress ? (
           <span className={jobProgress()}>
-            {t("jobs.row.progress", {
+            {t(`jobs.row.progress.${job.progress.unit}`, {
               done: job.progress.done.toLocaleString(),
               total: job.progress.total.toLocaleString(),
             })}

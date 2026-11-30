@@ -46,7 +46,7 @@ export function FilterChip({ label, tone, on, count, hint, anchor, children }: F
         >
           {face}
         </button>
-        <BottomSheet open={open} onOpenChange={setOpen} size="compact">
+        <BottomSheet open={open} onOpenChange={setOpen} size="compact" showClose={false}>
           <BottomSheetHeader title={label} />
           <div className={bottomSheetBody()}>
             <div className={filterMenu()}>{children}</div>

@@ -65,6 +65,18 @@ describe("BottomSheet", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("offers one way to close, never two, when the sheet keeps the close button of its own", async () => {
+    renderWithProviders(
+      <BottomSheet open onOpenChange={vi.fn()}>
+        <BottomSheetHeader title="Queue" />
+      </BottomSheet>
+    );
+
+    const sheet = await screen.findByRole("dialog");
+
+    expect(within(sheet).getAllByRole("button", { name: enComponents.dialog.close })).toHaveLength(1);
+  });
+
   async function dragDown(phone: boolean) {
     phoneWidth.mockReturnValue(phone);
     const { onOpenChange } = renderSheet(true);

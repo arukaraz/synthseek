@@ -543,6 +543,7 @@ describe("CustomWidget", () => {
             country: "Mexico",
             url: "https://tickets.example.test/e/1",
             image: null,
+            status: "scheduled",
           },
         ],
       },

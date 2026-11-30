@@ -36,6 +36,8 @@ export const bottomSheetClose = cva(
   "text-fg/70 hover:bg-fg/10 hover:text-fg grid size-9 shrink-0 place-items-center rounded-full transition-colors"
 );
 
+export const bottomSheetCloseSpace = cva("size-9 shrink-0");
+
 export const bottomSheetBody = cva("min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-2.5");
 
 export const bottomSheetFooter = cva(

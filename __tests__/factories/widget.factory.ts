@@ -482,6 +482,7 @@ export function createFeedEventRow(overrides: Partial<FeedEventRow> = {}): FeedE
     country: "MX",
     url: "https://events.test/e1",
     image: null,
+    status: "scheduled",
     ...overrides,
   };
 }

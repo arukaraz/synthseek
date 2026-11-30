@@ -1660,7 +1660,10 @@
       "inProgress": "In Bearbeitung",
       "lastRunFailed": "Letzter Lauf fehlgeschlagen",
       "nextRunFallback": "Inaktiv",
-      "progress": "{{done}} von {{total}} Titeln fertig",
+      "progress": {
+        "tracks": "{{done}} von {{total}} Titeln fertig",
+        "artists": "{{done}} von {{total}} Künstlern fertig"
+      },
       "runNow": "{{name}} jetzt ausführen",
       "running": "{{name}} wird ausgeführt",
       "skipped_one": "· {{value}} übersprungen",

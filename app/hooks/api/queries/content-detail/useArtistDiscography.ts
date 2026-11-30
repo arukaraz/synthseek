@@ -1,7 +1,7 @@
 import { trpc } from "@utils/trpc";
 
 import { CONTENT_DETAIL_GC_TIME } from "./constants";
-import { discographyRefetchInterval } from "./helpers";
+import { refetchOnMountWhilePending } from "./helpers";
 
 interface UseArtistDiscographyArgs {
   catalogArtistId: string;
@@ -16,8 +16,7 @@ export function useArtistDiscography({ catalogArtistId, artistName, enabled = tr
       enabled: enabled && !!catalogArtistId,
       staleTime: 60 * 60 * 1000,
       gcTime: CONTENT_DETAIL_GC_TIME,
-      refetchInterval: (query) =>
-        discographyRefetchInterval(query.state.data?.releaseTypesPending, query.state.dataUpdateCount),
+      refetchOnMount: (query) => refetchOnMountWhilePending(query.state.data?.releaseTypesPending),
       trpc: { context: { skipBatch: true } },
     }
   );

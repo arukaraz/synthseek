@@ -8,6 +8,7 @@ import { SOURCE_NAMES } from "@components/SourceBadge";
 import { glassPanelCard } from "@components/ui/styles";
 import { WidgetHeader } from "@components/WidgetHeader";
 import { useListenedTracks } from "@hooks/api/queries/analytics/useListenedTracks";
+import { useResolveArtistAndOpen } from "@hooks/ui/useResolveArtistAndOpen";
 import { fadeIn } from "@utils/animations";
 
 import { PROVIDER_PROFILE_URLS } from "../constants";
@@ -21,6 +22,7 @@ import { RecentScrobblesTimeline } from "./RecentScrobblesTimeline";
 export function RecentScrobbles({ size, info, provider = "lastfm" }: BoardWidgetProps) {
   const { t } = useTranslation("discover");
   const { data, isLoading, isError } = useListenedTracks(provider);
+  const openArtist = useResolveArtistAndOpen();
   const layout = scrobbleLayoutFor(size);
 
   if (isLoading) return <RecentScrobblesSkeleton layout={layout} />;
@@ -58,9 +60,9 @@ export function RecentScrobbles({ size, info, provider = "lastfm" }: BoardWidget
         }}
       />
       {layout === "timeline" ? (
-        <RecentScrobblesTimeline scrobbles={scrobbles} />
+        <RecentScrobblesTimeline scrobbles={scrobbles} onOpenArtist={openArtist} />
       ) : (
-        <RecentScrobblesRail scrobbles={scrobbles} />
+        <RecentScrobblesRail scrobbles={scrobbles} onOpenArtist={openArtist} />
       )}
     </motion.section>
   );

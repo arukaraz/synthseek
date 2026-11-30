@@ -5,7 +5,7 @@ import { describeScrobbleAge } from "./helpers";
 import { node, nodeArtist, nodeCover, nodeDot, nodeTime, nodeTitle } from "./styles";
 import type { RecentScrobbleNodeProps } from "./types";
 
-export function RecentScrobbleNode({ scrobble }: RecentScrobbleNodeProps) {
+export function RecentScrobbleNode({ scrobble, onOpenArtist }: RecentScrobbleNodeProps) {
   const age = describeScrobbleAge(scrobble.playedAt, Date.now());
 
   return (
@@ -16,7 +16,9 @@ export function RecentScrobbleNode({ scrobble }: RecentScrobbleNodeProps) {
         <CoverArt src={scrobble.albumImage} seed={scrobble.id} sizes="120px" />
       </div>
       <p className={nodeTitle()}>{scrobble.title}</p>
-      <p className={nodeArtist()}>{scrobble.artist}</p>
+      <button type="button" className={nodeArtist()} onClick={() => onOpenArtist(scrobble.artist)}>
+        {scrobble.artist}
+      </button>
     </div>
   );
 }

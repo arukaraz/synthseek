@@ -1,11 +1,14 @@
 "use client";
 
 import { X } from "lucide-react";
+import { use } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DialogClose, DialogDescription, DialogTitle } from "../Dialog";
+import { DialogCloseShownContext } from "../Dialog/context";
 import {
   bottomSheetClose,
+  bottomSheetCloseSpace,
   bottomSheetHeader,
   bottomSheetHeaderText,
   bottomSheetSubtitle,
@@ -15,6 +18,7 @@ import type { BottomSheetHeaderProps } from "./types";
 
 export function BottomSheetHeader({ title, subtitle }: BottomSheetHeaderProps) {
   const { t } = useTranslation("components");
+  const sheetClosesItself = use(DialogCloseShownContext);
 
   return (
     <div className={bottomSheetHeader()}>
@@ -26,9 +30,13 @@ export function BottomSheetHeader({ title, subtitle }: BottomSheetHeaderProps) {
           <DialogDescription className="sr-only">{title}</DialogDescription>
         )}
       </div>
-      <DialogClose className={bottomSheetClose()} aria-label={t("dialog.close", { defaultValue: "Close" })}>
-        <X className="size-4" />
-      </DialogClose>
+      {sheetClosesItself ? (
+        <span className={bottomSheetCloseSpace()} aria-hidden="true" />
+      ) : (
+        <DialogClose className={bottomSheetClose()} aria-label={t("dialog.close", { defaultValue: "Close" })}>
+          <X className="size-4" />
+        </DialogClose>
+      )}
     </div>
   );
 }

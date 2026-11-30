@@ -34,5 +34,14 @@ export function resyncPushFedQueries(utils: Utils, queryClient: QueryClient): vo
   void utils.theme.files.invalidate();
   void utils.theme.history.invalidate();
   void utils.theme.fonts.invalidate();
+  void utils.contentDetail.albumPurchaseLinks.invalidate(undefined, {
+    predicate: (query) => query.state.data?.pending === true,
+  });
+  void utils.contentDetail.artistSupportLinks.invalidate(undefined, {
+    predicate: (query) => query.state.data?.pending === true,
+  });
+  void utils.contentDetail.artistDiscography.invalidate(undefined, {
+    predicate: (query) => query.state.data?.releaseTypesPending === true,
+  });
   invalidateLibraryViewsNow(utils);
 }

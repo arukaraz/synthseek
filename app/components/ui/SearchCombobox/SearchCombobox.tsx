@@ -8,7 +8,7 @@ import { Input } from "@components/ui/Input";
 import { stepIndex } from "@utils/list-navigation";
 
 import { comboEmpty, comboHint, comboIcon, comboInput, comboLabel, comboList, comboOption, comboRoot } from "./styles";
-import type { SearchComboboxOption, SearchComboboxProps } from "./types";
+import type { SearchComboboxOption, SearchComboboxPickSource, SearchComboboxProps } from "./types";
 
 export function SearchCombobox({
   inputRef,
@@ -21,6 +21,7 @@ export function SearchCombobox({
   onPick,
   emptyText,
   loading = false,
+  wholeLabels = false,
 }: SearchComboboxProps) {
   const listId = useId();
   const [open, setOpen] = useState(false);
@@ -28,8 +29,8 @@ export function SearchCombobox({
   const [active, setActive] = useState(0);
   const showing = open && (options.length > 0 || (query.trim().length > 0 && !loading && emptyText !== undefined));
 
-  const pick = (option: SearchComboboxOption) => {
-    onPick(option);
+  const pick = (option: SearchComboboxOption, source: SearchComboboxPickSource) => {
+    onPick(option, source);
     onQueryChange("");
     setTyping(false);
     setActive(0);
@@ -52,7 +53,7 @@ export function SearchCombobox({
     const option = options[active];
     if (event.key === "Enter" && showing && option) {
       event.preventDefault();
-      pick(option);
+      pick(option, "keyboard");
     }
   };
 
@@ -99,9 +100,9 @@ export function SearchCombobox({
             className={comboOption({ active: index === active })}
             onMouseDown={(event) => event.preventDefault()}
             onMouseEnter={() => setActive(index)}
-            onClick={() => pick(option)}
+            onClick={() => pick(option, "pointer")}
           >
-            <span className={comboLabel()}>{option.label}</span>
+            <span className={comboLabel({ whole: wholeLabels })}>{option.label}</span>
             {option.hint ? <span className={comboHint()}>{option.hint}</span> : null}
           </button>
         ))}

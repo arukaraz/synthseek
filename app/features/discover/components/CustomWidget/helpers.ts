@@ -338,9 +338,10 @@ function feedArtistItem(row: FeedArtist, bind: Bind): WidgetItem {
 
 function eventItem(row: FeedEvent, bind: Bind): WidgetItem {
   const place = [row.venue, row.city, row.country].filter((part) => part !== null && part.length > 0).join(" · ");
+  const title = bound(row, bind, "title", row.artist) ?? row.artist;
   return {
     key: row.id,
-    title: bound(row, bind, "title", row.artist) ?? row.artist,
+    title: row.status === "scheduled" ? title : `${i18n.t(`follows:shows.status.${row.status}`)} · ${title}`,
     subtitle: bound(row, bind, "subtitle", place) ?? "",
     cover: bound(row, bind, "cover", row.image),
     value: bound(row, bind, "value", formatCalendarDate(row.date)),

@@ -1,9 +1,10 @@
 "use client";
 
 import { MapPin } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { SearchComboboxPickSource } from "@components/ui/SearchCombobox";
 import { useSetShowsLocation } from "@hooks/api/mutations/concerts/useSetShowsLocation";
 import { cityLabel, radiusLabel } from "@utils/show-format";
 
@@ -17,11 +18,13 @@ export function ShowsMenu({ shown, onShownChange, location, locationFailed }: Sh
   const { t } = useTranslation("follows");
   const save = useSetShowsLocation();
   const [picking, setPicking] = useState(false);
+  const cityButton = useRef<HTMLButtonElement>(null);
   const city = location?.city ?? null;
   const radiusKm = location?.radiusKm ?? null;
 
-  const pickCity = (cityId: string) => {
+  const pickCity = (cityId: string, source: SearchComboboxPickSource) => {
     save.mutate({ cityId, radiusKm });
+    if (source === "keyboard") cityButton.current?.focus();
     setPicking(false);
   };
 
@@ -41,6 +44,7 @@ export function ShowsMenu({ shown, onShownChange, location, locationFailed }: Sh
             {city === null ? t("shows.noCitySet") : cityLabel(city)}
           </span>
           <button
+            ref={cityButton}
             type="button"
             className={textButton()}
             aria-expanded={picking}

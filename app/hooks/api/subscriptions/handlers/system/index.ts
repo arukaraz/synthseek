@@ -1,3 +1,4 @@
+export { handleContentDetailUpdate } from "./contentDetailUpdate";
 export { handleListeningNowUpdate } from "./listeningNowUpdate";
 export { handleMaintenanceUpdate } from "./maintenanceUpdate";
 export { handleSettingsUpdate } from "./settingsUpdate";

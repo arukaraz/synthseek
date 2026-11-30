@@ -16,12 +16,15 @@ export interface RecentScrobblesSkeletonProps {
 
 export interface RecentScrobblesRailProps {
   scrobbles: ListenedTrack[];
+  onOpenArtist: (name: string) => void;
 }
 
 export interface RecentScrobblesTimelineProps {
   scrobbles: ListenedTrack[];
+  onOpenArtist: (name: string) => void;
 }
 
 export interface RecentScrobbleNodeProps {
   scrobble: ListenedTrack;
+  onOpenArtist: (name: string) => void;
 }
