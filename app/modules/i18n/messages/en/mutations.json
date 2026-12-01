@@ -180,7 +180,9 @@
     "saveFailed": "Could not save this widget",
     "removeFailed": "Could not delete this widget",
     "importFailed": "Could not check this JSON",
-    "savePlaylistFailed": "Could not save this smart playlist"
+    "savePlaylistFailed": "Could not save this smart playlist",
+    "discardFailed": "Could not discard this artist",
+    "resetDiscardsFailed": "Could not reset the discarded artists"
   },
   "portability": {
     "importFailed": "Import failed"

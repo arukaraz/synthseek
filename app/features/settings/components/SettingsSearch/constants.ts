@@ -1165,6 +1165,12 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "connections.enrichment.acoustidApiKey",
   },
   {
+    labelKey: "metadata.enrichment.acoustidUserKey.label",
+    page: "metadata",
+    href: "/settings/metadata",
+    anchor: "connections.enrichment.acoustidUserKey",
+  },
+  {
     labelKey: "metadata.enrichment.lastfmKey.label",
     page: "metadata",
     href: "/settings/metadata",

@@ -29,6 +29,7 @@ export function CustomWidgetBody({ widget, size }: CustomWidgetBodyProps) {
         isLoading={isLoading}
         isError={isError}
         onOpenList={setOpenList}
+        discards={!staged}
       />
       {openList === null || staged ? null : (
         <SmartListDialog

@@ -37,6 +37,7 @@ const initial: ConnectionsEnrichment = {
   fanartApiKey: "",
   songlinkApiKey: "",
   acoustidApiKey: "",
+  acoustidUserKey: "",
   musicbrainzEmail: "",
   discogsToken: "",
   ticketmasterApiKey: "",
@@ -57,6 +58,7 @@ describe("EnrichmentCard", () => {
           ...initial,
           fanartApiKey: SECRET_SENTINEL,
           acoustidApiKey: SECRET_SENTINEL,
+          acoustidUserKey: SECRET_SENTINEL,
           lastfmApiKey: SECRET_SENTINEL,
           lastfmApiSecret: SECRET_SENTINEL,
           songlinkApiKey: SECRET_SENTINEL,
@@ -71,6 +73,7 @@ describe("EnrichmentCard", () => {
     expect(reveal.mock.calls.map(([ref]) => ref)).toEqual([
       { section: "connections.enrichment", field: "fanartApiKey" },
       { section: "connections.enrichment", field: "acoustidApiKey" },
+      { section: "connections.enrichment", field: "acoustidUserKey" },
       { section: "connections.enrichment", field: "lastfmApiKey" },
       { section: "connections.enrichment", field: "lastfmApiSecret" },
       { section: "connections.enrichment", field: "songlinkApiKey" },

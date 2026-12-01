@@ -235,6 +235,7 @@ describe("setupChecks", () => {
       value.connections.jellyfin = { ...value.connections.jellyfin, url: "http://jellyfin", apiKey: "key" };
       value.connections.enrichment.musicbrainzEmail = "me@example.com";
       value.connections.enrichment.acoustidApiKey = "acoustid";
+      value.connections.enrichment.acoustidUserKey = "user";
     });
     expect(setupChecks(settings, availability(["soundcloud"])).map((check) => check.done)).toEqual([
       true,
@@ -242,5 +243,15 @@ describe("setupChecks", () => {
       true,
       true,
     ]);
+  });
+
+  it("leaves AcoustID undone without the user key, and sends the admin to that field", () => {
+    const settings = settingsWith((value) => {
+      value.connections.enrichment.acoustidApiKey = "acoustid";
+    });
+    const acoustid = setupChecks(settings, undefined)[3];
+
+    expect(acoustid.done).toBe(false);
+    expect(acoustid.href).toBe("/settings/metadata#connections.enrichment.acoustidUserKey");
   });
 });

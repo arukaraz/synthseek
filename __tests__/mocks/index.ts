@@ -6,7 +6,6 @@ export {
   createMockUseLibrarySummary,
   createMockUseCategories,
   createMockUseTrendingTracks,
-  createMockUseArtistSpotlight,
   createMockUseSearchContent,
 } from "./hooks.mock";
 

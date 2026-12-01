@@ -180,7 +180,9 @@
     "saveFailed": "Dieses Widget konnte nicht gespeichert werden",
     "removeFailed": "Dieses Widget konnte nicht gelöscht werden",
     "importFailed": "Dieses JSON konnte nicht geprüft werden",
-    "savePlaylistFailed": "Diese smarte Playlist konnte nicht gespeichert werden"
+    "savePlaylistFailed": "Diese smarte Playlist konnte nicht gespeichert werden",
+    "discardFailed": "Dieser Künstler konnte nicht verworfen werden",
+    "resetDiscardsFailed": "Die verworfenen Künstler konnten nicht zurückgesetzt werden"
   },
   "portability": {
     "importFailed": "Import fehlgeschlagen"

@@ -44,6 +44,7 @@ function halfDone(): Settings {
   const settings = createMockSettings();
   settings.connections.plex = { url: "http://plex", token: "token" };
   settings.connections.enrichment.acoustidApiKey = "acoustid";
+  settings.connections.enrichment.acoustidUserKey = "user";
   return settings;
 }
 

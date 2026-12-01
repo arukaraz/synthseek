@@ -570,6 +570,10 @@
         "label": "Clave de API de AcoustID",
         "helper": "Alternativa de huella digital de audio para canciones sin metadatos de etiqueta fiables."
       },
+      "acoustidUserKey": {
+        "label": "Clave de usuario de AcoustID",
+        "helper": "La clave de la página de tu cuenta en acoustid.org. Desde el 1 de enero de 2027 AcoustID no responde ninguna consulta sin ella."
+      },
       "lastfmKey": {
         "label": "Clave de API de Last.fm",
         "helper": "Cifras de oyentes, descripciones de álbum y los widgets de Last.fm del tablero. La conexión de Last.fm de cada miembro la usa."
@@ -1774,7 +1778,7 @@
       "downloadSource": "Una fuente de descarga",
       "mediaServer": "Un servidor multimedia",
       "musicbrainzEmail": "Correo de contacto de MusicBrainz",
-      "acoustidKey": "Clave de AcoustID, para verificar importaciones"
+      "acoustidKey": "Claves de AcoustID, para verificar importaciones"
     },
     "jobs": {
       "all": "Todas las tareas"

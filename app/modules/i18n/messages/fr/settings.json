@@ -567,6 +567,10 @@
         "label": "Clé API AcoustID",
         "helper": "Solution de repli par empreinte audio pour les pistes sans métadonnées de tags fiables."
       },
+      "acoustidUserKey": {
+        "label": "Clé utilisateur AcoustID",
+        "helper": "La clé de la page de votre compte sur acoustid.org. À partir du 1er janvier 2027, AcoustID ne répond à aucune recherche sans elle."
+      },
       "lastfmKey": {
         "label": "Clé API Last.fm",
         "helper": "Nombre d'auditeurs, descriptions d'albums et widgets Last.fm du tableau. La connexion Last.fm de chaque membre l'utilise."
@@ -1771,7 +1775,7 @@
       "downloadSource": "Une source de téléchargement",
       "mediaServer": "Un serveur multimédia",
       "musicbrainzEmail": "Adresse de contact MusicBrainz",
-      "acoustidKey": "Clé AcoustID, pour vérifier les imports"
+      "acoustidKey": "Clés AcoustID, pour vérifier les imports"
     },
     "jobs": {
       "all": "Toutes les tâches"

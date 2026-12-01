@@ -78,22 +78,7 @@
     "unknownArtist": "Unbekannter Künstler"
   },
   "artistSpotlight": {
-    "title": "Künstler, die dir gefallen könnten",
-    "rail": "Alle vorgeschlagenen Künstler, seitlich scrollen",
-    "subtitle": "Ähnlich wie das, was du hörst",
-    "errorTitle": "Künstler konnten nicht geladen werden",
-    "errorDescription": "Künstler konnten nicht abgerufen werden. Bitte versuche es später erneut.",
-    "emptyTitle": "Keine Künstler gefunden",
-    "emptyDescription": "Hör etwas Musik, dann erscheinen hier Vorschläge.",
-    "artistBadge": "Künstler",
-    "dismiss": "Statt {{name}} einen anderen Künstler zeigen",
-    "reroll": "Andere Künstler vorschlagen",
-    "swapFailed": "Andere Künstler konnten nicht geladen werden. Versuche es gleich noch einmal.",
-    "finding": "Anderer Künstler wird gesucht",
-    "latestRelease": "Neueste Veröffentlichung:",
-    "songs_one": "{{count}} Song",
-    "songs_other": "{{count}} Songs",
-    "noAlbums": "Keine Alben verfügbar"
+    "title": "Künstler, die dir gefallen könnten"
   },
   "topTracks": {
     "title": "Top-Titel",
@@ -586,6 +571,16 @@
   },
   "customWidget": {
     "warming": "Wird geladen. Etwas Geduld, das kann eine Weile dauern.",
+    "similarOver_one": "Ähnlich wie das, was du am letzten Tag hörst",
+    "similarOver_other": "Ähnlich wie das, was du in den letzten {{count}} Tagen hörst",
+    "discard": {
+      "one": "{{name}} verwerfen",
+      "all": "Alle angezeigten verwerfen",
+      "menu": "Weitere Optionen für {{name}}",
+      "reset_one": "{{count}} verworfenen Künstler zurücksetzen",
+      "reset_other": "{{count}} verworfene Künstler zurücksetzen",
+      "exhausted": "Du hast alle Vorschläge verworfen. Neue kommen, wenn sich dein Hören ändert, oder setze die verworfenen Künstler im Menü zurück."
+    },
     "set": {
       "length_one": "{{count}} Titel · {{length}}",
       "length_other": "{{count}} Titel · {{length}}",

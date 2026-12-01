@@ -68,7 +68,7 @@ vi.mock("@hooks/ui/useMediaQuery", () => ({
 
 vi.mock("../../TrendingHero/TrendingHero", () => ({ TrendingHero: stub("trending") }));
 vi.mock("../../DiscoveryMixes/DiscoveryMixes", () => ({ DiscoveryMixes: stub("mixes") }));
-vi.mock("../../ArtistSpotlight/ArtistSpotlight", () => ({ ArtistSpotlight: stub("artistsNext") }));
+vi.mock("../../CustomWidget/BuiltinWidget", () => ({ BuiltinWidget: stub("artistsNext") }));
 vi.mock("../../CategoriesGrid/CategoriesGrid", () => ({ CategoriesGrid: stub("genres") }));
 vi.mock("../../TopTracks/TopTracks", () => ({ TopTracks: stub("topTracks") }));
 vi.mock("../../TopArtists/TopArtists", () => ({ TopArtists: stub("topArtists") }));

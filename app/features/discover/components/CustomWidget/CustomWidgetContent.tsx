@@ -4,18 +4,24 @@ import { useId, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { WidgetFrame } from "@components/WidgetFrame";
+import { useDiscardArtists, useResetDiscardedArtists } from "@hooks/api/mutations/widgets/useArtistDiscards";
 
 import { useWidgetControls } from "../../hooks/useWidgetControls";
 import { BLOCK_COMPONENTS, FRAMELESS_BLOCKS } from "./constants";
+import { DiscardControls } from "./DiscardControls";
 import { FollowEmptyNote } from "./FollowEmptyNote";
 import {
   customWidgetNote,
+  discardStateOf,
   isFollowFeedEmpty,
+  relatedSubtitleOf,
   setHiddenNote,
   setStatusOf,
+  shownDiscardIds,
   viewIsEmpty,
   widgetIconOf,
   widgetViewOf,
+  withDiscarding,
   withListOpening,
 } from "./helpers";
 import { SettingsLinkNote } from "./SettingsLinkNote";
@@ -29,11 +35,32 @@ export function CustomWidgetContent({
   isLoading,
   isError,
   onOpenList,
+  title = widget.meta.name,
+  info,
+  discards = false,
 }: CustomWidgetContentProps) {
   const { t } = useTranslation("discover");
   const titleId = useId();
+  const discardArtists = useDiscardArtists();
+  const resetDiscards = useResetDiscardedArtists();
+  const busy = discardArtists.isPending || resetDiscards.isPending;
+  const discard = discards ? discardStateOf(result) : null;
+  const canDiscard = discard !== null;
+  const { mutate: mutateDiscard } = discardArtists;
+  const onDiscard = useMemo(
+    () =>
+      canDiscard
+        ? (ids: readonly string[]) => {
+            if (!busy && ids.length > 0) mutateDiscard({ ids: [...ids] });
+          }
+        : null,
+    [canDiscard, busy, mutateDiscard]
+  );
   const itemActions = useWidgetControls(widget.view.action);
-  const controls = useMemo(() => withListOpening(itemActions, onOpenList), [itemActions, onOpenList]);
+  const controls = useMemo(
+    () => withDiscarding(withListOpening(itemActions, onOpenList), onDiscard),
+    [itemActions, onOpenList, onDiscard]
+  );
   const Block = BLOCK_COMPONENTS[widget.view.block];
   const view = useMemo(() => widgetViewOf(result, widget.view.bind), [result, widget.view.bind]);
   const empty = viewIsEmpty(view);
@@ -46,7 +73,7 @@ export function CustomWidgetContent({
     size,
     accent: widget.meta.accent,
     controls,
-    heading: { name: widget.meta.name, description: widget.meta.description, icon },
+    heading: { name: title, description: widget.meta.description, icon },
   };
 
   const hidden = setHiddenNote(result);
@@ -63,12 +90,24 @@ export function CustomWidgetContent({
   return (
     <WidgetFrame
       icon={icon}
-      title={widget.meta.name}
-      subtitle={setStatusOf(result) ?? widget.meta.description}
-      info={t("customWidget.info")}
+      title={title}
+      subtitle={setStatusOf(result) ?? (widget.meta.description || (relatedSubtitleOf(widget.query) ?? ""))}
+      info={info ?? t("customWidget.info")}
       titleId={titleId}
       loading={isLoading}
       note={note}
+      aside={
+        discard && onDiscard ? (
+          <DiscardControls
+            name={title}
+            shown={shownDiscardIds(widget.view.block, view.items, size)}
+            discarded={discard.discarded}
+            busy={busy}
+            onDiscard={onDiscard}
+            onReset={() => resetDiscards.mutate()}
+          />
+        ) : undefined
+      }
     >
       <Block {...blockProps} />
       {hidden ? <p className={setHiddenLine()}>{hidden}</p> : null}

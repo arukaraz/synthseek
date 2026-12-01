@@ -6,8 +6,12 @@ import { coverPlayVeil } from "@features/content-detail/components/TrackCoverPla
 import { primaryCellPlay } from "@features/library/components/LibraryTable/styles";
 import { playlistRowHover } from "@features/content-detail/components/PlaylistTracklist/styles";
 import { trackPlayButton, trackRetryButton } from "@features/content-detail/styles";
-import { spotlightDismiss, spotlightPlay } from "@features/discover/components/ArtistSpotlight/styles";
-import { cardAction, cardRequestAction, mosaicButton } from "@features/discover/components/CustomWidget/styles";
+import {
+  cardAction,
+  cardDismiss,
+  cardRequestAction,
+  mosaicButton,
+} from "@features/discover/components/CustomWidget/styles";
 import { playButton } from "@features/discover/components/PlaySetCard/styles";
 import { widgetRowCoverAction } from "@features/discover/components/WidgetRow/styles";
 import { cardCoverActions, cardCoverScrim, cardSelectBox } from "@features/library/components/LibraryCard/styles";
@@ -26,8 +30,7 @@ const REVEALED: Revealed[] = [
   { name: "cardSelectBox", classes: cardSelectBox({ shown: false }) },
   { name: "cardCoverActions", classes: cardCoverActions() },
   { name: "galleryArrow", classes: galleryArrow({ side: "previous" }) },
-  { name: "spotlightDismiss", classes: spotlightDismiss() },
-  { name: "spotlightPlay", classes: spotlightPlay() },
+  { name: "cardDismiss", classes: cardDismiss() },
   { name: "cardRequestAction", classes: cardRequestAction({ placement: "card" }) },
   { name: "cardAction", classes: cardAction() },
   { name: "playButton", classes: playButton({ reveal: true }) },

@@ -13,7 +13,9 @@ import {
   trackRequestItem,
 } from "@features/content-detail";
 import { isWarming } from "@hooks/api/queries/widgets/helpers";
+import type { BoardSize } from "@hooks/api/queries/board/types";
 import type {
+  ArtistDiscardState,
   FeedNeed,
   FeedWidgetResult,
   RecipeWidgetResult,
@@ -24,6 +26,7 @@ import type {
   WidgetDocument,
   WidgetIcon,
   WidgetMeasure,
+  WidgetQuery,
   WidgetResult,
   WidgetRowOf,
 } from "@hooks/api/queries/widgets/types";
@@ -42,6 +45,7 @@ import { compactCount } from "../helpers";
 import { MINUTES_PER_HOUR } from "../WidgetStory/constants";
 import { storyCoversOf, storyNoteOf, storyPagesOf } from "../WidgetStory/helpers";
 import {
+  BLOCK_LIMITS,
   FEED_NEED_HREFS,
   HOUR_LABEL_YEAR,
   MATRIX_HOURS,
@@ -322,6 +326,7 @@ function feedAlbumItem(row: FeedAlbum, bind: Bind): WidgetItem {
 function feedArtistItem(row: FeedArtist, bind: Bind): WidgetItem {
   const artist = row.catalogArtistId ? { id: row.catalogArtistId, name: row.name, cover: row.cover } : null;
   return {
+    ...(row.catalogArtistId ? { discard: row.catalogArtistId } : {}),
     key: row.id,
     title: bound(row, bind, "title", row.name) ?? row.name,
     subtitle: bound(row, bind, "subtitle", null) ?? "",
@@ -775,5 +780,32 @@ export function customWidgetNote({
       : i18n.t("discover:customWidget.privacy.nobodyShares");
   }
   if (result?.type === "playlists" && empty) return i18n.t("discover:customWidget.set.empty");
+  if (empty && (discardStateOf(result)?.discarded ?? 0) > 0) return i18n.t("discover:customWidget.discard.exhausted");
   return empty ? i18n.t("discover:customWidget.empty") : null;
+}
+
+export function discardStateOf(result: WidgetResult | undefined): ArtistDiscardState | null {
+  return result?.type === "feed" && result.dataset === "artists" ? result.discard : null;
+}
+
+export function withDiscarding(
+  actions: WidgetItemActions,
+  onDiscard: ((ids: readonly string[]) => void) | null
+): WidgetItemActions {
+  if (!onDiscard) return actions;
+  return (item) => {
+    const { discard } = item;
+    return discard === undefined ? actions(item) : { ...actions(item), onDiscard: () => onDiscard([discard]) };
+  };
+}
+
+export function shownDiscardIds(block: WidgetBlock, items: readonly WidgetItem[], size: BoardSize): string[] | null {
+  if (block !== "spotlight") return null;
+  return items.slice(0, BLOCK_LIMITS.spotlight[size]).flatMap((item) => (item.discard ? [item.discard] : []));
+}
+
+export function relatedSubtitleOf(query: WidgetQuery): string | null {
+  if (query.type !== "feed" || query.source !== "catalog.related") return null;
+  const { seed } = query.params;
+  return seed.kind === "myTopArtists" ? i18n.t("discover:customWidget.similarOver", { count: seed.days }) : null;
 }

@@ -50,6 +50,7 @@ export interface WidgetItem {
   covers?: readonly string[];
   listSlot?: string;
   pinned?: boolean;
+  discard?: string;
 }
 
 export interface WidgetStat {
@@ -83,6 +84,7 @@ export interface WidgetView {
 export interface WidgetItemControls {
   onSelect?: () => void;
   coverAction?: WidgetRowCoverAction;
+  onDiscard?: () => void;
 }
 
 export type WidgetItemActions = (item: WidgetItem) => WidgetItemControls;
@@ -126,12 +128,24 @@ export interface CustomWidgetBodyProps {
 }
 
 export interface CustomWidgetContentProps {
-  widget: Pick<WidgetDocument, "meta" | "view">;
+  widget: Pick<WidgetDocument, "meta" | "view" | "query">;
   size: BoardSize;
   result: WidgetResult | undefined;
   isLoading: boolean;
   isError: boolean;
   onOpenList?: (slotId: string) => void;
+  title?: string;
+  info?: string;
+  discards?: boolean;
+}
+
+export interface DiscardControlsProps {
+  name: string;
+  shown: readonly string[] | null;
+  discarded: number;
+  busy: boolean;
+  onDiscard: (ids: readonly string[]) => void;
+  onReset: () => void;
 }
 
 export interface CustomWidgetNoteInput {

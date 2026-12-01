@@ -22,12 +22,16 @@ const { stub } = vi.hoisted(() => ({
 
 vi.mock("@hooks/ui/useElementWidth", () => ({ useElementWidth: () => [() => undefined, 0] }));
 vi.mock("@hooks/ui/useElementHeight", () => ({ useElementHeight: () => [() => undefined, 0] }));
+vi.mock("@hooks/api/mutations/widgets/useArtistDiscards", () => ({
+  useDiscardArtists: () => ({ mutate: vi.fn(), isPending: false }),
+  useResetDiscardedArtists: () => ({ mutate: vi.fn(), isPending: false }),
+}));
 vi.mock("../../NeverInclude/NeverIncludeCard", () => ({
   NeverIncludeCard: () => <section data-testid="never-include" />,
 }));
 vi.mock("../../TrendingHero/TrendingHero", () => ({ TrendingHero: stub("trending") }));
 vi.mock("../../DiscoveryMixes/DiscoveryMixes", () => ({ DiscoveryMixes: stub("mixes") }));
-vi.mock("../../ArtistSpotlight/ArtistSpotlight", () => ({ ArtistSpotlight: stub("artistsNext") }));
+vi.mock("../../CustomWidget/BuiltinWidget", () => ({ BuiltinWidget: stub("artistsNext") }));
 vi.mock("../../CategoriesGrid/CategoriesGrid", () => ({ CategoriesGrid: stub("genres") }));
 vi.mock("../../TopTracks/TopTracks", () => ({ TopTracks: stub("topTracks") }));
 vi.mock("../../TopArtists/TopArtists", () => ({ TopArtists: stub("topArtists") }));

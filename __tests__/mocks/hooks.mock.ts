@@ -139,21 +139,6 @@ export const createMockUseTrendingTracks = (
   ...overrides,
 });
 
-export const createMockUseArtistSpotlight = (
-  overrides: Partial<{
-    data: MusicArtist[];
-    isLoading: boolean;
-    isError: boolean;
-    error: Error | null;
-  }> = {}
-) => ({
-  data: [],
-  isLoading: false,
-  isError: false,
-  error: null,
-  ...overrides,
-});
-
 export const createMockUseSearchContent = (
   overrides: Partial<{
     data: {

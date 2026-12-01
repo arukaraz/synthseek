@@ -252,26 +252,6 @@ export const categoryPlaceholder = cva(
 
 export type CategoryPlaceholderProps = VariantProps<typeof categoryPlaceholder>;
 
-export const cardBottomContent = cva("absolute right-0 bottom-0 left-0 z-10 p-3 sm:p-4", {
-  variants: {},
-  defaultVariants: {},
-});
-
-export type CardBottomContentProps = VariantProps<typeof cardBottomContent>;
-
-export const albumThumbnail = cva("relative shrink-0 overflow-hidden rounded", {
-  variants: {
-    size: {
-      sm: "h-10 w-10 sm:h-12 sm:w-12",
-    },
-  },
-  defaultVariants: {
-    size: "sm",
-  },
-});
-
-export type AlbumThumbnailProps = VariantProps<typeof albumThumbnail>;
-
 export const trendingBadgeContainer = cva("absolute z-10 flex items-center gap-1 sm:gap-1.5", {
   variants: {
     position: {
@@ -304,13 +284,6 @@ export const sidebarContainer = cva("flex flex-col gap-4 sm:pl-4", {
 });
 
 export type SidebarContainerProps = VariantProps<typeof sidebarContainer>;
-
-export const playIcon = cva("text-overlay-fg-primary shrink-0 fill-current h-3 w-3 sm:h-3.5 sm:w-3.5", {
-  variants: {},
-  defaultVariants: {},
-});
-
-export type PlayIconProps = VariantProps<typeof playIcon>;
 
 export const widgetPill = cva(
   "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-sans text-10 font-semibold whitespace-nowrap",

@@ -33,6 +33,7 @@ export function createMockSettings(overrides: Partial<SettingsOutput> = {}): Set
         fanartApiKey: "",
         songlinkApiKey: "",
         acoustidApiKey: "",
+        acoustidUserKey: "",
         musicbrainzEmail: "",
         discogsToken: "",
         ticketmasterApiKey: "",

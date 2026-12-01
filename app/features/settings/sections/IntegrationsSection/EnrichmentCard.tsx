@@ -73,6 +73,21 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
       </SettingsField>
 
       <SettingsField
+        label={t("metadata.enrichment.acoustidUserKey.label")}
+        helper={t("metadata.enrichment.acoustidUserKey.helper")}
+        anchor="connections.enrichment.acoustidUserKey"
+      >
+        <SettingsSecretInput
+          value={draft.acoustidUserKey}
+          onChange={(v) => setField("acoustidUserKey", v)}
+          source={{
+            kind: "stored",
+            reveal: () => reveal({ section: "connections.enrichment", field: "acoustidUserKey" }),
+          }}
+        />
+      </SettingsField>
+
+      <SettingsField
         label={t("metadata.enrichment.lastfmKey.label")}
         helper={t("metadata.enrichment.lastfmKey.helper")}
         anchor="connections.enrichment.lastfmApiKey"

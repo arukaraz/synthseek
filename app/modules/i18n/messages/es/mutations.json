@@ -180,7 +180,9 @@
     "saveFailed": "No se pudo guardar este widget",
     "removeFailed": "No se pudo borrar este widget",
     "importFailed": "No se pudo comprobar este JSON",
-    "savePlaylistFailed": "No se pudo guardar esta playlist inteligente"
+    "savePlaylistFailed": "No se pudo guardar esta playlist inteligente",
+    "discardFailed": "No se pudo descartar este artista",
+    "resetDiscardsFailed": "No se pudieron restablecer los artistas descartados"
   },
   "portability": {
     "importFailed": "Error en la importación"

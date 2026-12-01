@@ -104,8 +104,11 @@ export function setupChecks(
     {
       id: "acoustid",
       labelKey: "overview.setup.acoustidKey",
-      done: enrichment.acoustidApiKey.length > 0,
-      href: "/settings/metadata#connections.enrichment.acoustidApiKey",
+      done: enrichment.acoustidApiKey.length > 0 && enrichment.acoustidUserKey.length > 0,
+      href:
+        enrichment.acoustidApiKey.length > 0
+          ? "/settings/metadata#connections.enrichment.acoustidUserKey"
+          : "/settings/metadata#connections.enrichment.acoustidApiKey",
     },
   ];
 }

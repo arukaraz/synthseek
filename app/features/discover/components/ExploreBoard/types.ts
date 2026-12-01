@@ -28,8 +28,14 @@ export interface BoardWidgetProps {
   provider?: ListeningProvider;
 }
 
+export interface BuiltinWidgetProps extends BoardWidgetProps {
+  builtin: BoardWidgetKey;
+  title: string;
+  preview: boolean;
+}
+
 export interface BoardWidgetDefinition {
-  component: ComponentType<BoardWidgetProps>;
+  component: ComponentType<BuiltinWidgetProps>;
   category: BoardCategory;
   icon: LucideIcon;
   titleKey: ParseKeys<"discover">;

@@ -1,20 +1,34 @@
 "use client";
 
-import { spotlightGrid } from "../ArtistSpotlight/styles";
+import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
 import { CoverArt } from "../WidgetRow/CoverArt";
 import { BLOCK_LIMITS } from "./constants";
 import { CoverActionButton } from "./CoverActionButton";
 import { itemMeta } from "./helpers";
-import { blockBody, spotlightCopy, spotlightMeta, spotlightShade, spotlightTile, spotlightTitle } from "./styles";
+import {
+  blockBody,
+  cardDismiss,
+  spotlightCopy,
+  spotlightGrid,
+  spotlightMeta,
+  spotlightShade,
+  spotlightTile,
+  spotlightTitle,
+} from "./styles";
 import type { WidgetBlockProps } from "./types";
 
 export function SpotlightBlock({ items, size, accent, controls }: WidgetBlockProps) {
+  const { t } = useTranslation("discover");
+
   return (
     <div data-acc={accent} className={blockBody()}>
       <div className={spotlightGrid()}>
         {items.slice(0, BLOCK_LIMITS.spotlight[size]).map((item) => {
-          const { onSelect, coverAction } = controls(item);
+          const { onSelect, coverAction, onDiscard } = controls(item);
           const meta = itemMeta(item);
+          const discardLabel = t("customWidget.discard.one", { name: item.title });
           return (
             <article key={item.key} className={spotlightTile()}>
               <CoverArt src={item.cover} seed={item.key} sizes="280px" />
@@ -29,6 +43,17 @@ export function SpotlightBlock({ items, size, accent, controls }: WidgetBlockPro
                 )}
                 {meta ? <span className={spotlightMeta()}>{meta}</span> : null}
               </div>
+              {onDiscard ? (
+                <button
+                  type="button"
+                  className={cardDismiss()}
+                  aria-label={discardLabel}
+                  title={discardLabel}
+                  onClick={onDiscard}
+                >
+                  <X />
+                </button>
+              ) : null}
               {coverAction ? <CoverActionButton action={coverAction} /> : null}
             </article>
           );

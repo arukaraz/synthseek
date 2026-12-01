@@ -78,22 +78,7 @@
     "unknownArtist": "Artista desconocido"
   },
   "artistSpotlight": {
-    "title": "Artistas que te pueden gustar",
-    "rail": "Todos los artistas sugeridos, desliza hacia los lados",
-    "subtitle": "Parecidos a lo que escuchas",
-    "errorTitle": "No se pudieron cargar los artistas",
-    "errorDescription": "No se pudieron obtener los artistas. Inténtalo de nuevo más tarde.",
-    "emptyTitle": "No se encontraron artistas",
-    "emptyDescription": "Escucha algo de música y aquí aparecerán sugerencias.",
-    "artistBadge": "Artista",
-    "dismiss": "Mostrar otro artista en lugar de {{name}}",
-    "reroll": "Sugerir otros artistas",
-    "swapFailed": "No se pudieron cargar otros artistas. Inténtalo de nuevo en un momento.",
-    "finding": "Buscando otro artista",
-    "latestRelease": "Último lanzamiento:",
-    "songs_one": "{{count}} canción",
-    "songs_other": "{{count}} canciones",
-    "noAlbums": "No hay álbumes disponibles"
+    "title": "Artistas que te pueden gustar"
   },
   "topTracks": {
     "title": "Canciones más escuchadas",
@@ -586,6 +571,16 @@
   },
   "customWidget": {
     "warming": "Cargando. Ten paciencia, esto puede tardar un rato.",
+    "similarOver_one": "Parecidos a lo que escuchas en el último día",
+    "similarOver_other": "Parecidos a lo que escuchas en los últimos {{count}} días",
+    "discard": {
+      "one": "Descartar a {{name}}",
+      "all": "Descartar todos los mostrados",
+      "menu": "Más opciones de {{name}}",
+      "reset_one": "Restablecer {{count}} artista descartado",
+      "reset_other": "Restablecer {{count}} artistas descartados",
+      "exhausted": "Descartaste todas las sugerencias. Llegarán nuevas cuando cambie lo que escuchas, o restablece los artistas descartados desde el menú."
+    },
     "set": {
       "length_one": "{{count}} pista · {{length}}",
       "length_other": "{{count}} pistas · {{length}}",

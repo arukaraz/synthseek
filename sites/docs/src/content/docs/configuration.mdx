@@ -245,6 +245,7 @@ Administrators only. All optional:
 | Key                       | What it unlocks                                                                                                                                                                        |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AcoustID                  | Verifying a download by its audio, and identifying a track for tagging when other methods cannot. The most valuable one.                                                               |
+| AcoustID user key         | The key on your account page at acoustid.org. From January 1, 2027 AcoustID answers no lookup without it, and **Health** says so while it is missing or refused.                       |
 | fanart.tv                 | High quality artist images.                                                                                                                                                            |
 | MusicBrainz contact email | A higher rate limit against MusicBrainz.                                                                                                                                               |
 | Last.fm API key           | Listener counts, album descriptions, and the Last.fm board widgets. Every member's Last.fm connection uses it. From December 1, 2026 it needs Last.fm Pro on the account that owns it. |
@@ -283,10 +284,10 @@ The albums Usenet and torrent fetched whole that are still on disk. Each shows i
 
 **Quarantine**
 
-| Setting                | Default        | What it does                                                                                                                                                         |
-| ---------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AcoustID identity gate | On             | Fingerprint the audio and identify it before import, so a file whose tags look right but whose audio is by a different artist can be refused. Needs an AcoustID key. |
-| Auto-ban threshold     | 0, meaning off | Ban a peer after this many failures. Shown here, and changed with slskd's settings under **Download**, **Sources**.                                                  |
+| Setting                | Default        | What it does                                                                                                                                                                                                    |
+| ---------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AcoustID identity gate | On             | Fingerprint the audio and identify it before import, so a file whose tags look right but whose audio is by a different artist can be refused. Needs an AcoustID key, and the user key from the date in its row. |
+| Auto-ban threshold     | 0, meaning off | Ban a peer after this many failures. Shown here, and changed with slskd's settings under **Download**, **Sources**.                                                                                             |
 
 Below them, the list of current entries with the reason for each, and the **Banned uploaders** list. A quarantined pairing stays excluded until you remove that entry, clear the list, or approve the held file it came from. Reasons are: wrong file, verification failed, fingerprint mismatch, tags do not match, duration mismatch, tags unreadable, and sounds like a rejected copy.
 

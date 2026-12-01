@@ -126,6 +126,14 @@ export const postersGrid = cva(
 
 export const framelessBlock = cva("flex min-h-0 min-w-0 flex-1 [&>*]:min-h-0 [&>*]:size-full");
 
+export const spotlightGrid = cva("grid min-h-0 flex-1 auto-rows-fr grid-cols-2 gap-3 @3xl:grid-cols-4 @3xl:gap-4");
+
+export const cardDismiss = cva(
+  "text-overlay-fg focus-visible:ring-primary-400 absolute top-2 right-2 z-10 flex size-8 items-center justify-center rounded-full border border-hairline/20 bg-veil/55 opacity-0 backdrop-blur-sm transition outline-none group-hover/card:opacity-100 hover:bg-mix-acc focus-visible:opacity-100 group-has-[:focus-visible]/card:opacity-100 a11y-mode:opacity-100 focus-visible:ring-2 disabled:opacity-40 [@media(hover:none)]:opacity-100 [&_svg]:size-4"
+);
+
+export const discardAside = cva("flex items-center gap-1");
+
 export const spotlightTile = cva(
   "group/card relative min-h-0 overflow-hidden rounded-xl transition-transform hover:-translate-y-0.5"
 );

@@ -75,7 +75,7 @@ Not every failure means the same thing. Some simply stop the import. Others are 
 
 **Metadata confidence threshold.** How closely a file's tags must match your request before it is accepted. Raise it to reject more, lower it to accept more. A retry of a previously rejected import is judged more leniently, on the reasoning that you asked for the retry deliberately.
 
-**AcoustID identity gate.** Whether the audio is fingerprinted and identified before import. This is what can catch a file whose tags look right but whose audio is by a different artist. It needs a free AcoustID key, and without one it does not run. It is the single most valuable optional key you can configure.
+**AcoustID identity gate.** Whether the audio is fingerprinted and identified before import. This is what can catch a file whose tags look right but whose audio is by a different artist. It needs a free AcoustID key, and without one it does not run. AcoustID also asks for a user key, which [Configuration](/configuration) describes. Together they are the most valuable optional keys you can configure.
 
 ### What identification can and cannot tell you
 

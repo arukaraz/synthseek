@@ -38,7 +38,7 @@ import type {
 import type { WidgetBlock } from "@hooks/api/queries/widgets/types";
 
 import { Anniversaries } from "../Anniversaries/Anniversaries";
-import { ArtistSpotlight } from "../ArtistSpotlight/ArtistSpotlight";
+import { BuiltinWidget } from "../CustomWidget/BuiltinWidget";
 import { CategoriesGrid } from "../CategoriesGrid/CategoriesGrid";
 import { Charts } from "../Charts/Charts";
 import { ContinueListening } from "../ContinueListening/ContinueListening";
@@ -225,7 +225,7 @@ export const BOARD_WIDGETS: Record<BoardWidgetKey, BoardWidgetDefinition> = {
     integration: "listenbrainz",
   },
   artistsNext: {
-    component: ArtistSpotlight,
+    component: BuiltinWidget,
     category: "discover",
     icon: Users,
     titleKey: "artistSpotlight.title",

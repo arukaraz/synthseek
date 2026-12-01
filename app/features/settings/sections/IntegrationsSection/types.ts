@@ -14,6 +14,7 @@ export type ConnectionsEnrichment = {
   fanartApiKey: string;
   songlinkApiKey: string;
   acoustidApiKey: string;
+  acoustidUserKey: string;
   musicbrainzEmail: string;
   discogsToken: string;
   ticketmasterApiKey: string;

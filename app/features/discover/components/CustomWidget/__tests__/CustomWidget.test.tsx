@@ -36,6 +36,10 @@ const { dataQuery, previewQuery, playEntity, shuffleEntity, startRadio, requestR
 vi.mock("@hooks/api/queries/widgets/useWidgetData", () => ({
   useWidgetData: (_widget: unknown, _timeZone: string, enabled: boolean) => dataQuery(enabled),
 }));
+vi.mock("@hooks/api/mutations/widgets/useArtistDiscards", () => ({
+  useDiscardArtists: () => ({ mutate: vi.fn(), isPending: false }),
+  useResetDiscardedArtists: () => ({ mutate: vi.fn(), isPending: false }),
+}));
 vi.mock("@hooks/api/queries/widgets/useWidgetPreview", () => ({
   useWidgetPreview: (draft: unknown) => previewQuery(draft),
 }));

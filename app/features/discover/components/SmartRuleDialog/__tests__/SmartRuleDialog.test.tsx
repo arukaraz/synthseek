@@ -17,6 +17,10 @@ const { savePlaylist, saveWidget, toastSuccess } = vi.hoisted(() => ({
 
 vi.mock("sonner", () => ({ toast: { success: toastSuccess } }));
 vi.mock("@modules/providers/CountryProvider", () => ({ useCountry: () => ({ country: "MX" }) }));
+vi.mock("@hooks/api/mutations/widgets/useArtistDiscards", () => ({
+  useDiscardArtists: () => ({ mutate: vi.fn(), isPending: false }),
+  useResetDiscardedArtists: () => ({ mutate: vi.fn(), isPending: false }),
+}));
 vi.mock("@hooks/api/queries/widgets/useWidgetCatalog", () => ({
   useWidgetCatalog: () => ({ data: createWidgetCatalog() }),
 }));

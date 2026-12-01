@@ -1,4 +1,5 @@
 import type {
+  ArtistDiscardState,
   FeedWidgetResult,
   PlaylistSetWidgetResult,
   RecipeWidgetResult,
@@ -457,16 +458,20 @@ export function createFeedArtistRow(overrides: Partial<FeedArtistRow> = {}): Fee
   };
 }
 
-export function createFeedArtistResult(rows: FeedArtistRow[]): FeedWidgetResult {
+export function createFeedArtistResult(
+  rows: FeedArtistRow[],
+  discard: ArtistDiscardState | null = null
+): FeedWidgetResult {
   return {
     type: "feed",
-    source: "lastfm.similarArtists",
+    source: discard === null ? "lastfm.similarArtists" : "catalog.related",
     needs: null,
     shape: "ranked",
     total: rows.length,
     dataset: "artists",
     warming: false,
     rows,
+    discard,
   };
 }
 

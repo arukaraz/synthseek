@@ -567,6 +567,10 @@
         "label": "AcoustID-API-Schlüssel",
         "helper": "Audio-Fingerprinting-Ausweichweg für Titel ohne zuverlässige Tag-Metadaten."
       },
+      "acoustidUserKey": {
+        "label": "AcoustID-Benutzerschlüssel",
+        "helper": "Der Schlüssel auf deiner Kontoseite bei acoustid.org. Ab dem 1. Januar 2027 beantwortet AcoustID keine Abfrage ohne ihn."
+      },
       "lastfmKey": {
         "label": "Last.fm-API-Schlüssel",
         "helper": "Hörerzahlen, Albumbeschreibungen und die Last.fm-Widgets des Boards. Die Last.fm-Verbindung jedes Mitglieds nutzt ihn."

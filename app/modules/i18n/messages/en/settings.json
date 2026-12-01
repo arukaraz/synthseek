@@ -567,6 +567,10 @@
         "label": "AcoustID API key",
         "helper": "Audio fingerprinting fallback for tracks without reliable tag metadata."
       },
+      "acoustidUserKey": {
+        "label": "AcoustID user key",
+        "helper": "The key on your account page at acoustid.org. From 1 January 2027 AcoustID answers no lookup without it."
+      },
       "lastfmKey": {
         "label": "Last.fm API key",
         "helper": "Listener counts, album descriptions and the Last.fm board widgets. Every member's Last.fm connection uses it."
@@ -1771,7 +1775,7 @@
       "downloadSource": "A download source",
       "mediaServer": "A media server",
       "musicbrainzEmail": "MusicBrainz contact email",
-      "acoustidKey": "AcoustID key, to verify imports"
+      "acoustidKey": "AcoustID keys, to verify imports"
     },
     "jobs": {
       "all": "All jobs"

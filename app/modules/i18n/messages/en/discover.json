@@ -78,22 +78,7 @@
     "unknownArtist": "Unknown Artist"
   },
   "artistSpotlight": {
-    "title": "Artists you might want next",
-    "rail": "All suggested artists, scroll sideways",
-    "subtitle": "Similar to what you play",
-    "errorTitle": "Failed to load artists",
-    "errorDescription": "Unable to fetch artists. Please try again later.",
-    "emptyTitle": "No Artists Found",
-    "emptyDescription": "Play some music and suggestions show up here.",
-    "artistBadge": "Artist",
-    "dismiss": "Show another artist instead of {{name}}",
-    "reroll": "Suggest other artists",
-    "swapFailed": "Couldn't load other artists. Try again in a moment.",
-    "finding": "Finding another artist",
-    "latestRelease": "Latest Release:",
-    "songs_one": "{{count}} Song",
-    "songs_other": "{{count}} Songs",
-    "noAlbums": "No albums available"
+    "title": "Artists you might want next"
   },
   "topTracks": {
     "title": "Top Tracks",
@@ -586,6 +571,16 @@
   },
   "customWidget": {
     "warming": "Loading. Be patient, this might take a while.",
+    "similarOver_one": "Similar to what you play over the last day",
+    "similarOver_other": "Similar to what you play over the last {{count}} days",
+    "discard": {
+      "one": "Discard {{name}}",
+      "all": "Discard all shown",
+      "menu": "More options for {{name}}",
+      "reset_one": "Reset {{count}} discarded artist",
+      "reset_other": "Reset {{count}} discarded artists",
+      "exhausted": "You discarded every suggestion. New ones come when your listening changes, or reset the discarded artists from the menu."
+    },
     "set": {
       "length_one": "{{count}} track · {{length}}",
       "length_other": "{{count}} tracks · {{length}}",
