@@ -28,9 +28,11 @@ export type ServerConnections = Pick<
   "plex" | "navidrome" | "jellyfin"
 >;
 
-export type SlskdHealth = "healthy" | "unhealthy" | "not_configured";
+export type IntegrationHealth = "healthy" | "unhealthy" | "not_configured";
 
-export type LidarrHealth = SlskdHealth;
+export type SlskdHealth = IntegrationHealth;
+
+export type LidarrHealth = IntegrationHealth;
 
 export interface EngineImportSettings {
   metadataConfidenceThreshold: number;

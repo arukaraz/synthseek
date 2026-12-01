@@ -62,6 +62,7 @@ import {
   Waves,
   Zap,
 } from "lucide-react";
+import type { Variants } from "framer-motion";
 import type { ComponentType } from "react";
 
 import type { BoardSize } from "@hooks/api/queries/board/types";
@@ -136,6 +137,27 @@ export const BLOCK_LIMITS = {
   spotlight: { S: 2, M: 4, L: 4, XL: 4 },
   cards: { S: 4, M: 6, L: 9, XL: 12 },
 } as const satisfies Record<string, Record<BoardSize, number>>;
+
+export const NO_DISCARDS: readonly string[] = [];
+
+const SWAP_STAGGER_S = 0.06;
+
+export const SWAP_VARIANTS: Variants = {
+  hidden: { opacity: 0, scale: 0.94, y: 8 },
+  visible: (order: number) => ({
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1], delay: order * SWAP_STAGGER_S },
+  }),
+  exit: { opacity: 0, scale: 0.96, transition: { duration: 0.16, ease: "easeIn" } },
+};
+
+export const SWAP_VARIANTS_REDUCED: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.15 } },
+  exit: { opacity: 0, transition: { duration: 0.1 } },
+};
 
 export const CARD_COLUMNS: Record<BoardSize, number> = { S: 1, M: 2, L: 3, XL: 4 };
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { sizeClasses } from "../IconButton/styles";
+import { infoTooltipTrigger } from "../InfoTooltip/styles";
 import { stopBadge } from "@components/Player/styles";
 import { sizeChip } from "@features/discover/components/ExploreBoard/styles";
 import { galleryDot } from "@features/settings/components/WhatsNew/styles";
@@ -65,6 +66,13 @@ describe("the other undersized controls", () => {
   it("grows the stop badge only inside the mode", () => {
     expect(stopBadge({ size: "bar" })).toContain("size-5");
     expect(stopBadge({ size: "bar" })).toContain("a11y-mode:size-6");
+  });
+
+  it("grows the info trigger beside a widget's title only inside the mode", () => {
+    const classes = infoTooltipTrigger().split(" ");
+
+    expect(classes).toContain("a11y-mode:size-6");
+    expect(classes.filter((entry) => /^(size|w|h)-/.test(entry))).toEqual([]);
   });
 
   it("grows the dense size chips of the board only inside the mode", () => {

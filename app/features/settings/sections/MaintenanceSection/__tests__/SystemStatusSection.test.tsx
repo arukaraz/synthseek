@@ -28,6 +28,9 @@ const EVERY_KIND: SystemProblem[] = [
   { kind: "library_read_only", label: "Archive", path: "/data/music-ro", puid: "1001", pgid: "" },
   { kind: "catalog_unreachable" },
   { kind: "lastfm_key_needs_pro" },
+  { kind: "acoustid_user_key_soon", requiredFrom: new Date("2027-01-01T00:00:00Z") },
+  { kind: "acoustid_user_key_missing", requiredFrom: new Date("2027-01-01T00:00:00Z") },
+  { kind: "acoustid_user_key_refused", code: 21 },
   { kind: "config_value_ignored", name: "ADMIN_MIGRATION_PASSWORD" },
 ];
 
@@ -118,6 +121,23 @@ describe("SystemStatusSection", () => {
     expect(screen.getByRole("heading", { name: "Last.fm stopped accepting your API key" })).toBeInTheDocument();
     expect(screen.getByText(/Last\.fm Pro, so that is probably why; a key can also be suspended/)).toBeInTheDocument();
     expect(screen.getByText(/Settings > Metadata/)).toBeInTheDocument();
+  });
+
+  it("dates the AcoustID user key notice from the server's cutoff and names the refused key's code", () => {
+    const requiredFrom = new Date("2027-01-01T00:00:00Z");
+    renderWith({
+      data: {
+        checkedAt: CHECKED_AT,
+        problems: [
+          { kind: "acoustid_user_key_soon", requiredFrom },
+          { kind: "acoustid_user_key_refused", code: 6 },
+        ],
+      },
+    });
+
+    expect(screen.getByRole("heading", { name: "AcoustID will soon need a user key" })).toBeInTheDocument();
+    expect(screen.getByText(/^From January 1, 2027 AcoustID answers no lookup/)).toBeInTheDocument();
+    expect(screen.getByText(/saved user key \(code 6\)/)).toBeInTheDocument();
   });
 
   it("names the ignored setting", () => {

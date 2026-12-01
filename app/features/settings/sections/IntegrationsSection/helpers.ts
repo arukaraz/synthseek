@@ -1,6 +1,12 @@
 import i18n from "@locale";
+import { formatCalendarDate } from "@utils/formatters";
 
 import type { Affix } from "./types";
+
+export function localizedHealthParams(params: Record<string, string> | undefined): Record<string, string> | undefined {
+  if (params?.date === undefined) return params;
+  return { ...params, date: formatCalendarDate(params.date) ?? params.date };
+}
 
 export function previewName(affix: Affix, separator: string, username: string): string {
   const base = i18n.t("settings:plex.previewSampleName");

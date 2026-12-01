@@ -3,14 +3,13 @@ import type { ParseKeys } from "i18next";
 import { DownloadSourceKey } from "@api/__generated__/types";
 
 import { PLAYBACK_SERVER_KEYS } from "../../constants";
-import type { LidarrHealth, SlskdHealth } from "../../types";
+import type { IntegrationHealth } from "../../types";
 import type {
   Affix,
+  IntegrationStatusTone,
   PlaybackChainSelection,
   SourceChainSelection,
-  LidarrStatusTone,
   ServerTestOutcome,
-  SlskdStatusTone,
   SubsonicSourceTestOutcome,
   TorrentClientOutcome,
   TorrentIndexerOutcome,
@@ -62,13 +61,7 @@ export const MS = 1000;
 
 export const AFFIX_VALUES: ReadonlyArray<Affix> = ["off", "prefix", "suffix"];
 
-export const SLSKD_STATUS_TONE: Record<SlskdHealth, SlskdStatusTone> = {
-  healthy: "success",
-  unhealthy: "danger",
-  not_configured: "muted",
-};
-
-export const LIDARR_STATUS_TONE: Record<LidarrHealth, LidarrStatusTone> = {
+export const INTEGRATION_STATUS_TONE: Record<IntegrationHealth, IntegrationStatusTone> = {
   healthy: "success",
   unhealthy: "danger",
   not_configured: "muted",

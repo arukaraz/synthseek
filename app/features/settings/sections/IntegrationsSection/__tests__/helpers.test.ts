@@ -4,10 +4,21 @@ import i18n from "@modules/i18n";
 
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
-import { buildRedirectUri, previewName, sameOrder } from "../helpers";
+import { buildRedirectUri, localizedHealthParams, previewName, sameOrder } from "../helpers";
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
+});
+
+describe("localizedHealthParams", () => {
+  it("writes a health message's date in the reader's language, on the calendar day the server meant", () => {
+    expect(localizedHealthParams({ date: "2027-01-01", code: "6" })).toEqual({ date: "January 1, 2027", code: "6" });
+  });
+
+  it("leaves params without a date as they are", () => {
+    expect(localizedHealthParams({ code: "6" })).toEqual({ code: "6" });
+    expect(localizedHealthParams(undefined)).toBeUndefined();
+  });
 });
 
 describe("sameOrder", () => {

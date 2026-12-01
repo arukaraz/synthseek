@@ -89,6 +89,8 @@ export function useUpdateConnectionsEnrichment({ silent = false }: FeedbackOptio
   return trpc.settings.updateConnectionsEnrichment.useMutation({
     onSuccess: () => {
       utils.settings.get.invalidate();
+      utils.settings.acoustidStatus.invalidate();
+      utils.maintenance.systemStatus.invalidate();
       if (!silent) toast.success(i18n.t("mutations:settings.enrichmentSaved"));
     },
     onError: (error) => {

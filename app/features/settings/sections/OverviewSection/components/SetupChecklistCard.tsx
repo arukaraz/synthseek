@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
 import { ProgressBar } from "@components/ui/ProgressBar";
+import { useAcoustidStatus } from "@hooks/api/queries/useAcoustidStatus";
 import { useDownloadSourcesAvailability } from "@hooks/api/queries/useDownloadSourcesAvailability";
 import { useSettings } from "@hooks/api/queries/useSettings";
 
@@ -18,10 +19,12 @@ export function SetupChecklistCard() {
   const navigate = useSettingsNavigate();
   const settings = useSettings();
   const availability = useDownloadSourcesAvailability();
+  const acoustid = useAcoustidStatus();
 
   if (!settings.data || availability.isLoading) return null;
 
-  const checks = setupChecks(settings.data, availability.data);
+  const acoustidRefused = acoustid.data?.messageCode === "ACOUSTID_USER_KEY_REFUSED";
+  const checks = setupChecks(settings.data, availability.data, acoustidRefused);
   const done = checks.filter((check) => check.done).length;
   if (done === checks.length) return null;
 

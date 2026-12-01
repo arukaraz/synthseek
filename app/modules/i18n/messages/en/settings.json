@@ -569,7 +569,12 @@
       },
       "acoustidUserKey": {
         "label": "AcoustID user key",
-        "helper": "The key on your account page at acoustid.org. From 1 January 2027 AcoustID answers no lookup without it."
+        "helper": "The key on your account page at acoustid.org. AcoustID needs it for lookups."
+      },
+      "acoustidStatus": {
+        "healthy": "AcoustID ready",
+        "unhealthy": "AcoustID needs attention",
+        "notConfigured": "AcoustID not set up"
       },
       "lastfmKey": {
         "label": "Last.fm API key",
@@ -3076,6 +3081,21 @@
           "title": "Last.fm stopped accepting your API key",
           "effect": "Last.fm accepted this key before and now refuses it. Since December 1 it only accepts API keys from accounts with Last.fm Pro, so that is probably why; a key can also be suspended. Until Last.fm accepts it again, what Synthseek reads from Last.fm comes back empty, and listens for Last.fm wait for up to two weeks.",
           "fix": "If the account that owns the key has no Last.fm Pro, subscribe it or remove the key under Settings > Metadata. If it already has Pro, check the key in your Last.fm API account. This notice clears the next time Last.fm accepts the key."
+        },
+        "acoustid_user_key_soon": {
+          "title": "AcoustID will soon need a user key",
+          "effect": "From {{date}} AcoustID answers no lookup that comes without a user key. From then on imports are no longer checked against their audio fingerprint and go on unidentified; nothing stops.",
+          "fix": "Copy the user key from your account page at acoustid.org and paste it under Settings > Metadata. This notice clears once it is saved."
+        },
+        "acoustid_user_key_missing": {
+          "title": "AcoustID needs a user key, and none is set",
+          "effect": "Since {{date}} AcoustID answers no lookup that comes without a user key, so imports are not checked against their audio fingerprint and go on unidentified.",
+          "fix": "Copy the user key from your account page at acoustid.org and paste it under Settings > Metadata. This notice clears once it is saved."
+        },
+        "acoustid_user_key_refused": {
+          "title": "AcoustID refuses the user key",
+          "effect": "AcoustID refused the lookups for the saved user key (code {{code}}), so imports are not checked against their audio fingerprint and go on unidentified.",
+          "fix": "Check the user key on your account page at acoustid.org and paste it again under Settings > Metadata. This notice clears once a lookup goes through or another key is saved."
         },
         "config_value_ignored": {
           "title": "A setting was ignored",

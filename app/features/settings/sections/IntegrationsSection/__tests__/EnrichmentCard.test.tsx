@@ -20,6 +20,9 @@ vi.mock("@hooks/api/mutations/settings/useUpdateConnections", () => ({
 
 vi.mock("@hooks/api/mutations/settings/useRevealSecret", () => ({ useRevealSettingsSecret: () => reveal }));
 
+const acoustidStatus = vi.hoisted(() => ({ data: undefined as unknown }));
+vi.mock("@hooks/api/queries/useAcoustidStatus", () => ({ useAcoustidStatus: () => acoustidStatus }));
+
 import { EnrichmentCard } from "../EnrichmentCard";
 
 beforeAll(() => {
@@ -50,6 +53,23 @@ function secretInputFor(label: string): HTMLInputElement {
 }
 
 describe("EnrichmentCard", () => {
+  it("shows above the AcoustID keys that AcoustID refuses the user key, and with which code", () => {
+    acoustidStatus.data = {
+      configured: true,
+      status: "unhealthy",
+      message: "refused",
+      messageCode: "ACOUSTID_USER_KEY_REFUSED",
+      messageParams: { code: "6" },
+    };
+    i18n.addResource("en", "health", "ACOUSTID_USER_KEY_REFUSED", "Refused (code {{code}})");
+
+    render(<EnrichmentCard initial={initial} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("AcoustID needs attention");
+    expect(screen.getByText("Refused (code 6)")).toBeInTheDocument();
+    acoustidStatus.data = undefined;
+  });
+
   it("asks for each saved key by its own field when its eye is clicked", async () => {
     reveal.mockResolvedValue("real");
     render(

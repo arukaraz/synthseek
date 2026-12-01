@@ -30,6 +30,10 @@ vi.mock("@hooks/api/queries/useSettings", () => ({
   useSettings: () => ({ data: state.settings }),
 }));
 
+vi.mock("@hooks/api/queries/useAcoustidStatus", () => ({
+  useAcoustidStatus: () => ({ data: undefined }),
+}));
+
 vi.mock("@hooks/api/queries/useDownloadSourcesAvailability", () => ({
   useDownloadSourcesAvailability: () => ({ data: state.availability, isLoading: state.availabilityLoading }),
 }));

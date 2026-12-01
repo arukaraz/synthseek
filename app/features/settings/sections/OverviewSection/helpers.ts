@@ -78,7 +78,8 @@ export function jobsAtAGlance(jobs: readonly JobSummary[], limit: number): JobSu
 
 export function setupChecks(
   settings: SettingsView,
-  availability: DownloadSourcesAvailability | undefined
+  availability: DownloadSourcesAvailability | undefined,
+  acoustidKeyRefused: boolean
 ): SetupCheck[] {
   const enrichment = settings.connections.enrichment;
   const connected = serverConnections(settings.connections);
@@ -104,7 +105,7 @@ export function setupChecks(
     {
       id: "acoustid",
       labelKey: "overview.setup.acoustidKey",
-      done: enrichment.acoustidApiKey.length > 0 && enrichment.acoustidUserKey.length > 0,
+      done: enrichment.acoustidApiKey.length > 0 && enrichment.acoustidUserKey.length > 0 && !acoustidKeyRefused,
       href:
         enrichment.acoustidApiKey.length > 0
           ? "/settings/metadata#connections.enrichment.acoustidUserKey"

@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 
 import type { ComparedCopy, TimelineBounds } from "@hooks/ui/copyComparison";
 import { libraryCopyAudioSrc } from "@hooks/ui/trackPreview";
-import { formatTrackDuration } from "@utils/formatters";
+import { formatCalendarDate, formatTrackDuration } from "@utils/formatters";
 import { matchesTerms, searchTerms } from "@utils/search";
 
 import type { SystemProblem } from "../../types";
@@ -62,6 +62,11 @@ export function problemCopyParams(problem: SystemProblem): SystemProblemCopyPara
     case "catalog_unreachable":
     case "lastfm_key_needs_pro":
       return {};
+    case "acoustid_user_key_soon":
+    case "acoustid_user_key_missing":
+      return { date: formatCalendarDate(problem.requiredFrom.toISOString()) ?? problem.requiredFrom.toISOString() };
+    case "acoustid_user_key_refused":
+      return { code: String(problem.code) };
     case "config_value_ignored":
       return { name: problem.name };
   }

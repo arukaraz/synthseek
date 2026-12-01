@@ -40,7 +40,13 @@ vi.mock("@utils/trpc", () => {
   return {
     trpc: {
       useUtils: () => ({
-        settings: { get: invalidation, slskdStatus: invalidation, downloadSourcesAvailability: invalidation },
+        settings: {
+          get: invalidation,
+          slskdStatus: invalidation,
+          acoustidStatus: invalidation,
+          downloadSourcesAvailability: invalidation,
+        },
+        maintenance: { systemStatus: invalidation },
         playback: { sources: { accounts: invalidation } },
       }),
       settings: {

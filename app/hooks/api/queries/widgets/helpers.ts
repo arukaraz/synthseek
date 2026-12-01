@@ -1,5 +1,15 @@
+import type { BoardWidgetKey } from "@hooks/api/queries/board/types";
+
 import { WARMING_REFETCH_MS } from "./constants";
-import type { WidgetResult } from "./types";
+import type { WidgetDataInput, WidgetResult } from "./types";
+
+export function savedWidgetInput(id: string, timeZone: string): WidgetDataInput {
+  return { kind: "saved", id, timeZone };
+}
+
+export function builtinWidgetInput(builtin: BoardWidgetKey, timeZone: string): WidgetDataInput {
+  return { kind: "builtin", builtin, timeZone };
+}
 
 export function isWarming(result: WidgetResult | undefined): boolean {
   if (result?.type !== "feed") return false;

@@ -1,7 +1,9 @@
 import type { AppRouter } from "@api/__generated__/types";
-import type { inferRouterOutputs } from "@trpc/server";
+import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
 
 type WidgetOutputs = inferRouterOutputs<AppRouter>["widgets"];
+
+export type WidgetDataInput = inferRouterInputs<AppRouter>["widgets"]["data"];
 
 export type WidgetDocument = WidgetOutputs["list"][number];
 export type WidgetBlock = WidgetDocument["view"]["block"];

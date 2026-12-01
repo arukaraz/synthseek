@@ -11,6 +11,7 @@ import { SettingsField } from "../../components/SettingsField";
 import { SettingsSecretInput } from "../../components/SettingsSecretInput";
 import { SettingsTextInput } from "../../components/SettingsTextInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
+import { AcoustidStatusBadge } from "./AcoustidStatusBadge";
 import type { EnrichmentCardProps } from "./types";
 
 export function EnrichmentCard({ initial }: EnrichmentCardProps) {
@@ -56,6 +57,8 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
           placeholder={t("metadata.enrichment.musicbrainzEmail.placeholder")}
         />
       </SettingsField>
+
+      <AcoustidStatusBadge />
 
       <SettingsField
         label={t("metadata.enrichment.acoustidKey.label")}

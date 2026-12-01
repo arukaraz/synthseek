@@ -7,7 +7,7 @@ import { WidgetFrame } from "@components/WidgetFrame";
 import { useDiscardArtists, useResetDiscardedArtists } from "@hooks/api/mutations/widgets/useArtistDiscards";
 
 import { useWidgetControls } from "../../hooks/useWidgetControls";
-import { BLOCK_COMPONENTS, FRAMELESS_BLOCKS } from "./constants";
+import { BLOCK_COMPONENTS, FRAMELESS_BLOCKS, NO_DISCARDS } from "./constants";
 import { DiscardControls } from "./DiscardControls";
 import { FollowEmptyNote } from "./FollowEmptyNote";
 import {
@@ -38,15 +38,17 @@ export function CustomWidgetContent({
   title = widget.meta.name,
   info,
   discards = false,
+  dataInput = null,
 }: CustomWidgetContentProps) {
   const { t } = useTranslation("discover");
   const titleId = useId();
-  const discardArtists = useDiscardArtists();
+  const discardArtists = useDiscardArtists(dataInput);
   const resetDiscards = useResetDiscardedArtists();
   const busy = discardArtists.isPending || resetDiscards.isPending;
   const discard = discards ? discardStateOf(result) : null;
   const canDiscard = discard !== null;
   const { mutate: mutateDiscard } = discardArtists;
+  const pendingDiscards = (discardArtists.isPending ? discardArtists.variables?.ids : undefined) ?? NO_DISCARDS;
   const onDiscard = useMemo(
     () =>
       canDiscard
@@ -58,8 +60,8 @@ export function CustomWidgetContent({
   );
   const itemActions = useWidgetControls(widget.view.action);
   const controls = useMemo(
-    () => withDiscarding(withListOpening(itemActions, onOpenList), onDiscard),
-    [itemActions, onOpenList, onDiscard]
+    () => withDiscarding(withListOpening(itemActions, onOpenList), onDiscard, pendingDiscards),
+    [itemActions, onOpenList, onDiscard, pendingDiscards]
   );
   const Block = BLOCK_COMPONENTS[widget.view.block];
   const view = useMemo(() => widgetViewOf(result, widget.view.bind), [result, widget.view.bind]);

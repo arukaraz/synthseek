@@ -317,7 +317,7 @@
     "widgets": {
       "trending": "Die angesagten Titel aus den Katalog-Charts, einer nach dem anderen. Anfordern holt einen Titel in deine Bibliothek.",
       "mixes": "Die Playlists, die ListenBrainz aus deinen Scrobbles erstellt. Öffne eine, um ihre Titel zu sehen und Fehlendes anzufordern.",
-      "artistsNext": "Künstler, die denen ähneln, die du am meisten hörst, und die nicht in deiner Bibliothek sind, mit ihrer neuesten Veröffentlichung. Ohne Verlauf die weltweiten Top-Künstler.",
+      "artistsNext": "Künstler, die denen ähneln, die du am meisten hörst, und die nicht in deiner Bibliothek sind. Ohne Wiedergaben im betrachteten Zeitraum die weltweiten Top-Künstler.",
       "genres": "Katalog-Kategorien zum Stöbern. Öffne eine, um ihre Alben und redaktionellen Playlists zu sehen.",
       "topTracks": "Deine meistgescrobbelten Titel auf Last.fm, aller Zeiten.",
       "scrobbles": "Deine neuesten Last.fm-Scrobbles, sobald sie eintreffen, die neuesten zuerst.",
@@ -576,6 +576,7 @@
     "discard": {
       "one": "{{name}} verwerfen",
       "all": "Alle angezeigten verwerfen",
+      "finding": "Anderer Künstler wird gesucht",
       "menu": "Weitere Optionen für {{name}}",
       "reset_one": "{{count}} verworfenen Künstler zurücksetzen",
       "reset_other": "{{count}} verworfene Künstler zurücksetzen",

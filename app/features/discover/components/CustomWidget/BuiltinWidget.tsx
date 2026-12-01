@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { WidgetFrame } from "@components/WidgetFrame";
+import { builtinWidgetInput } from "@hooks/api/queries/widgets/helpers";
 import { useBuiltinWidgetData } from "@hooks/api/queries/widgets/useBuiltinWidgetData";
 import { useWidgetPresets } from "@hooks/api/queries/widgets/useWidgetPresets";
 import { browserTimeZone } from "@utils/time-zone";
@@ -47,6 +48,7 @@ export function BuiltinWidget({ builtin, title, preview, size, info }: BuiltinWi
       title={title}
       info={info}
       discards={!preview}
+      dataInput={preview ? null : builtinWidgetInput(builtin, timeZone)}
     />
   );
 }

@@ -790,13 +790,30 @@ export function discardStateOf(result: WidgetResult | undefined): ArtistDiscardS
 
 export function withDiscarding(
   actions: WidgetItemActions,
-  onDiscard: ((ids: readonly string[]) => void) | null
+  onDiscard: ((ids: readonly string[]) => void) | null,
+  pending: readonly string[]
 ): WidgetItemActions {
   if (!onDiscard) return actions;
   return (item) => {
     const { discard } = item;
-    return discard === undefined ? actions(item) : { ...actions(item), onDiscard: () => onDiscard([discard]) };
+    if (discard === undefined) return actions(item);
+    return { ...actions(item), onDiscard: () => onDiscard([discard]), discarding: pending.includes(discard) };
   };
+}
+
+export function stableSlots<T extends { key: string }>(previous: readonly string[], ranked: readonly T[]): T[] {
+  const slots: (T | null)[] = ranked.map(() => null);
+  const arrivals: T[] = [];
+  for (const item of ranked) {
+    const at = previous.indexOf(item.key);
+    if (at >= 0 && at < slots.length) slots[at] = item;
+    else arrivals.push(item);
+  }
+  return slots.map((slot) => slot ?? arrivals.shift() ?? null).filter((slot): slot is T => slot !== null);
+}
+
+export function changedSlotCount(previous: readonly string[], next: readonly string[]): number {
+  return next.filter((key, index) => previous[index] !== key).length;
 }
 
 export function shownDiscardIds(block: WidgetBlock, items: readonly WidgetItem[], size: BoardSize): string[] | null {

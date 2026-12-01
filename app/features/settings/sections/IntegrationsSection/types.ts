@@ -4,7 +4,7 @@ import type { ParseKeys } from "i18next";
 import type { AppRouter, DownloadSourceKey } from "@api/__generated__/types";
 import type { PlaybackServerKey } from "@utils/playback-servers";
 
-import type { DownloadSourcesConfig, LidarrHealth, ServerSettings, SlskdHealth } from "../../types";
+import type { DownloadSourcesConfig, IntegrationHealth, ServerSettings } from "../../types";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 
@@ -63,26 +63,21 @@ export interface SlskdCardProps {
   };
 }
 
-export type SlskdStatusTone = "success" | "danger" | "muted";
+export type IntegrationStatusTone = "success" | "danger" | "muted";
 
-export interface SlskdStatusBadgeProps {
-  status: SlskdHealth;
+export interface IntegrationStatusProps {
+  status: IntegrationHealth;
   message?: string;
   messageCode?: ParseKeys<"health">;
   messageParams?: Record<string, string>;
+}
+
+export interface IntegrationStatusBadgeProps extends IntegrationStatusProps {
+  labels: Record<IntegrationHealth, string>;
 }
 
 export interface LidarrCardProps {
   initial: { url: string; apiKey: string };
-}
-
-export type LidarrStatusTone = SlskdStatusTone;
-
-export interface LidarrStatusBadgeProps {
-  status: LidarrHealth;
-  message?: string;
-  messageCode?: ParseKeys<"health">;
-  messageParams?: Record<string, string>;
 }
 
 export interface EnrichmentCardProps {

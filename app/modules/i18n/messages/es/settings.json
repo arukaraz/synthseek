@@ -572,7 +572,12 @@
       },
       "acoustidUserKey": {
         "label": "Clave de usuario de AcoustID",
-        "helper": "La clave de la página de tu cuenta en acoustid.org. Desde el 1 de enero de 2027 AcoustID no responde ninguna consulta sin ella."
+        "helper": "La clave de la página de tu cuenta en acoustid.org. AcoustID la necesita para las consultas."
+      },
+      "acoustidStatus": {
+        "healthy": "AcoustID listo",
+        "unhealthy": "AcoustID necesita atención",
+        "notConfigured": "AcoustID sin configurar"
       },
       "lastfmKey": {
         "label": "Clave de API de Last.fm",
@@ -3079,6 +3084,21 @@
           "title": "Last.fm dejó de aceptar tu clave de API",
           "effect": "Last.fm aceptaba esta clave y ahora la rechaza. Desde el 1 de diciembre solo acepta claves de API de cuentas con Last.fm Pro, así que probablemente sea eso; una clave también puede estar suspendida. Hasta que Last.fm vuelva a aceptarla, lo que Synthseek lee de Last.fm llega vacío, y las escuchas para Last.fm esperan hasta dos semanas.",
           "fix": "Si la cuenta dueña de la clave no tiene Last.fm Pro, suscríbela o quita la clave en Ajustes > Metadatos. Si ya tiene Pro, revisa la clave en tu cuenta de API de Last.fm. Este aviso desaparece la próxima vez que Last.fm acepte la clave."
+        },
+        "acoustid_user_key_soon": {
+          "title": "AcoustID pronto pedirá una clave de usuario",
+          "effect": "A partir del {{date}} AcoustID no responde ninguna consulta sin clave de usuario. Desde entonces los imports dejan de comprobarse por su huella de audio y siguen sin identificar; nada se detiene.",
+          "fix": "Copia la clave de usuario de la página de tu cuenta en acoustid.org y pégala en Ajustes > Metadatos. Este aviso desaparece al guardarla."
+        },
+        "acoustid_user_key_missing": {
+          "title": "AcoustID pide una clave de usuario, y no hay ninguna",
+          "effect": "Desde el {{date}} AcoustID no responde ninguna consulta sin clave de usuario, así que los imports no se comprueban por su huella de audio y siguen sin identificar.",
+          "fix": "Copia la clave de usuario de la página de tu cuenta en acoustid.org y pégala en Ajustes > Metadatos. Este aviso desaparece al guardarla."
+        },
+        "acoustid_user_key_refused": {
+          "title": "AcoustID rechaza la clave de usuario",
+          "effect": "AcoustID rechazó las consultas con la clave de usuario guardada (código {{code}}), así que los imports no se comprueban por su huella de audio y siguen sin identificar.",
+          "fix": "Revisa la clave de usuario en la página de tu cuenta en acoustid.org y pégala de nuevo en Ajustes > Metadatos. Este aviso desaparece cuando una consulta pasa o se guarda otra clave."
         },
         "config_value_ignored": {
           "title": "Se ha ignorado un ajuste",

@@ -213,7 +213,7 @@ describe("jobsAtAGlance", () => {
 
 describe("setupChecks", () => {
   it("lists the four checks with where to fix each", () => {
-    const checks = setupChecks(createMockSettings(), undefined);
+    const checks = setupChecks(createMockSettings(), undefined, false);
     expect(checks.map((check) => [check.id, check.labelKey, check.href])).toEqual([
       ["source", "overview.setup.downloadSource", "/settings/download/sources"],
       ["mediaServer", "overview.setup.mediaServer", "/settings/library/sources"],
@@ -226,8 +226,8 @@ describe("setupChecks", () => {
     const settings = settingsWith((value) => {
       value.connections.enrichment.musicbrainzEmail = "   ";
     });
-    expect(setupChecks(settings, undefined).map((check) => check.done)).toEqual([false, false, false, false]);
-    expect(setupChecks(settings, availability())[0].done).toBe(false);
+    expect(setupChecks(settings, undefined, false).map((check) => check.done)).toEqual([false, false, false, false]);
+    expect(setupChecks(settings, availability(), false)[0].done).toBe(false);
   });
 
   it("marks each check done once it is set up", () => {
@@ -237,7 +237,7 @@ describe("setupChecks", () => {
       value.connections.enrichment.acoustidApiKey = "acoustid";
       value.connections.enrichment.acoustidUserKey = "user";
     });
-    expect(setupChecks(settings, availability(["soundcloud"])).map((check) => check.done)).toEqual([
+    expect(setupChecks(settings, availability(["soundcloud"]), false).map((check) => check.done)).toEqual([
       true,
       true,
       true,
@@ -249,9 +249,22 @@ describe("setupChecks", () => {
     const settings = settingsWith((value) => {
       value.connections.enrichment.acoustidApiKey = "acoustid";
     });
-    const acoustid = setupChecks(settings, undefined)[3];
+    const acoustid = setupChecks(settings, undefined, false)[3];
 
     expect(acoustid.done).toBe(false);
     expect(acoustid.href).toBe("/settings/metadata#connections.enrichment.acoustidUserKey");
+  });
+
+  it("leaves AcoustID undone while AcoustID refuses the saved user key", () => {
+    const settings = settingsWith((value) => {
+      value.connections.enrichment.acoustidApiKey = "acoustid";
+      value.connections.enrichment.acoustidUserKey = "user";
+    });
+
+    expect(setupChecks(settings, undefined, false)[3].done).toBe(true);
+    expect(setupChecks(settings, undefined, true)[3]).toMatchObject({
+      done: false,
+      href: "/settings/metadata#connections.enrichment.acoustidUserKey",
+    });
   });
 });

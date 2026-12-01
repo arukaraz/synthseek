@@ -317,7 +317,7 @@
     "widgets": {
       "trending": "Las canciones en tendencia en las listas del catálogo, una a una. Solicitar trae la canción a tu biblioteca.",
       "mixes": "Las listas que ListenBrainz crea con tus scrobbles. Abre una para ver sus canciones y solicitar lo que te falta.",
-      "artistsNext": "Artistas parecidos a los que más escuchas que no están en tu biblioteca, con su último lanzamiento. Sin historial, los más escuchados en todo el mundo.",
+      "artistsNext": "Artistas parecidos a los que más escuchas que no están en tu biblioteca. Si no escuchaste nada en el periodo que mira, los más escuchados en todo el mundo.",
       "genres": "Categorías del catálogo para explorar. Abre una para ver sus álbumes y listas editoriales.",
       "topTracks": "Tus canciones con más scrobbles en Last.fm, de siempre.",
       "scrobbles": "Tus últimos scrobbles de Last.fm según llegan, el más reciente primero.",
@@ -576,6 +576,7 @@
     "discard": {
       "one": "Descartar a {{name}}",
       "all": "Descartar todos los mostrados",
+      "finding": "Buscando otro artista",
       "menu": "Más opciones de {{name}}",
       "reset_one": "Restablecer {{count}} artista descartado",
       "reset_other": "Restablecer {{count}} artistas descartados",

@@ -135,14 +135,20 @@ export const cardDismiss = cva(
 export const discardAside = cva("flex items-center gap-1");
 
 export const spotlightTile = cva(
-  "group/card relative min-h-0 overflow-hidden rounded-xl transition-transform hover:-translate-y-0.5"
+  "group/card relative flex h-full min-h-0 flex-col justify-end overflow-hidden rounded-xl transition-transform hover:-translate-y-0.5"
+);
+
+export const spotlightSlot = cva("relative min-h-0 min-w-0");
+
+export const spotlightLoading = cva(
+  "bg-veil/60 text-overlay-fg absolute inset-0 z-20 grid place-items-center [&_svg]:size-8 [&_svg]:animate-spin motion-reduce:[&_svg]:animate-none"
 );
 
 export const spotlightShade = cva(
   "pointer-events-none absolute inset-0 bg-linear-to-t from-veil via-veil/60 to-transparent"
 );
 
-export const spotlightCopy = cva("absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-3 pr-12");
+export const spotlightCopy = cva("z-1 flex min-w-0 flex-col gap-0.5 p-3 pr-12");
 
 export const spotlightTitle = cva("text-overlay-fg truncate text-left text-sm font-bold sm:text-base", {
   variants: {
@@ -157,14 +163,14 @@ export const spotlightTitle = cva("text-overlay-fg truncate text-left text-sm fo
 export const spotlightMeta = cva("text-overlay-fg-muted truncate text-xs");
 
 export const tileCard = cva(
-  "group/card relative h-full min-h-0 overflow-hidden rounded-lg transition-transform hover:-translate-y-0.5"
+  "group/card relative flex h-full min-h-0 flex-col justify-end overflow-hidden rounded-lg transition-transform hover:-translate-y-0.5"
 );
 
 export const tileShade = cva(
   "pointer-events-none absolute inset-0 bg-linear-to-t from-veil/80 via-veil/40 to-transparent"
 );
 
-export const tileCopy = cva("absolute inset-x-0 bottom-0 flex flex-col p-3 pr-12");
+export const tileCopy = cva("z-1 flex min-w-0 flex-col p-3 pr-12");
 
 export const tileName = cva("text-overlay-fg truncate text-left font-bold", {
   variants: {

@@ -13,7 +13,9 @@ export type DownloadedAlbum = inferRouterOutputs<AppRouter>["settings"]["stagedR
 
 export type DownloadedAlbumFilter = "all" | DownloadedAlbum["source"];
 
-export type SystemProblemCopyParams = Partial<Record<"path" | "puid" | "pgid" | "name" | "label", string>>;
+export type SystemProblemCopyParams = Partial<
+  Record<"path" | "puid" | "pgid" | "name" | "label" | "date" | "code", string>
+>;
 
 export interface SystemProblemRowProps {
   problem: SystemProblem;

@@ -2,6 +2,7 @@
 
 import { useContext, useState } from "react";
 
+import { savedWidgetInput } from "@hooks/api/queries/widgets/helpers";
 import { useWidgetData } from "@hooks/api/queries/widgets/useWidgetData";
 import { useWidgetPreview } from "@hooks/api/queries/widgets/useWidgetPreview";
 import { browserTimeZone } from "@utils/time-zone";
@@ -30,6 +31,7 @@ export function CustomWidgetBody({ widget, size }: CustomWidgetBodyProps) {
         isError={isError}
         onOpenList={setOpenList}
         discards={!staged}
+        dataInput={staged ? null : savedWidgetInput(widget.id, timeZone)}
       />
       {openList === null || staged ? null : (
         <SmartListDialog

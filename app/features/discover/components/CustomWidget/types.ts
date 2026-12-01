@@ -9,6 +9,7 @@ import type {
   FeedNeed,
   WidgetAccent,
   WidgetBlock,
+  WidgetDataInput,
   WidgetDocument,
   WidgetResult,
   WidgetShape,
@@ -85,6 +86,7 @@ export interface WidgetItemControls {
   onSelect?: () => void;
   coverAction?: WidgetRowCoverAction;
   onDiscard?: () => void;
+  discarding?: boolean;
 }
 
 export type WidgetItemActions = (item: WidgetItem) => WidgetItemControls;
@@ -137,6 +139,7 @@ export interface CustomWidgetContentProps {
   title?: string;
   info?: string;
   discards?: boolean;
+  dataInput?: WidgetDataInput | null;
 }
 
 export interface DiscardControlsProps {

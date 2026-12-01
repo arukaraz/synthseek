@@ -569,7 +569,12 @@
       },
       "acoustidUserKey": {
         "label": "Clé utilisateur AcoustID",
-        "helper": "La clé de la page de votre compte sur acoustid.org. À partir du 1er janvier 2027, AcoustID ne répond à aucune recherche sans elle."
+        "helper": "La clé de la page de votre compte sur acoustid.org. AcoustID en a besoin pour les recherches."
+      },
+      "acoustidStatus": {
+        "healthy": "AcoustID prêt",
+        "unhealthy": "AcoustID demande votre attention",
+        "notConfigured": "AcoustID non configuré"
       },
       "lastfmKey": {
         "label": "Clé API Last.fm",
@@ -3076,6 +3081,21 @@
           "title": "Last.fm n'accepte plus votre clé d'API",
           "effect": "Last.fm acceptait cette clé et la refuse maintenant. Depuis le 1er décembre, il n'accepte que les clés d'API des comptes Last.fm Pro, c'est donc probablement la raison ; une clé peut aussi être suspendue. Tant que Last.fm ne l'accepte pas de nouveau, ce que Synthseek lit sur Last.fm revient vide, et les écoutes pour Last.fm attendent jusqu'à deux semaines.",
           "fix": "Si le compte propriétaire de la clé n'a pas Last.fm Pro, abonnez-le ou retirez la clé dans Réglages > Métadonnées. S'il a déjà Pro, vérifiez la clé dans votre compte d'API Last.fm. Cet avis disparaît dès que Last.fm accepte de nouveau la clé."
+        },
+        "acoustid_user_key_soon": {
+          "title": "AcoustID exigera bientôt une clé utilisateur",
+          "effect": "À partir du {{date}}, AcoustID ne répond à aucune recherche sans clé utilisateur. Dès lors, les imports ne sont plus vérifiés par leur empreinte audio et continuent sans identification ; rien ne s'arrête.",
+          "fix": "Copiez la clé utilisateur de la page de votre compte sur acoustid.org et collez-la dans Réglages > Métadonnées. Cet avis disparaît une fois la clé enregistrée."
+        },
+        "acoustid_user_key_missing": {
+          "title": "AcoustID exige une clé utilisateur, et aucune n'est définie",
+          "effect": "Depuis le {{date}}, AcoustID ne répond à aucune recherche sans clé utilisateur, donc les imports ne sont pas vérifiés par leur empreinte audio et continuent sans identification.",
+          "fix": "Copiez la clé utilisateur de la page de votre compte sur acoustid.org et collez-la dans Réglages > Métadonnées. Cet avis disparaît une fois la clé enregistrée."
+        },
+        "acoustid_user_key_refused": {
+          "title": "AcoustID refuse la clé utilisateur",
+          "effect": "AcoustID a refusé les recherches avec la clé utilisateur enregistrée (code {{code}}), donc les imports ne sont pas vérifiés par leur empreinte audio et continuent sans identification.",
+          "fix": "Vérifiez la clé utilisateur sur la page de votre compte sur acoustid.org et collez-la de nouveau dans Réglages > Métadonnées. Cet avis disparaît dès qu'une recherche passe ou qu'une autre clé est enregistrée."
         },
         "config_value_ignored": {
           "title": "Un réglage a été ignoré",

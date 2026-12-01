@@ -15,7 +15,7 @@ const { dataQuery, previewQuery, builtinQuery, presetsQuery, discardMutate, rese
   presetsQuery: vi.fn(),
   discardMutate: vi.fn(),
   resetMutate: vi.fn(),
-  pending: { discard: false },
+  pending: { discard: false, ids: [] as string[] },
 }));
 
 vi.mock("@hooks/api/queries/widgets/useWidgetData", () => ({
@@ -29,7 +29,11 @@ vi.mock("@hooks/api/queries/widgets/useBuiltinWidgetData", () => ({
 }));
 vi.mock("@hooks/api/queries/widgets/useWidgetPresets", () => ({ useWidgetPresets: () => presetsQuery() }));
 vi.mock("@hooks/api/mutations/widgets/useArtistDiscards", () => ({
-  useDiscardArtists: () => ({ mutate: discardMutate, isPending: pending.discard }),
+  useDiscardArtists: () => ({
+    mutate: discardMutate,
+    isPending: pending.discard,
+    variables: pending.discard ? { ids: pending.ids } : undefined,
+  }),
   useResetDiscardedArtists: () => ({ mutate: resetMutate, isPending: false }),
 }));
 vi.mock("@modules/providers/AuthProvider", () => ({
@@ -97,6 +101,7 @@ async function openMenu() {
 afterEach(() => {
   vi.clearAllMocks();
   pending.discard = false;
+  pending.ids = [];
 });
 
 describe("related artists a member can discard", () => {
@@ -124,6 +129,16 @@ describe("related artists a member can discard", () => {
 
     expect(screen.getByRole("button", { name: "Discard all shown" })).toBeDisabled();
     expect(discardMutate).not.toHaveBeenCalled();
+  });
+
+  it("covers only the discarded card while another artist is found for it", () => {
+    pending.discard = true;
+    pending.ids = ["cat-1"];
+    show(createFeedArtistResult(ROWS, { discarded: 0 }));
+
+    expect(screen.getAllByRole("status", { name: "Finding another artist" })).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Discard Artist 1" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Discard Artist 2" })).toBeEnabled();
   });
 
   it("resets the discarded artists from the widget menu", async () => {

@@ -26,6 +26,7 @@ import {
 
 import {
   calendarPartsOf,
+  changedSlotCount,
   customWidgetNote,
   fieldText,
   itemControls,
@@ -36,6 +37,7 @@ import {
   moveText,
   setHiddenNote,
   setStatusOf,
+  stableSlots,
   suggestBlocks,
   viewIsEmpty,
   widgetCellsOf,
@@ -591,5 +593,40 @@ describe("measureText and fieldText edges", () => {
     const row = createRecipeTrackRow({ addedAt: new Date("2026-01-15T12:00:00Z") });
     const result = { ...createTrackResult([row]), measure: "addedAt" as const };
     expect(onlyItem(widgetItemsOf(result, undefined)).date).toBe("2026-01-15");
+  });
+});
+
+describe("stableSlots", () => {
+  const items = (...keys: string[]) => keys.map((key) => ({ key }));
+  const keysOf = (list: readonly { key: string }[]) => list.map((item) => item.key);
+
+  it("puts the newcomer in the slot of the one that left and keeps the rest in place", () => {
+    expect(keysOf(stableSlots(["a", "b", "c", "d"], items("a", "c", "d", "e")))).toEqual(["a", "e", "c", "d"]);
+  });
+
+  it("keeps the ranked order when every card is new", () => {
+    expect(keysOf(stableSlots(["a", "b"], items("x", "y")))).toEqual(["x", "y"]);
+  });
+
+  it("closes the gap when fewer cards come back", () => {
+    expect(keysOf(stableSlots(["a", "b", "c"], items("a", "c")))).toEqual(["a", "c"]);
+  });
+
+  it("ranks a survivor whose old slot is no longer shown like a newcomer", () => {
+    expect(keysOf(stableSlots(["a", "b", "c", "d"], items("d", "e")))).toEqual(["d", "e"]);
+  });
+});
+
+describe("changedSlotCount", () => {
+  it("counts one slot when a single card is replaced", () => {
+    expect(changedSlotCount(["a", "b", "c", "d"], ["a", "x", "c", "d"])).toBe(1);
+  });
+
+  it("counts every slot when all the cards are replaced", () => {
+    expect(changedSlotCount(["a", "b", "c", "d"], ["w", "x", "y", "z"])).toBe(4);
+  });
+
+  it("counts a slot that appears where none was", () => {
+    expect(changedSlotCount(["a"], ["a", "b"])).toBe(1);
   });
 });
