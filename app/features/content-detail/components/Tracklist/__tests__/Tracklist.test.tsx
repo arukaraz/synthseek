@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { STAGE_WIDE_QUERY } from "@components/Player/constants";
 import { renderWithProviders, screen } from "@test/test-utils";
 import userEvent from "@testing-library/user-event";
 
@@ -29,8 +28,9 @@ vi.mock("@hooks/ui/player", () => ({
   useQueuePresence: () => () => player.presence,
   usePlayerResumableHere: () => player.resumableHere,
 }));
-vi.mock("@hooks/ui/useMediaQuery", () => ({
-  useMediaQuery: (query: string) => query === STAGE_WIDE_QUERY && media.wide,
+vi.mock("@hooks/ui/player/stageOnPhone", () => ({
+  onPhoneLayout: () => !media.wide,
+  revealStageOnPhone: stage.openStage,
 }));
 
 beforeEach(() => {

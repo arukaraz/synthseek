@@ -1,19 +1,28 @@
 "use client";
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@components/ui/Dialog";
+import { InfoTooltip } from "@components/ui/InfoTooltip";
 import { SegmentTabs } from "@components/ui/SegmentTabs";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AddressTab } from "./AddressTab";
 import { STATION_ADD_TABS } from "./constants";
 import { DirectoryTab } from "./DirectoryTab";
-import { stationDialogBody } from "./styles";
+import {
+  addStationDialog,
+  stationDialogBody,
+  stationDialogDescription,
+  stationDialogTabPanel,
+  stationDialogTitleRow,
+} from "./styles";
 import type { AddStationDialogProps, StationAddTab } from "./types";
 
 export function AddStationDialog({ open, onOpenChange }: AddStationDialogProps) {
   const { t } = useTranslation("library");
   const [tab, setTab] = useState<StationAddTab>("directory");
+  const description = t("stations.add.description");
+  const titleRowRef = useRef<HTMLDivElement>(null);
 
   const handleOpenChange = (next: boolean) => {
     if (!next) setTab("directory");
@@ -22,10 +31,19 @@ export function AddStationDialog({ open, onOpenChange }: AddStationDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent
+        className={addStationDialog()}
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          titleRowRef.current?.focus();
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>{t("stations.add.title")}</DialogTitle>
-          <DialogDescription>{t("stations.add.description")}</DialogDescription>
+          <div ref={titleRowRef} tabIndex={-1} className={stationDialogTitleRow()}>
+            <DialogTitle>{t("stations.add.title")}</DialogTitle>
+            <InfoTooltip description={description} side="bottom" align="start" />
+          </div>
+          <DialogDescription className={stationDialogDescription()}>{description}</DialogDescription>
         </DialogHeader>
         <div className={stationDialogBody()}>
           <SegmentTabs
@@ -35,10 +53,10 @@ export function AddStationDialog({ open, onOpenChange }: AddStationDialogProps) 
             layoutId="library-station-add-tabs"
             ariaLabel={t("stations.add.tabs.label")}
           />
-          <div role="tabpanel" hidden={tab !== "directory"}>
+          <div role="tabpanel" hidden={tab !== "directory"} className={stationDialogTabPanel()}>
             <DirectoryTab />
           </div>
-          <div role="tabpanel" hidden={tab !== "address"}>
+          <div role="tabpanel" hidden={tab !== "address"} className={stationDialogTabPanel()}>
             <AddressTab onAdded={() => handleOpenChange(false)} />
           </div>
         </div>

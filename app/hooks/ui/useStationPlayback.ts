@@ -2,6 +2,7 @@
 
 import type { RadioStation } from "@hooks/api/queries/internet-radio/types";
 import { playerActions, useLiveStation, type LiveStationStatus } from "@hooks/ui/player";
+import { revealStageOnPhone } from "@hooks/ui/player/stageOnPhone";
 import { useCallback } from "react";
 
 export function useStationPlayback(): {
@@ -20,6 +21,7 @@ export function useStationPlayback(): {
       const index = stations.findIndex((station) => station.id === stationId);
       if (index < 0) return;
       playerActions.playStations(stations, index);
+      revealStageOnPhone();
     },
     [liveId]
   );

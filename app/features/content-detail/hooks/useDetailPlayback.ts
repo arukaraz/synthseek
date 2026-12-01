@@ -2,40 +2,44 @@
 
 import { useCallback } from "react";
 
-import { STAGE_WIDE_QUERY, TOUCH_SHORT_LANDSCAPE_QUERY } from "@components/Player/constants";
 import type { PlayableTracksTarget } from "@hooks/api/queries/library/types";
-import { playerActions } from "@hooks/ui/player";
+import { onPhoneLayout, revealStageOnPhone } from "@hooks/ui/player/stageOnPhone";
 import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
-import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
-import type { DetailPlayback } from "../types";
+import type { DetailCloseRule, DetailPlayback } from "../types";
 
-export function useDetailPlayback(onClose: () => void): DetailPlayback {
-  const { playEntity, playEntityFrom, shuffleEntity, enqueueEntity, startRadio } = useEntityPlayback();
-  const wide = useMediaQuery(STAGE_WIDE_QUERY, true);
-  const sideways = useMediaQuery(TOUCH_SHORT_LANDSCAPE_QUERY);
-  const onPhone = !wide || sideways;
+export function useDetailPlayback(onClose: () => void, closesOn: DetailCloseRule = "start"): DetailPlayback {
+  const { playEntity, playEntityFrom, shuffleEntity, enqueueEntity, startRadio } = useEntityPlayback({
+    revealStage: false,
+  });
 
   const leaveFor = useCallback(
     (started: boolean) => {
       if (!started) return;
       onClose();
-      if (onPhone) playerActions.openStage();
+      revealStageOnPhone();
     },
-    [onClose, onPhone]
+    [onClose]
   );
+  const leaveOnPhoneFor = useCallback(
+    (started: boolean) => {
+      if (onPhoneLayout()) leaveFor(started);
+    },
+    [leaveFor]
+  );
+  const leaveForWhole = closesOn === "start" ? leaveFor : leaveOnPhoneFor;
 
   const play = useCallback(
-    async (target: PlayableTracksTarget) => leaveFor(await playEntity(target)),
-    [leaveFor, playEntity]
+    async (target: PlayableTracksTarget) => leaveForWhole(await playEntity(target)),
+    [leaveForWhole, playEntity]
   );
   const shuffle = useCallback(
-    async (target: PlayableTracksTarget) => leaveFor(await shuffleEntity(target)),
-    [leaveFor, shuffleEntity]
+    async (target: PlayableTracksTarget) => leaveForWhole(await shuffleEntity(target)),
+    [leaveForWhole, shuffleEntity]
   );
   const radio = useCallback(
-    async (target: PlayableTracksTarget) => leaveFor(await startRadio(target)),
-    [leaveFor, startRadio]
+    async (target: PlayableTracksTarget) => leaveForWhole(await startRadio(target)),
+    [leaveForWhole, startRadio]
   );
   const enqueue = useCallback(
     async (target: PlayableTracksTarget) => {
@@ -44,19 +48,12 @@ export function useDetailPlayback(onClose: () => void): DetailPlayback {
     [enqueueEntity]
   );
   const playTrack = useCallback(
-    async (trackId: string) => {
-      const started = await playEntity({ kind: "tracks", trackIds: [trackId] });
-      if (onPhone) leaveFor(started);
-    },
-    [leaveFor, onPhone, playEntity]
+    async (trackId: string) => leaveOnPhoneFor(await playEntity({ kind: "tracks", trackIds: [trackId] })),
+    [leaveOnPhoneFor, playEntity]
   );
-
   const playTrackFrom = useCallback(
-    async (target: PlayableTracksTarget, trackId: string) => {
-      const started = await playEntityFrom(target, trackId);
-      if (onPhone) leaveFor(started);
-    },
-    [leaveFor, onPhone, playEntityFrom]
+    async (target: PlayableTracksTarget, trackId: string) => leaveOnPhoneFor(await playEntityFrom(target, trackId)),
+    [leaveOnPhoneFor, playEntityFrom]
   );
 
   return { play, shuffle, radio, enqueue, playTrack, playTrackFrom };

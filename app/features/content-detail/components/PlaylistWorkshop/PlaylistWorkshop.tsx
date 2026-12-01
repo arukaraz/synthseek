@@ -5,12 +5,12 @@ import { SegmentTabs } from "@components/ui/SegmentTabs";
 import { useReorderPlaylistTracks } from "@hooks/api/mutations/playlists/useReorderPlaylistTracks";
 import { useSavePlaylistName } from "@hooks/api/mutations/playlists/useSavePlaylistName";
 import { usePlaylistDetail } from "@hooks/api/queries/content-detail";
-import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
 import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { failedToLoad } from "../../helpers";
+import { useDetailPlayback } from "../../hooks/useDetailPlayback";
 import { usePlaylistNameDraft } from "../../hooks/usePlaylistNameDraft";
 import { usePlaylistOrder } from "../../hooks/usePlaylistOrder";
 import { useTrackArtistNavigation } from "../../hooks/useTrackArtistNavigation";
@@ -28,7 +28,7 @@ export function PlaylistWorkshop({ target, onExit, onClose, onNavigate }: Playli
   const { data: playlist } = playlistQuery;
   const columns = useMediaQuery(WORKSHOP_COLUMNS_QUERY, true);
   const [tab, setTab] = useState<WorkshopTab>("tracks");
-  const { playEntity, shuffleEntity, enqueueEntity } = useEntityPlayback();
+  const { play, shuffle, enqueue } = useDetailPlayback(onClose, "phone");
   const reorder = useReorderPlaylistTracks();
   const savePlaylistName = useSavePlaylistName();
   const openTrackArtist = useTrackArtistNavigation(onNavigate);
@@ -59,16 +59,16 @@ export function PlaylistWorkshop({ target, onExit, onClose, onNavigate }: Playli
 
   const handlePlay = useCallback(async () => {
     await settleOrder();
-    await playEntity({ kind: "playlist", playlistId: target.id });
-  }, [settleOrder, playEntity, target.id]);
+    await play({ kind: "playlist", playlistId: target.id });
+  }, [settleOrder, play, target.id]);
   const handleShuffle = useCallback(async () => {
     await settleOrder();
-    await shuffleEntity({ kind: "playlist", playlistId: target.id });
-  }, [settleOrder, shuffleEntity, target.id]);
+    await shuffle({ kind: "playlist", playlistId: target.id });
+  }, [settleOrder, shuffle, target.id]);
   const handleEnqueue = useCallback(async () => {
     await settleOrder();
-    await enqueueEntity({ kind: "playlist", playlistId: target.id });
-  }, [settleOrder, enqueueEntity, target.id]);
+    await enqueue({ kind: "playlist", playlistId: target.id });
+  }, [settleOrder, enqueue, target.id]);
 
   const tracksPane = playlist ? (
     <section className={workshopPane({ role: "tracks" })}>
@@ -77,6 +77,7 @@ export function PlaylistWorkshop({ target, onExit, onClose, onNavigate }: Playli
         order={order}
         lock={playlist.tracksLock}
         onArtistNavigate={openTrackArtist}
+        onClose={onClose}
       />
     </section>
   ) : null;

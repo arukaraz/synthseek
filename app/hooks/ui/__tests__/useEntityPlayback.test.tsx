@@ -20,6 +20,8 @@ const player = vi.hoisted(() => ({
   playShuffled: vi.fn(),
   addToQueue: vi.fn(() => ({ added: 1, skipped: 0, full: false })),
   startStation: vi.fn(async () => undefined),
+  radioStarter: vi.fn(),
+  revealStage: vi.fn(),
   chooseSource: vi.fn(async (tracks: readonly { id: string }[]): Promise<{ id: string }[] | null> => [...tracks]),
 }));
 
@@ -27,8 +29,13 @@ vi.mock("@hooks/ui/player", () => ({
   playerActions: { playQueue: player.playQueue, playShuffled: player.playShuffled, addToQueue: player.addToQueue },
   playerTrackFrom: (item: { id: string }) => ({ id: item.id, title: `Title ${item.id}` }),
   tracksFromChosenSource: player.chooseSource,
-  useStartRadio: () => player.startStation,
+  useStartRadio: (options: unknown) => {
+    player.radioStarter(options);
+    return player.startStation;
+  },
 }));
+
+vi.mock("@hooks/ui/player/stageOnPhone", () => ({ revealStageOnPhone: player.revealStage }));
 
 const toast = vi.hoisted(() => ({ info: vi.fn(), error: vi.fn(), success: vi.fn() }));
 
@@ -330,5 +337,60 @@ describe("starting a radio from an album, artist or playlist", () => {
 
     expect(player.startStation).toHaveBeenCalledWith(TARGET, null);
     expect(api.fetchPlayable).not.toHaveBeenCalled();
+  });
+
+  it("lets the station starter open the full screen player unless the caller keeps that for itself", () => {
+    renderHook(() => useEntityPlayback());
+    renderHook(() => useEntityPlayback({ revealStage: false }));
+
+    expect(player.radioStarter).toHaveBeenNthCalledWith(1, { revealStage: true });
+    expect(player.radioStarter).toHaveBeenLastCalledWith({ revealStage: false });
+  });
+});
+
+describe("opening the full screen player once playback starts", () => {
+  it.each([
+    ["playEntity", (hook: ReturnType<typeof useEntityPlayback>) => hook.playEntity(TARGET)],
+    ["playEntityFrom", (hook: ReturnType<typeof useEntityPlayback>) => hook.playEntityFrom(TARGET, "t2")],
+    ["shuffleEntity", (hook: ReturnType<typeof useEntityPlayback>) => hook.shuffleEntity(TARGET)],
+  ] as const)("reveals it after %s hands the queue to the player", async (_name, start) => {
+    const order: string[] = [];
+    player.playQueue.mockImplementation(() => order.push("play"));
+    player.playShuffled.mockImplementation(() => order.push("play"));
+    player.revealStage.mockImplementation(() => order.push("stage"));
+    const { result } = renderHook(() => useEntityPlayback());
+
+    await start(result.current);
+
+    expect(order).toEqual(["play", "stage"]);
+  });
+
+  it("leaves it closed when nothing could be played", async () => {
+    api.fetchPlayable.mockResolvedValue({ items: [], truncated: false });
+    const { result } = renderHook(() => useEntityPlayback());
+
+    await result.current.playEntity(TARGET);
+    await result.current.shuffleEntity(TARGET);
+
+    expect(player.revealStage).not.toHaveBeenCalled();
+  });
+
+  it("leaves it closed when tracks only join the queue", async () => {
+    const { result } = renderHook(() => useEntityPlayback());
+
+    await result.current.enqueueEntity(TARGET);
+
+    expect(player.addToQueue).toHaveBeenCalled();
+    expect(player.revealStage).not.toHaveBeenCalled();
+  });
+
+  it("leaves it to a caller that sequences its own exit", async () => {
+    const { result } = renderHook(() => useEntityPlayback({ revealStage: false }));
+
+    await result.current.playEntity(TARGET);
+    await result.current.shuffleEntity(TARGET);
+
+    expect(player.playQueue).toHaveBeenCalled();
+    expect(player.revealStage).not.toHaveBeenCalled();
   });
 });

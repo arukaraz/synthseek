@@ -84,4 +84,15 @@ describe("SearchSelect", () => {
       "Spain",
     ]);
   });
+
+  it("holds the page behind its open list, so the list is what scrolls even inside a dialog", async () => {
+    const user = userEvent.setup();
+    render(<button type="button">Behind</button>);
+    renderSelect("any");
+
+    await user.click(screen.getByRole("button", { name: "Country" }));
+
+    expect(await screen.findByRole("listbox", { name: "Country" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Behind" })).not.toBeInTheDocument();
+  });
 });

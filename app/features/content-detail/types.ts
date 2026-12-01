@@ -211,6 +211,8 @@ export interface ContentDetailCloseProviderProps {
   children: ReactNode;
 }
 
+export type DetailCloseRule = "start" | "phone";
+
 export interface DetailPlayback {
   play: (target: PlayableTracksTarget) => Promise<void>;
   shuffle: (target: PlayableTracksTarget) => Promise<void>;

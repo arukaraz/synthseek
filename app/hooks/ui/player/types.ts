@@ -422,6 +422,10 @@ export interface LoudnessPreferences {
   preAmpDb: number;
 }
 
+export interface PlaybackStartOptions {
+  revealStage: boolean;
+}
+
 export interface QueueAddOutcome {
   added: number;
   skipped: number;

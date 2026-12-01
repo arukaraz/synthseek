@@ -124,6 +124,7 @@ export interface WorkshopTracksProps {
   order: PlaylistOrder;
   lock: WorkshopLock;
   onArtistNavigate: (track: TracklistTrack) => void;
+  onClose: () => void;
 }
 
 export interface WorkshopTrackRowProps {

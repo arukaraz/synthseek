@@ -1,49 +1,64 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { STAGE_WIDE_QUERY, TOUCH_SHORT_LANDSCAPE_QUERY } from "@components/Player/constants";
-
 import { useDetailPlayback } from "../useDetailPlayback";
 
-const { playback, stage, media } = vi.hoisted(() => ({
-  playback: { playEntity: vi.fn(), shuffleEntity: vi.fn(), enqueueEntity: vi.fn(), startRadio: vi.fn() },
-  stage: { openStage: vi.fn() },
-  media: { matches: new Set<string>() },
+const { playback, stage, layout, source } = vi.hoisted(() => ({
+  playback: {
+    playEntity: vi.fn(),
+    playEntityFrom: vi.fn(),
+    shuffleEntity: vi.fn(),
+    enqueueEntity: vi.fn(),
+    startRadio: vi.fn(),
+  },
+  stage: { reveal: vi.fn() },
+  layout: { phone: false },
+  source: { options: vi.fn() },
 }));
 
-vi.mock("@hooks/ui/useEntityPlayback", () => ({ useEntityPlayback: () => playback }));
-vi.mock("@hooks/ui/player", () => ({ playerActions: stage }));
-vi.mock("@hooks/ui/useMediaQuery", () => ({ useMediaQuery: (query: string) => media.matches.has(query) }));
+vi.mock("@hooks/ui/useEntityPlayback", () => ({
+  useEntityPlayback: (options: unknown) => {
+    source.options(options);
+    return playback;
+  },
+}));
+vi.mock("@hooks/ui/player/stageOnPhone", () => ({
+  onPhoneLayout: () => layout.phone,
+  revealStageOnPhone: stage.reveal,
+}));
 
 const TARGET = { kind: "playlist", playlistId: "pl_1" } as const;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  media.matches = new Set([STAGE_WIDE_QUERY]);
+  layout.phone = false;
 });
 
 describe("useDetailPlayback", () => {
+  it("keeps the full screen player for itself, so the modal closes before it opens", () => {
+    renderHook(() => useDetailPlayback(vi.fn()));
+
+    expect(source.options).toHaveBeenCalledWith({ revealStage: false });
+  });
+
   it.each([
     ["play", "playEntity"],
     ["shuffle", "shuffleEntity"],
     ["radio", "startRadio"],
-  ] as const)(
-    "closes the modal once %s has started, and stays out of the stage on a wide screen",
-    async (action, source) => {
-      playback[source].mockResolvedValue(true);
-      const onClose = vi.fn();
-      const { result } = renderHook(() => useDetailPlayback(onClose));
+  ] as const)("closes the modal once %s has started, then reveals the player", async (action, from) => {
+    const order: string[] = [];
+    playback[from].mockResolvedValue(true);
+    stage.reveal.mockImplementation(() => order.push("stage"));
+    const { result } = renderHook(() => useDetailPlayback(() => order.push("close")));
 
-      await act(() => result.current[action](TARGET));
+    await act(() => result.current[action](TARGET));
 
-      expect(playback[source]).toHaveBeenCalledWith(TARGET);
-      expect(onClose).toHaveBeenCalledTimes(1);
-      expect(stage.openStage).not.toHaveBeenCalled();
-    }
-  );
+    expect(playback[from]).toHaveBeenCalledWith(TARGET);
+    expect(order).toEqual(["close", "stage"]);
+  });
 
   it("adds to the queue without closing the modal or opening the player, on a phone too", async () => {
-    media.matches = new Set();
+    layout.phone = true;
     playback.enqueueEntity.mockResolvedValue(true);
     const onClose = vi.fn();
     const { result } = renderHook(() => useDetailPlayback(onClose));
@@ -52,36 +67,14 @@ describe("useDetailPlayback", () => {
 
     expect(playback.enqueueEntity).toHaveBeenCalledWith(TARGET);
     expect(onClose).not.toHaveBeenCalled();
-    expect(stage.openStage).not.toHaveBeenCalled();
-  });
-
-  it("opens the full screen player on a phone, after closing the modal", async () => {
-    media.matches = new Set();
-    const order: string[] = [];
-    playback.playEntity.mockResolvedValue(true);
-    stage.openStage.mockImplementation(() => order.push("stage"));
-    const { result } = renderHook(() => useDetailPlayback(() => order.push("close")));
-
-    await act(() => result.current.play(TARGET));
-
-    expect(order).toEqual(["close", "stage"]);
-  });
-
-  it("opens the full screen player on a phone held sideways, which measures as wide", async () => {
-    media.matches = new Set([STAGE_WIDE_QUERY, TOUCH_SHORT_LANDSCAPE_QUERY]);
-    playback.playEntity.mockResolvedValue(true);
-    const { result } = renderHook(() => useDetailPlayback(vi.fn()));
-
-    await act(() => result.current.play(TARGET));
-
-    expect(stage.openStage).toHaveBeenCalledTimes(1);
+    expect(stage.reveal).not.toHaveBeenCalled();
   });
 
   it("leaves for the full screen player when a single track starts on a phone", async () => {
-    media.matches = new Set();
+    layout.phone = true;
     const order: string[] = [];
     playback.playEntity.mockResolvedValue(true);
-    stage.openStage.mockImplementation(() => order.push("stage"));
+    stage.reveal.mockImplementation(() => order.push("stage"));
     const { result } = renderHook(() => useDetailPlayback(() => order.push("close")));
 
     await act(() => result.current.playTrack("tr_1"));
@@ -90,16 +83,17 @@ describe("useDetailPlayback", () => {
     expect(order).toEqual(["close", "stage"]);
   });
 
-  it("leaves for the full screen player when a single track starts on a phone held sideways", async () => {
-    media.matches = new Set([STAGE_WIDE_QUERY, TOUCH_SHORT_LANDSCAPE_QUERY]);
-    playback.playEntity.mockResolvedValue(true);
+  it("leaves for the full screen player when a track of a list starts on a phone", async () => {
+    layout.phone = true;
+    playback.playEntityFrom.mockResolvedValue(true);
     const onClose = vi.fn();
     const { result } = renderHook(() => useDetailPlayback(onClose));
 
-    await act(() => result.current.playTrack("tr_1"));
+    await act(() => result.current.playTrackFrom(TARGET, "tr_1"));
 
+    expect(playback.playEntityFrom).toHaveBeenCalledWith(TARGET, "tr_1");
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(stage.openStage).toHaveBeenCalledTimes(1);
+    expect(stage.reveal).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the modal open when a single track starts on a wide screen, so browsing goes on", async () => {
@@ -111,11 +105,11 @@ describe("useDetailPlayback", () => {
 
     expect(playback.playEntity).toHaveBeenCalledWith({ kind: "tracks", trackIds: ["tr_1"] });
     expect(onClose).not.toHaveBeenCalled();
-    expect(stage.openStage).not.toHaveBeenCalled();
+    expect(stage.reveal).not.toHaveBeenCalled();
   });
 
   it("stays in the modal on a phone when the single track did not start", async () => {
-    media.matches = new Set();
+    layout.phone = true;
     playback.playEntity.mockResolvedValue(false);
     const onClose = vi.fn();
     const { result } = renderHook(() => useDetailPlayback(onClose));
@@ -123,11 +117,11 @@ describe("useDetailPlayback", () => {
     await act(() => result.current.playTrack("tr_1"));
 
     expect(onClose).not.toHaveBeenCalled();
-    expect(stage.openStage).not.toHaveBeenCalled();
+    expect(stage.reveal).not.toHaveBeenCalled();
   });
 
   it("keeps the modal open when nothing started, so the reason can be read", async () => {
-    media.matches = new Set();
+    layout.phone = true;
     playback.startRadio.mockResolvedValue(false);
     const onClose = vi.fn();
     const { result } = renderHook(() => useDetailPlayback(onClose));
@@ -135,6 +129,31 @@ describe("useDetailPlayback", () => {
     await act(() => result.current.radio(TARGET));
 
     expect(onClose).not.toHaveBeenCalled();
-    expect(stage.openStage).not.toHaveBeenCalled();
+    expect(stage.reveal).not.toHaveBeenCalled();
+  });
+
+  describe("a surface that closes only on a phone", () => {
+    it("stays open when the whole playlist starts on a wide screen", async () => {
+      playback.playEntity.mockResolvedValue(true);
+      const onClose = vi.fn();
+      const { result } = renderHook(() => useDetailPlayback(onClose, "phone"));
+
+      await act(() => result.current.play(TARGET));
+
+      expect(onClose).not.toHaveBeenCalled();
+      expect(stage.reveal).not.toHaveBeenCalled();
+    });
+
+    it("closes, then reveals the player, when the whole playlist starts on a phone", async () => {
+      layout.phone = true;
+      const order: string[] = [];
+      playback.shuffleEntity.mockResolvedValue(true);
+      stage.reveal.mockImplementation(() => order.push("stage"));
+      const { result } = renderHook(() => useDetailPlayback(() => order.push("close"), "phone"));
+
+      await act(() => result.current.shuffle(TARGET));
+
+      expect(order).toEqual(["close", "stage"]);
+    });
   });
 });

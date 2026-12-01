@@ -11,6 +11,9 @@ vi.mock("@hooks/api", () => ({ useRadioTracksFetcher: () => api.fetchRadio }));
 const store = vi.hoisted(() => ({ playStation: vi.fn() }));
 vi.mock("../store", () => ({ actions: { playStation: store.playStation } }));
 
+const stage = vi.hoisted(() => ({ reveal: vi.fn() }));
+vi.mock("../stageOnPhone", () => ({ revealStageOnPhone: stage.reveal }));
+
 const toast = vi.hoisted(() => ({ info: vi.fn(), error: vi.fn() }));
 vi.mock("sonner", () => ({ toast }));
 
@@ -93,5 +96,37 @@ describe("useStartRadio", () => {
 
     expect(toast.error).toHaveBeenCalledWith("queue.loadFailed");
     expect(store.playStation).not.toHaveBeenCalled();
+    expect(stage.reveal).not.toHaveBeenCalled();
+  });
+
+  it("opens the full screen player once the station is playing", async () => {
+    const order: string[] = [];
+    store.playStation.mockImplementation(() => order.push("play"));
+    stage.reveal.mockImplementation(() => order.push("stage"));
+    api.fetchRadio.mockResolvedValue({ items: [libraryItem("r1")] });
+    const { result } = renderHook(() => useStartRadio());
+
+    await result.current({ kind: "artist", artist: "Band" }, null);
+
+    expect(order).toEqual(["play", "stage"]);
+  });
+
+  it("leaves the full screen player to a caller that sequences its own exit", async () => {
+    api.fetchRadio.mockResolvedValue({ items: [libraryItem("r1")] });
+    const { result } = renderHook(() => useStartRadio({ revealStage: false }));
+
+    await expect(result.current({ kind: "artist", artist: "Band" }, null)).resolves.toBe(true);
+
+    expect(store.playStation).toHaveBeenCalledTimes(1);
+    expect(stage.reveal).not.toHaveBeenCalled();
+  });
+
+  it("leaves the full screen player closed when the station came back empty", async () => {
+    api.fetchRadio.mockResolvedValue({ items: [] });
+    const { result } = renderHook(() => useStartRadio());
+
+    await result.current({ kind: "artist", artist: "Band" }, null);
+
+    expect(stage.reveal).not.toHaveBeenCalled();
   });
 });

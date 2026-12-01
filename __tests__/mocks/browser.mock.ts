@@ -30,11 +30,11 @@ export const clearNavigator = () => {
   });
 };
 
-export const mockMatchMedia = (matches = false) => {
+export const mockMatchMedia = (matches: boolean | ((query: string) => boolean) = false) => {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({
-      matches,
+      matches: typeof matches === "function" ? matches(query) : matches,
       media: query,
       onchange: null,
       addListener: vi.fn(),

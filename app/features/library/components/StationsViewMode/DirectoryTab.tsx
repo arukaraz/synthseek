@@ -19,6 +19,7 @@ import {
   directoryControls,
   directoryCountryField,
   directoryHint,
+  directoryIdleHint,
   directoryNote,
   directoryResults,
   directoryState,
@@ -81,7 +82,7 @@ export function DirectoryTab() {
       </div>
 
       {input === null ? (
-        <p className={directoryHint()}>{t("stations.add.hint")}</p>
+        <p className={directoryIdleHint()}>{t("stations.add.hint")}</p>
       ) : search.isError ? (
         <InlineError error={search.error} />
       ) : data === undefined ? (

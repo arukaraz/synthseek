@@ -22,9 +22,19 @@ export const addStationIconTrigger = cva(
   "text-primary-400 hover:bg-fg/10 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
 );
 
-export const stationDialogBody = cva("flex min-w-0 flex-col gap-4");
+export const addStationDialog = cva("min-h-[450px] sm:max-w-xl");
 
-export const stationDialogPanel = cva("flex min-w-0 flex-col gap-4");
+export const stationDialogTitleRow = cva(
+  "flex min-w-0 items-center justify-center gap-1.5 outline-none sm:justify-start"
+);
+
+export const stationDialogDescription = cva("sr-only");
+
+export const stationDialogBody = cva("flex min-h-0 min-w-0 flex-1 flex-col gap-4");
+
+export const stationDialogTabPanel = cva("flex min-h-0 min-w-0 flex-1 flex-col");
+
+export const stationDialogPanel = cva("flex min-h-0 min-w-0 flex-1 flex-col gap-4");
 
 export const directoryControls = cva("flex min-w-0 flex-col gap-3 sm:flex-row");
 
@@ -47,6 +57,8 @@ export const directoryRowFormat = cva("text-fg/60 shrink-0 text-xs whitespace-no
 export const directoryRowStatus = cva("text-fg/60 shrink-0 text-xs font-medium");
 
 export const directoryHint = cva("text-fg/60 text-sm");
+
+export const directoryIdleHint = cva("text-fg/60 flex flex-1 items-center justify-center text-center text-sm");
 
 export const directoryNote = cva("text-fg/50 text-xs");
 

@@ -3,12 +3,19 @@
 import type { PlayerTrack } from "@components/Player";
 import { usePlayableTracksFetcher } from "@hooks/api";
 import type { PlayableTracksTarget } from "@hooks/api/queries/library/types";
-import { playerActions, playerTrackFrom, tracksFromChosenSource, useStartRadio } from "@hooks/ui/player";
+import {
+  playerActions,
+  playerTrackFrom,
+  tracksFromChosenSource,
+  useStartRadio,
+  type PlaybackStartOptions,
+} from "@hooks/ui/player";
+import { revealStageOnPhone } from "@hooks/ui/player/stageOnPhone";
 import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-export function useEntityPlayback(): {
+export function useEntityPlayback({ revealStage }: PlaybackStartOptions = { revealStage: true }): {
   playEntity: (target: PlayableTracksTarget) => Promise<boolean>;
   playEntityFrom: (target: PlayableTracksTarget, trackId: string) => Promise<boolean>;
   shuffleEntity: (target: PlayableTracksTarget) => Promise<boolean>;
@@ -20,7 +27,7 @@ export function useEntityPlayback(): {
 } {
   const { t } = useTranslation("player");
   const fetchPlayable = usePlayableTracksFetcher();
-  const startStation = useStartRadio();
+  const startStation = useStartRadio({ revealStage });
   const inFlightRef = useRef(new Set<string>());
 
   const resolve = useCallback(
@@ -55,14 +62,19 @@ export function useEntityPlayback(): {
     [resolve]
   );
 
+  const started = useCallback(() => {
+    if (revealStage) revealStageOnPhone();
+    return true;
+  }, [revealStage]);
+
   const playEntity = useCallback(
     async (target: PlayableTracksTarget) => {
       const queue = await queueFor(target);
       if (queue === null) return false;
       playerActions.playQueue(queue, 0);
-      return true;
+      return started();
     },
-    [queueFor]
+    [queueFor, started]
   );
 
   const playEntityFrom = useCallback(
@@ -72,9 +84,9 @@ export function useEntityPlayback(): {
       const startIndex = queue.findIndex((track) => track.id === trackId);
       if (startIndex === -1) return playEntity({ kind: "tracks", trackIds: [trackId] });
       playerActions.playQueue(queue, startIndex);
-      return true;
+      return started();
     },
-    [queueFor, playEntity]
+    [queueFor, playEntity, started]
   );
 
   const shuffleEntity = useCallback(
@@ -82,9 +94,9 @@ export function useEntityPlayback(): {
       const queue = await queueFor(target);
       if (queue === null) return false;
       playerActions.playShuffled(queue);
-      return true;
+      return started();
     },
-    [queueFor]
+    [queueFor, started]
   );
 
   const enqueueTracks = useCallback(

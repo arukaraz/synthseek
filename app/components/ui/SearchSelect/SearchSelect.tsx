@@ -80,7 +80,7 @@ export function SearchSelect<T extends string | number>({
   };
 
   return (
-    <Popover open={open} onOpenChange={onOpenChange}>
+    <Popover modal open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <button type="button" className={selectMenuTrigger()} disabled={disabled} aria-label={ariaLabel}>
           <span className={selectMenuValue()}>

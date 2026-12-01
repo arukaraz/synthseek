@@ -2,6 +2,7 @@
 
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 import { playableOnlyFrom, playerActions, playerTrackFrom } from "@hooks/ui/player";
+import { revealStageOnPhone } from "@hooks/ui/player/stageOnPhone";
 import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
 import { useCallback } from "react";
 
@@ -26,6 +27,7 @@ export function useLibraryPlayback(
       const startIndex = queue.findIndex((track) => track.id === trackId);
       if (startIndex < 0) return;
       playerActions.playQueue(queue, startIndex);
+      revealStageOnPhone();
     },
     [queueOf]
   );

@@ -13,6 +13,7 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { isRemovableTrack, playableTrackId } from "../../helpers";
+import { useDetailPlayback } from "../../hooks/useDetailPlayback";
 import { gathered, nudged, removalsOf } from "./helpers";
 import {
   tracksBulk,
@@ -28,13 +29,14 @@ import {
 import { WorkshopTrackRow } from "./WorkshopTrackRow";
 import type { WorkshopTracksProps } from "./types";
 
-export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate }: WorkshopTracksProps) {
+export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onClose }: WorkshopTracksProps) {
   const editable = lock === null;
   const { t } = useTranslation("contentDetail");
   const { t: tLibrary } = useTranslation("library");
   const { remove, isPending: removing } = useRemovePlaylistTracksWithUndo();
   const retryTracks = useRetryTracks();
-  const { playEntityFrom, enqueueEntity, playNextEntity } = useEntityPlayback();
+  const { enqueueEntity, playNextEntity } = useEntityPlayback();
+  const { playTrackFrom } = useDetailPlayback(onClose, "phone");
   const presenceOf = useQueuePresence();
   const resumableHere = usePlayerResumableHere();
   const selection = useSelection<{ id: string }>();
@@ -121,7 +123,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate }: Wo
             ? undefined
             : async () => {
                 await commitOrder();
-                return playEntityFrom({ kind: "playlist", playlistId }, playableId);
+                return playTrackFrom({ kind: "playlist", playlistId }, playableId);
               }
         }
         onTogglePlay={playableId === null || !resumableHere ? undefined : playerActions.togglePlay}

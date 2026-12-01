@@ -6,6 +6,7 @@ import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 
 const spies = vi.hoisted(() => ({
   playQueue: vi.fn(),
+  revealStage: vi.fn(),
   enqueueTracks: vi.fn<(tracks: readonly PlayerTrack[]) => boolean>(() => true),
 }));
 
@@ -17,6 +18,8 @@ vi.mock("@hooks/ui/player", async (importActual) => {
   const actual = await importActual<typeof import("@hooks/ui/player")>();
   return { ...actual, playerActions: { ...actual.playerActions, playQueue: spies.playQueue } };
 });
+
+vi.mock("@hooks/ui/player/stageOnPhone", () => ({ revealStageOnPhone: spies.revealStage }));
 
 import { useLibraryPlayback } from "../useLibraryPlayback";
 
@@ -118,6 +121,28 @@ describe("useLibraryPlayback", () => {
     await result.current.enqueue(["c"]);
 
     expect(spies.enqueueTracks).toHaveBeenCalledWith([]);
+  });
+
+  it("opens the full screen player once a clicked row is playing", () => {
+    const order: string[] = [];
+    spies.playQueue.mockImplementation(() => order.push("play"));
+    spies.revealStage.mockImplementation(() => order.push("stage"));
+    const { result } = renderHook(() => useLibraryPlayback(ITEMS, []));
+
+    result.current.play("a");
+
+    expect(order).toEqual(["play", "stage"]);
+  });
+
+  it("leaves the full screen player closed when the row cannot play, or only joins the queue", async () => {
+    const localOnly = item("c", [{ key: "local", format: "mp3", bitrate: 320 }]);
+    const { result } = renderHook(() => useLibraryPlayback([localOnly], ["jellyfin"]));
+
+    result.current.play("c");
+    await result.current.enqueue(["c"]);
+
+    expect(spies.playQueue).not.toHaveBeenCalled();
+    expect(spies.revealStage).not.toHaveBeenCalled();
   });
 
   it("keeps every source in settings order when none is chosen", () => {

@@ -20,11 +20,16 @@ const saveOrder = vi.fn(
 );
 
 const playEntityFrom = vi.hoisted(() => vi.fn(async () => true));
+const stage = vi.hoisted(() => ({ phone: false, reveal: vi.fn(), close: vi.fn() }));
 
 vi.mock("@hooks/ui/player", () => ({
   playerActions: { next, togglePlay: vi.fn() },
   usePlayerResumableHere: () => false,
   useQueuePresence: () => (id: string) => (id === playing.id ? "playing" : "absent"),
+}));
+vi.mock("@hooks/ui/player/stageOnPhone", () => ({
+  onPhoneLayout: () => stage.phone,
+  revealStageOnPhone: stage.reveal,
 }));
 vi.mock("@hooks/ui/useEntityPlayback", () => ({
   useEntityPlayback: () => ({ playEntityFrom, enqueueEntity: vi.fn(), playNextEntity: vi.fn() }),
@@ -84,7 +89,9 @@ const STORED = [track("a"), track("b")];
 
 function Harness({ lock, stored }: { lock: WorkshopLock; stored: typeof STORED }) {
   const order = usePlaylistOrder(stored, save);
-  return <WorkshopTracks playlistId="pl-1" order={order} lock={lock} onArtistNavigate={vi.fn()} />;
+  return (
+    <WorkshopTracks playlistId="pl-1" order={order} lock={lock} onArtistNavigate={vi.fn()} onClose={stage.close} />
+  );
 }
 
 function tracks(lock: WorkshopLock = null, stored: typeof STORED = STORED) {
@@ -94,6 +101,7 @@ function tracks(lock: WorkshopLock = null, stored: typeof STORED = STORED) {
 beforeEach(() => {
   vi.clearAllMocks();
   orderSaves.length = 0;
+  stage.phone = false;
 });
 
 describe("WorkshopTracks lock", () => {
@@ -188,6 +196,28 @@ describe("WorkshopTracks removal", () => {
     orderSaves[0]?.();
 
     await waitFor(() => expect(playEntityFrom).toHaveBeenCalledWith({ kind: "playlist", playlistId: "pl-1" }, "b"));
+  });
+
+  it("stays in the workshop when a row starts on a wide screen", async () => {
+    tracks();
+
+    await userEvent.click(screen.getByRole("button", { name: "play Title b" }));
+
+    await waitFor(() => expect(playEntityFrom).toHaveBeenCalledTimes(1));
+    expect(stage.close).not.toHaveBeenCalled();
+    expect(stage.reveal).not.toHaveBeenCalled();
+  });
+
+  it("closes the workshop, then opens the full screen player, when a row starts on a phone", async () => {
+    stage.phone = true;
+    const order: string[] = [];
+    stage.close.mockImplementation(() => order.push("close"));
+    stage.reveal.mockImplementation(() => order.push("stage"));
+    tracks();
+
+    await userEvent.click(screen.getByRole("button", { name: "play Title b" }));
+
+    await waitFor(() => expect(order).toEqual(["close", "stage"]));
   });
 
   it("does not move the player when the removed track is not the one playing", async () => {

@@ -95,6 +95,16 @@ describe("AddStationDialog directory tab", () => {
     expect(searchInputs).toHaveBeenLastCalledWith({}, false);
   });
 
+  it("keeps its description behind an info button beside the title, and opens focused on the title", () => {
+    renderDialog();
+
+    const dialog = screen.getByRole("dialog", { name: copy.add.title });
+    expect(dialog).toHaveAccessibleDescription(copy.add.description);
+    const heading = screen.getByRole("heading", { name: copy.add.title });
+    expect(heading.parentElement).toContainElement(screen.getByRole("button", { name: "More information" }));
+    expect(document.activeElement).toBe(heading.parentElement);
+  });
+
   it("searches after a debounce, then lists the results with an Add button", async () => {
     search.result = { data: { kind: "results", results: [jazz] }, isError: false };
     const { user } = renderDialog();

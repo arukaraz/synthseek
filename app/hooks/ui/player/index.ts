@@ -14,6 +14,7 @@ export { useLiveStation } from "./useLiveStation";
 export type {
   LiveStation,
   LiveStationStatus,
+  PlaybackStartOptions,
   PlayerDockState,
   ResumePoint,
   SourceCount,

@@ -9,9 +9,13 @@ import { toast } from "sonner";
 
 import { AUTOPLAY_STATION_SIZE } from "./constants";
 import { playerTrackFrom } from "./helpers";
+import { revealStageOnPhone } from "./stageOnPhone";
 import { actions } from "./store";
+import type { PlaybackStartOptions } from "./types";
 
-export function useStartRadio(): (target: PlayableTracksTarget, seed: PlayerTrack | null) => Promise<boolean> {
+export function useStartRadio(
+  { revealStage }: PlaybackStartOptions = { revealStage: true }
+): (target: PlayableTracksTarget, seed: PlayerTrack | null) => Promise<boolean> {
   const { t } = useTranslation("player");
   const fetchRadio = useRadioTracksFetcher();
   const inFlight = useRef(false);
@@ -28,6 +32,7 @@ export function useStartRadio(): (target: PlayableTracksTarget, seed: PlayerTrac
           return false;
         }
         actions.playStation(seed, tracks);
+        if (revealStage) revealStageOnPhone();
         return true;
       } catch {
         toast.error(t("queue.loadFailed"));
@@ -36,6 +41,6 @@ export function useStartRadio(): (target: PlayableTracksTarget, seed: PlayerTrac
         inFlight.current = false;
       }
     },
-    [fetchRadio, t]
+    [fetchRadio, revealStage, t]
   );
 }
