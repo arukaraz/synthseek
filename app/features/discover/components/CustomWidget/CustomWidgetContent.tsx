@@ -43,7 +43,7 @@ export function CustomWidgetContent({
   const { t } = useTranslation("discover");
   const titleId = useId();
   const discardArtists = useDiscardArtists(dataInput);
-  const resetDiscards = useResetDiscardedArtists();
+  const resetDiscards = useResetDiscardedArtists(dataInput);
   const busy = discardArtists.isPending || resetDiscards.isPending;
   const discard = discards ? discardStateOf(result) : null;
   const canDiscard = discard !== null;

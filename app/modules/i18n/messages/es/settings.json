@@ -577,7 +577,8 @@
       "acoustidStatus": {
         "healthy": "AcoustID listo",
         "unhealthy": "AcoustID necesita atención",
-        "notConfigured": "AcoustID sin configurar"
+        "notConfigured": "AcoustID sin configurar",
+        "soon": "AcoustID pronto necesitará una clave de usuario"
       },
       "lastfmKey": {
         "label": "Clave de API de Last.fm",
@@ -1766,7 +1767,8 @@
     },
     "problems": {
       "body": "Esto limita lo que Synthseek puede hacer hasta que se resuelva.",
-      "seeFix": "Ver la solución"
+      "seeFix": "Ver la solución",
+      "upcomingBody": "Todavía no limita nada. Arréglalo antes de que lo haga."
     },
     "connections": {
       "title": "Conexiones",
@@ -3055,7 +3057,7 @@
     },
     "systemStatus": {
       "title": "Estado del sistema",
-      "description": "Problemas que limitan lo que Synthseek puede hacer ahora mismo. Cada uno desaparece solo en cuanto se arregla.",
+      "description": "Problemas que limitan lo que Synthseek puede hacer, o pronto lo harán. Cada uno desaparece solo en cuanto se arregla.",
       "allClear": "Todo funciona correctamente.",
       "lastChecked": "Última comprobación: {{time}}",
       "loadError": "No se pudo cargar el estado del sistema.",
@@ -3087,12 +3089,12 @@
         },
         "acoustid_user_key_soon": {
           "title": "AcoustID pronto pedirá una clave de usuario",
-          "effect": "A partir del {{date}} AcoustID no responde ninguna consulta sin clave de usuario. Desde entonces los imports dejan de comprobarse por su huella de audio y siguen sin identificar; nada se detiene.",
+          "effect": "A partir del {{date}}, AcoustID solo responderá si tienes una clave de usuario. Sin ella, Synthseek ya no podrá reconocer tus descargas por cómo suenan. Se seguirán importando, solo que sin esa comprobación.",
           "fix": "Copia la clave de usuario de la página de tu cuenta en acoustid.org y pégala en Ajustes > Metadatos. Este aviso desaparece al guardarla."
         },
         "acoustid_user_key_missing": {
           "title": "AcoustID pide una clave de usuario, y no hay ninguna",
-          "effect": "Desde el {{date}} AcoustID no responde ninguna consulta sin clave de usuario, así que los imports no se comprueban por su huella de audio y siguen sin identificar.",
+          "effect": "Desde el {{date}}, AcoustID solo responde si tienes una clave de usuario. Sin ella, Synthseek no puede reconocer tus descargas por cómo suenan. Se siguen importando, solo que sin esa comprobación.",
           "fix": "Copia la clave de usuario de la página de tu cuenta en acoustid.org y pégala en Ajustes > Metadatos. Este aviso desaparece al guardarla."
         },
         "acoustid_user_key_refused": {

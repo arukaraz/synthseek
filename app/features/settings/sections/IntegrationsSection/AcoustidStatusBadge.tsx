@@ -11,6 +11,7 @@ export function AcoustidStatusBadge() {
   const { data } = useAcoustidStatus();
   if (!data) return null;
   const ready = data.messageCode === "ACOUSTID_READY";
+  const soon = data.messageCode === "ACOUSTID_USER_KEY_SOON";
   const labels = {
     healthy: t("metadata.enrichment.acoustidStatus.healthy"),
     unhealthy: t("metadata.enrichment.acoustidStatus.unhealthy"),
@@ -20,6 +21,7 @@ export function AcoustidStatusBadge() {
     <IntegrationStatusBadge
       status={data.status}
       labels={labels}
+      attention={soon ? { tone: "warning", label: t("metadata.enrichment.acoustidStatus.soon") } : undefined}
       message={ready ? undefined : data.message}
       messageCode={ready ? undefined : data.messageCode}
       messageParams={data.messageParams}

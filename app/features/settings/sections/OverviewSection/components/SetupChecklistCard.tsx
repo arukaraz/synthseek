@@ -21,7 +21,7 @@ export function SetupChecklistCard() {
   const availability = useDownloadSourcesAvailability();
   const acoustid = useAcoustidStatus();
 
-  if (!settings.data || availability.isLoading) return null;
+  if (!settings.data || availability.isLoading || acoustid.isLoading) return null;
 
   const acoustidRefused = acoustid.data?.messageCode === "ACOUSTID_USER_KEY_REFUSED";
   const checks = setupChecks(settings.data, availability.data, acoustidRefused);

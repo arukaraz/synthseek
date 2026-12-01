@@ -15,16 +15,17 @@ export function IntegrationStatusBadge({
   message,
   messageCode,
   messageParams,
+  attention,
 }: IntegrationStatusBadgeProps) {
   const { t: tHealth } = useTranslation("health");
-  const tone = INTEGRATION_STATUS_TONE[status];
+  const tone = attention?.tone ?? INTEGRATION_STATUS_TONE[status];
   const supporting = messageCode ? tHealth(messageCode, localizedHealthParams(messageParams)) : message;
 
   return (
     <div className="flex flex-col gap-1">
       <span role="status" aria-live="polite" className={cn(statusBadge({ tone }))}>
         <span className={statusDot({ tone })} />
-        {labels[status]}
+        {attention?.label ?? labels[status]}
       </span>
       {supporting ? <p className={statusSupportingText()}>{supporting}</p> : null}
     </div>

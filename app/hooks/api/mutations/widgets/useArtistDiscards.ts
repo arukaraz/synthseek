@@ -23,8 +23,8 @@ export function useDiscardArtists(own: WidgetDataInput | null) {
   });
 }
 
-export function useResetDiscardedArtists() {
-  const refresh = useDiscardRefresh(null);
+export function useResetDiscardedArtists(own: WidgetDataInput | null) {
+  const refresh = useDiscardRefresh(own);
   return trpc.widgets.resetDiscardedArtists.useMutation({
     onSuccess: refresh,
     onError: (error) => errorToast(error, "widgets.resetDiscardsFailed"),

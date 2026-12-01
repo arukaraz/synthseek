@@ -70,6 +70,24 @@ describe("EnrichmentCard", () => {
     acoustidStatus.data = undefined;
   });
 
+  it("does not call AcoustID ready while the user key it will soon need is missing", () => {
+    acoustidStatus.data = {
+      configured: true,
+      status: "healthy",
+      message: "soon",
+      messageCode: "ACOUSTID_USER_KEY_SOON",
+      messageParams: { date: "2027-01-01" },
+    };
+
+    render(<EnrichmentCard initial={initial} />);
+
+    const badge = screen.getByRole("status");
+    expect(badge).toHaveTextContent("AcoustID needs a user key soon");
+    expect(badge).not.toHaveTextContent("AcoustID ready");
+    expect(badge.className).toContain("warning");
+    acoustidStatus.data = undefined;
+  });
+
   it("asks for each saved key by its own field when its eye is clicked", async () => {
     reveal.mockResolvedValue("real");
     render(

@@ -68,6 +68,19 @@ describe("OverviewProblems", () => {
     for (const alert of alerts) expect(alert).toHaveTextContent(t("overview.problems.body"));
   });
 
+  it("shows a problem that is still coming as a warning that limits nothing yet", () => {
+    state.problems = [
+      { kind: "acoustid_user_key_soon", requiredFrom: new Date("2027-01-01T00:00:00Z") },
+      { kind: "catalog_unreachable" },
+    ];
+    render(<OverviewProblems />);
+    const upcoming = screen.getByRole("status");
+    expect(upcoming).toHaveTextContent(t("maintenance.systemStatus.problems.acoustid_user_key_soon.title"));
+    expect(upcoming).toHaveTextContent(t("overview.problems.upcomingBody"));
+    expect(upcoming).not.toHaveTextContent(t("overview.problems.body"));
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+  });
+
   it("sends each fix to the system status page", async () => {
     state.problems = [{ kind: "catalog_unreachable" }, { kind: "config_value_ignored", name: "ADMIN_MIGRATION_EMAIL" }];
     render(<OverviewProblems />);

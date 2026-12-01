@@ -136,7 +136,9 @@ describe("SystemStatusSection", () => {
     });
 
     expect(screen.getByRole("heading", { name: "AcoustID will soon need a user key" })).toBeInTheDocument();
-    expect(screen.getByText(/^From January 1, 2027 AcoustID answers no lookup/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/^From January 1, 2027, AcoustID will only answer if you have a user key/)
+    ).toBeInTheDocument();
     expect(screen.getByText(/saved user key \(code 6\)/)).toBeInTheDocument();
   });
 

@@ -14,11 +14,19 @@ interface State {
   settings: Settings | undefined;
   availability: DownloadSourcesAvailability | undefined;
   availabilityLoading: boolean;
+  acoustidLoading: boolean;
 }
 
 const state = vi.hoisted((): State => {
   const push = vi.fn();
-  return { push, router: { push }, settings: undefined, availability: undefined, availabilityLoading: false };
+  return {
+    push,
+    router: { push },
+    settings: undefined,
+    availability: undefined,
+    availabilityLoading: false,
+    acoustidLoading: false,
+  };
 });
 
 vi.mock("next/navigation", () => ({
@@ -31,7 +39,7 @@ vi.mock("@hooks/api/queries/useSettings", () => ({
 }));
 
 vi.mock("@hooks/api/queries/useAcoustidStatus", () => ({
-  useAcoustidStatus: () => ({ data: undefined }),
+  useAcoustidStatus: () => ({ data: undefined, isLoading: state.acoustidLoading }),
 }));
 
 vi.mock("@hooks/api/queries/useDownloadSourcesAvailability", () => ({
@@ -63,6 +71,7 @@ beforeEach(() => {
   state.settings = halfDone();
   state.availability = undefined;
   state.availabilityLoading = false;
+  state.acoustidLoading = false;
 });
 
 describe("SetupChecklistCard", () => {
@@ -75,6 +84,14 @@ describe("SetupChecklistCard", () => {
   it("renders nothing while the download sources are still loading, so a finished setup never flashes", () => {
     state.settings = allDone();
     state.availabilityLoading = true;
+    const { container } = render(<SetupChecklistCard />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("renders nothing while the AcoustID key state is still loading, so a refused key never flashes as done", () => {
+    state.settings = allDone();
+    state.availability = availability();
+    state.acoustidLoading = true;
     const { container } = render(<SetupChecklistCard />);
     expect(container).toBeEmptyDOMElement();
   });

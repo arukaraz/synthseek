@@ -126,3 +126,19 @@ export function lidarrChainStatus(health: LidarrHealth | undefined): ChainStatus
 export function problemKey(problem: SystemProblem): string {
   return JSON.stringify(problem);
 }
+
+export function isUpcomingProblem(problem: SystemProblem): boolean {
+  switch (problem.kind) {
+    case "acoustid_user_key_soon":
+      return true;
+    case "downloads_unwritable":
+    case "library_inaccessible":
+    case "library_read_only":
+    case "catalog_unreachable":
+    case "lastfm_key_needs_pro":
+    case "acoustid_user_key_missing":
+    case "acoustid_user_key_refused":
+    case "config_value_ignored":
+      return false;
+  }
+}

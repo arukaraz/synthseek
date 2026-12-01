@@ -574,7 +574,8 @@
       "acoustidStatus": {
         "healthy": "AcoustID prêt",
         "unhealthy": "AcoustID demande votre attention",
-        "notConfigured": "AcoustID non configuré"
+        "notConfigured": "AcoustID non configuré",
+        "soon": "AcoustID demandera bientôt une clé utilisateur"
       },
       "lastfmKey": {
         "label": "Clé API Last.fm",
@@ -1763,7 +1764,8 @@
     },
     "problems": {
       "body": "Cela limite ce que Synthseek peut faire tant que ce n'est pas réglé.",
-      "seeFix": "Voir la solution"
+      "seeFix": "Voir la solution",
+      "upcomingBody": "Rien n'est encore limité. Réglez-le avant que ce soit le cas."
     },
     "connections": {
       "title": "Connexions",
@@ -3052,7 +3054,7 @@
     },
     "systemStatus": {
       "title": "État du système",
-      "description": "Les problèmes qui limitent ce que Synthseek peut faire en ce moment. Chacun disparaît de lui-même une fois réglé.",
+      "description": "Les problèmes qui limitent ce que Synthseek peut faire, ou le feront bientôt. Chacun disparaît de lui-même une fois réglé.",
       "allClear": "Tout fonctionne.",
       "lastChecked": "Dernière vérification : {{time}}",
       "loadError": "Impossible de charger l'état du système.",
@@ -3084,12 +3086,12 @@
         },
         "acoustid_user_key_soon": {
           "title": "AcoustID exigera bientôt une clé utilisateur",
-          "effect": "À partir du {{date}}, AcoustID ne répond à aucune recherche sans clé utilisateur. Dès lors, les imports ne sont plus vérifiés par leur empreinte audio et continuent sans identification ; rien ne s'arrête.",
+          "effect": "À partir du {{date}}, AcoustID ne répondra que si vous avez une clé utilisateur. Sans elle, Synthseek ne pourra plus reconnaître vos téléchargements à leur son. Ils seront toujours importés, simplement sans cette vérification.",
           "fix": "Copiez la clé utilisateur de la page de votre compte sur acoustid.org et collez-la dans Réglages > Métadonnées. Cet avis disparaît une fois la clé enregistrée."
         },
         "acoustid_user_key_missing": {
           "title": "AcoustID exige une clé utilisateur, et aucune n'est définie",
-          "effect": "Depuis le {{date}}, AcoustID ne répond à aucune recherche sans clé utilisateur, donc les imports ne sont pas vérifiés par leur empreinte audio et continuent sans identification.",
+          "effect": "Depuis le {{date}}, AcoustID ne répond que si vous avez une clé utilisateur. Sans elle, Synthseek ne peut pas reconnaître vos téléchargements à leur son. Ils sont toujours importés, simplement sans cette vérification.",
           "fix": "Copiez la clé utilisateur de la page de votre compte sur acoustid.org et collez-la dans Réglages > Métadonnées. Cet avis disparaît une fois la clé enregistrée."
         },
         "acoustid_user_key_refused": {

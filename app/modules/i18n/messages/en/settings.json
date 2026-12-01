@@ -574,7 +574,8 @@
       "acoustidStatus": {
         "healthy": "AcoustID ready",
         "unhealthy": "AcoustID needs attention",
-        "notConfigured": "AcoustID not set up"
+        "notConfigured": "AcoustID not set up",
+        "soon": "AcoustID needs a user key soon"
       },
       "lastfmKey": {
         "label": "Last.fm API key",
@@ -1763,7 +1764,8 @@
     },
     "problems": {
       "body": "This limits what Synthseek can do until it is fixed.",
-      "seeFix": "See the fix"
+      "seeFix": "See the fix",
+      "upcomingBody": "Nothing is limited yet. Fix it before it is."
     },
     "connections": {
       "title": "Connections",
@@ -3052,7 +3054,7 @@
     },
     "systemStatus": {
       "title": "System status",
-      "description": "Problems that limit what Synthseek can do right now. Each one clears on its own once it is fixed.",
+      "description": "Problems that limit what Synthseek can do, or soon will. Each one clears on its own once it is fixed.",
       "allClear": "Everything is working.",
       "lastChecked": "Last checked {{time}}",
       "loadError": "Could not load the system status.",
@@ -3084,12 +3086,12 @@
         },
         "acoustid_user_key_soon": {
           "title": "AcoustID will soon need a user key",
-          "effect": "From {{date}} AcoustID answers no lookup that comes without a user key. From then on imports are no longer checked against their audio fingerprint and go on unidentified; nothing stops.",
+          "effect": "From {{date}}, AcoustID will only answer if you have a user key. Without one, Synthseek can no longer recognise your downloads by their sound. They will still be imported, just without that check.",
           "fix": "Copy the user key from your account page at acoustid.org and paste it under Settings > Metadata. This notice clears once it is saved."
         },
         "acoustid_user_key_missing": {
           "title": "AcoustID needs a user key, and none is set",
-          "effect": "Since {{date}} AcoustID answers no lookup that comes without a user key, so imports are not checked against their audio fingerprint and go on unidentified.",
+          "effect": "Since {{date}}, AcoustID only answers if you have a user key. Without one, Synthseek cannot recognise your downloads by their sound. They are still imported, just without that check.",
           "fix": "Copy the user key from your account page at acoustid.org and paste it under Settings > Metadata. This notice clears once it is saved."
         },
         "acoustid_user_key_refused": {

@@ -77,8 +77,19 @@ describe("refreshing the widgets after a discard", () => {
     expect(await spies.captured.discard?.onSuccess?.()).toBe("every widget");
   });
 
-  it("waits for every widget after a reset", async () => {
-    renderHook(() => useResetDiscardedArtists());
+  it("waits only for the widget that reset its discards, and still refreshes the others", async () => {
+    renderHook(() => useResetDiscardedArtists(OWN));
+
+    expect(await spies.captured.reset?.onSuccess?.()).toBe("own widget");
+    expect(spies.invalidate).toHaveBeenCalledWith(OWN);
+    expect(spies.invalidate).toHaveBeenCalledWith(
+      undefined,
+      expect.objectContaining({ predicate: expect.any(Function) })
+    );
+  });
+
+  it("waits for every widget after a reset when it does not know its own", async () => {
+    renderHook(() => useResetDiscardedArtists(null));
 
     expect(await spies.captured.reset?.onSuccess?.()).toBe("every widget");
     expect(spies.invalidate).toHaveBeenCalledTimes(1);

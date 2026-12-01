@@ -574,7 +574,8 @@
       "acoustidStatus": {
         "healthy": "AcoustID bereit",
         "unhealthy": "AcoustID braucht Aufmerksamkeit",
-        "notConfigured": "AcoustID nicht eingerichtet"
+        "notConfigured": "AcoustID nicht eingerichtet",
+        "soon": "AcoustID braucht bald einen Benutzerschlüssel"
       },
       "lastfmKey": {
         "label": "Last.fm-API-Schlüssel",
@@ -1763,7 +1764,8 @@
     },
     "problems": {
       "body": "Das schränkt ein, was Synthseek tun kann, bis es behoben ist.",
-      "seeFix": "Lösung ansehen"
+      "seeFix": "Lösung ansehen",
+      "upcomingBody": "Noch ist nichts eingeschränkt. Behebe es, bevor es so weit ist."
     },
     "connections": {
       "title": "Verbindungen",
@@ -3052,7 +3054,7 @@
     },
     "systemStatus": {
       "title": "Systemstatus",
-      "description": "Probleme, die gerade einschränken, was Synthseek tun kann. Jedes verschwindet von selbst, sobald es behoben ist.",
+      "description": "Probleme, die einschränken, was Synthseek tun kann, oder es bald tun. Jedes verschwindet von selbst, sobald es behoben ist.",
       "allClear": "Alles funktioniert.",
       "lastChecked": "Zuletzt geprüft: {{time}}",
       "loadError": "Der Systemstatus konnte nicht geladen werden.",
@@ -3084,12 +3086,12 @@
         },
         "acoustid_user_key_soon": {
           "title": "AcoustID verlangt bald einen Benutzerschlüssel",
-          "effect": "Ab dem {{date}} beantwortet AcoustID keine Abfrage ohne Benutzerschlüssel. Ab dann werden Importe nicht mehr per Audio-Fingerabdruck geprüft und laufen unidentifiziert weiter; nichts bleibt stehen.",
+          "effect": "Ab dem {{date}} antwortet AcoustID nur noch, wenn du einen Benutzerschlüssel hast. Ohne ihn kann Synthseek deine Downloads nicht mehr an ihrem Klang erkennen. Sie werden weiter importiert, nur ohne diese Prüfung.",
           "fix": "Kopiere den Benutzerschlüssel von deiner Kontoseite bei acoustid.org und füge ihn unter Einstellungen > Metadaten ein. Dieser Hinweis verschwindet, sobald er gespeichert ist."
         },
         "acoustid_user_key_missing": {
           "title": "AcoustID verlangt einen Benutzerschlüssel, und keiner ist gesetzt",
-          "effect": "Seit dem {{date}} beantwortet AcoustID keine Abfrage ohne Benutzerschlüssel, daher werden Importe nicht per Audio-Fingerabdruck geprüft und laufen unidentifiziert weiter.",
+          "effect": "Seit dem {{date}} antwortet AcoustID nur, wenn du einen Benutzerschlüssel hast. Ohne ihn kann Synthseek deine Downloads nicht an ihrem Klang erkennen. Sie werden weiter importiert, nur ohne diese Prüfung.",
           "fix": "Kopiere den Benutzerschlüssel von deiner Kontoseite bei acoustid.org und füge ihn unter Einstellungen > Metadaten ein. Dieser Hinweis verschwindet, sobald er gespeichert ist."
         },
         "acoustid_user_key_refused": {
