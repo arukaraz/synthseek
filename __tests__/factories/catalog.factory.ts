@@ -48,7 +48,7 @@ function pageMeta(overrides: Partial<SearchPageMeta>): SearchPageMeta {
     classification: createClassification(),
     nextOffset: null,
     capped: false,
-    hidden: 0,
+    hiddenIds: [],
     state: createCatalogState(),
     ...overrides,
   };

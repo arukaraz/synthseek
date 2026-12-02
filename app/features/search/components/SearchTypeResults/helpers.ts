@@ -28,7 +28,7 @@ export function stateOfPages(pages: SearchPage[]): CatalogLibraryState {
 }
 
 export function hiddenOfPages(pages: SearchPage[]): number {
-  return pages.reduce((sum, page) => sum + page.hidden, 0);
+  return new Set(pages.flatMap((page) => page.hiddenIds)).size;
 }
 
 export function canHideOwned(type: ContentType): boolean {

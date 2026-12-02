@@ -307,7 +307,11 @@ describe("SearchResultsWidget", () => {
 
   it("says everything is yours only when no further page could hold something new", () => {
     searchFor("radiohead", "track");
-    page.data = { pages: [createTrackSearchPage([], { hidden: 50, nextOffset: 50 })] };
+    page.data = {
+      pages: [
+        createTrackSearchPage([], { hiddenIds: Array.from({ length: 50 }, (_, index) => `h${index}`), nextOffset: 50 }),
+      ],
+    };
     page.hasNextPage = true;
 
     const { rerender } = renderWithProviders(<SearchResultsWidget />);

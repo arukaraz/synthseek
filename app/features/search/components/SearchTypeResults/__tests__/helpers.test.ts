@@ -60,12 +60,12 @@ describe("stateOfPages", () => {
 
 describe("hiddenOfPages", () => {
   const pages = [
-    createTrackSearchPage([createMusicTrack({ id: "t1" }), createMusicTrack({ id: "t2" })], { hidden: 3 }),
-    createTrackSearchPage([createMusicTrack({ id: "t2" })], { hidden: 1 }),
+    createTrackSearchPage([createMusicTrack({ id: "t1" })], { hiddenIds: ["h1", "h2", "h3"] }),
+    createTrackSearchPage([createMusicTrack({ id: "t4" })], { hiddenIds: ["h3"] }),
   ];
 
-  it("adds up what each page hid", () => {
-    expect(hiddenOfPages(pages)).toBe(4);
+  it("counts an item the catalog repeated on two pages once", () => {
+    expect(hiddenOfPages(pages)).toBe(3);
   });
 });
 
