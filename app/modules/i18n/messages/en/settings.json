@@ -1522,7 +1522,7 @@
       },
       "libraryRead": {
         "label": "Read the library",
-        "hint": "Search tracks and see library totals.",
+        "hint": "Search tracks, list albums and artists, and see library totals and stats.",
         "short": "Library: read"
       },
       "requestsRead": {
@@ -1544,6 +1544,56 @@
         "label": "Edit playlists",
         "hint": "Create, change and delete playlists. Includes reading playlists.",
         "short": "Playlists: write"
+      },
+      "catalogRead": {
+        "label": "Search the catalog",
+        "hint": "Search music, read artists and albums, and open links from other services.",
+        "short": "Catalog: read"
+      },
+      "listeningRead": {
+        "label": "Read listening",
+        "hint": "See what you played, your listening stats and what others play now.",
+        "short": "Listening: read"
+      },
+      "playerRead": {
+        "label": "See the player",
+        "hint": "See what is playing and what comes next.",
+        "short": "Player: read"
+      },
+      "playerWrite": {
+        "label": "Control the player",
+        "hint": "Play music, pause, skip and change the volume. Includes seeing the player.",
+        "short": "Player: write"
+      },
+      "followsRead": {
+        "label": "Read followed artists",
+        "hint": "See the artists you follow and their release calendar.",
+        "short": "Follows: read"
+      },
+      "followsWrite": {
+        "label": "Follow artists",
+        "hint": "Follow and unfollow artists. Includes reading them.",
+        "short": "Follows: write"
+      },
+      "favoritesRead": {
+        "label": "Read favorites",
+        "hint": "See your favorite tracks, albums and artists.",
+        "short": "Favorites: read"
+      },
+      "favoritesWrite": {
+        "label": "Edit favorites",
+        "hint": "Mark and unmark favorites. Includes reading them.",
+        "short": "Favorites: write"
+      },
+      "adminRead": {
+        "label": "Read server status",
+        "hint": "See background jobs and the health of the server.",
+        "short": "Admin: read"
+      },
+      "adminWrite": {
+        "label": "Run admin tasks",
+        "hint": "Start jobs, approve requests and decide held imports. Includes reading server status.",
+        "short": "Admin: write"
       }
     },
     "revoke": {

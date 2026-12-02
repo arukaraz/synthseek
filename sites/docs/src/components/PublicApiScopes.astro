@@ -1,0 +1,34 @@
+---
+import { API_SCOPES } from "../lib/public-api";
+import { docsHref } from "../lib/site";
+---
+
+<div class="dx-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Access</th>
+        <th>Scope</th>
+        <th>What it allows</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        API_SCOPES.map((row) => (
+          <tr>
+            <td>{row.label}</td>
+            <td>
+              <code>{row.scope}</code>
+            </td>
+            <td>{row.hint}</td>
+          </tr>
+        ))
+      }
+      <tr>
+        <td>AI assistants</td>
+        <td><code>mcp</code></td>
+        <td>Connect an assistant, as described in <a href={docsHref("/ai-assistants/")}>AI Assistants</a>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

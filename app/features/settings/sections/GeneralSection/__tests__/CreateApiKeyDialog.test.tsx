@@ -24,6 +24,12 @@ vi.mock("sonner", () => ({
   },
 }));
 
+const auth = vi.hoisted(() => ({ isAdmin: false }));
+
+vi.mock("@modules/providers/AuthProvider", () => ({
+  useAuthContext: () => auth,
+}));
+
 import { CreateApiKeyDialog } from "../CreateApiKeyDialog";
 
 beforeAll(() => {
@@ -60,12 +66,25 @@ describe("CreateApiKeyDialog", () => {
     expect(screen.queryByText(enSettings.api.create.title)).not.toBeInTheDocument();
   });
 
-  it("offers every scope with none ticked", () => {
+  it("offers a member every scope but the admin ones, with none ticked", () => {
+    auth.isAdmin = false;
     render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
 
     const boxes = screen.getAllByRole("checkbox");
-    expect(boxes).toHaveLength(6);
+    expect(boxes).toHaveLength(14);
     for (const box of boxes) expect(box).not.toBeChecked();
+    expect(screen.queryByText(scopeLabels.adminRead.label)).not.toBeInTheDocument();
+    expect(screen.queryByText(scopeLabels.adminWrite.label)).not.toBeInTheDocument();
+  });
+
+  it("offers an admin the admin scopes too", () => {
+    auth.isAdmin = true;
+    render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
+
+    expect(screen.getAllByRole("checkbox")).toHaveLength(16);
+    expect(screen.getByText(scopeLabels.adminRead.label)).toBeInTheDocument();
+    expect(screen.getByText(scopeLabels.adminWrite.label)).toBeInTheDocument();
+    auth.isAdmin = false;
   });
 
   it("keeps the submit button disabled until a name is entered and a scope is ticked", async () => {

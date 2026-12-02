@@ -1522,7 +1522,7 @@
       },
       "libraryRead": {
         "label": "Bibliothek lesen",
-        "hint": "Titel suchen und die Summen der Bibliothek sehen.",
+        "hint": "Titel suchen, Alben und Künstler auflisten und Summen und Statistiken der Bibliothek sehen.",
         "short": "Bibliothek: lesen"
       },
       "requestsRead": {
@@ -1544,6 +1544,56 @@
         "label": "Playlists bearbeiten",
         "hint": "Playlists erstellen, ändern und löschen. Schließt das Lesen der Playlists ein.",
         "short": "Playlists: schreiben"
+      },
+      "catalogRead": {
+        "label": "Im Katalog suchen",
+        "hint": "Musik suchen, Künstler und Alben lesen und Links anderer Dienste öffnen.",
+        "short": "Katalog: lesen"
+      },
+      "listeningRead": {
+        "label": "Hörverlauf lesen",
+        "hint": "Sehen, was du gehört hast, deine Hörstatistik und was andere gerade hören.",
+        "short": "Hören: lesen"
+      },
+      "playerRead": {
+        "label": "Player sehen",
+        "hint": "Sehen, was gerade läuft und was als Nächstes kommt.",
+        "short": "Player: lesen"
+      },
+      "playerWrite": {
+        "label": "Player steuern",
+        "hint": "Musik abspielen, pausieren, überspringen und die Lautstärke ändern. Schließt das Sehen des Players ein.",
+        "short": "Player: schreiben"
+      },
+      "followsRead": {
+        "label": "Gefolgte Künstler lesen",
+        "hint": "Die Künstler sehen, denen du folgst, und ihren Veröffentlichungskalender.",
+        "short": "Gefolgt: lesen"
+      },
+      "followsWrite": {
+        "label": "Künstlern folgen",
+        "hint": "Künstlern folgen und entfolgen. Schließt das Lesen ein.",
+        "short": "Gefolgt: schreiben"
+      },
+      "favoritesRead": {
+        "label": "Favoriten lesen",
+        "hint": "Deine Lieblingstitel, -alben und -künstler sehen.",
+        "short": "Favoriten: lesen"
+      },
+      "favoritesWrite": {
+        "label": "Favoriten bearbeiten",
+        "hint": "Favoriten markieren und entfernen. Schließt das Lesen ein.",
+        "short": "Favoriten: schreiben"
+      },
+      "adminRead": {
+        "label": "Serverstatus lesen",
+        "hint": "Hintergrundaufgaben und den Zustand des Servers sehen.",
+        "short": "Admin: lesen"
+      },
+      "adminWrite": {
+        "label": "Admin-Aufgaben ausführen",
+        "hint": "Aufgaben starten, Anfragen freigeben und über zurückgehaltene Importe entscheiden. Schließt das Lesen des Serverstatus ein.",
+        "short": "Admin: schreiben"
       }
     },
     "revoke": {

@@ -24,7 +24,7 @@ Every connection belongs to one member. The assistant sees and acts on that memb
 POST https://your-instance/api/v1/mcp
 ```
 
-It speaks Streamable HTTP. It accepts either a Bearer API key with AI assistants access or an OAuth 2.1 access token. Synthseek runs its own OAuth authorisation server with a consent screen, so a client that supports discovery needs nothing but the URL.
+It speaks Streamable HTTP. It accepts either a Bearer API key with AI assistants access or an OAuth 2.1 access token. Synthseek runs its own OAuth authorisation server with a consent screen, so a client that supports discovery needs nothing but the URL. A client that runs inside a web page is refused.
 
 ### Example, Claude Code
 
@@ -103,6 +103,8 @@ Then run `/mcp` and complete the authorisation in your browser.
 | ---------------------- | ------------------------------------------------------------------------------ |
 | `get_library_summary`  | Totals, top artists and genres, and queue size.                                |
 | `search_library`       | Search what you already have.                                                  |
+| `list_library_albums`  | The albums in your library.                                                    |
+| `list_library_artists` | The artists in your library, with how many songs each has.                     |
 | `set_favorite`         | Mark songs, albums, or artists as favourites, or unmark them.                  |
 | `list_favorites`       | Your favourite songs, albums, and artists.                                     |
 | `get_library_insights` | One view of the library: recent albums, albums you are missing, anniversaries. |

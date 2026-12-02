@@ -35,6 +35,10 @@ vi.mock("@hooks/api/mutations/api-keys/useCreateApiKey", () => ({
   useCreateApiKey: () => createMockMutation(),
 }));
 
+vi.mock("@modules/providers/AuthProvider", () => ({
+  useAuthContext: () => ({ isAdmin: false }),
+}));
+
 import { ApiKeysCard } from "../ApiKeysCard";
 
 beforeAll(() => {

@@ -1,0 +1,19 @@
+---
+import { Code } from "astro:components";
+
+interface Props {
+  code: string;
+  lang: "bash" | "json";
+  label: string;
+}
+
+const { code, lang, label } = Astro.props;
+---
+
+<div class="dx-code" data-dx-code>
+  <div class="dx-code-head">
+    <span class="dx-code-lang">{label}</span>
+    <button type="button" class="dx-code-copy" data-dx-copy aria-label="Copy code">Copy</button>
+  </div>
+  <Code code={code} lang={lang} theme="github-dark-default" />
+</div>

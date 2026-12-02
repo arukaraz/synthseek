@@ -340,3 +340,131 @@
     background: color-mix(in oklch, var(--color-accent-400) 42%, transparent);
   }
 }
+
+@layer components {
+  .dx-api-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 0;
+    margin: 14px 0 6px;
+    background: var(--surface-bg);
+    z-index: 5;
+  }
+
+  @media (min-width: 1024px) {
+    .dx-api-jump {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  .dx-api-jump a {
+    color: var(--surface-fg);
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .dx-api-jump a:hover {
+    border-color: var(--color-primary-400);
+  }
+
+  .dx-api-jump span {
+    color: var(--surface-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dx-api-group {
+    scroll-margin-top: 64px;
+    margin-top: 26px;
+  }
+
+  .dx-prose .dx-api-group > h3 {
+    margin-bottom: 4px;
+  }
+
+  .dx-prose .dx-api-scope {
+    color: var(--surface-fg-muted);
+    font-size: 14px;
+  }
+
+  .dx-api-ops {
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .dx-api-op + .dx-api-op {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .dx-api-op > summary {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: baseline;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .dx-api-op > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dx-api-op > summary:hover,
+  .dx-api-op[open] > summary {
+    background: var(--surface-bg-sunken);
+  }
+
+  .dx-api-method {
+    color: var(--color-primary-400);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .dx-prose .dx-api-op .dx-api-path {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+    color: var(--surface-fg);
+    overflow-wrap: anywhere;
+  }
+
+  .dx-prose .dx-api-op h4 {
+    grid-column: 2;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--surface-fg-muted);
+    scroll-margin-top: 64px;
+  }
+
+  @media (min-width: 1024px) {
+    .dx-api-op > summary {
+      grid-template-columns: 4.2rem minmax(0, 18rem) minmax(0, 1fr);
+    }
+
+    .dx-prose .dx-api-op h4 {
+      grid-column: 3;
+    }
+  }
+
+  .dx-api-body {
+    padding: 4px 14px 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .dx-api-required {
+    color: var(--color-accent-400);
+    font-size: 11px;
+    margin-left: 6px;
+  }
+}

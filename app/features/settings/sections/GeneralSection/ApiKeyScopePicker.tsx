@@ -3,6 +3,7 @@
 import { useTranslation } from "react-i18next";
 
 import { Checkbox } from "@components/ui/Checkbox";
+import { useAuthContext } from "@modules/providers/AuthProvider";
 
 import { SettingsField } from "../../components/SettingsField";
 import { apiKeyScopeOptions } from "./helpers";
@@ -11,11 +12,12 @@ import type { ApiKeyScopePickerProps } from "./types";
 
 export function ApiKeyScopePicker({ selected, onToggle }: ApiKeyScopePickerProps) {
   const { t } = useTranslation("settings");
+  const { isAdmin } = useAuthContext();
 
   return (
     <SettingsField label={t("api.create.scopesLabel")} helper={t("api.create.scopesHelper")}>
       <div role="group" aria-label={t("api.create.scopesLabel")} className={scopeList()}>
-        {apiKeyScopeOptions().map((option) => {
+        {apiKeyScopeOptions(isAdmin).map((option) => {
           const checked = selected.includes(option.scope);
           return (
             <label key={option.scope} className={scopeRow({ checked })}>

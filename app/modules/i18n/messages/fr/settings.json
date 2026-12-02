@@ -1522,7 +1522,7 @@
       },
       "libraryRead": {
         "label": "Lire la bibliothèque",
-        "hint": "Rechercher des pistes et voir les totaux de la bibliothèque.",
+        "hint": "Rechercher des pistes, lister les albums et les artistes, et voir les totaux et statistiques de la bibliothèque.",
         "short": "Bibliothèque : lecture"
       },
       "requestsRead": {
@@ -1544,6 +1544,56 @@
         "label": "Modifier les playlists",
         "hint": "Créer, modifier et supprimer des playlists. Inclut la lecture des playlists.",
         "short": "Playlists : écriture"
+      },
+      "catalogRead": {
+        "label": "Chercher dans le catalogue",
+        "hint": "Chercher de la musique, lire les artistes et les albums, et ouvrir des liens d'autres services.",
+        "short": "Catalogue : lecture"
+      },
+      "listeningRead": {
+        "label": "Lire l'écoute",
+        "hint": "Voir ce que vous avez écouté, vos statistiques d'écoute et ce que les autres écoutent.",
+        "short": "Écoute : lecture"
+      },
+      "playerRead": {
+        "label": "Voir le lecteur",
+        "hint": "Voir ce qui joue et ce qui suit.",
+        "short": "Lecteur : lecture"
+      },
+      "playerWrite": {
+        "label": "Contrôler le lecteur",
+        "hint": "Lancer la musique, mettre en pause, passer et changer le volume. Inclut la vue du lecteur.",
+        "short": "Lecteur : écriture"
+      },
+      "followsRead": {
+        "label": "Lire les artistes suivis",
+        "hint": "Voir les artistes que vous suivez et leur calendrier de sorties.",
+        "short": "Suivis : lecture"
+      },
+      "followsWrite": {
+        "label": "Suivre des artistes",
+        "hint": "Suivre et ne plus suivre des artistes. Inclut leur lecture.",
+        "short": "Suivis : écriture"
+      },
+      "favoritesRead": {
+        "label": "Lire les favoris",
+        "hint": "Voir vos pistes, albums et artistes favoris.",
+        "short": "Favoris : lecture"
+      },
+      "favoritesWrite": {
+        "label": "Modifier les favoris",
+        "hint": "Ajouter et retirer des favoris. Inclut leur lecture.",
+        "short": "Favoris : écriture"
+      },
+      "adminRead": {
+        "label": "Lire l'état du serveur",
+        "hint": "Voir les tâches de fond et la santé du serveur.",
+        "short": "Admin : lecture"
+      },
+      "adminWrite": {
+        "label": "Faire des tâches d'admin",
+        "hint": "Lancer des tâches, approuver des demandes et décider des imports retenus. Inclut la lecture de l'état du serveur.",
+        "short": "Admin : écriture"
       }
     },
     "revoke": {

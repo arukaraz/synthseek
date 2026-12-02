@@ -14,7 +14,17 @@ export type ApiKeyScopeKey =
   | "requestsRead"
   | "requestsWrite"
   | "playlistsRead"
-  | "playlistsWrite";
+  | "playlistsWrite"
+  | "catalogRead"
+  | "listeningRead"
+  | "playerRead"
+  | "playerWrite"
+  | "followsRead"
+  | "followsWrite"
+  | "favoritesRead"
+  | "favoritesWrite"
+  | "adminRead"
+  | "adminWrite";
 
 export interface ApiKeyScopeOption {
   scope: ApiKeyScope;

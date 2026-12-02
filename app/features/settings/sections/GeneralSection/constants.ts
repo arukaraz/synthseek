@@ -11,4 +11,16 @@ export const API_KEY_SCOPE_KEYS: Readonly<Record<ApiKeyScope, ApiKeyScopeKey>> =
   "requests:write": "requestsWrite",
   "playlists:read": "playlistsRead",
   "playlists:write": "playlistsWrite",
+  "catalog:read": "catalogRead",
+  "listening:read": "listeningRead",
+  "player:read": "playerRead",
+  "player:write": "playerWrite",
+  "follows:read": "followsRead",
+  "follows:write": "followsWrite",
+  "favorites:read": "favoritesRead",
+  "favorites:write": "favoritesWrite",
+  "admin:read": "adminRead",
+  "admin:write": "adminWrite",
 };
+
+export const ADMIN_API_KEY_SCOPES: readonly ApiKeyScope[] = ["admin:read", "admin:write"];

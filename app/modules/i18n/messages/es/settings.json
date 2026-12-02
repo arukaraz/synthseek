@@ -1525,7 +1525,7 @@
       },
       "libraryRead": {
         "label": "Leer la biblioteca",
-        "hint": "Buscar pistas y ver los totales de la biblioteca.",
+        "hint": "Buscar pistas, listar álbumes y artistas, y ver los totales y estadísticas de la biblioteca.",
         "short": "Biblioteca: lectura"
       },
       "requestsRead": {
@@ -1547,6 +1547,56 @@
         "label": "Editar playlists",
         "hint": "Crear, cambiar y borrar playlists. Incluye leer las playlists.",
         "short": "Playlists: escritura"
+      },
+      "catalogRead": {
+        "label": "Buscar en el catálogo",
+        "hint": "Buscar música, leer artistas y álbumes, y abrir enlaces de otros servicios.",
+        "short": "Catálogo: lectura"
+      },
+      "listeningRead": {
+        "label": "Leer la escucha",
+        "hint": "Ver lo que escuchaste, tus estadísticas de escucha y lo que otros escuchan ahora.",
+        "short": "Escucha: lectura"
+      },
+      "playerRead": {
+        "label": "Ver el reproductor",
+        "hint": "Ver lo que suena y lo que viene después.",
+        "short": "Reproductor: lectura"
+      },
+      "playerWrite": {
+        "label": "Controlar el reproductor",
+        "hint": "Reproducir música, pausar, saltar y cambiar el volumen. Incluye ver el reproductor.",
+        "short": "Reproductor: escritura"
+      },
+      "followsRead": {
+        "label": "Leer artistas seguidos",
+        "hint": "Ver los artistas que sigues y su calendario de lanzamientos.",
+        "short": "Seguidos: lectura"
+      },
+      "followsWrite": {
+        "label": "Seguir artistas",
+        "hint": "Seguir y dejar de seguir artistas. Incluye leerlos.",
+        "short": "Seguidos: escritura"
+      },
+      "favoritesRead": {
+        "label": "Leer favoritos",
+        "hint": "Ver tus pistas, álbumes y artistas favoritos.",
+        "short": "Favoritos: lectura"
+      },
+      "favoritesWrite": {
+        "label": "Editar favoritos",
+        "hint": "Marcar y desmarcar favoritos. Incluye leerlos.",
+        "short": "Favoritos: escritura"
+      },
+      "adminRead": {
+        "label": "Leer el estado del servidor",
+        "hint": "Ver los trabajos en segundo plano y la salud del servidor.",
+        "short": "Admin: lectura"
+      },
+      "adminWrite": {
+        "label": "Hacer tareas de admin",
+        "hint": "Lanzar trabajos, aprobar peticiones y decidir importaciones retenidas. Incluye leer el estado del servidor.",
+        "short": "Admin: escritura"
       }
     },
     "revoke": {

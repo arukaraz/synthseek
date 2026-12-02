@@ -1,60 +1,39 @@
 ---
 title: "Public API"
-blurb: "Read your library and manage requests and playlists from your own scripts, over plain HTTP."
+blurb: "Read and drive your server from your own scripts, over plain HTTP."
 group: "Reference"
 order: 12
 ---
 
-## What it is
+import PublicApiScopes from "../../components/PublicApiScopes.astro";
+import PublicApiError from "../../components/PublicApiError.astro";
+import PublicApiReference from "../../components/PublicApiReference.astro";
 
-Synthseek has a REST API for your own scripts, dashboards and home automation. It reads the library, makes and manages requests, and reads and edits playlists. Each call acts as one member, with that member's role.
+## Your first call
 
-```
-https://your-instance/api/public/v1
-```
+Synthseek has a REST API for your own scripts, dashboards and home automation. Each call acts as one member, with that member's role.
 
-## Keys and access
-
-Create a key in **Settings**, then **Connections**, under **Apps & API keys**. Tick the access the key needs. A key does only what you ticked, and never more than your own account can.
-
-| Access                   | Scope             | What it allows                                                          |
-| ------------------------ | ----------------- | ----------------------------------------------------------------------- |
-| Read the library         | `library:read`    | Search tracks and read library totals.                                  |
-| Read requests            | `requests:read`   | List requests and read one with its tracks.                             |
-| Make and manage requests | `requests:write`  | Request tracks, albums and playlists, and control a request.            |
-| Read playlists           | `playlists:read`  | List playlists and read their tracks.                                   |
-| Edit playlists           | `playlists:write` | Create, rename, fill and delete playlists.                              |
-| AI assistants            | `mcp`             | Connect an assistant, as described in [AI Assistants](/ai-assistants/). |
-
-A write scope includes reading the same things. Send the key in the `Authorization` header:
+1. Create a key in **Settings**, then **Connections**, under **Apps & API keys**.
+2. Tick **Read the library**.
+3. Run this command with your server's address:
 
 ```bash
 curl -H "Authorization: Bearer $SYNTHSEEK_KEY" https://your-instance/api/public/v1/library/summary
 ```
 
-The API accepts only API keys. A signed-in browser session or an assistant's OAuth token is refused.
+## Keys and scopes
 
-## The contract
+A key does only what you ticked, and never more than your own account can. A write scope includes reading the same things. The admin scopes appear only for an admin.
 
-Every operation, with its parameters and its answer, is in an OpenAPI 3.1 document:
+<PublicApiScopes />
 
-```
-GET /api/public/v1/openapi.json
-```
+The API accepts only API keys. A signed-in browser session or an assistant's OAuth token is refused. Scripts in a web page can call it with a key.
 
-`GET /api/public/v1/me` names the member a key acts as and the scopes it holds. Fields are in `snake_case`, and dates are ISO 8601 strings.
+## Errors
 
-An error from the API has this shape, with `code` as a string:
+An error from the API has a code and a message. Some also carry details, such as the scope a key is missing.
 
-```json
-{
-  "error": {
-    "code": "insufficient_scope",
-    "message": "This key lacks the requests:write scope.",
-    "details": { "required": "requests:write" }
-  }
-}
-```
+<PublicApiError />
 
 Some calls are refused before they reach the API, and those answers have neither this shape nor the version header below. The one a script is most likely to meet is status 429, for too many calls in a short time.
 
@@ -62,4 +41,12 @@ Some calls are refused before they reach the API, and those answers have neither
 
 The version is in the path. `GET /api/public`, which needs no key, lists the versions this server offers. An answer from the API carries an `X-Synthseek-Version` header with the server's version.
 
-Every operation is marked `beta` in the contract while the API settles. An operation that is going away is marked deprecated first. Its answers then carry a `Deprecation` header and a `Sunset` header with the date it stops working, and it keeps working until that date.
+Every operation is in beta. A beta operation can change in a release, and the release notes say so. An operation that is going away is marked deprecated first. Its answers then carry a `Deprecation` header and a `Sunset` header with the date it stops working, and it keeps working until that date.
+
+Your server describes its own API in an OpenAPI 3.1 document at `GET /api/public/v1/openapi.json`, which needs no key. Fields are in `snake_case`, and dates are ISO 8601 strings.
+
+## Operations
+
+Grouped by what you want to do. Open a row for its parameters and an example.
+
+<PublicApiReference />

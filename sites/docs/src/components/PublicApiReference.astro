@@ -1,0 +1,105 @@
+---
+import ApiCode from "./ApiCode.astro";
+import { API_GROUPS } from "../lib/public-api";
+---
+
+<nav class="dx-api-jump not-prose" aria-label="Operation groups">
+  {
+    API_GROUPS.map((group) => (
+      <a href={`#${group.id}`}>
+        {group.name} <span>{group.operations.length}</span>
+      </a>
+    ))
+  }
+</nav>
+
+{
+  API_GROUPS.map((group) => (
+    <section class="dx-api-group" aria-labelledby={group.id}>
+      <h3 id={group.id}>{group.name}</h3>
+      <p>{group.description}</p>
+      <p class="dx-api-scope">
+        {group.reads.length > 0 && (
+          <>
+            Reading needs{" "}
+            {group.reads.map((scope, index) => (
+              <>
+                {index > 0 && " or "}
+                <code>{scope}</code>
+              </>
+            ))}
+            .{" "}
+          </>
+        )}
+        {group.writes.length > 0 && (
+          <>
+            Changes need{" "}
+            {group.writes.map((scope, index) => (
+              <>
+                {index > 0 && " or "}
+                <code>{scope}</code>
+              </>
+            ))}
+            .{" "}
+          </>
+        )}
+        {group.adminOnly && "The key must belong to an admin."}
+        {group.reads.length + group.writes.length === 0 && "Any key can call it."}
+      </p>
+      <div class="dx-api-ops">
+        {group.operations.map((operation) => (
+          <details class="dx-api-op">
+            <summary>
+              <span class="dx-api-method">{operation.method}</span>
+              <code class="dx-api-path">{operation.path}</code>
+              <h4 id={operation.id}>{operation.summary}</h4>
+            </summary>
+            <div class="dx-api-body">
+              <p>{operation.description}</p>
+              <p class="dx-api-scope">
+                {operation.scope === undefined ? (
+                  "Any key can call it."
+                ) : (
+                  <>
+                    Needs <code>{operation.scope}</code>.{operation.adminOnly && " The key must belong to an admin."}
+                  </>
+                )}
+              </p>
+              {operation.parameters.length > 0 && (
+                <div class="dx-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>In</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {operation.parameters.map((parameter) => (
+                        <tr>
+                          <td>
+                            <code>{parameter.name}</code>
+                            {parameter.required && <span class="dx-api-required">required</span>}
+                          </td>
+                          <td>{parameter.in}</td>
+                          <td>
+                            <code>{parameter.type}</code>
+                          </td>
+                          <td>{parameter.description}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <ApiCode code={operation.curl} lang="bash" label="request" />
+              <ApiCode code={operation.example} lang="json" label="200 example" />
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))
+}
