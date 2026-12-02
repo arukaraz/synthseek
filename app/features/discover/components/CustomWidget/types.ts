@@ -147,6 +147,7 @@ export interface DiscardControlsProps {
   shown: readonly string[] | null;
   discarded: number;
   busy: boolean;
+  compact: boolean;
   onDiscard: (ids: readonly string[]) => void;
   onReset: () => void;
 }

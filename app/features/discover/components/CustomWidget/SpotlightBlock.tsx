@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, X } from "lucide-react";
+import { Loader2, UserRoundX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -79,7 +79,7 @@ export function SpotlightBlock({ items, size, accent, controls }: WidgetBlockPro
                       disabled={discarding}
                       onClick={onDiscard}
                     >
-                      <X />
+                      <UserRoundX />
                     </button>
                   ) : null}
                   {coverAction ? <CoverActionButton action={coverAction} /> : null}

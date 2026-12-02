@@ -1,11 +1,8 @@
-import type { RequestStatus } from "@api/__generated__/types";
 import type { LibraryArtistItem, LibraryPlaylistItem } from "@hooks/api/queries/library/types";
 import type { TFunction } from "i18next";
-import { isProcessingStatus } from "@utils/status-helpers";
-import { REQUEST_STATUS_CONFIG } from "@utils/statusConfig";
 import type { MouseEvent, SyntheticEvent } from "react";
 
-import type { CardCoverTone, CardSelection, StatusDotTone } from "./types";
+import type { CardCoverTone, CardSelection } from "./types";
 
 export function cardCoverTone(selection: CardSelection | undefined): CardCoverTone {
   if (selection === undefined) return "none";
@@ -52,16 +49,6 @@ export function cardInitials(name: string): string {
     return (words[0][0] + words[1][0]).toUpperCase();
   }
   return words[0].slice(0, 2).toUpperCase();
-}
-
-export function statusDotClass(status: RequestStatus): string {
-  return REQUEST_STATUS_CONFIG[status].glowColor;
-}
-
-export function statusDotTone(status: RequestStatus): StatusDotTone {
-  if (status === "complete" || status === "partially_complete") return "complete";
-  if (status === "failed" || status === "cancelled") return "failed";
-  return isProcessingStatus(status) ? "active" : "idle";
 }
 
 export function albumMetaLine(

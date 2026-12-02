@@ -1,13 +1,17 @@
 "use client";
 
+import { CatalogShelfSkeleton, CatalogTrackListSkeleton } from "@components/CatalogBrowse";
+
+import { GENRE_SONGS_PREVIEW } from "../constants";
+import { genreSections } from "../styles";
+
 export function ContentSkeleton() {
   return (
-    <div className="grid-responsive-results">
-      {Array.from({ length: 12 }).map((_, i) => (
-        <div key={i} className="bg-fg/5 aspect-square overflow-hidden rounded-lg">
-          <div className="from-fg/10 to-fg/5 h-full w-full animate-pulse bg-linear-to-br" />
-        </div>
-      ))}
+    <div className={genreSections()} aria-hidden data-cy="genre-skeleton">
+      <CatalogTrackListSkeleton rows={GENRE_SONGS_PREVIEW} />
+      <CatalogShelfSkeleton round />
+      <CatalogShelfSkeleton />
+      <CatalogShelfSkeleton />
     </div>
   );
 }

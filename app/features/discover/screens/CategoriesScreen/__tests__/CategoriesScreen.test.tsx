@@ -79,6 +79,6 @@ describe("CategoriesScreen", () => {
     renderWithProviders(<CategoriesScreen />);
     fireEvent.click(screen.getByRole("button", { name: "Rock" }));
 
-    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/rock?name=Rock");
+    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/rock");
   });
 });

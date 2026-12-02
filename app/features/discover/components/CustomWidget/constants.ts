@@ -61,6 +61,7 @@ import {
   WandSparkles,
   Waves,
   Zap,
+  createLucideIcon,
 } from "lucide-react";
 import type { Variants } from "framer-motion";
 import type { ComponentType } from "react";
@@ -139,6 +140,16 @@ export const BLOCK_LIMITS = {
 } as const satisfies Record<string, Record<BoardSize, number>>;
 
 export const NO_DISCARDS: readonly string[] = [];
+
+export const DiscardAllIcon = createLucideIcon("DiscardAll", [
+  ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "arc-top" }],
+  ["path", { d: "M21 3v5h-4", key: "head-top" }],
+  ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "arc-bottom" }],
+  ["path", { d: "M7 16H3v5", key: "head-bottom" }],
+  ["path", { d: "M9 9.5h6", key: "lid" }],
+  ["path", { d: "M11 9.5V8.5h2v1", key: "handle" }],
+  ["path", { d: "M10 9.5l.5 5.5a1 1 0 0 0 1 .9h1a1 1 0 0 0 1-.9l.5-5.5", key: "can" }],
+]);
 
 const SWAP_STAGGER_S = 0.06;
 

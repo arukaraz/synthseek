@@ -27,6 +27,11 @@ const utils = {
     getRecentTracks: { invalidate: vi.fn() },
     getDetail: { invalidate: vi.fn() },
   },
+  music: {
+    searchOverview: { invalidate: vi.fn() },
+    searchPage: { invalidate: vi.fn() },
+    getGenrePage: { invalidate: vi.fn() },
+  },
 } as unknown as Parameters<typeof handleAlbumUpdate>[1];
 
 const LIST_KEY = getQueryKey(trpc.requests.list, {}, "infinite");

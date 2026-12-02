@@ -53,6 +53,11 @@ vi.mock("@utils/trpc", () => ({
         getCounts: { invalidate: spies.invalidateCounts },
       },
       requests: { list: { invalidate: spies.invalidateRequests }, summary: { invalidate: vi.fn() } },
+      music: {
+        searchOverview: { invalidate: vi.fn() },
+        searchPage: { invalidate: vi.fn() },
+        getGenrePage: { invalidate: vi.fn() },
+      },
       contentDetail: { playlistDetail: { invalidate: spies.invalidatePlaylistDetail } },
     }),
     privacy: {

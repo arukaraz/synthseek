@@ -69,7 +69,7 @@ describe("CategoriesGrid", () => {
     renderWithProviders(<CategoriesGrid size="M" info="Browse genres" />);
     fireEvent.click(screen.getByRole("button", { name: "Rock" }));
 
-    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/rock?name=Rock");
+    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/rock");
   });
 
   it("navigates to the all-categories route from the see-all action", () => {
@@ -91,14 +91,14 @@ describe("CategoriesGrid", () => {
     expect(grid).toHaveClass("@xl:grid-cols-4");
   });
 
-  it("encodes category names with spaces in the navigation URL", () => {
+  it("encodes the category id in the navigation URL and carries no name", () => {
     useCategoriesMock.mockReturnValue(
-      createMockQuery<CategoriesPayload>(buildPayload([{ id: "hip-hop", name: "Hip Hop" }]))
+      createMockQuery<CategoriesPayload>(buildPayload([{ id: "r&b soul", name: "R&B Soul" }]))
     );
 
     renderWithProviders(<CategoriesGrid size="M" info="Browse genres" />);
-    fireEvent.click(screen.getByRole("button", { name: "Hip Hop" }));
+    fireEvent.click(screen.getByRole("button", { name: "R&B Soul" }));
 
-    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/hip-hop?name=Hip%20Hop");
+    expect(mockRouter.push).toHaveBeenCalledWith("/discover/category/r%26b%20soul");
   });
 });

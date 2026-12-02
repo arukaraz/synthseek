@@ -52,6 +52,7 @@
     "stop": "Stop the preview of {{title}}",
     "playHint": "{{seconds}} s preview",
     "stopHint": "Stop preview",
+    "label": "Preview",
     "none": "No preview available for {{title}}",
     "noneHint": "This track has no preview",
     "noneShort": "No preview",
@@ -176,6 +177,13 @@
     "attempts_one": "{{count}} attempt",
     "attempts_other": "{{count}} attempts",
     "watching": "The automatic retry sweep is watching this track"
+  },
+  "catalogBrowse": {
+    "inLibrary": "In your library",
+    "seeAll": "See all",
+    "artist": "Artist",
+    "playlistLine_one": "{{owner}} · {{count}} song",
+    "playlistLine_other": "{{owner}} · {{count}} songs"
   },
   "suggestedTracks": {
     "title": "Suggested",

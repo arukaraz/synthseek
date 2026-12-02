@@ -47,6 +47,11 @@ const utilsStub = vi.hoisted(() => ({
     activeReleases: { invalidate: vi.fn() },
     keptReleases: { invalidate: vi.fn() },
   },
+  music: {
+    searchOverview: { invalidate: vi.fn() },
+    searchPage: { invalidate: vi.fn() },
+    getGenrePage: { invalidate: vi.fn() },
+  },
   settings: {
     get: { invalidate: vi.fn() },
     recycleBin: { list: { invalidate: vi.fn() }, status: { invalidate: vi.fn() } },

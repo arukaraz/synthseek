@@ -47,6 +47,17 @@ export { createLibraryController, createLibraryShell, createRadioStation } from 
 export { createShow, createShowCity } from "./show.factory";
 
 export {
+  createAlbumLibraryState,
+  createAlbumSearchPage,
+  createCatalogState,
+  createClassification,
+  createGenrePageView,
+  createSearchOverview,
+  createTrackLibraryState,
+  createTrackSearchPage,
+} from "./catalog.factory";
+
+export {
   createMockImage,
   createMockArtistSimplified,
   createMockAlbumSimplified,

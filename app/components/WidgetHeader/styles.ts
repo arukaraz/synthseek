@@ -10,9 +10,13 @@ export const widgetHeaderIcon = cva(
 
 export const widgetHeaderTitleStack = cva("flex min-w-0 flex-col");
 
-export const widgetHeaderTitleLine = cva("flex min-w-0 items-center gap-1.5");
+export const widgetHeaderTitleLine = cva("min-w-0 text-base leading-tight break-words sm:text-lg");
 
-export const widgetHeaderTitle = cva("text-fg text-base leading-tight font-semibold break-words sm:text-lg");
+export const widgetHeaderTitle = cva(
+  "text-fg glue-next inline text-base leading-tight font-semibold break-words sm:text-lg"
+);
+
+export const widgetHeaderInfo = cva("ml-1.5 align-middle");
 
 export const widgetHeaderSubtitle = cva("text-fg-muted text-xs");
 

@@ -22,6 +22,9 @@ const spies = vi.hoisted(() => {
     captured,
     invalidate: vi.fn(),
     presetInvalidate: vi.fn(),
+    overviewInvalidate: vi.fn(),
+    pageInvalidate: vi.fn(),
+    genreInvalidate: vi.fn(),
     notifyReclaimOutcome: vi.fn(),
     notifyPendingApproval: vi.fn(),
     notifyUpgradeOutcome: vi.fn(),
@@ -34,6 +37,11 @@ vi.mock("@utils/trpc", () => ({
     useUtils: () => ({
       requests: { list: { invalidate: spies.invalidate }, summary: { invalidate: vi.fn() } },
       requestPreset: { mine: { invalidate: spies.presetInvalidate } },
+      music: {
+        searchOverview: { invalidate: spies.overviewInvalidate },
+        searchPage: { invalidate: spies.pageInvalidate },
+        getGenrePage: { invalidate: spies.genreInvalidate },
+      },
       contentDetail: {
         albumDetail: { invalidate: spies.invalidate },
         artistTopTracks: { invalidate: spies.invalidate },
@@ -75,10 +83,22 @@ function readStatus(jobId: string): string | undefined {
 }
 
 describe("useRequest settle", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("refreshes the caller's preset, which can follow their last request", () => {
     renderHook(() => useRequest());
     spies.captured.options?.onSettled?.();
     expect(spies.presetInvalidate).toHaveBeenCalledTimes(1);
+  });
+
+  it("refreshes the search and genre pages so a requested result shows its new state", () => {
+    renderHook(() => useRequest());
+    spies.captured.options?.onSettled?.();
+    expect(spies.overviewInvalidate).toHaveBeenCalledTimes(1);
+    expect(spies.pageInvalidate).toHaveBeenCalledTimes(1);
+    expect(spies.genreInvalidate).toHaveBeenCalledTimes(1);
   });
 });
 

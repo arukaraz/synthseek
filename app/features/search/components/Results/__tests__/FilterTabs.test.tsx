@@ -2,9 +2,11 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@test/test-utils";
 import { FilterTabs } from "../FilterTabs";
 import { ContentType } from "@api/__generated__/types";
+import { SEARCH_PAGE_TABS } from "../../../constants";
 
 describe("FilterTabs", () => {
   const defaultProps = {
+    tabs: SEARCH_PAGE_TABS,
     activeFilter: "all" as const,
     onFilterChange: vi.fn(),
   };
@@ -13,37 +15,35 @@ describe("FilterTabs", () => {
     vi.clearAllMocks();
   });
 
-  it("renders all filter tabs", () => {
+  it("renders the tabs it is given, in the order given", () => {
     render(<FilterTabs {...defaultProps} />);
 
-    expect(screen.getByText("All")).toBeInTheDocument();
-    expect(screen.getByText("Playlists")).toBeInTheDocument();
-    expect(screen.getByText("Artists")).toBeInTheDocument();
-    expect(screen.getByText("Albums")).toBeInTheDocument();
-    expect(screen.getByText("Songs")).toBeInTheDocument();
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+      "All",
+      "Songs",
+      "Artists",
+      "Albums",
+      "Playlists",
+    ]);
+  });
+
+  it("marks only the active tab as selected", () => {
+    render(<FilterTabs {...defaultProps} activeFilter={ContentType.enum.album} />);
+
+    expect(screen.getByRole("tab", { name: "Albums" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "false");
   });
 
   it("applies active styling to selected filter", () => {
     render(<FilterTabs {...defaultProps} activeFilter="all" />);
 
-    const allButton = screen.getByText("All");
-    expect(allButton).toHaveClass("bg-fg", "text-surface");
+    expect(screen.getByText("All")).toHaveClass("bg-fg", "text-surface");
   });
 
   it("applies inactive styling to non-selected filters", () => {
     render(<FilterTabs {...defaultProps} activeFilter="all" />);
 
-    const albumsButton = screen.getByText("Albums");
-    expect(albumsButton).toHaveClass("bg-fg/5");
-  });
-
-  it("calls onFilterChange when tab clicked", () => {
-    const onFilterChange = vi.fn();
-    render(<FilterTabs {...defaultProps} onFilterChange={onFilterChange} />);
-
-    fireEvent.click(screen.getByText("Albums"));
-
-    expect(onFilterChange).toHaveBeenCalledWith(ContentType.enum.album);
+    expect(screen.getByText("Albums")).toHaveClass("bg-fg/5");
   });
 
   it("calls onFilterChange with correct content type for each tab", () => {

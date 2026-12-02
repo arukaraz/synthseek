@@ -52,6 +52,7 @@
     "stop": "Arrêter l'extrait de {{title}}",
     "playHint": "Extrait de {{seconds}} s",
     "stopHint": "Arrêter l'extrait",
+    "label": "Extrait",
     "none": "Aucun extrait disponible pour {{title}}",
     "noneHint": "Ce titre n'a pas d'extrait",
     "noneShort": "Pas d'extrait",
@@ -176,6 +177,13 @@
     "attempts_one": "{{count}} tentative",
     "attempts_other": "{{count}} tentatives",
     "watching": "Le balayage de reprise automatique surveille ce morceau"
+  },
+  "catalogBrowse": {
+    "inLibrary": "Dans votre bibliothèque",
+    "seeAll": "Tout voir",
+    "artist": "Artiste",
+    "playlistLine_one": "{{owner}} · {{count}} chanson",
+    "playlistLine_other": "{{owner}} · {{count}} chansons"
   },
   "suggestedTracks": {
     "title": "Suggestions",

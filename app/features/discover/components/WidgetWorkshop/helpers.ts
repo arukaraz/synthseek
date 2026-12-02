@@ -2,6 +2,7 @@ import i18n from "@locale";
 
 import type { SelectMenuOption } from "@components/ui/SelectMenu";
 import { COUNTRIES } from "@utils/countries";
+import { formatCompactCount } from "@utils/formatters";
 import { matchesTerms, searchTerms } from "@utils/search";
 import type {
   FeedQuery,
@@ -21,7 +22,7 @@ import type {
 import { acceptedBlocks, suggestBlocks } from "../CustomWidget/helpers";
 import type { BlockSuggestionInput } from "../CustomWidget/types";
 import { lockedBlockSize } from "../ExploreBoard/helpers";
-import { compactCount, percentOf } from "../helpers";
+import { percentOf } from "../helpers";
 import {
   ANY_COUNTRY,
   DAILY_YEAR_MIN_DAYS,
@@ -344,9 +345,9 @@ export function ruleText(
         value: i18n.t(`widgets:rules.releaseTypes.${rule.value}`),
       });
     case "listeners":
-      return i18n.t(`widgets:rules.text.listeners_${rule.op}`, { value: compactCount(rule.value) });
+      return i18n.t(`widgets:rules.text.listeners_${rule.op}`, { value: formatCompactCount(rule.value) });
     case "listens":
-      return i18n.t(`widgets:rules.text.listens_${rule.op}`, { value: compactCount(rule.value) });
+      return i18n.t(`widgets:rules.text.listens_${rule.op}`, { value: formatCompactCount(rule.value) });
   }
 }
 

@@ -2,11 +2,12 @@ import { RequestStatus } from "@api/__generated__/types";
 import { QueryClient } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
 import { trpc } from "@utils/trpc";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { makeRequestListItem } from "@features/requests/__tests__/factories";
 import {
   findCachedRequestListItem,
+  invalidateRequestListQueries,
   patchRequestListItems,
   removeRequestListItem,
   restoreRequestList,
@@ -100,5 +101,29 @@ describe("request list cache", () => {
 
     expect(client.getQueryData(detailKey)).toEqual({ id: "a" });
     expect(findCachedRequestListItem(client, (item) => item.name !== "patched")).toBeUndefined();
+  });
+});
+
+describe("invalidateRequestListQueries", () => {
+  it("refreshes the catalog pages too, so a cancelled or retried request stops reading as in your library", () => {
+    const invalidate = {
+      list: vi.fn(),
+      summary: vi.fn(),
+      searchOverview: vi.fn(),
+      searchPage: vi.fn(),
+      getGenrePage: vi.fn(),
+    };
+    const utils = {
+      requests: { list: { invalidate: invalidate.list }, summary: { invalidate: invalidate.summary } },
+      music: {
+        searchOverview: { invalidate: invalidate.searchOverview },
+        searchPage: { invalidate: invalidate.searchPage },
+        getGenrePage: { invalidate: invalidate.getGenrePage },
+      },
+    } as unknown as Parameters<typeof invalidateRequestListQueries>[0];
+
+    invalidateRequestListQueries(utils);
+
+    for (const spy of Object.values(invalidate)) expect(spy).toHaveBeenCalledOnce();
   });
 });

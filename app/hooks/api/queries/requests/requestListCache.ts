@@ -3,6 +3,7 @@ import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
 import { trpc } from "@utils/trpc";
 
+import { invalidateCatalogBrowse } from "../catalog-browse/invalidate";
 import type { RequestListCache } from "./types";
 
 type Utils = ReturnType<typeof trpc.useUtils>;
@@ -72,4 +73,5 @@ export function findCachedRequestListItem(
 export function invalidateRequestListQueries(utils: Utils): void {
   void utils.requests.list.invalidate();
   void utils.requests.summary.invalidate();
+  invalidateCatalogBrowse(utils);
 }

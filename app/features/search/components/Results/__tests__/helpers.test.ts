@@ -1,10 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  transformResultForDisplay,
-  getSecondaryInfo,
-  transformPlaylistTrackForDisplay,
-  MAX_RESULTS_DISPLAY,
-} from "../helpers";
+import { transformResultForDisplay, getSecondaryInfo, transformPlaylistTrackForDisplay } from "../helpers";
 import { ContentType } from "@api/__generated__/types";
 import {
   createMockTrackFull,
@@ -167,11 +162,5 @@ describe("transformPlaylistTrackForDisplay", () => {
     expect(result?.id).toBe("pt-track-1");
     expect(result?.name).toBe("Playlist Track");
     expect(result?.artist).toBe("PT Artist");
-  });
-});
-
-describe("MAX_RESULTS_DISPLAY", () => {
-  it("equals 12", () => {
-    expect(MAX_RESULTS_DISPLAY).toBe(12);
   });
 });

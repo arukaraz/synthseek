@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { statusDotTone } from "@features/library/components/LibraryCard/helpers";
+import { statusDotTone } from "@components/TrackCountBadge/helpers";
 
 interface Rule {
   selectors: string[];

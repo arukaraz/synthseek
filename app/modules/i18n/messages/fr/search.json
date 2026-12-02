@@ -8,12 +8,42 @@
       "noResults": {
         "title": "Aucun résultat trouvé",
         "description": "Essayez de rechercher autre chose"
+      },
+      "allOwned": {
+        "title": "Vous avez déjà tout cela",
+        "description": "Tout ce qui est ici est déjà dans votre bibliothèque. Désactivez Masquer ce que j'ai pour le voir."
       }
     },
-    "heading": "Résultats de recherche",
-    "count_one": "{{count}} résultat trouvé pour \"{{query}}\"",
-    "count_other": "{{count}} résultats trouvés pour \"{{query}}\"",
-    "seeAll": "Voir les {{total}} {{label}}",
+    "headingFor": "Résultats pour \"{{query}}\"",
+    "seeAllShort": "Tout voir",
+    "topResult": "Meilleur résultat",
+    "view": {
+      "album": "Voir l'album",
+      "artist": "Voir l'artiste",
+      "playlist": "Voir la playlist"
+    },
+    "exactMatch": "Correspondance exacte",
+    "types": {
+      "track": "Chanson",
+      "album": "Album",
+      "artist": "Artiste",
+      "playlist": "Playlist"
+    },
+    "genreNotice": "Genre : {{genre}}",
+    "genreNoticeLink": "Explorer {{genre}}",
+    "hideOwned": "Masquer ce que j'ai",
+    "hidden_one": "{{count}} masqué car il est dans votre bibliothèque",
+    "hidden_other": "{{count}} masqués car ils sont dans votre bibliothèque",
+    "loadMore": "Charger plus",
+    "loadingMore": "Chargement...",
+    "end": "C'est tout pour cette recherche.",
+    "endCapped_one": "Voici le premier résultat. Ajoutez un mot pour affiner la recherche.",
+    "endCapped_other": "Voici les {{count}} premiers résultats. Ajoutez un mot pour affiner la recherche.",
+    "retry": "Réessayer",
+    "failed": {
+      "title": "La recherche a échoué",
+      "description": "Un problème est survenu pendant la recherche."
+    },
     "filters": {
       "all": "Tout",
       "playlist": "Playlists",

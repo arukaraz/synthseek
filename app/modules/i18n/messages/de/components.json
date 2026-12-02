@@ -52,6 +52,7 @@
     "stop": "Die Vorschau von {{title}} stoppen",
     "playHint": "{{seconds}} s Vorschau",
     "stopHint": "Vorschau stoppen",
+    "label": "Vorschau",
     "none": "Keine Vorschau für {{title}} verfügbar",
     "noneHint": "Dieser Titel hat keine Vorschau",
     "noneShort": "Keine Vorschau",
@@ -176,6 +177,13 @@
     "attempts_one": "{{count}} Versuch",
     "attempts_other": "{{count}} Versuche",
     "watching": "Der automatische Wiederholungslauf beobachtet diesen Titel"
+  },
+  "catalogBrowse": {
+    "inLibrary": "In deiner Bibliothek",
+    "seeAll": "Alle ansehen",
+    "artist": "Künstler",
+    "playlistLine_one": "{{owner}} · {{count}} Song",
+    "playlistLine_other": "{{owner}} · {{count}} Songs"
   },
   "suggestedTracks": {
     "title": "Vorschläge",

@@ -8,12 +8,42 @@
       "noResults": {
         "title": "No Results Found",
         "description": "Try searching for something else"
+      },
+      "allOwned": {
+        "title": "You have all of these",
+        "description": "Everything here is already in your library. Turn off Hide what I have to see it."
       }
     },
-    "heading": "Search Results",
-    "count_one": "Found {{count}} result for \"{{query}}\"",
-    "count_other": "Found {{count}} results for \"{{query}}\"",
-    "seeAll": "See all {{total}} {{label}}",
+    "headingFor": "Results for \"{{query}}\"",
+    "seeAllShort": "See all",
+    "topResult": "Top result",
+    "view": {
+      "album": "View album",
+      "artist": "View artist",
+      "playlist": "View playlist"
+    },
+    "exactMatch": "Exact match",
+    "types": {
+      "track": "Song",
+      "album": "Album",
+      "artist": "Artist",
+      "playlist": "Playlist"
+    },
+    "genreNotice": "Genre: {{genre}}",
+    "genreNoticeLink": "Browse {{genre}}",
+    "hideOwned": "Hide what I have",
+    "hidden_one": "{{count}} hidden because it is in your library",
+    "hidden_other": "{{count}} hidden because they are in your library",
+    "loadMore": "Load more",
+    "loadingMore": "Loading more...",
+    "end": "That is everything for this search.",
+    "endCapped_one": "This is the first result. Add a word to narrow the search.",
+    "endCapped_other": "These are the first {{count}} results. Add a word to narrow the search.",
+    "retry": "Try again",
+    "failed": {
+      "title": "Search failed",
+      "description": "Something went wrong while searching."
+    },
     "filters": {
       "all": "All",
       "playlist": "Playlists",

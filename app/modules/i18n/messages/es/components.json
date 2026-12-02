@@ -52,6 +52,7 @@
     "stop": "Detener el preview de {{title}}",
     "playHint": "Preview de {{seconds}} s",
     "stopHint": "Detener preview",
+    "label": "Preview",
     "none": "No hay preview disponible de {{title}}",
     "noneHint": "Esta canción no tiene preview",
     "noneShort": "Sin preview",
@@ -176,6 +177,13 @@
     "attempts_one": "{{count}} intento",
     "attempts_other": "{{count}} intentos",
     "watching": "El barrido de reintentos automáticos vigila esta canción"
+  },
+  "catalogBrowse": {
+    "inLibrary": "En tu biblioteca",
+    "seeAll": "Ver todo",
+    "artist": "Artista",
+    "playlistLine_one": "{{owner}} · {{count}} canción",
+    "playlistLine_other": "{{owner}} · {{count}} canciones"
   },
   "suggestedTracks": {
     "title": "Sugeridas",

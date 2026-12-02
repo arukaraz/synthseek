@@ -3,21 +3,19 @@
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@utils/cn";
-import { FILTER_TABS } from "./constants";
 import type { FilterTabsProps } from "./types";
 
-export function FilterTabs({ activeFilter, onFilterChange, availableTypes }: FilterTabsProps) {
+export function FilterTabs({ tabs, activeFilter, onFilterChange }: FilterTabsProps) {
   const { t } = useTranslation("search");
 
-  const visibleTabs = availableTypes
-    ? FILTER_TABS.filter((tab) => tab.value === "all" || availableTypes.has(tab.value))
-    : FILTER_TABS;
-
   return (
-    <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto px-2">
-      {visibleTabs.map((tab) => (
+    <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto px-2" role="tablist">
+      {tabs.map((tab) => (
         <button
           key={tab.value}
+          type="button"
+          role="tab"
+          aria-selected={activeFilter === tab.value}
           data-cy={`filter-tab-${tab.value}`}
           onClick={() => onFilterChange(tab.value)}
           className={cn(

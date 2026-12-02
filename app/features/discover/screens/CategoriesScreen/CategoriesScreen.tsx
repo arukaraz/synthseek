@@ -16,8 +16,8 @@ export function CategoriesScreen() {
   const { data, isLoading, isError } = useCategories(50);
   const genres = data?.data?.items ?? [];
 
-  const handleCategoryClick = (categoryId: string, categoryName: string) => {
-    router.push(`/discover/category/${categoryId}?name=${encodeURIComponent(categoryName)}`);
+  const handleCategoryClick = (categoryId: string) => {
+    router.push(`/discover/category/${encodeURIComponent(categoryId)}`);
   };
 
   return (

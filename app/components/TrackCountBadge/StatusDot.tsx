@@ -4,14 +4,15 @@ import { cn } from "@utils/cn";
 import { REQUEST_STATUS_CONFIG } from "@utils/statusConfig";
 import { useTranslation } from "react-i18next";
 
-import { statusDotClass, statusDotTone } from "./helpers";
-import { cardStatusDot, cardStatusIcon } from "./styles";
-import type { CardStatusDotProps } from "./types";
+import { statusDotTone } from "./helpers";
+import { statusDot, statusIcon } from "./styles";
+import type { StatusDotProps } from "./types";
 
-export function CardStatusDot({ status }: CardStatusDotProps) {
+export function StatusDot({ status }: StatusDotProps) {
   const { t } = useTranslation("status");
   const label = t(`request.${status}.label`);
-  const StatusIcon = REQUEST_STATUS_CONFIG[status].icon;
+  const config = REQUEST_STATUS_CONFIG[status];
+  const StatusIcon = config.icon;
 
   return (
     <>
@@ -20,9 +21,9 @@ export function CardStatusDot({ status }: CardStatusDotProps) {
         aria-label={label}
         title={label}
         data-status-dot={statusDotTone(status)}
-        className={cn(cardStatusDot(), statusDotClass(status))}
+        className={cn(statusDot(), config.glowColor)}
       />
-      <StatusIcon aria-hidden className={cardStatusIcon()} />
+      <StatusIcon aria-hidden className={statusIcon()} />
     </>
   );
 }

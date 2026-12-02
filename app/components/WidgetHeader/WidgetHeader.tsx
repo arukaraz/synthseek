@@ -6,6 +6,7 @@ import { WidgetHeaderActionLink } from "./WidgetHeaderActionLink";
 import {
   widgetHeaderAside,
   widgetHeaderIcon,
+  widgetHeaderInfo,
   widgetHeaderLead,
   widgetHeaderRow,
   widgetHeaderSubtitle,
@@ -40,7 +41,7 @@ export function WidgetHeader({
             <Heading id={titleId} className={widgetHeaderTitle()} data-part="widget-title">
               {title}
             </Heading>
-            {info ? <InfoTooltip title={title} description={info} /> : null}
+            {info ? <InfoTooltip title={title} description={info} className={widgetHeaderInfo()} /> : null}
           </div>
           <p className={widgetHeaderSubtitle()}>{subtitle}</p>
         </div>

@@ -22,10 +22,6 @@ export function cardRowFit(width: number, size: BoardSize): number {
   return Math.min(CARD_FIT.CAPS[size], Math.max(CARD_FIT.MIN_COLUMNS, fits));
 }
 
-export function compactCount(value: number): string {
-  return new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 }).format(value);
-}
-
 export function percentOf(share: number): string {
   return new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 0 }).format(share);
 }

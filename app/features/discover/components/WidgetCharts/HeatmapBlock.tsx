@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { HeatGrid, weekdayLabels } from "@components/MiniChart";
 
-import { compactCount } from "../helpers";
+import { formatCompactCount } from "@utils/formatters";
 import type { WidgetBlockProps } from "../CustomWidget/types";
 import { heatPeakText, weekdayTotalsOf } from "./helpers";
 import {
@@ -43,7 +43,9 @@ export function HeatmapBlock({ cells, size, accent }: WidgetBlockProps) {
           weekdays={weekdays}
           tone="accent"
           label={t("customWidget.heatmap.label")}
-          cellTitle={(day, hour, count) => t("customWidget.heatmap.cell", { day, hour, value: compactCount(count) })}
+          cellTitle={(day, hour, count) =>
+            t("customWidget.heatmap.cell", { day, hour, value: formatCompactCount(count) })
+          }
           hourLabel={(hour) => t("customWidget.heatmap.hour", { hour })}
         />
       )}

@@ -70,9 +70,9 @@ function relatedWidget(block: "spotlight" | "list" = "spotlight") {
   });
 }
 
-function show(result: WidgetResult, block: "spotlight" | "list" = "spotlight") {
+function show(result: WidgetResult, block: "spotlight" | "list" = "spotlight", size: "S" | "XL" = "XL") {
   dataQuery.mockReturnValue({ data: result, isLoading: false, isError: false });
-  renderWithProviders(<CustomWidget widget={relatedWidget(block)} status="ready" size="XL" />);
+  renderWithProviders(<CustomWidget widget={relatedWidget(block)} status="ready" size={size} />);
 }
 
 function showBuiltin(preview: boolean) {
@@ -119,6 +119,16 @@ describe("related artists a member can discard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Discard all shown" }));
 
     expect(discardMutate).toHaveBeenCalledWith({ ids: ["cat-0", "cat-1", "cat-2", "cat-3"] });
+  });
+
+  it("moves Discard all into the widget menu on a small widget, still for the artists on view", async () => {
+    show(createFeedArtistResult(ROWS, { discarded: 0 }), "spotlight", "S");
+
+    expect(screen.queryByRole("button", { name: "Discard all shown" })).not.toBeInTheDocument();
+    await openMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Discard all shown" }));
+
+    expect(discardMutate).toHaveBeenCalledWith({ ids: ["cat-0", "cat-1"] });
   });
 
   it("sends nothing while a discard is still on its way", () => {

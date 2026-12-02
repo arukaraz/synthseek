@@ -39,16 +39,26 @@
     }
   },
   "category": {
-    "fallbackName": "Kategorie",
     "back": "Zurück zu Entdecken",
-    "loading": "Wird geladen...",
-    "counts": "{{albums}} Alben · {{playlists}} Playlists",
+    "genreLabel": "Genre",
+    "songsHeading": "Top-Songs",
+    "artistsHeading": "Künstler",
+    "showAllSongs": "Alle {{count}} anzeigen",
+    "showFewerSongs": "Weniger anzeigen",
+    "hideOwned": "Ausblenden, was ich habe",
+    "hidden_one": "{{count}} ausgeblendet, weil es in deiner Bibliothek ist",
+    "hidden_other": "{{count}} ausgeblendet, weil sie in deiner Bibliothek sind",
+    "notFoundTitle": "Genre nicht gefunden",
+    "notFoundDescription": "Der Katalog hat unter dieser Adresse kein Genre.",
+    "retry": "Erneut versuchen",
     "errorTitle": "Inhalt konnte nicht geladen werden",
     "errorDescription": "Der Inhalt für dieses Genre konnte nicht abgerufen werden. Bitte versuche es später erneut.",
     "emptyTitle": "Kein Inhalt",
     "emptyDescription": "Für dieses Genre wurde kein Inhalt gefunden.",
     "albumsHeading": "Alben",
-    "playlistsHeading": "Playlists"
+    "playlistsHeading": "Playlists",
+    "allOwnedTitle": "Du hast alles davon",
+    "allOwnedDescription": "Alles hier ist schon in deiner Bibliothek. Schalte Ausblenden, was ich habe aus, um es zu sehen."
   },
   "trendingHero": {
     "regionAriaLabel": "Highlight der angesagten Titel",

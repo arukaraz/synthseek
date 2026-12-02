@@ -39,16 +39,26 @@
     }
   },
   "category": {
-    "fallbackName": "Catégorie",
     "back": "Retour à Découvrir",
-    "loading": "Chargement...",
-    "counts": "{{albums}} albums · {{playlists}} playlists",
+    "genreLabel": "Genre",
+    "songsHeading": "Chansons les plus écoutées",
+    "artistsHeading": "Artistes",
+    "showAllSongs": "Voir les {{count}}",
+    "showFewerSongs": "Voir moins",
+    "hideOwned": "Masquer ce que j'ai",
+    "hidden_one": "{{count}} masqué car il est dans votre bibliothèque",
+    "hidden_other": "{{count}} masqués car ils sont dans votre bibliothèque",
+    "notFoundTitle": "Genre introuvable",
+    "notFoundDescription": "Le catalogue n'a aucun genre à cette adresse.",
+    "retry": "Réessayer",
     "errorTitle": "Échec du chargement du contenu",
     "errorDescription": "Impossible de récupérer le contenu de ce genre. Veuillez réessayer plus tard.",
     "emptyTitle": "Aucun contenu",
     "emptyDescription": "Aucun contenu trouvé pour ce genre.",
     "albumsHeading": "Albums",
-    "playlistsHeading": "Playlists"
+    "playlistsHeading": "Playlists",
+    "allOwnedTitle": "Vous avez déjà tout cela",
+    "allOwnedDescription": "Tout ce qui est ici est déjà dans votre bibliothèque. Désactivez Masquer ce que j'ai pour le voir."
   },
   "trendingHero": {
     "regionAriaLabel": "Pistes tendance à la une",

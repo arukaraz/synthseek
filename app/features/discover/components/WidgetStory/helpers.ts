@@ -1,9 +1,9 @@
 import i18n from "@locale";
 
 import type { RecapFact, WidgetResult } from "@hooks/api/queries/widgets/types";
-import { calendarDateOf } from "@utils/formatters";
+import { calendarDateOf, formatCompactCount } from "@utils/formatters";
 
-import { compactCount, percentOf } from "../helpers";
+import { percentOf } from "../helpers";
 import { MINUTES_PER_HOUR } from "./constants";
 import type { StoryPage } from "./types";
 
@@ -33,15 +33,15 @@ function page(fact: RecapFact): StoryPage {
     case "plays":
       return {
         ...base,
-        headline: compactCount(fact.value),
+        headline: formatCompactCount(fact.value),
         detail: i18n.t("discover:customWidget.story.detail.plays"),
       };
     case "minutes":
       return {
         ...base,
-        headline: compactCount(fact.value),
+        headline: formatCompactCount(fact.value),
         detail: i18n.t("discover:customWidget.story.detail.minutes", {
-          hours: compactCount(Math.round(fact.value / MINUTES_PER_HOUR)),
+          hours: formatCompactCount(Math.round(fact.value / MINUTES_PER_HOUR)),
         }),
       };
     case "topArtist":
@@ -80,7 +80,7 @@ function page(fact: RecapFact): StoryPage {
     case "newArtists":
       return {
         ...base,
-        headline: compactCount(fact.count),
+        headline: formatCompactCount(fact.count),
         detail:
           fact.names.length > 0
             ? i18n.t("discover:customWidget.story.detail.newArtists", { names: fact.names.join(", ") })

@@ -28,6 +28,11 @@ vi.mock("@utils/trpc", () => ({
         summary: { invalidate: vi.fn() },
         getDetail: { invalidate: spies.detailInvalidate },
       },
+      music: {
+        searchOverview: { invalidate: vi.fn() },
+        searchPage: { invalidate: vi.fn() },
+        getGenrePage: { invalidate: vi.fn() },
+      },
     }),
     requests: {
       cancelTracks: {

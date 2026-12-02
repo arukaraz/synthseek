@@ -1,5 +1,6 @@
 "use client";
 
+import { TrackCountBadge } from "@components/TrackCountBadge";
 import { useListPosition } from "@hooks/ui/useListPosition";
 import { artworkImage } from "@utils/artworkProxy";
 import { listPositionAttributes } from "@utils/list-position";
@@ -9,7 +10,6 @@ import { useTranslation } from "react-i18next";
 
 import { CardCoverActions } from "./CardCoverActions";
 import { CardPlayButton } from "./CardPlayButton";
-import { CardStatusDot } from "./CardStatusDot";
 import { cardInitials, mosaicTiles, onOwnClick, playlistSubtitle } from "./helpers";
 import { PlaylistCardMenu } from "./PlaylistCardMenu";
 import { PlaylistVisibilityMark } from "./PlaylistVisibilityMark";
@@ -25,7 +25,6 @@ import {
   cardMosaicTile,
   cardRoot,
   cardSideColumn,
-  cardStatusBadge,
   cardSubtitle,
   cardTitle,
 } from "./styles";
@@ -77,10 +76,7 @@ export function PlaylistCard({ item, onOpen, onPlay, onOpenWorkshop, chrome = "o
             ))}
           </div>
         )}
-        <span className={cardStatusBadge()}>
-          <CardStatusDot status={item.status} />
-          {item.completed_tracks}/{item.total_tracks}
-        </span>
+        <TrackCountBadge status={item.status} have={item.completed_tracks} total={item.total_tracks} />
         {onPlay && chrome === "overlay" ? <CardCoverActions name={item.name} order="inOrder" onPlay={onPlay} /> : null}
         {onPlay && chrome === "corner" ? (
           <CardPlayButton name={item.name} order="inOrder" onPlay={onPlay} placement="corner" />

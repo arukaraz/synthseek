@@ -58,6 +58,12 @@ describe("widgetHeaderTitle", () => {
     expect(result).toContain("text-fg");
     expect(result).toContain("font-semibold");
   });
+
+  it("flows inline and ends in a word joiner, so the info trigger never wraps away from the last word", () => {
+    const result = widgetHeaderTitle();
+    expect(result).toContain("inline");
+    expect(result).toContain("glue-next");
+  });
 });
 
 describe("widgetHeaderSubtitle", () => {

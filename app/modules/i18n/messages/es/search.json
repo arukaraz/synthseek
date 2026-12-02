@@ -8,12 +8,42 @@
       "noResults": {
         "title": "No se encontraron resultados",
         "description": "Prueba a buscar otra cosa"
+      },
+      "allOwned": {
+        "title": "Ya tienes todo esto",
+        "description": "Todo lo de aquí ya está en tu biblioteca. Desactiva Ocultar lo que tengo para verlo."
       }
     },
-    "heading": "Resultados de búsqueda",
-    "count_one": "Se encontró {{count}} resultado para \"{{query}}\"",
-    "count_other": "Se encontraron {{count}} resultados para \"{{query}}\"",
-    "seeAll": "Ver todos los {{total}} {{label}}",
+    "headingFor": "Resultados de \"{{query}}\"",
+    "seeAllShort": "Ver todo",
+    "topResult": "Mejor resultado",
+    "view": {
+      "album": "Ver álbum",
+      "artist": "Ver artista",
+      "playlist": "Ver playlist"
+    },
+    "exactMatch": "Coincide exacto",
+    "types": {
+      "track": "Canción",
+      "album": "Álbum",
+      "artist": "Artista",
+      "playlist": "Lista"
+    },
+    "genreNotice": "Género: {{genre}}",
+    "genreNoticeLink": "Explorar {{genre}}",
+    "hideOwned": "Ocultar lo que tengo",
+    "hidden_one": "{{count}} oculto porque está en tu biblioteca",
+    "hidden_other": "{{count}} ocultos porque están en tu biblioteca",
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando más...",
+    "end": "Eso es todo para esta búsqueda.",
+    "endCapped_one": "Este es el primer resultado. Añade una palabra para afinar la búsqueda.",
+    "endCapped_other": "Estos son los primeros {{count}} resultados. Añade una palabra para afinar la búsqueda.",
+    "retry": "Reintentar",
+    "failed": {
+      "title": "La búsqueda falló",
+      "description": "Algo salió mal al buscar."
+    },
     "filters": {
       "all": "Todos",
       "playlist": "Listas de reproducción",

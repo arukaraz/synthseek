@@ -24,8 +24,8 @@ export function CategoriesGrid({ info }: CategoriesGridProps) {
   const { data, isLoading, isError } = useCategories(CATEGORIES_LIMIT);
   const categories = data?.data?.items ?? [];
 
-  const handleCategoryClick = (categoryId: string, categoryName: string) => {
-    router.push(`/discover/category/${categoryId}?name=${encodeURIComponent(categoryName)}`);
+  const handleCategoryClick = (categoryId: string) => {
+    router.push(`/discover/category/${encodeURIComponent(categoryId)}`);
   };
 
   const handleSeeAll = () => {

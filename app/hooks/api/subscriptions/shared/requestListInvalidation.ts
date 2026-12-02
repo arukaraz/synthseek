@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type { trpc } from "@utils/trpc";
 
+import { invalidateCatalogBrowse } from "../../queries/catalog-browse/invalidate";
 import { trimRequestListToFirstPage } from "../../queries/requests/requestListCache";
 import { throttledInvalidation } from "./throttledInvalidation";
 
@@ -20,6 +21,7 @@ const requestListCompanions = throttledInvalidation<RequestListRefreshDeps>(({ u
   void utils.requests.summary.invalidate();
   void utils.requests.getRecentTracks.invalidate();
   void utils.requests.getDetail.invalidate();
+  invalidateCatalogBrowse(utils);
 }, REQUEST_LIST_REFRESH_INTERVAL_MS);
 
 export function invalidateRequestList(deps: RequestListRefreshDeps): void {

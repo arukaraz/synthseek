@@ -105,6 +105,7 @@ export function CustomWidgetContent({
             shown={shownDiscardIds(widget.view.block, view.items, size)}
             discarded={discard.discarded}
             busy={busy}
+            compact={size === "S"}
             onDiscard={onDiscard}
             onReset={() => resetDiscards.mutate()}
           />

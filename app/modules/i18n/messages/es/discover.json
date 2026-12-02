@@ -39,16 +39,26 @@
     }
   },
   "category": {
-    "fallbackName": "Categoría",
     "back": "Volver a Descubrir",
-    "loading": "Cargando...",
-    "counts": "{{albums}} álbumes · {{playlists}} listas",
+    "genreLabel": "Género",
+    "songsHeading": "Canciones más escuchadas",
+    "artistsHeading": "Artistas",
+    "showAllSongs": "Ver las {{count}}",
+    "showFewerSongs": "Ver menos",
+    "hideOwned": "Ocultar lo que tengo",
+    "hidden_one": "{{count}} oculto porque está en tu biblioteca",
+    "hidden_other": "{{count}} ocultos porque están en tu biblioteca",
+    "notFoundTitle": "Género no encontrado",
+    "notFoundDescription": "El catálogo no tiene un género en esta dirección.",
+    "retry": "Reintentar",
     "errorTitle": "No se pudo cargar el contenido",
     "errorDescription": "No se pudo obtener el contenido de este género. Inténtalo de nuevo más tarde.",
     "emptyTitle": "Sin contenido",
     "emptyDescription": "No se encontró contenido para este género.",
     "albumsHeading": "Álbumes",
-    "playlistsHeading": "Listas de reproducción"
+    "playlistsHeading": "Listas de reproducción",
+    "allOwnedTitle": "Ya tienes todo esto",
+    "allOwnedDescription": "Todo lo de aquí ya está en tu biblioteca. Desactiva Ocultar lo que tengo para verlo."
   },
   "trendingHero": {
     "regionAriaLabel": "Destacado de canciones en tendencia",

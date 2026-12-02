@@ -10,7 +10,9 @@ import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
 
 import { COMPACT_ROW_LIMIT } from "../constants";
 import type { BoardWidgetProps } from "../ExploreBoard/types";
-import { compactCount, listColumns, percentOf } from "../helpers";
+import { formatCompactCount } from "@utils/formatters";
+
+import { listColumns, percentOf } from "../helpers";
 import { widgetList } from "../WidgetRow/styles";
 import { WidgetRow } from "../WidgetRow/WidgetRow";
 import { rarityAside, rarityCaption, rarityValue } from "./styles";
@@ -29,7 +31,7 @@ export function Rarities({ size, info }: BoardWidgetProps) {
       title={t("rarities.title")}
       subtitle={
         data && index !== null
-          ? t("rarities.subtitleMedian", { median: compactCount(data.medianListens ?? 0) })
+          ? t("rarities.subtitleMedian", { median: formatCompactCount(data.medianListens ?? 0) })
           : t("rarities.subtitle")
       }
       info={info}
@@ -42,7 +44,7 @@ export function Rarities({ size, info }: BoardWidgetProps) {
             <span className={rarityValue()}>{percentOf(index / 100)}</span>
             {compact ? null : (
               <span className={rarityCaption()}>
-                {t("rarities.caption", { threshold: compactCount(data.threshold) })}
+                {t("rarities.caption", { threshold: formatCompactCount(data.threshold) })}
               </span>
             )}
           </span>
@@ -59,7 +61,7 @@ export function Rarities({ size, info }: BoardWidgetProps) {
                 seed={item.trackId}
                 title={item.title}
                 subtitle={t("rarities.yours", { artist: item.artist, count: item.plays })}
-                trailing={compactCount(item.listens)}
+                trailing={formatCompactCount(item.listens)}
                 onSelect={() => void playEntity({ kind: "tracks", trackIds: [item.trackId] })}
                 coverAction={{
                   kind: "play",

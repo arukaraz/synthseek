@@ -8,12 +8,42 @@
       "noResults": {
         "title": "Keine Ergebnisse gefunden",
         "description": "Versuche, nach etwas anderem zu suchen"
+      },
+      "allOwned": {
+        "title": "Du hast alles davon",
+        "description": "Alles hier ist schon in deiner Bibliothek. Schalte Ausblenden, was ich habe aus, um es zu sehen."
       }
     },
-    "heading": "Suchergebnisse",
-    "count_one": "{{count}} Ergebnis für \"{{query}}\" gefunden",
-    "count_other": "{{count}} Ergebnisse für \"{{query}}\" gefunden",
-    "seeAll": "Alle {{total}} {{label}} ansehen",
+    "headingFor": "Ergebnisse für \"{{query}}\"",
+    "seeAllShort": "Alle ansehen",
+    "topResult": "Bestes Ergebnis",
+    "view": {
+      "album": "Album ansehen",
+      "artist": "Künstler ansehen",
+      "playlist": "Playlist ansehen"
+    },
+    "exactMatch": "Exakter Treffer",
+    "types": {
+      "track": "Song",
+      "album": "Album",
+      "artist": "Künstler",
+      "playlist": "Playlist"
+    },
+    "genreNotice": "Genre: {{genre}}",
+    "genreNoticeLink": "{{genre}} entdecken",
+    "hideOwned": "Ausblenden, was ich habe",
+    "hidden_one": "{{count}} ausgeblendet, weil es in deiner Bibliothek ist",
+    "hidden_other": "{{count}} ausgeblendet, weil sie in deiner Bibliothek sind",
+    "loadMore": "Mehr laden",
+    "loadingMore": "Lädt mehr...",
+    "end": "Das ist alles zu dieser Suche.",
+    "endCapped_one": "Das ist das erste Ergebnis. Füge ein Wort hinzu, um die Suche einzugrenzen.",
+    "endCapped_other": "Das sind die ersten {{count}} Ergebnisse. Füge ein Wort hinzu, um die Suche einzugrenzen.",
+    "retry": "Erneut versuchen",
+    "failed": {
+      "title": "Suche fehlgeschlagen",
+      "description": "Bei der Suche ist etwas schiefgelaufen."
+    },
     "filters": {
       "all": "Alle",
       "playlist": "Playlists",

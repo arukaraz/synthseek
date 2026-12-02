@@ -100,6 +100,10 @@ export function formatCount(value: number): string {
   return value.toLocaleString(i18n.language);
 }
 
+export function formatCompactCount(value: number): string {
+  return new Intl.NumberFormat(i18n.language, { notation: "compact", maximumFractionDigits: 1 }).format(value);
+}
+
 export function formatHour(date: Date): string {
   return date.toLocaleTimeString(i18n.language, { hour: "numeric" });
 }

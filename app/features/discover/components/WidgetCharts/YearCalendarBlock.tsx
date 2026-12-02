@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { heatVars } from "@components/MiniChart";
 
-import { compactCount } from "../helpers";
+import { formatCompactCount } from "@utils/formatters";
 import type { WidgetBlockProps } from "../CustomWidget/types";
 import { CHART_LIMITS } from "./constants";
 import { yearTotalOf, yearWeeksOf } from "./helpers";
@@ -16,7 +16,7 @@ export function YearCalendarBlock(props: WidgetBlockProps) {
   const { points, size, accent } = props;
   if (size === "S") return <StatTrendBlock {...props} />;
   const weeks = yearWeeksOf(points, CHART_LIMITS.yearWeeks[size]);
-  const total = t("customWidget.yearCalendar.total", { value: compactCount(yearTotalOf(points)) });
+  const total = t("customWidget.yearCalendar.total", { value: formatCompactCount(yearTotalOf(points)) });
 
   return (
     <div data-acc={accent} className={chartBody()}>

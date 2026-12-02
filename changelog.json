@@ -41,7 +41,7 @@
         },
         {
           "title": "Widgets from your feeds",
-          "body": "A widget can also be built from a feed instead of a recipe: similar artists, related artists, releases, trending tracks, news and more, seeded from what you play.",
+          "body": "A widget can also be built from a feed instead of a recipe, from the Synthseek catalog or a third-party service: similar artists, related artists, releases, trending tracks, news and more, seeded from what you play.",
           "media": {
             "type": "video",
             "file": "widget-feed.mp4",
@@ -51,7 +51,7 @@
         },
         {
           "title": "The Stage, redrawn",
-          "body": "The full screen player is redrawn on desktop: the cover sits over its own blurred colors, the lyrics or the queue open beside it, and the controls step aside while you listen. On phones the player sits in the masthead and opens full screen when you play a track.",
+          "body": "The full screen player is redrawn on desktop: the cover sits over its own blurred colors, the lyrics or the queue open beside it, and the controls step aside while you listen.",
           "media": {
             "type": "video",
             "file": "stage.mp4",
@@ -60,14 +60,35 @@
           }
         },
         {
-          "title": "Follow artists",
-          "body": "A release calendar shows what the artists you follow are putting out, and their new releases can be requested for you.",
-          "link": "/settings/releases/calendar",
+          "title": "Live radio",
+          "body": "Add radio stations from an open directory or by their stream address, and play them from Library or from a widget on your board. Each member keeps their own stations.",
+          "link": "/library?tab=stations",
+          "media": {
+            "type": "video",
+            "file": "live-radio.mp4",
+            "poster": "live-radio-poster.webp",
+            "alt": "Adding Radio Swiss Jazz from the station directory, then playing it live from Library"
+          }
+        },
+        {
+          "title": "Releases and shows of the artists you follow",
+          "body": "Follow artists and a calendar shows what they are putting out and where they play, with the shows near your city marked. Their new releases can be requested for you. Shows appear once an admin adds a Ticketmaster key.",
+          "link": "/settings/calendar/calendar",
           "media": {
             "type": "video",
             "file": "follow-calendar.mp4",
             "poster": "follow-calendar-poster.webp",
-            "alt": "The release calendar in month view: singles turned on, October filled with releases from followed artists, then a release opened with its request buttons"
+            "alt": "The calendar in month view: from November back to October, filled with releases from followed artists, then a release opened with its request buttons"
+          }
+        },
+        {
+          "title": "Where to buy an album",
+          "body": "An album can list the stores that sell it, such as Bandcamp or Qobuz. Once you have bought it, add the files to your library from the same place.",
+          "media": {
+            "type": "video",
+            "file": "where-to-buy.mp4",
+            "poster": "where-to-buy-poster.webp",
+            "alt": "The In Rainbows album page: Where to buy lists Bandcamp, Qobuz, Apple, Amazon and bleep.com, then Already bought it?"
           }
         },
         {
@@ -83,7 +104,7 @@
         },
         {
           "title": "A theme of your own",
-          "body": "Choose Custom in Customization and pick your own colors. The app changes as you edit, and the theme follows your account to every device. An agent connected over MCP can read and change it too, with the new theme tools.",
+          "body": "Choose Custom in Customization and pick your own colors. The app changes as you edit, and the theme follows your account to every device. An agent connected over MCP can read and change it too, with the new theme MCP tools.",
           "link": "/settings/customization/theme",
           "media": {
             "type": "video",
@@ -93,11 +114,27 @@
           }
         },
         {
+          "title": "Accessibility mode",
+          "body": "A new Accessibility page makes Synthseek easier to see and to use: turn on accessibility mode, calm the motion, raise the contrast, enlarge the text or write the names of the player's buttons. Most of them are on the sign-in screen too.",
+          "link": "/settings/accessibility",
+          "media": {
+            "type": "video",
+            "file": "accessibility.mp4",
+            "poster": "accessibility-poster.webp",
+            "alt": "The Accessibility page: accessibility mode turned on, then the player's buttons show their names and the text grows to Larger"
+          }
+        },
+        {
           "title": "New look",
-          "body": "Keeping Synthseek clean and easy to find your way around has always mattered to me, so this version also redraws places you already know.",
+          "body": "Beyond what is new, this version also redraws screens you already use every day.",
           "media": {
             "type": "gallery",
             "slides": [
+              {
+                "file": "new-look-sign-in.webp",
+                "alt": "The sign-in screen: a wall of album covers from the library beside the sign-in panel",
+                "caption": "Sign in"
+              },
               {
                 "file": "new-look-artist.webp",
                 "alt": "An artist page with listeners and plays, a Play button with a menu, top tracks and a biography from Wikipedia",
@@ -117,6 +154,16 @@
                 "file": "new-look-search.webp",
                 "alt": "Search in the header, with scopes for playlists, artists, albums and songs and results as you type",
                 "caption": "Search"
+              },
+              {
+                "file": "new-look-search-results.webp",
+                "alt": "Search results led by the best match, with songs as rows marked In your library and a Request button on the one you do not have",
+                "caption": "Search results"
+              },
+              {
+                "file": "new-look-genre.webp",
+                "alt": "The Rock genre page with its cover, a Hide what I have switch and the genre's top songs",
+                "caption": "Genre pages"
               },
               {
                 "file": "new-look-settings.webp",
@@ -171,6 +218,8 @@
             "Explore is now a board you arrange yourself: add, resize and move widgets, and choose a separate layout for your phone.",
             "Build your own widgets in the Widget workshop, from presets, charts, your listening, smart playlists, outside feeds and your media server, and share them.",
             "Overview, listening history, catalog and library widgets are redrawn, and charts and top lists can lead with their top entry.",
+            "Your year and Your month recap what you played.",
+            "Board Customization sets the board's density, text size and background, and saves layouts as templates you can import and export.",
             "Search everything from the Omnibar at the top of every page."
           ]
         },
@@ -181,16 +230,22 @@
             "The Stage, the full screen player, is redrawn on desktop.",
             "On phones the player sits in the masthead, and playing a track opens the full screen player.",
             "Preview a catalog track for 30 seconds before you request it.",
-            "Listening now shows what others on this server are playing, for those who choose to share it."
+            "Listening now shows what others on this server are playing, for those who choose to share it.",
+            "Live radio: add stations from an open directory or by address, and play them from Library or the board.",
+            "The player is see-through, Stop sits on the play button, and the row of the track that is playing pauses and resumes it."
           ]
         },
         {
           "heading": "Requests",
           "category": "feature",
           "items": [
-            "Follow artists. A release calendar shows what they are putting out, live and remix releases included, and new releases can be requested for you.",
+            "Follow artists. A calendar shows what they are putting out, live and remix releases included, and where they play. New releases can be requested for you.",
             "Save how you like to request as presets, and pick one from the request button.",
+            "Keep requesting takes you back to where you were after a request, so you can request something else.",
+            "Lossless can be Strict, FLAC only, or Flexible, FLAC first and else the best lossy file.",
+            "An album can list the stores that sell it, and the files you bought can be added from there.",
             "A request lists its tracks in order, and you can act on several at once.",
+            "The request list loads more as you scroll, and can show only Cancelled or Needs review.",
             "Files waiting for your review are grouped by the request they belong to."
           ]
         },
@@ -199,6 +254,8 @@
           "category": "feature",
           "items": [
             "On phones the library is a shelf, with its options in sheets from the bottom of the screen.",
+            "Sort by recently played, most played by you or most played by everyone, and see a Plays column in Tracks.",
+            "Searching the library ignores accents.",
             "An album's edition is decided once for the whole folder.",
             "Synthseek asks before settling duplicates, clears folders left without music and fills in missing covers.",
             "Large libraries list faster, and covers are sized for the screen that shows them."
@@ -209,7 +266,9 @@
           "category": "feature",
           "items": [
             "The playlist workshop: reorder a playlist, get suggestions you can filter by year, and set its cover and files.",
-            "Smart playlists can be grouped into sets."
+            "Smart playlists can be grouped into sets.",
+            "Each member gets their own copy of a playlist they request.",
+            "Import a YouTube playlist from its link, and follow the import as it runs."
           ]
         },
         {
@@ -220,7 +279,12 @@
             "Choose for your account who can see your playlists, requests and listening.",
             "Customization holds a Custom theme for your account.",
             "Charts each have their own country.",
-            "Charts and top lists can come from other listening sources, not only Last.fm.",
+            "Charts and top lists can come from other listening sources, not only Last.fm, and Synthseek warns when Last.fm stops accepting its key.",
+            "An Accessibility page, with accessibility mode, calmer motion, more contrast, larger text and button names.",
+            "A new sign-in screen, with single sign-on (OpenID Connect) and Jellyfin accounts as ways to sign in.",
+            "Members & access gathers the members, their privacy and the ways to sign in.",
+            "A public REST API, with API keys you create and limit in Connections, and more tools for agents connected over MCP.",
+            "System status warns when AcoustID will need your own user key, and where to add it.",
             "Admins see what is new after a major or minor update."
           ]
         },

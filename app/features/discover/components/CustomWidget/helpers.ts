@@ -33,6 +33,7 @@ import type {
 import {
   calendarDateOf,
   formatCalendarDate,
+  formatCompactCount,
   formatHour,
   formatRelativeTime,
   formatWeekdayDateTime,
@@ -41,7 +42,6 @@ import {
 import { playbackServerName } from "@utils/playback-servers";
 
 import { SET_LINKED_ORIGIN } from "../constants";
-import { compactCount } from "../helpers";
 import { MINUTES_PER_HOUR } from "../WidgetStory/constants";
 import { storyCoversOf, storyNoteOf, storyPagesOf } from "../WidgetStory/helpers";
 import {
@@ -97,7 +97,7 @@ function fieldValue(row: object, field: string | undefined): unknown {
 export function fieldText(row: object, field: string | undefined): string | null {
   const value = fieldValue(row, field);
   if (typeof value === "string") return value.length > 0 ? value : null;
-  if (typeof value === "number") return compactCount(value);
+  if (typeof value === "number") return formatCompactCount(value);
   if (value instanceof Date) return formatRelativeTime(value);
   return null;
 }
@@ -535,7 +535,7 @@ export function widgetStatsOf(result: WidgetResult): WidgetStat[] {
   return points.map((point) => ({
     key: point.key,
     label: point.label,
-    value: compactCount(point.value),
+    value: formatCompactCount(point.value),
     delta: point.prev === null ? null : point.value - point.prev,
   }));
 }
@@ -551,7 +551,7 @@ function seriesLabel(key: string): string {
 }
 
 function pointText(measure: WidgetMeasure, value: number): string {
-  return measureText(measure, value, null) ?? compactCount(value);
+  return measureText(measure, value, null) ?? formatCompactCount(value);
 }
 
 function measuredPoint(
@@ -700,7 +700,7 @@ export function moveDirection(move: WidgetMove): MoveDirection {
 
 export function deltaText(delta: number | null): string | null {
   if (delta === null || delta === 0) return null;
-  const formatted = compactCount(Math.abs(delta));
+  const formatted = formatCompactCount(Math.abs(delta));
   return delta > 0
     ? i18n.t("discover:customWidget.delta.up", { value: formatted })
     : i18n.t("discover:customWidget.delta.down", { value: formatted });

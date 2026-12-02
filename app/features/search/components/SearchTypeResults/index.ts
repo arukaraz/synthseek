@@ -1,0 +1,1 @@
+export { SearchTypeResults } from "./SearchTypeResults";

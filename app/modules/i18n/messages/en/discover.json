@@ -39,16 +39,26 @@
     }
   },
   "category": {
-    "fallbackName": "Category",
     "back": "Back to Discover",
-    "loading": "Loading...",
-    "counts": "{{albums}} albums · {{playlists}} playlists",
+    "genreLabel": "Genre",
+    "songsHeading": "Top songs",
+    "artistsHeading": "Artists",
+    "showAllSongs": "Show all {{count}}",
+    "showFewerSongs": "Show fewer",
+    "hideOwned": "Hide what I have",
+    "hidden_one": "{{count}} hidden because it is in your library",
+    "hidden_other": "{{count}} hidden because they are in your library",
+    "notFoundTitle": "Genre not found",
+    "notFoundDescription": "The catalog has no genre at this address.",
+    "retry": "Try again",
     "errorTitle": "Failed to load content",
     "errorDescription": "Unable to fetch content for this genre. Please try again later.",
     "emptyTitle": "No Content",
     "emptyDescription": "No content found for this genre.",
     "albumsHeading": "Albums",
-    "playlistsHeading": "Playlists"
+    "playlistsHeading": "Playlists",
+    "allOwnedTitle": "You have all of these",
+    "allOwnedDescription": "Everything here is already in your library. Turn off Hide what I have to see it."
   },
   "trendingHero": {
     "regionAriaLabel": "Trending tracks hero",

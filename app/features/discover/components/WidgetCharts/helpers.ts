@@ -1,10 +1,10 @@
 import i18n from "@locale";
 
 import { heatLevel, heatPeak } from "@components/MiniChart";
-import { calendarDateOf } from "@utils/formatters";
+import { calendarDateOf, formatCompactCount } from "@utils/formatters";
 
 import type { WidgetCells, WidgetPoint } from "../CustomWidget/types";
-import { compactCount, percentOf } from "../helpers";
+import { percentOf } from "../helpers";
 import { CALENDAR_DAY_LENGTH, DAYS_PER_WEEK, SHARE_TONES } from "./constants";
 import type { WeekdayTotal, WidgetBar, WidgetPair, WidgetSlice, WidgetTrend, YearCell, YearWeek } from "./types";
 
@@ -60,7 +60,7 @@ export function pairsOf(points: readonly WidgetPoint[], limit: number): WidgetPa
     currentShare: max > 0 ? point.value / max : 0,
     previousShare: max > 0 ? (point.prev ?? 0) / max : 0,
     currentText: point.text,
-    previousText: point.prevText ?? compactCount(0),
+    previousText: point.prevText ?? formatCompactCount(0),
   }));
 }
 
@@ -111,7 +111,7 @@ export function weekdayTotalsOf(cells: WidgetCells, weekdays: readonly string[])
   return totals.map((total, index) => ({
     day: weekdays[index] ?? "",
     share: max > 0 ? total / max : 0,
-    text: compactCount(total),
+    text: formatCompactCount(total),
   }));
 }
 

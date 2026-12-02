@@ -66,14 +66,6 @@ export const cardMosaic = cva("grid h-full w-full grid-cols-2 grid-rows-2");
 
 export const cardMosaicTile = cva("relative h-full w-full overflow-hidden");
 
-export const cardStatusBadge = cva(
-  "absolute top-1.5 left-1.5 z-2 inline-flex items-center gap-1 rounded-md bg-veil/55 px-1.5 py-0.5 text-11 font-semibold tabular-nums text-overlay-fg backdrop-blur-sm"
-);
-
-export const cardStatusDot = cva("size-1.5 shrink-0 rounded-full");
-
-export const cardStatusIcon = cva("hidden size-3 shrink-0 a11y-mode:block");
-
 export const cardCoverActions = cva(
   "pointer-events-none absolute inset-0 z-1 grid grid-flow-col place-content-center gap-2 transition-opacity focus-within:opacity-100 has-data-[state=open]:opacity-100 a11y-mode:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:[@media(hover:none)]:opacity-100"
 );

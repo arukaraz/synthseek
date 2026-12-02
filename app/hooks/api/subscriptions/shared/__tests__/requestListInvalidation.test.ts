@@ -21,6 +21,7 @@ const invalidateAll = vi.fn();
 const invalidateSummary = vi.fn();
 const invalidateRecent = vi.fn();
 const invalidateDetail = vi.fn();
+const invalidateCatalog = vi.fn();
 
 const utils = {
   requests: {
@@ -28,6 +29,11 @@ const utils = {
     summary: { invalidate: invalidateSummary },
     getRecentTracks: { invalidate: invalidateRecent },
     getDetail: { invalidate: invalidateDetail },
+  },
+  music: {
+    searchOverview: { invalidate: invalidateCatalog },
+    searchPage: { invalidate: invalidateCatalog },
+    getGenrePage: { invalidate: invalidateCatalog },
   },
 } as unknown as RequestListRefreshDeps["utils"];
 
@@ -42,6 +48,7 @@ beforeEach(() => {
   invalidateSummary.mockClear();
   invalidateRecent.mockClear();
   invalidateDetail.mockClear();
+  invalidateCatalog.mockClear();
 });
 
 afterEach(() => {
@@ -120,6 +127,12 @@ describe("invalidateRequestList", () => {
     invalidateRequestList(deps);
 
     expect(invalidateSummary).toHaveBeenCalledTimes(1);
+  });
+
+  it("refreshes the search and genre pages too, so a finished download stops offering a request", () => {
+    invalidateRequestList(deps);
+
+    expect(invalidateCatalog).toHaveBeenCalledTimes(3);
   });
 
   it("collapses a burst inside the window into ONE trailing refetch, so the last event is never lost", () => {

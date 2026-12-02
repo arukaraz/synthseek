@@ -1,5 +1,6 @@
 "use client";
 
+import { TrackCountBadge } from "@components/TrackCountBadge";
 import { Checkbox } from "@components/ui/Checkbox";
 import { useListPosition } from "@hooks/ui/useListPosition";
 import { useLongPress } from "@hooks/ui/useLongPress";
@@ -10,7 +11,6 @@ import { useTranslation } from "react-i18next";
 
 import { CardCoverActions } from "./CardCoverActions";
 import { CardPlayButton } from "./CardPlayButton";
-import { CardStatusDot } from "./CardStatusDot";
 import { albumMetaLine, cardCoverTone, cardInitials, onOwnClick } from "./helpers";
 import { RowPrimaryButton } from "./RowPrimaryButton";
 import {
@@ -23,7 +23,6 @@ import {
   cardRoot,
   cardSelectBox,
   cardSelectCheckbox,
-  cardStatusBadge,
   cardSubtitle,
   cardTitle,
 } from "./styles";
@@ -88,10 +87,7 @@ export function AlbumCard({
             {cardInitials(item.name)}
           </span>
         )}
-        <span className={cardStatusBadge()}>
-          <CardStatusDot status={item.status} />
-          {item.completed_tracks}/{item.total_tracks}
-        </span>
+        <TrackCountBadge status={item.status} have={item.completed_tracks} total={item.total_tracks} />
         {onPlay && chrome === "overlay" ? <CardCoverActions name={item.name} order="inOrder" onPlay={onPlay} /> : null}
         {onPlay && chrome === "corner" && !selecting ? (
           <CardPlayButton name={item.name} order="inOrder" onPlay={onPlay} placement="corner" />

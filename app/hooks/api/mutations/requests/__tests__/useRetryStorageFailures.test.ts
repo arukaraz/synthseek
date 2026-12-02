@@ -35,6 +35,11 @@ vi.mock("@utils/trpc", () => ({
         getStorageFailureSummary: { invalidate: spies.summaryInvalidate },
       },
       library: { getTracks: { invalidate: spies.invalidate }, getCounts: { invalidate: spies.invalidate } },
+      music: {
+        searchOverview: { invalidate: vi.fn() },
+        searchPage: { invalidate: vi.fn() },
+        getGenrePage: { invalidate: vi.fn() },
+      },
       contentDetail: {
         albumDetail: { invalidate: spies.invalidate },
         artistTopTracks: { invalidate: spies.invalidate },

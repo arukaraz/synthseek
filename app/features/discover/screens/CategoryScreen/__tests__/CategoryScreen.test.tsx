@@ -1,188 +1,175 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
-import { renderWithProviders, screen, fireEvent } from "@test/test-utils";
-import { createMockQuery, createLoadingQuery, createErrorQuery } from "@test/mocks/trpc.mock";
-import type { MusicItem } from "@api/__generated__/types";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { GenrePageView } from "@api/__generated__/types";
+import { fireEvent, renderWithProviders, screen } from "@test/test-utils";
+import {
+  createGenrePageView,
+  createMusicAlbum,
+  createMusicArtist,
+  createMusicPlaylist,
+  createMusicTrack,
+} from "@test/factories";
+
 import { CategoryScreen } from "../CategoryScreen";
 
-interface CategoryPayload {
-  data: { albums: MusicItem[]; playlists: { items: MusicItem[] } };
-}
+const genre = vi.hoisted(() => ({
+  data: undefined as GenrePageView | undefined,
+  isLoading: false,
+  isError: false,
+  error: null as unknown,
+  refetch: vi.fn(),
+  isPlaceholderData: false,
+}));
 
-const useCategoryPlaylistsMock = vi.fn();
-const openForResultMock = vi.fn();
-const backMock = vi.fn();
-const paramsMock = vi.fn(() => ({ categoryId: "rock" }));
-const searchParamsGetMock = vi.fn((key: string) => (key === "name" ? "Rock" : null));
+const calls = vi.hoisted(() => ({ args: [] as Array<{ genreId: string; hideOwned: boolean }> }));
+const backMock = vi.hoisted(() => vi.fn());
+const route = vi.hoisted(() => ({ categoryId: "152" }));
 
 vi.mock("next/navigation", () => ({
-  useParams: () => paramsMock(),
-  useSearchParams: () => ({ get: searchParamsGetMock }),
+  useParams: () => ({ categoryId: route.categoryId }),
   useRouter: () => ({ back: backMock, push: vi.fn() }),
 }));
 
-vi.mock("@hooks/api/queries/useCategoryPlaylists", () => ({
-  useCategoryPlaylists: () => useCategoryPlaylistsMock(),
+vi.mock(import("@hooks/api"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useGenrePage: (genreId: string, hideOwned: boolean) => {
+    calls.args.push({ genreId, hideOwned });
+    return genre;
+  },
 }));
+
+vi.mock("@modules/providers/AuthProvider", () => ({ useAuthContext: () => ({ currentUser: null }) }));
 
 vi.mock("@features/search/components/ContentRequestFlow", () => ({
-  useContentRequestFlow: () => ({ openForResult: openForResultMock, openForTarget: vi.fn() }),
+  useContentRequestFlow: () => ({ openForResult: vi.fn(), requestResult: vi.fn() }),
 }));
 
-vi.mock("@features/search/components/Results/Results", () => ({
-  Results: ({
-    results,
-    onResultClick,
-  }: {
-    results: MusicItem[];
-    onResultClick: (id: string, type: string) => void;
-  }) => (
-    <div data-testid="results">
-      {results.map((r) => (
-        <button key={r.id} type="button" onClick={() => onResultClick(r.id, r.type)}>
-          {r.name ?? r.id}
-        </button>
-      ))}
-    </div>
-  ),
-}));
-
-function createAlbum(id: string, name: string): MusicItem {
-  return {
-    type: "album",
-    id,
-    name,
-    artist: "Artist",
-    artists: [],
-    images: [],
-    release_date: "2026",
-    total_tracks: 10,
-    genres: [],
-    label: null,
-    upc: null,
-    tracks: [],
-  };
-}
-
-function createPlaylist(id: string, name: string): MusicItem {
-  return {
-    type: "playlist",
-    id,
-    name,
-    images: [],
-    description: null,
-    owner: { id: "owner-1", name: "Owner" },
-    total_tracks: 5,
-    tracks: [],
-  };
-}
-
-function buildPayload(albums: MusicItem[], playlists: MusicItem[]): CategoryPayload {
-  return { data: { albums, playlists: { items: playlists } } };
+function tracks(count: number) {
+  return Array.from({ length: count }, (_, i) => createMusicTrack({ id: `t${i}`, title: `Song ${i}` }));
 }
 
 describe("CategoryScreen", () => {
+  beforeEach(() => {
+    genre.data = undefined;
+    genre.isLoading = false;
+    genre.isError = false;
+    genre.error = null;
+    calls.args = [];
+    route.categoryId = "152";
+  });
+
   afterEach(() => {
     vi.clearAllMocks();
-    useCategoryPlaylistsMock.mockReset();
-    paramsMock.mockReturnValue({ categoryId: "rock" });
-    searchParamsGetMock.mockImplementation((key: string) => (key === "name" ? "Rock" : null));
   });
 
-  it("renders the category name from the search params", () => {
-    useCategoryPlaylistsMock.mockReturnValue(createLoadingQuery<CategoryPayload>());
+  it("asks for the genre in the route", () => {
+    genre.data = createGenrePageView();
 
     renderWithProviders(<CategoryScreen />);
 
-    expect(screen.getByRole("heading", { name: "Rock" })).toBeInTheDocument();
+    expect(calls.args[0]).toEqual({ genreId: "152", hideOwned: false });
   });
 
-  it("falls back to the default name when the search param is missing", () => {
-    searchParamsGetMock.mockReturnValue(null);
-    useCategoryPlaylistsMock.mockReturnValue(createLoadingQuery<CategoryPayload>());
+  it("names the genre from the catalog, not from the address", () => {
+    genre.data = createGenrePageView({ genre: { id: "152", name: "Rock", images: [] } });
 
     renderWithProviders(<CategoryScreen />);
 
-    expect(screen.getByRole("heading", { name: "Category" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Rock" })).toBeInTheDocument();
   });
 
-  it("renders the loading copy and content skeleton while loading", () => {
-    useCategoryPlaylistsMock.mockReturnValue(createLoadingQuery<CategoryPayload>());
-
-    const { container } = renderWithProviders(<CategoryScreen />);
-
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
-    expect(container.querySelector(".animate-pulse")).toBeInTheDocument();
-  });
-
-  it("renders the error empty state when the query errors", () => {
-    useCategoryPlaylistsMock.mockReturnValue(createErrorQuery<CategoryPayload>(new Error("boom")));
+  it("shows ten top songs and the rest on demand", () => {
+    genre.data = createGenrePageView({ tracks: tracks(14) });
 
     renderWithProviders(<CategoryScreen />);
 
-    expect(screen.getByText("Failed to load content")).toBeInTheDocument();
+    expect(screen.queryByText("Song 10")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show all 14" }));
+    expect(screen.getByText("Song 13")).toBeInTheDocument();
   });
 
-  it("renders the empty state when there is no content", () => {
-    useCategoryPlaylistsMock.mockReturnValue(createMockQuery<CategoryPayload>(buildPayload([], [])));
+  it("draws a shelf for each section that has items and none for an empty one", () => {
+    genre.data = createGenrePageView({
+      artists: [createMusicArtist({ name: "Foo Fighters" })],
+      albums: [createMusicAlbum({ name: "Wasting Light" })],
+      playlists: [],
+    });
+
+    renderWithProviders(<CategoryScreen />);
+
+    expect(screen.getByRole("heading", { name: "Artists" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Albums" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Playlists" })).not.toBeInTheDocument();
+  });
+
+  it("asks the server to hide owned items and says how many it hid", () => {
+    genre.data = createGenrePageView({
+      playlists: [createMusicPlaylist()],
+      hidden: { tracks: 2, albums: 1 },
+    });
+
+    renderWithProviders(<CategoryScreen />);
+    fireEvent.click(screen.getByRole("switch"));
+
+    expect(calls.args.at(-1)).toEqual({ genreId: "152", hideOwned: true });
+    expect(screen.getByText("3 hidden because they are in your library")).toBeInTheDocument();
+  });
+
+  it("shows the empty state when the genre has nothing", () => {
+    genre.data = createGenrePageView();
 
     renderWithProviders(<CategoryScreen />);
 
     expect(screen.getByText("No Content")).toBeInTheDocument();
   });
 
-  it("renders the album and playlist sections with counts when content exists", () => {
-    useCategoryPlaylistsMock.mockReturnValue(
-      createMockQuery<CategoryPayload>(
-        buildPayload([createAlbum("al-1", "Album One")], [createPlaylist("pl-1", "Playlist One")])
-      )
-    );
+  it("says everything is already yours when hiding owned items left nothing", () => {
+    genre.data = createGenrePageView({ hidden: { tracks: 3, albums: 0 } });
 
     renderWithProviders(<CategoryScreen />);
 
-    expect(screen.getByText("1 albums · 1 playlists")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Albums" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Playlists" })).toBeInTheDocument();
-    expect(screen.getByText("Album One")).toBeInTheDocument();
-    expect(screen.getByText("Playlist One")).toBeInTheDocument();
+    expect(screen.getByText("You have all of these")).toBeInTheDocument();
+    expect(screen.queryByText("No Content")).not.toBeInTheDocument();
   });
 
-  it("omits the playlists section when there are only albums", () => {
-    useCategoryPlaylistsMock.mockReturnValue(
-      createMockQuery<CategoryPayload>(buildPayload([createAlbum("al-1", "Album One")], []))
-    );
+  it("starts the next genre with nothing hidden and the songs folded", () => {
+    genre.data = createGenrePageView({ tracks: tracks(14), playlists: [createMusicPlaylist()] });
 
-    renderWithProviders(<CategoryScreen />);
+    const { rerender } = renderWithProviders(<CategoryScreen />);
+    fireEvent.click(screen.getByRole("switch"));
+    fireEvent.click(screen.getByRole("button", { name: "Show all 14" }));
+    route.categoryId = "153";
+    rerender(<CategoryScreen />);
 
-    expect(screen.getByRole("heading", { name: "Albums" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Playlists" })).not.toBeInTheDocument();
+    expect(calls.args.at(-1)).toEqual({ genreId: "153", hideOwned: false });
+    expect(screen.queryByText("Song 13")).not.toBeInTheDocument();
   });
 
-  it("opens the request flow when a result is clicked", () => {
-    const album = createAlbum("al-1", "Album One");
-    useCategoryPlaylistsMock.mockReturnValue(createMockQuery<CategoryPayload>(buildPayload([album], [])));
+  it("says the genre does not exist when the catalog has no such genre", () => {
+    genre.isError = true;
+    genre.error = { message: "not found", data: { appCode: "CATALOG_ITEM_NOT_FOUND" } };
 
     renderWithProviders(<CategoryScreen />);
-    fireEvent.click(screen.getByText("Album One"));
 
-    expect(openForResultMock).toHaveBeenCalledWith(album);
+    expect(screen.getByText("Genre not found")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
   });
 
-  it("ignores a result click for an id not in the content set", () => {
-    const album = createAlbum("al-1", "Album One");
-    useCategoryPlaylistsMock.mockReturnValue(createMockQuery<CategoryPayload>(buildPayload([album], [])));
+  it("offers a retry for any other failure", () => {
+    genre.isError = true;
+    genre.error = new Error("boom");
 
     renderWithProviders(<CategoryScreen />);
-    fireEvent.click(screen.getByText("Album One"));
-    openForResultMock.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 
-    expect(openForResultMock).not.toHaveBeenCalled();
+    expect(genre.refetch).toHaveBeenCalledTimes(1);
   });
 
-  it("navigates back when the back button is clicked", () => {
-    useCategoryPlaylistsMock.mockReturnValue(createMockQuery<CategoryPayload>(buildPayload([], [])));
+  it("goes back when the back button is pressed", () => {
+    genre.data = createGenrePageView();
 
     renderWithProviders(<CategoryScreen />);
-    fireEvent.click(screen.getByText("Back to Discover"));
+    fireEvent.click(screen.getByRole("button", { name: "Back to Discover" }));
 
     expect(backMock).toHaveBeenCalledTimes(1);
   });
