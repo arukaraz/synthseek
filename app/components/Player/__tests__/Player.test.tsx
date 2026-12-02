@@ -753,6 +753,65 @@ describe("the full stage on a phone", () => {
     expect(screen.getByRole("button", { name: enPlayer.controls.info })).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("folds the player controls away under the lyrics and brings them back with the lyrics still open", async () => {
+    const { actions, user } = renderPlayer({ fullscreen: true, lyricsOpen: true });
+
+    expect(screen.queryByRole("button", { name: enPlayer.controls.lyricsClose })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsFold }));
+
+    await waitFor(() => expect(screen.queryByRole("button", { name: enPlayer.controls.stop })).not.toBeInTheDocument());
+    expect(screen.queryByRole("slider", { name: enPlayer.controls.seek })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enPlayer.controls.lyrics })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enPlayer.controls.play })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: enPlayer.controls.more })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsUnfold }));
+
+    expect(screen.getByRole("button", { name: enPlayer.controls.stop })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enPlayer.controls.lyricsFold })).toBeInTheDocument();
+    expect(actions.toggleLyrics).not.toHaveBeenCalled();
+  });
+
+  it("closes the open drawer when the player controls fold away", async () => {
+    const { user } = renderPlayer({ fullscreen: true, lyricsOpen: true });
+
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.more }));
+    expect(screen.getByRole("button", { name: enPlayer.controls.settings })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsFold }));
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsUnfold }));
+
+    expect(screen.getByRole("button", { name: enPlayer.controls.more })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("puts the focus on the chevron when the folded bar brings the player controls back", async () => {
+    const { user } = renderPlayer({ fullscreen: true, lyricsOpen: true });
+
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsFold }));
+    const bar = screen
+      .getAllByRole("button", { name: new RegExp(enPlayer.controls.lyricsUnfold) })
+      .find((button) => button.hasAttribute("data-player-open-track"));
+    if (bar === undefined) throw new Error("the folded bar has no identity button");
+    await user.click(bar);
+
+    expect(screen.getByRole("button", { name: enPlayer.controls.lyricsFold })).toHaveFocus();
+  });
+
+  it("closes the lyrics from the folded action bar and brings the player controls back", async () => {
+    const { rerender, actions, view, user } = renderPlayer({ fullscreen: true, lyricsOpen: true });
+
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyricsFold }));
+    await user.click(screen.getByRole("button", { name: enPlayer.controls.lyrics }));
+    expect(actions.toggleLyrics).toHaveBeenCalled();
+
+    rerender(<Player view={{ ...view, lyricsOpen: false }} actions={actions} />);
+    expect(screen.getByRole("button", { name: enPlayer.controls.stop })).toBeInTheDocument();
+
+    rerender(<Player view={{ ...view, lyricsOpen: true }} actions={actions} />);
+    expect(screen.getByRole("button", { name: enPlayer.controls.lyricsFold })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enPlayer.controls.stop })).toBeInTheDocument();
+  });
+
   it("opens the track actions from the more corner", async () => {
     const { actions, user } = renderPlayer({ fullscreen: true });
 

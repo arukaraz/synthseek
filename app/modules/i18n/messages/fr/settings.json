@@ -1503,7 +1503,6 @@
       "description": "Donnez-lui un nom pour la reconnaître plus tard (par exemple, l'appareil ou l'application qui l'héberge).",
       "nameLabel": "Nom",
       "nameAriaLabel": "Nom de la clé API",
-      "namePlaceholder": "Claude Desktop",
       "create": "Créer la clé",
       "revealTitle": "Clé créée",
       "revealWarning": "Copiez-la maintenant. Pour votre sécurité, vous ne pourrez plus la revoir.",
@@ -1511,8 +1510,7 @@
       "copied": "Copiée",
       "copyFailed": "Échec de la copie de la clé",
       "done": "Terminé",
-      "scopesLabel": "Accès",
-      "scopesHelper": "Choisissez-en au moins un. La clé ne peut faire que ce que vous cochez ici, et jamais plus que votre propre compte."
+      "scopesLabel": "Accès"
     },
     "scopes": {
       "assistant": {

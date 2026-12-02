@@ -31,6 +31,8 @@
     "volumeControls": "Controles de volumen",
     "lyrics": "Letra",
     "lyricsClose": "Cerrar la letra",
+    "lyricsFold": "Ocultar los controles del reproductor",
+    "lyricsUnfold": "Mostrar los controles del reproductor",
     "settings": "Ajustes de reproducción",
     "region": "Reproductor"
   },

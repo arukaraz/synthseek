@@ -31,6 +31,8 @@
     "volumeControls": "Réglage du volume",
     "lyrics": "Paroles",
     "lyricsClose": "Fermer les paroles",
+    "lyricsFold": "Masquer les commandes du lecteur",
+    "lyricsUnfold": "Afficher les commandes du lecteur",
     "settings": "Réglages de lecture",
     "region": "Lecteur"
   },

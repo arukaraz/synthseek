@@ -31,6 +31,8 @@
     "volumeControls": "Volume controls",
     "lyrics": "Lyrics",
     "lyricsClose": "Close the lyrics",
+    "lyricsFold": "Hide the player controls",
+    "lyricsUnfold": "Show the player controls",
     "settings": "Playback settings",
     "region": "Player"
   },

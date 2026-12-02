@@ -15,7 +15,7 @@ export function ApiKeyScopePicker({ selected, onToggle }: ApiKeyScopePickerProps
   const { isAdmin } = useAuthContext();
 
   return (
-    <SettingsField label={t("api.create.scopesLabel")} helper={t("api.create.scopesHelper")}>
+    <SettingsField label={t("api.create.scopesLabel")}>
       <div role="group" aria-label={t("api.create.scopesLabel")} className={scopeList()}>
         {apiKeyScopeOptions(isAdmin).map((option) => {
           const checked = selected.includes(option.scope);

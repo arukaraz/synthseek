@@ -281,6 +281,7 @@ export const iconButton = cva(
         inline: "size-6",
         transport: "size-11 @player:size-8",
         stage: "size-11",
+        fold: "size-14",
       },
     },
     defaultVariants: { tone: "muted", size: "compact" },
@@ -858,6 +859,10 @@ export const stageDeviceLine = cva("text-secondary-400 mt-0.5 flex items-center 
 
 export const stageActions = cva("mt-1.5 flex items-center gap-4");
 
+export const stageFooterControls = cva("flex flex-col gap-3");
+
+export const stageMasthead = cva("relative h-16 flex-row items-center overflow-hidden py-0");
+
 export const stageFooter = cva("relative flex shrink-0 flex-col px-5 sm:px-15", {
   variants: {
     layout: {
@@ -870,7 +875,7 @@ export const stageFooter = cva("relative flex shrink-0 flex-col px-5 sm:px-15", 
 
 export const stageCoverSlot = cva("flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]");
 
-export const stageDrawerFrame = cva("w-full overflow-hidden");
+export const stageDrawerFrame = cva("w-full");
 
 export const stageController = cva(
   "border-fg/10 bg-surface/40 from-primary-600/15 to-accent-600/15 shadow-glass @container flex flex-col rounded-3xl border bg-linear-to-br p-3.5"

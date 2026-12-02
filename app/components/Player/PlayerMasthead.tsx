@@ -18,9 +18,9 @@ import {
   mastheadTitle,
   playButton,
 } from "./styles";
-import type { PlayerProps } from "./types";
+import type { PlayerMastheadProps } from "./types";
 
-export function PlayerMasthead({ view, actions }: PlayerProps) {
+export function PlayerMasthead({ view, actions, open, trailing }: PlayerMastheadProps) {
   const { t } = useTranslation("player");
 
   return (
@@ -28,8 +28,8 @@ export function PlayerMasthead({ view, actions }: PlayerProps) {
       <button
         type="button"
         className={mastheadIdentity()}
-        onClick={actions.toggleFullscreen}
-        {...labelledAfterContent(t("controls.openTrack"), [
+        onClick={open?.onSelect ?? actions.toggleFullscreen}
+        {...labelledAfterContent(open?.label ?? t("controls.openTrack"), [
           view.track.artworkUrl === null ? viewInitials(view) : null,
           view.track.title,
           view.track.artist,
@@ -62,7 +62,7 @@ export function PlayerMasthead({ view, actions }: PlayerProps) {
         <PlayGlyph view={view} spin="size-4" face="size-3.5" />
       </button>
       <SkipButton view={view} actions={actions} direction="next" className={mastheadNext()} iconClassName="size-4" />
-      <PlayerMoreMenu view={view} actions={actions} compact />
+      {trailing ?? <PlayerMoreMenu view={view} actions={actions} compact />}
     </div>
   );
 }

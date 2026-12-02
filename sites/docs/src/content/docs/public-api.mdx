@@ -14,7 +14,7 @@ import PublicApiReference from "../../components/PublicApiReference.astro";
 Synthseek has a REST API for your own scripts, dashboards and home automation. Each call acts as one member, with that member's role.
 
 1. Create a key in **Settings**, then **Connections**, under **Apps & API keys**.
-2. Tick **Read the library**.
+2. Under **Access**, select **Read the library**. That is the scope this first call needs.
 3. Run this command with your server's address:
 
 ```bash
@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer $SYNTHSEEK_KEY" https://your-instance/api/public/
 
 ## Keys and scopes
 
-A key does only what you ticked, and never more than your own account can. A write scope includes reading the same things. The admin scopes appear only for an admin.
+A key can do only what you selected under **Access** when you created it, and never more than your own account can. A write scope includes reading the same things. The admin scopes appear only for an admin.
 
 <PublicApiScopes />
 

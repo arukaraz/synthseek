@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "framer-motion";
-import { Info, ListMusic, Mic2, Minimize, MonitorSpeaker, X } from "lucide-react";
+import { Info, ListMusic, Minimize, MonitorSpeaker, X } from "lucide-react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +13,7 @@ import { FavouriteButton } from "./FavouriteButton";
 import { ListeningAvatars } from "./ListeningAvatars";
 import { LockedControl } from "./LockedControl";
 import { LyricsAutoScrollSwitch } from "./LyricsAutoScrollSwitch";
+import { LyricsToggle } from "./LyricsToggle";
 import { PlayerLyrics } from "./PlayerLyrics";
 import { PlayerMoreMenu } from "./PlayerMoreMenu";
 import { PlayerTransport } from "./PlayerTransport";
@@ -85,39 +86,20 @@ export function StageImmersive({ view, actions }: PlayerProps) {
         {side === "lyrics" && view.lyrics?.synced === true && view.lyrics.lines.length > 0 ? (
           <LyricsAutoScrollSwitch on={autoScroll} onChange={setAutoScroll} />
         ) : null}
+        <LyricsToggle view={view} actions={actions} pressed={side === "lyrics"} />
         {view.live === null ? (
-          <>
-            <button
-              type="button"
-              className={iconButton({ tone: side === "lyrics" ? "active" : "muted", size: "stage" })}
-              onClick={actions.toggleLyrics}
-              {...labelled(t("controls.lyrics"))}
-              aria-pressed={side === "lyrics"}
-            >
-              <Mic2 className="size-4" />
-            </button>
-            <button
-              type="button"
-              className={iconButton({ tone: view.queueOpen ? "active" : "muted", size: "stage" })}
-              onClick={actions.toggleQueue}
-              {...labelled(t("queue.title"))}
-              aria-pressed={view.queueOpen}
-              data-player-queue-toggle
-            >
-              <ListMusic className="size-4" />
-            </button>
-          </>
+          <button
+            type="button"
+            className={iconButton({ tone: view.queueOpen ? "active" : "muted", size: "stage" })}
+            onClick={actions.toggleQueue}
+            {...labelled(t("queue.title"))}
+            aria-pressed={view.queueOpen}
+            data-player-queue-toggle
+          >
+            <ListMusic className="size-4" />
+          </button>
         ) : (
-          <>
-            <LockedControl
-              icon={Mic2}
-              label={t("controls.lyrics")}
-              reason="noLyrics"
-              size="stage"
-              iconClassName="size-4"
-            />
-            <LockedControl icon={ListMusic} label={t("queue.title")} size="stage" iconClassName="size-4" />
-          </>
+          <LockedControl icon={ListMusic} label={t("queue.title")} size="stage" iconClassName="size-4" />
         )}
         <FavouriteButton view={view} actions={actions} size="stage" />
         <button

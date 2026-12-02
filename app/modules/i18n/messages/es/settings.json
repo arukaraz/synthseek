@@ -1506,7 +1506,6 @@
       "description": "Ponle un nombre para reconocerla más tarde (por ejemplo, el dispositivo o la app donde vive).",
       "nameLabel": "Nombre",
       "nameAriaLabel": "Nombre de la clave de API",
-      "namePlaceholder": "Claude Desktop",
       "create": "Crear clave",
       "revealTitle": "Clave creada",
       "revealWarning": "Cópiala ahora. Por tu seguridad, no podrás volver a verla.",
@@ -1514,8 +1513,7 @@
       "copied": "Copiada",
       "copyFailed": "No se pudo copiar la clave",
       "done": "Listo",
-      "scopesLabel": "Acceso",
-      "scopesHelper": "Elige al menos uno. La clave solo puede hacer lo que marques aquí, y nunca más de lo que puede tu propia cuenta."
+      "scopesLabel": "Acceso"
     },
     "scopes": {
       "assistant": {

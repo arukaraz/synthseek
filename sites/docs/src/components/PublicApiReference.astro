@@ -50,7 +50,9 @@ import { API_GROUPS } from "../lib/public-api";
         {group.operations.map((operation) => (
           <details class="dx-api-op">
             <summary>
-              <span class="dx-api-method">{operation.method}</span>
+              <span class="dx-api-method" data-method={operation.method}>
+                {operation.method}
+              </span>
               <code class="dx-api-path">{operation.path}</code>
               <h4 id={operation.id}>{operation.summary}</h4>
             </summary>

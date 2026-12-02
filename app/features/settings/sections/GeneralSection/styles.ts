@@ -8,7 +8,7 @@ export const credentialRevokeCell = cva("w-12 text-right");
 
 export const tokenBox = cva("bg-fg/5 ring-fg/10 text-fg block break-all rounded-lg p-3 font-mono text-xs ring-1");
 
-export const scopeList = cva("flex flex-col gap-2");
+export const scopeList = cva("grid grid-cols-1 gap-2 sm:grid-cols-2");
 
 export const scopeRow = cva("border-fg/10 bg-fg/5 flex cursor-pointer items-start gap-3 rounded-lg border p-3", {
   variants: { checked: { true: "border-primary/40", false: "" } },

@@ -31,6 +31,8 @@
     "volumeControls": "Lautstärkeregler",
     "lyrics": "Songtext",
     "lyricsClose": "Songtext schließen",
+    "lyricsFold": "Player-Steuerung ausblenden",
+    "lyricsUnfold": "Player-Steuerung einblenden",
     "settings": "Wiedergabeeinstellungen",
     "region": "Player"
   },

@@ -148,11 +148,11 @@ export const stageFade: Variants = {
 };
 
 export const stageDrawer: Variants = {
-  closed: { height: 0, opacity: 0, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } },
-  open: { height: "auto", opacity: 1, transition: panelIn },
+  closed: { height: 0, opacity: 0, overflow: "hidden", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } },
+  open: { height: "auto", opacity: 1, transition: panelIn, transitionEnd: { overflow: "visible" } },
 };
 
 export const stageDrawerFade: Variants = {
-  closed: { height: 0, opacity: 0, transition: { duration: 0 } },
-  open: { height: "auto", opacity: 1, transition: { duration: 0 } },
+  closed: { height: 0, opacity: 0, overflow: "hidden", transition: { duration: 0 } },
+  open: { height: "auto", opacity: 1, transition: { duration: 0 }, transitionEnd: { overflow: "visible" } },
 };

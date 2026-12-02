@@ -1,6 +1,6 @@
 "use client";
 
-import { LocateFixed, X } from "lucide-react";
+import { ChevronDown, ChevronUp, LocateFixed, X } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,7 +20,7 @@ import {
 import type { PlayerLyricsProps } from "./types";
 import { useLyricFollow } from "./useLyricFollow";
 
-export function PlayerLyrics({ view, actions, column }: PlayerLyricsProps) {
+export function PlayerLyrics({ view, actions, column, fold }: PlayerLyricsProps) {
   const { t } = useTranslation("player");
   const reduceMotion = useMotionReduced();
   const lines = view.lyrics?.lines ?? [];
@@ -74,7 +74,19 @@ export function PlayerLyrics({ view, actions, column }: PlayerLyricsProps) {
           {t("lyrics.backToLine")}
         </button>
       ) : null}
-      {column === undefined ? (
+      {column === undefined && fold !== undefined ? (
+        <button
+          type="button"
+          ref={fold.buttonRef}
+          className={iconButton({ size: "fold" })}
+          onClick={fold.onToggle}
+          aria-expanded={!fold.folded}
+          {...labelled(t(fold.folded ? "controls.lyricsUnfold" : "controls.lyricsFold"))}
+        >
+          {fold.folded ? <ChevronUp className="size-7" /> : <ChevronDown className="size-7" />}
+        </button>
+      ) : null}
+      {column === undefined && fold === undefined ? (
         <button
           type="button"
           className={iconButton({ size: "stage" })}

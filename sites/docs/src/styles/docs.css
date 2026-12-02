@@ -344,8 +344,10 @@
 @layer components {
   .dx-api-jump {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 5px;
     padding: 10px 0;
     margin: 14px 0 6px;
     background: var(--surface-bg);
@@ -363,8 +365,10 @@
     color: var(--surface-fg);
     border: 1px solid var(--border-default);
     border-radius: 999px;
-    padding: 3px 11px;
-    font-size: 13px;
+    padding: 3px 9px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
     text-decoration: none;
   }
 
@@ -422,11 +426,30 @@
   }
 
   .dx-api-method {
-    color: var(--color-primary-400);
+    --dx-method: var(--color-primary-400);
+    justify-self: start;
+    color: var(--dx-method);
+    background: color-mix(in oklch, var(--dx-method) 14%, transparent);
+    border: 1px solid color-mix(in oklch, var(--dx-method) 35%, transparent);
+    border-radius: 6px;
+    padding: 1px 6px;
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
+  }
+
+  .dx-api-method[data-method="GET"] {
+    --dx-method: var(--success-vivid);
+  }
+
+  .dx-api-method[data-method="PUT"],
+  .dx-api-method[data-method="PATCH"] {
+    --dx-method: var(--warning-vivid);
+  }
+
+  .dx-api-method[data-method="DELETE"] {
+    --dx-method: var(--destructive-vivid);
   }
 
   .dx-prose .dx-api-op .dx-api-path {

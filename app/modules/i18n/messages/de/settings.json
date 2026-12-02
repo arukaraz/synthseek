@@ -1503,7 +1503,6 @@
       "description": "Gib ihm einen Namen, damit du ihn später erkennst (zum Beispiel das Gerät oder die App, auf dem er verwendet wird).",
       "nameLabel": "Name",
       "nameAriaLabel": "Name des API-Schlüssels",
-      "namePlaceholder": "Claude Desktop",
       "create": "Schlüssel erstellen",
       "revealTitle": "Schlüssel erstellt",
       "revealWarning": "Kopiere ihn jetzt. Zu deiner Sicherheit kannst du ihn nicht erneut sehen.",
@@ -1511,8 +1510,7 @@
       "copied": "Kopiert",
       "copyFailed": "Schlüssel konnte nicht kopiert werden",
       "done": "Fertig",
-      "scopesLabel": "Zugriff",
-      "scopesHelper": "Wähle mindestens einen aus. Der Schlüssel kann nur, was du hier ankreuzt, und nie mehr als dein eigenes Konto."
+      "scopesLabel": "Zugriff"
     },
     "scopes": {
       "assistant": {

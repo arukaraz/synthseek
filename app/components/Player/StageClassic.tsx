@@ -2,15 +2,19 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Minimize, MonitorSpeaker } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useMotionReduced } from "@hooks/ui/useMotionReduced";
+import { cn } from "@utils/cn";
 import { stageFlip as stageFlipVariants, stageFade } from "@utils/animations";
 
+import { HeaderProgress } from "./HeaderProgress";
 import { ListeningAvatars } from "./ListeningAvatars";
+import { LyricsToggle } from "./LyricsToggle";
 import { MiniPlayer } from "./MiniPlayer";
 import { PlayerLyrics } from "./PlayerLyrics";
+import { PlayerMasthead } from "./PlayerMasthead";
 import { PlayerTransport } from "./PlayerTransport";
 import { PlayerVolume } from "./PlayerVolume";
 import { StageActions } from "./StageActions";
@@ -25,13 +29,16 @@ import {
   iconButton,
   stageActions,
   stageBackdrop,
+  stageController,
   stageCoverSlot,
   stageDeviceLine,
   stageFace,
   stageFlip,
   stageFooter,
+  stageFooterControls,
   stageHeader,
   stageMain,
+  stageMasthead,
   stageMeta,
   stageTint,
   stageTitle,
@@ -46,6 +53,24 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
   const faceVariants = reduceMotion ? stageFade : stageFlipVariants;
   const wide = layout === "wide";
   const [drawer, setDrawer] = useState<StageDrawerName | null>(null);
+  const [lyricsFolded, setLyricsFolded] = useState(false);
+  if (lyricsFolded && !view.lyricsOpen) setLyricsFolded(false);
+  const foldButton = useRef<HTMLButtonElement | null>(null);
+  const folded = lyricsFolded && !wide;
+  const lyricsFold = wide
+    ? undefined
+    : {
+        folded,
+        buttonRef: foldButton,
+        onToggle: () => {
+          setDrawer(null);
+          setLyricsFolded((current) => !current);
+        },
+      };
+  const unfold = () => {
+    setLyricsFolded(false);
+    foldButton.current?.focus();
+  };
   const cover = (
     <TrackCover
       initials={viewInitials(view)}
@@ -96,7 +121,7 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
                     animate="settled"
                     exit="leaveToRight"
                   >
-                    <PlayerLyrics view={view} actions={actions} />
+                    <PlayerLyrics view={view} actions={actions} fold={lyricsFold} />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -139,22 +164,40 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
 
           <div className={stageFooter({ layout })}>
             {wide ? (
-              <div className={stageTransport()}>
-                <PlayerTransport view={view} actions={actions} size="stage" joined />
-              </div>
-            ) : null}
-            <StageScrub view={view} actions={actions} />
-            {wide ? (
-              <div className={stageVolume()}>
-                <PlayerVolume view={view} actions={actions} size="stage" />
-              </div>
+              <>
+                <div className={stageTransport()}>
+                  <PlayerTransport view={view} actions={actions} size="stage" joined />
+                </div>
+                <StageScrub view={view} actions={actions} />
+                <div className={stageVolume()}>
+                  <PlayerVolume view={view} actions={actions} size="stage" />
+                </div>
+              </>
             ) : (
-              <StageController
-                view={view}
-                actions={actions}
-                drawer={drawer}
-                onToggle={(next) => setDrawer((current) => (current === next ? null : next))}
-              />
+              <>
+                <StageDrawer open={folded}>
+                  <div className={cn(stageController(), stageMasthead())}>
+                    <PlayerMasthead
+                      view={view}
+                      actions={actions}
+                      open={{ label: t("controls.lyricsUnfold"), onSelect: unfold }}
+                      trailing={<LyricsToggle view={view} actions={actions} pressed={view.lyricsOpen} />}
+                    />
+                    <HeaderProgress view={view} />
+                  </div>
+                </StageDrawer>
+                <StageDrawer open={!folded}>
+                  <div className={stageFooterControls()}>
+                    <StageScrub view={view} actions={actions} />
+                    <StageController
+                      view={view}
+                      actions={actions}
+                      drawer={drawer}
+                      onToggle={(next) => setDrawer((current) => (current === next ? null : next))}
+                    />
+                  </div>
+                </StageDrawer>
+              </>
             )}
           </div>
         </>

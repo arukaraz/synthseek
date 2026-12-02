@@ -682,8 +682,24 @@ export interface PrivateSessionStatusProps {
   onEnd: () => void;
 }
 
+export interface LyricsToggleProps extends PlayerProps {
+  pressed: boolean;
+}
+
+export interface PlayerMastheadProps extends PlayerProps {
+  open?: { label: string; onSelect: () => void };
+  trailing?: ReactNode;
+}
+
+export interface LyricsFold {
+  folded: boolean;
+  buttonRef: RefObject<HTMLButtonElement | null>;
+  onToggle: () => void;
+}
+
 export interface PlayerLyricsProps extends PlayerProps {
   column?: LyricsColumnOptions;
+  fold?: LyricsFold;
 }
 
 export interface PlayerCoverProps {

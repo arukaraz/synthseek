@@ -73,7 +73,7 @@ export function CreateApiKeyDialog({ open, onOpenChange }: CreateApiKeyDialogPro
         if (!next) handleClose();
       }}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-2xl">
         {created ? (
           <div className="flex flex-col gap-4">
             <DialogHeader>
@@ -102,12 +102,7 @@ export function CreateApiKeyDialog({ open, onOpenChange }: CreateApiKeyDialogPro
             </DialogHeader>
 
             <SettingsField label={t("api.create.nameLabel")}>
-              <SettingsTextInput
-                value={name}
-                onChange={setName}
-                placeholder={t("api.create.namePlaceholder")}
-                ariaLabel={t("api.create.nameAriaLabel")}
-              />
+              <SettingsTextInput value={name} onChange={setName} ariaLabel={t("api.create.nameAriaLabel")} />
             </SettingsField>
 
             <ApiKeyScopePicker selected={scopes} onToggle={toggleScope} />

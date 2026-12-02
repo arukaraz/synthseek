@@ -1503,7 +1503,6 @@
       "description": "Give it a name so you can recognize it later (for example, the device or app it lives on).",
       "nameLabel": "Name",
       "nameAriaLabel": "API key name",
-      "namePlaceholder": "Claude Desktop",
       "create": "Create key",
       "revealTitle": "Key created",
       "revealWarning": "Copy it now. For your security, you will not be able to see it again.",
@@ -1511,8 +1510,7 @@
       "copied": "Copied",
       "copyFailed": "Failed to copy key",
       "done": "Done",
-      "scopesLabel": "Access",
-      "scopesHelper": "Choose at least one. The key can do only what you tick here, and never more than your own account can."
+      "scopesLabel": "Access"
     },
     "scopes": {
       "assistant": {

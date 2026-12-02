@@ -1,10 +1,11 @@
 "use client";
 
-import { Mic2, MonitorSpeaker, Settings2, Users } from "lucide-react";
+import { MonitorSpeaker, Settings2, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { FavouriteButton } from "./FavouriteButton";
 import { LockedControl } from "./LockedControl";
+import { LyricsToggle } from "./LyricsToggle";
 import { PrivateSessionStatus } from "./PrivateSessionStatus";
 import { ScrobbleStatus } from "./ScrobbleStatus";
 import { UpgradeButton } from "./UpgradeButton";
@@ -30,19 +31,7 @@ export function StageActions({ view, actions }: StageActionsProps) {
           onToggle={actions.toggleScrobbling}
         />
       )}
-      {live ? (
-        <LockedControl icon={Mic2} label={t("controls.lyrics")} reason="noLyrics" size="stage" iconClassName="size-4" />
-      ) : (
-        <button
-          type="button"
-          className={iconButton({ tone: view.lyricsOpen ? "active" : "muted", size: "stage" })}
-          onClick={actions.toggleLyrics}
-          {...labelled(t("controls.lyrics"))}
-          aria-pressed={view.lyricsOpen}
-        >
-          <Mic2 className="size-4" />
-        </button>
-      )}
+      <LyricsToggle view={view} actions={actions} pressed={view.lyricsOpen} />
       <button
         type="button"
         className={iconButton({ tone: view.settingsOpen ? "active" : "muted", size: "stage" })}
