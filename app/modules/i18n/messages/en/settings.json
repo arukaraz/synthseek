@@ -554,6 +554,11 @@
     "enrichment": {
       "title": "Metadata Enrichment",
       "description": "External services that enrich your library with artwork, fingerprinting fallbacks, and tagging data. All optional but recommended, leave empty to fall back to public defaults or skip the feature.",
+      "groups": {
+        "acoustid": "AcoustID",
+        "lastfm": "Last.fm",
+        "other": "Other services"
+      },
       "fanartKey": {
         "label": "FanART API key",
         "helper": "Artwork sourcing."
@@ -572,9 +577,6 @@
         "helper": "The key on your account page at acoustid.org. AcoustID needs it for lookups."
       },
       "acoustidStatus": {
-        "healthy": "AcoustID ready",
-        "unhealthy": "AcoustID needs attention",
-        "notConfigured": "AcoustID not set up",
         "soon": "AcoustID needs a user key soon"
       },
       "lastfmKey": {
@@ -1479,6 +1481,7 @@
       "created": "Created",
       "lastUsed": "Last used",
       "app": "App",
+      "access": "Access",
       "actions": "Actions"
     },
     "neverUsed": "Never"
@@ -1490,7 +1493,7 @@
       "loading": "Loading keys…",
       "newKey": "New key",
       "loadError": "Failed to load keys: {{message}}",
-      "description": "For scripts, and for assistants that cannot use OAuth."
+      "description": "For scripts and apps that use the public API, and for assistants that cannot use OAuth."
     },
     "row": {
       "revokeLabel": "Revoke {{name}}"
@@ -1507,11 +1510,45 @@
       "copy": "Copy key",
       "copied": "Copied",
       "copyFailed": "Failed to copy key",
-      "done": "Done"
+      "done": "Done",
+      "scopesLabel": "Access",
+      "scopesHelper": "Choose at least one. The key can do only what you tick here, and never more than your own account can."
+    },
+    "scopes": {
+      "assistant": {
+        "label": "AI assistants",
+        "hint": "Connect an assistant through the MCP endpoint.",
+        "short": "Assistant"
+      },
+      "libraryRead": {
+        "label": "Read the library",
+        "hint": "Search tracks and see library totals.",
+        "short": "Library: read"
+      },
+      "requestsRead": {
+        "label": "Read requests",
+        "hint": "See requests and their progress.",
+        "short": "Requests: read"
+      },
+      "requestsWrite": {
+        "label": "Make and manage requests",
+        "hint": "Request tracks, albums and playlists, and retry, pause or cancel them. Includes reading requests.",
+        "short": "Requests: write"
+      },
+      "playlistsRead": {
+        "label": "Read playlists",
+        "hint": "List playlists and their tracks.",
+        "short": "Playlists: read"
+      },
+      "playlistsWrite": {
+        "label": "Edit playlists",
+        "hint": "Create, change and delete playlists. Includes reading playlists.",
+        "short": "Playlists: write"
+      }
     },
     "revoke": {
       "title": "Revoke API key",
-      "message": "Any assistant using this key will immediately lose access. This cannot be undone.",
+      "message": "Any app or assistant using this key will immediately lose access. This cannot be undone.",
       "confirm": "Revoke"
     }
   },
@@ -1527,7 +1564,7 @@
     "oauthLabel": "Sign in (OAuth)",
     "oauthBody": "For claude.ai web and native connectors. Add the endpoint as a custom connector and sign in with your Synthseek account. No key needed, and access follows your role.",
     "keyLabel": "API key",
-    "keyBody": "For Claude Code, Cursor, or Claude Desktop (via mcp-remote). Create a key below and send it as the bearer token: Authorization: Bearer <your key>.",
+    "keyBody": "For Claude Code, Cursor, or Claude Desktop (via mcp-remote). Create a key below with AI assistants access and send it as the bearer token: Authorization: Bearer <your key>.",
     "toolsTitle": "Available tools",
     "toolsDocs": "See every tool in the docs"
   },

@@ -11,7 +11,8 @@ import { SettingsField } from "../../components/SettingsField";
 import { SettingsSecretInput } from "../../components/SettingsSecretInput";
 import { SettingsTextInput } from "../../components/SettingsTextInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
-import { AcoustidStatusBadge } from "./AcoustidStatusBadge";
+import { cardDivider, cardSectionHeader } from "../../styles";
+import { AcoustidKeyAttention } from "./AcoustidKeyAttention";
 import type { EnrichmentCardProps } from "./types";
 
 export function EnrichmentCard({ initial }: EnrichmentCardProps) {
@@ -29,37 +30,7 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
       description={t("metadata.enrichment.description")}
       anchor="enrichment"
     >
-      <SettingsField
-        label={t("metadata.enrichment.fanartKey.label")}
-        helper={t("metadata.enrichment.fanartKey.helper")}
-        anchor="connections.enrichment.fanartApiKey"
-      >
-        <SettingsSecretInput
-          value={draft.fanartApiKey}
-          onChange={(v) => setField("fanartApiKey", v)}
-          source={{
-            kind: "stored",
-            reveal: () => reveal({ section: "connections.enrichment", field: "fanartApiKey" }),
-          }}
-        />
-      </SettingsField>
-
-      <SettingsField
-        label={t("metadata.enrichment.musicbrainzEmail.label")}
-        helper={t("metadata.enrichment.musicbrainzEmail.helper")}
-        anchor="connections.enrichment.musicbrainzEmail"
-      >
-        <SettingsTextInput
-          value={draft.musicbrainzEmail}
-          onChange={(v) => setField("musicbrainzEmail", v)}
-          type="email"
-          autoComplete="email"
-          placeholder={t("metadata.enrichment.musicbrainzEmail.placeholder")}
-        />
-      </SettingsField>
-
-      <AcoustidStatusBadge />
-
+      <span className={cardSectionHeader()}>{t("metadata.enrichment.groups.acoustid")}</span>
       <SettingsField
         label={t("metadata.enrichment.acoustidKey.label")}
         helper={t("metadata.enrichment.acoustidKey.helper")}
@@ -77,6 +48,7 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
 
       <SettingsField
         label={t("metadata.enrichment.acoustidUserKey.label")}
+        labelTrailing={<AcoustidKeyAttention />}
         helper={t("metadata.enrichment.acoustidUserKey.helper")}
         anchor="connections.enrichment.acoustidUserKey"
       >
@@ -90,6 +62,8 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
         />
       </SettingsField>
 
+      <div role="separator" className={cardDivider()} />
+      <span className={cardSectionHeader()}>{t("metadata.enrichment.groups.lastfm")}</span>
       <SettingsField
         label={t("metadata.enrichment.lastfmKey.label")}
         helper={t("metadata.enrichment.lastfmKey.helper")}
@@ -117,6 +91,37 @@ export function EnrichmentCard({ initial }: EnrichmentCardProps) {
             kind: "stored",
             reveal: () => reveal({ section: "connections.enrichment", field: "lastfmApiSecret" }),
           }}
+        />
+      </SettingsField>
+
+      <div role="separator" className={cardDivider()} />
+      <span className={cardSectionHeader()}>{t("metadata.enrichment.groups.other")}</span>
+      <SettingsField
+        label={t("metadata.enrichment.fanartKey.label")}
+        helper={t("metadata.enrichment.fanartKey.helper")}
+        anchor="connections.enrichment.fanartApiKey"
+      >
+        <SettingsSecretInput
+          value={draft.fanartApiKey}
+          onChange={(v) => setField("fanartApiKey", v)}
+          source={{
+            kind: "stored",
+            reveal: () => reveal({ section: "connections.enrichment", field: "fanartApiKey" }),
+          }}
+        />
+      </SettingsField>
+
+      <SettingsField
+        label={t("metadata.enrichment.musicbrainzEmail.label")}
+        helper={t("metadata.enrichment.musicbrainzEmail.helper")}
+        anchor="connections.enrichment.musicbrainzEmail"
+      >
+        <SettingsTextInput
+          value={draft.musicbrainzEmail}
+          onChange={(v) => setField("musicbrainzEmail", v)}
+          type="email"
+          autoComplete="email"
+          placeholder={t("metadata.enrichment.musicbrainzEmail.placeholder")}
         />
       </SettingsField>
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import i18n from "@modules/i18n";
@@ -22,6 +22,9 @@ vi.mock("@hooks/api/mutations/settings/useRevealSecret", () => ({ useRevealSetti
 
 const acoustidStatus = vi.hoisted(() => ({ data: undefined as unknown }));
 vi.mock("@hooks/api/queries/useAcoustidStatus", () => ({ useAcoustidStatus: () => acoustidStatus }));
+
+const router = vi.hoisted(() => ({ push: vi.fn() }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/settings/metadata", useRouter: () => router }));
 
 import { EnrichmentCard } from "../EnrichmentCard";
 
@@ -52,25 +55,29 @@ function secretInputFor(label: string): HTMLInputElement {
   return input;
 }
 
-describe("EnrichmentCard", () => {
-  it("shows above the AcoustID keys that AcoustID refuses the user key, and with which code", () => {
-    acoustidStatus.data = {
-      configured: true,
-      status: "unhealthy",
-      message: "refused",
-      messageCode: "ACOUSTID_USER_KEY_REFUSED",
-      messageParams: { code: "6" },
-    };
-    i18n.addResource("en", "health", "ACOUSTID_USER_KEY_REFUSED", "Refused (code {{code}})");
+function fieldLabelled(label: string): HTMLElement {
+  const field = screen.getByText(label).closest<HTMLElement>("[data-anchor-target]");
+  if (!field) throw new Error(`no field labelled ${label}`);
+  return field;
+}
 
+function acoustidKeyField(): HTMLElement {
+  return fieldLabelled("AcoustID user key");
+}
+
+describe("EnrichmentCard", () => {
+  it("groups AcoustID first, then Last.fm, then the other services, split by dividers", () => {
     render(<EnrichmentCard initial={initial} />);
 
-    expect(screen.getByRole("status")).toHaveTextContent("AcoustID needs attention");
-    expect(screen.getByText("Refused (code 6)")).toBeInTheDocument();
-    acoustidStatus.data = undefined;
+    const order = ["AcoustID", "AcoustID API key", "Last.fm", "Last.fm API key", "Other services", "FanART API key"];
+    const nodes = order.map((text) => screen.getByText(text, { exact: true }));
+    nodes.slice(1).forEach((node, index) => {
+      expect(nodes[index].compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+    expect(screen.getAllByRole("separator")).toHaveLength(2);
   });
 
-  it("does not call AcoustID ready while the user key it will soon need is missing", () => {
+  it("leaves the AcoustID API key unflagged while a user key is needed soon", () => {
     acoustidStatus.data = {
       configured: true,
       status: "healthy",
@@ -81,10 +88,53 @@ describe("EnrichmentCard", () => {
 
     render(<EnrichmentCard initial={initial} />);
 
-    const badge = screen.getByRole("status");
-    expect(badge).toHaveTextContent("AcoustID needs a user key soon");
-    expect(badge).not.toHaveTextContent("AcoustID ready");
-    expect(badge.className).toContain("warning");
+    expect(within(fieldLabelled("AcoustID API key")).queryByRole("button", { name: "View details" })).toBeNull();
+    acoustidStatus.data = undefined;
+  });
+
+  it("flags beside the AcoustID user key that it is needed soon, and links to System status", async () => {
+    acoustidStatus.data = {
+      configured: true,
+      status: "healthy",
+      message: "soon",
+      messageCode: "ACOUSTID_USER_KEY_SOON",
+      messageParams: { date: "2027-01-01" },
+    };
+
+    render(<EnrichmentCard initial={initial} />);
+
+    const field = acoustidKeyField();
+    const icon = within(field).getByRole("button", { name: "AcoustID needs a user key soon" });
+    expect(icon.className).toContain("warning");
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText(/User key not set/)).toBeNull();
+    await userEvent.click(within(field).getByRole("button", { name: "View details" }));
+    expect(router.push).toHaveBeenCalledWith("/settings/maintenance/status");
+    acoustidStatus.data = undefined;
+  });
+
+  it("flags a refused user key as a problem beside the AcoustID user key", () => {
+    acoustidStatus.data = {
+      configured: true,
+      status: "unhealthy",
+      message: "refused",
+      messageCode: "ACOUSTID_USER_KEY_REFUSED",
+      messageParams: { code: "6" },
+    };
+
+    render(<EnrichmentCard initial={initial} />);
+
+    const icon = within(acoustidKeyField()).getByRole("button", { name: "AcoustID refuses the user key" });
+    expect(icon.className).toContain("destructive");
+    acoustidStatus.data = undefined;
+  });
+
+  it("shows nothing beside the AcoustID user key while AcoustID is ready", () => {
+    acoustidStatus.data = { configured: true, status: "healthy", message: "ready", messageCode: "ACOUSTID_READY" };
+
+    render(<EnrichmentCard initial={initial} />);
+
+    expect(within(acoustidKeyField()).queryByRole("button", { name: "View details" })).toBeNull();
     acoustidStatus.data = undefined;
   });
 
@@ -109,11 +159,11 @@ describe("EnrichmentCard", () => {
     for (const eye of screen.getAllByLabelText(enSettings.shell.secretInput.reveal)) await userEvent.click(eye);
 
     expect(reveal.mock.calls.map(([ref]) => ref)).toEqual([
-      { section: "connections.enrichment", field: "fanartApiKey" },
       { section: "connections.enrichment", field: "acoustidApiKey" },
       { section: "connections.enrichment", field: "acoustidUserKey" },
       { section: "connections.enrichment", field: "lastfmApiKey" },
       { section: "connections.enrichment", field: "lastfmApiSecret" },
+      { section: "connections.enrichment", field: "fanartApiKey" },
       { section: "connections.enrichment", field: "songlinkApiKey" },
       { section: "connections.enrichment", field: "discogsToken" },
       { section: "connections.enrichment", field: "ticketmasterApiKey" },

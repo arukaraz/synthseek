@@ -4,20 +4,22 @@ import i18n from "@modules/i18n";
 
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
-import { buildRedirectUri, localizedHealthParams, previewName, sameOrder } from "../helpers";
+import { acoustidAttentionOf, buildRedirectUri, previewName, sameOrder } from "../helpers";
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
 });
 
-describe("localizedHealthParams", () => {
-  it("writes a health message's date in the reader's language, on the calendar day the server meant", () => {
-    expect(localizedHealthParams({ date: "2027-01-01", code: "6" })).toEqual({ date: "January 1, 2027", code: "6" });
+describe("acoustidAttentionOf", () => {
+  it("warns about a user key that will soon be needed, and flags a missing or refused one as a problem", () => {
+    expect(acoustidAttentionOf("ACOUSTID_USER_KEY_SOON")?.tone).toBe("warning");
+    expect(acoustidAttentionOf("ACOUSTID_USER_KEY_MISSING")?.tone).toBe("danger");
+    expect(acoustidAttentionOf("ACOUSTID_USER_KEY_REFUSED")?.tone).toBe("danger");
   });
 
-  it("leaves params without a date as they are", () => {
-    expect(localizedHealthParams({ code: "6" })).toEqual({ code: "6" });
-    expect(localizedHealthParams(undefined)).toBeUndefined();
+  it("asks for nothing while AcoustID is ready or before its state is known", () => {
+    expect(acoustidAttentionOf("ACOUSTID_READY")).toBeNull();
+    expect(acoustidAttentionOf(undefined)).toBeNull();
   });
 });
 

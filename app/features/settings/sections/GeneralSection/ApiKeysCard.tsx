@@ -13,6 +13,7 @@ import { confirm } from "@utils/confirm";
 import { SettingsCard } from "../../components/SettingsCard";
 import { CreateApiKeyDialog } from "./CreateApiKeyDialog";
 import { buildCredentialColumns } from "./credentialColumns";
+import { orderedScopeKeys } from "./helpers";
 import { connectionError, connectionMeta } from "./styles";
 import type { ApiKeySummary } from "./types";
 
@@ -37,6 +38,10 @@ export function ApiKeysCard() {
     revoking: revoke.isPending,
     onRevoke: handleRevoke,
     revokeLabelKey: "api.row.revokeLabel",
+    accessOf: (apiKey) =>
+      orderedScopeKeys(apiKey.scopes)
+        .map((key) => t(`api.scopes.${key}.short`))
+        .join(", "),
   });
 
   return (

@@ -16,7 +16,7 @@ Every connection belongs to one member. The assistant sees and acts on that memb
 ### What you need
 
 - A publicly reachable HTTPS address for your instance, set as `PUBLIC_BASE_URL`. Assistants that run in the cloud call back over the internet, so a local address will not work for them.
-- Either an API key created in **Settings**, then **Connections**, under **Apps & API keys**, or the OAuth flow, which most clients will use automatically.
+- Either an API key with **AI assistants** access, created in **Settings**, then **Connections**, under **Apps & API keys**, or the OAuth flow, which most clients will use automatically.
 
 ### The endpoint
 
@@ -24,7 +24,7 @@ Every connection belongs to one member. The assistant sees and acts on that memb
 POST https://your-instance/api/v1/mcp
 ```
 
-It speaks Streamable HTTP and accepts either a Bearer API key or an OAuth 2.1 access token. Synthseek runs its own OAuth authorisation server with a consent screen, so a client that supports discovery needs nothing but the URL.
+It speaks Streamable HTTP. It accepts either a Bearer API key with AI assistants access or an OAuth 2.1 access token. Synthseek runs its own OAuth authorisation server with a consent screen, so a client that supports discovery needs nothing but the URL.
 
 ### Example, Claude Code
 

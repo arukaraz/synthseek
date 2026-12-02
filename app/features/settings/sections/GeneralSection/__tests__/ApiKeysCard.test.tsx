@@ -51,6 +51,7 @@ const key: ApiKeySummary = {
   id: "key-1",
   name: "Claude Desktop",
   prefix: "ssk_a1b2c3d4",
+  scopes: ["mcp"],
   last_used_at: null,
   created_at: new Date("2024-01-01T00:00:00Z"),
 };
@@ -102,6 +103,30 @@ describe("ApiKeysCard", () => {
     expect(within(rows[1]).getByText("Claude Desktop")).toBeInTheDocument();
     expect(within(rows[1]).getByText(enSettings.credentialTable.neverUsed)).toBeInTheDocument();
     expect(within(rows[2]).queryByText(enSettings.credentialTable.neverUsed)).not.toBeInTheDocument();
+  });
+
+  it("names each key's access in the scope picker's order, whatever order it was stored in", () => {
+    const integration: ApiKeySummary = {
+      ...key,
+      id: "key-3",
+      name: "Dashboard",
+      scopes: ["playlists:write", "library:read", "mcp"],
+    };
+    apiKeysQuery = createMockQuery<ApiKeySummary[]>([key, integration]);
+    render(<ApiKeysCard />);
+
+    const table = screen.getByRole("table");
+    expect(
+      within(table).getByRole("columnheader", { name: enSettings.credentialTable.columns.access })
+    ).toBeInTheDocument();
+    const rows = within(table).getAllByRole("row");
+    const scopes = enSettings.api.scopes;
+    expect(within(rows[1]).getByText(scopes.assistant.short)).toBeInTheDocument();
+    expect(
+      within(rows[2]).getByText(
+        [scopes.assistant.short, scopes.libraryRead.short, scopes.playlistsWrite.short].join(", ")
+      )
+    ).toBeInTheDocument();
   });
 
   it("revokes a key only once the confirmation is accepted", async () => {

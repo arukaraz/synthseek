@@ -1,11 +1,18 @@
 import i18n from "@locale";
-import { formatCalendarDate } from "@utils/formatters";
 
-import type { Affix } from "./types";
+import type { AcoustidAttention, Affix } from "./types";
 
-export function localizedHealthParams(params: Record<string, string> | undefined): Record<string, string> | undefined {
-  if (params?.date === undefined) return params;
-  return { ...params, date: formatCalendarDate(params.date) ?? params.date };
+export function acoustidAttentionOf(messageCode: string | undefined): AcoustidAttention | null {
+  switch (messageCode) {
+    case "ACOUSTID_USER_KEY_SOON":
+      return { tone: "warning", message: "metadata.enrichment.acoustidStatus.soon" };
+    case "ACOUSTID_USER_KEY_MISSING":
+      return { tone: "danger", message: "maintenance.systemStatus.problems.acoustid_user_key_missing.title" };
+    case "ACOUSTID_USER_KEY_REFUSED":
+      return { tone: "danger", message: "maintenance.systemStatus.problems.acoustid_user_key_refused.title" };
+    default:
+      return null;
+  }
 }
 
 export function previewName(affix: Affix, separator: string, username: string): string {

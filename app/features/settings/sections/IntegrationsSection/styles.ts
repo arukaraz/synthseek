@@ -23,3 +23,29 @@ export const cardNotice = cva("text-warning-vivid text-xs");
 export const chainMark = cva("bg-fg/10 text-fg/70 flex size-7 shrink-0 items-center justify-center rounded-full");
 
 export const downloadedAlbumsLink = cva("text-primary-400 text-sm underline-offset-2 hover:underline");
+
+export const attentionRow = cva("flex flex-1 items-center gap-2");
+
+export const attentionIcon = cva(
+  "a11y-mode:size-6 inline-flex shrink-0 cursor-help items-center justify-center rounded-full outline-none focus-visible:ring-2",
+  {
+    variants: {
+      tone: {
+        warning: "text-warning-vivid focus-visible:ring-warning-vivid/60",
+        danger: "text-destructive-vivid focus-visible:ring-destructive-vivid/60",
+      },
+    },
+  }
+);
+
+export const attentionLink = cva(
+  "ml-auto shrink-0 cursor-pointer rounded-sm text-xs font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2",
+  {
+    variants: {
+      tone: {
+        warning: "text-warning-vivid focus-visible:ring-warning-vivid/60",
+        danger: "text-destructive-vivid focus-visible:ring-destructive-vivid/60",
+      },
+    },
+  }
+);

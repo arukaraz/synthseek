@@ -557,6 +557,11 @@
     "enrichment": {
       "title": "Enriquecimiento de metadatos",
       "description": "Servicios externos que enriquecen tu biblioteca con carátulas, alternativas de huellas digitales y datos de etiquetado. Todos son opcionales pero recomendados, déjalos vacíos para usar los valores públicos por defecto o para omitir la función.",
+      "groups": {
+        "acoustid": "AcoustID",
+        "lastfm": "Last.fm",
+        "other": "Otros servicios"
+      },
       "fanartKey": {
         "label": "Clave de API de FanART",
         "helper": "Obtención de carátulas."
@@ -575,9 +580,6 @@
         "helper": "La clave de la página de tu cuenta en acoustid.org. AcoustID la necesita para las consultas."
       },
       "acoustidStatus": {
-        "healthy": "AcoustID listo",
-        "unhealthy": "AcoustID necesita atención",
-        "notConfigured": "AcoustID sin configurar",
         "soon": "AcoustID pronto necesitará una clave de usuario"
       },
       "lastfmKey": {
@@ -1482,6 +1484,7 @@
       "created": "Creación",
       "lastUsed": "Último uso",
       "app": "App",
+      "access": "Acceso",
       "actions": "Acciones"
     },
     "neverUsed": "Nunca"
@@ -1493,7 +1496,7 @@
       "loading": "Cargando claves…",
       "newKey": "Nueva clave",
       "loadError": "No se pudieron cargar las claves: {{message}}",
-      "description": "Para scripts, y para asistentes que no puedan usar OAuth."
+      "description": "Para scripts y apps que usan la API pública, y para asistentes que no puedan usar OAuth."
     },
     "row": {
       "revokeLabel": "Revocar {{name}}"
@@ -1510,11 +1513,45 @@
       "copy": "Copiar clave",
       "copied": "Copiada",
       "copyFailed": "No se pudo copiar la clave",
-      "done": "Listo"
+      "done": "Listo",
+      "scopesLabel": "Acceso",
+      "scopesHelper": "Elige al menos uno. La clave solo puede hacer lo que marques aquí, y nunca más de lo que puede tu propia cuenta."
+    },
+    "scopes": {
+      "assistant": {
+        "label": "Asistentes de IA",
+        "hint": "Conecta un asistente por el endpoint MCP.",
+        "short": "Asistente"
+      },
+      "libraryRead": {
+        "label": "Leer la biblioteca",
+        "hint": "Buscar pistas y ver los totales de la biblioteca.",
+        "short": "Biblioteca: lectura"
+      },
+      "requestsRead": {
+        "label": "Leer peticiones",
+        "hint": "Ver las peticiones y su progreso.",
+        "short": "Peticiones: lectura"
+      },
+      "requestsWrite": {
+        "label": "Crear y gestionar peticiones",
+        "hint": "Pedir pistas, álbumes y playlists, y reintentarlas, pausarlas o cancelarlas. Incluye leer las peticiones.",
+        "short": "Peticiones: escritura"
+      },
+      "playlistsRead": {
+        "label": "Leer playlists",
+        "hint": "Listar las playlists y sus pistas.",
+        "short": "Playlists: lectura"
+      },
+      "playlistsWrite": {
+        "label": "Editar playlists",
+        "hint": "Crear, cambiar y borrar playlists. Incluye leer las playlists.",
+        "short": "Playlists: escritura"
+      }
     },
     "revoke": {
       "title": "Revocar clave de API",
-      "message": "Cualquier asistente que use esta clave perderá el acceso de inmediato. Esto no se puede deshacer.",
+      "message": "Cualquier app o asistente que use esta clave perderá el acceso de inmediato. Esto no se puede deshacer.",
       "confirm": "Revocar"
     }
   },
@@ -1530,7 +1567,7 @@
     "oauthLabel": "Iniciar sesión (OAuth)",
     "oauthBody": "Para los conectores web y nativos de claude.ai. Añade el endpoint como conector personalizado e inicia sesión con tu cuenta de Synthseek. No hace falta clave y el acceso depende de tu rol.",
     "keyLabel": "Clave de API",
-    "keyBody": "Para Claude Code, Cursor o Claude Desktop (mediante mcp-remote). Crea una clave abajo y envíala como token bearer: Authorization: Bearer <tu clave>.",
+    "keyBody": "Para Claude Code, Cursor o Claude Desktop (mediante mcp-remote). Crea una clave abajo con acceso de Asistentes de IA y envíala como token bearer: Authorization: Bearer <tu clave>.",
     "toolsTitle": "Herramientas disponibles",
     "toolsDocs": "Ver todas las herramientas en la documentación"
   },

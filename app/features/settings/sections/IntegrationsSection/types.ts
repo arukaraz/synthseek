@@ -63,7 +63,12 @@ export interface SlskdCardProps {
   };
 }
 
-export type IntegrationStatusTone = "success" | "warning" | "danger" | "muted";
+export type IntegrationStatusTone = "success" | "danger" | "muted";
+
+export interface AcoustidAttention {
+  tone: "warning" | "danger";
+  message: ParseKeys<"settings">;
+}
 
 export interface IntegrationStatusProps {
   status: IntegrationHealth;
@@ -74,7 +79,6 @@ export interface IntegrationStatusProps {
 
 export interface IntegrationStatusBadgeProps extends IntegrationStatusProps {
   labels: Record<IntegrationHealth, string>;
-  attention?: { tone: IntegrationStatusTone; label: string };
 }
 
 export interface LidarrCardProps {

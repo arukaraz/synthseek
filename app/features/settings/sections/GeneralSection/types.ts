@@ -7,6 +7,24 @@ type RouterOutputs = inferRouterOutputs<AppRouter>;
 
 export type ApiKeySummary = RouterOutputs["apiKeys"]["list"][number];
 export type CreatedApiKey = RouterOutputs["apiKeys"]["create"];
+export type ApiKeyScope = CreatedApiKey["scopes"][number];
+export type ApiKeyScopeKey =
+  | "assistant"
+  | "libraryRead"
+  | "requestsRead"
+  | "requestsWrite"
+  | "playlistsRead"
+  | "playlistsWrite";
+
+export interface ApiKeyScopeOption {
+  scope: ApiKeyScope;
+  key: ApiKeyScopeKey;
+}
+
+export interface ApiKeyScopePickerProps {
+  selected: readonly ApiKeyScope[];
+  onToggle: (scope: ApiKeyScope) => void;
+}
 
 export interface CredentialSummary {
   id: string;
@@ -23,6 +41,7 @@ export interface CredentialColumnsArgs<TCredential extends CredentialSummary> {
   onRevoke: (credential: TCredential) => void;
   revokeLabelKey: RevokeLabelKey;
   appOf?: (credential: TCredential) => string | null;
+  accessOf?: (credential: TCredential) => string;
 }
 
 export interface CreateApiKeyDialogProps {

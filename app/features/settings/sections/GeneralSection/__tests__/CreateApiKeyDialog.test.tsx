@@ -38,9 +38,20 @@ afterEach(() => {
 const created: CreatedApiKey = {
   id: "key-1",
   name: "Claude Desktop",
+  prefix: "sk-secr",
   token: "sk-secret-token",
+  scopes: ["mcp"],
   created_at: new Date("2024-01-01T00:00:00Z"),
 };
+
+const scopeLabels = enSettings.api.scopes;
+
+async function nameAndPick(name: string, ...labels: string[]) {
+  await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), name);
+  for (const label of labels) {
+    await userEvent.click(screen.getByRole("checkbox", { name: (accessibleName) => accessibleName.startsWith(label) }));
+  }
+}
 
 describe("CreateApiKeyDialog", () => {
   it("renders nothing visible when closed", () => {
@@ -49,23 +60,44 @@ describe("CreateApiKeyDialog", () => {
     expect(screen.queryByText(enSettings.api.create.title)).not.toBeInTheDocument();
   });
 
-  it("keeps the submit button disabled until a name is entered", async () => {
+  it("offers every scope with none ticked", () => {
+    render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
+
+    const boxes = screen.getAllByRole("checkbox");
+    expect(boxes).toHaveLength(6);
+    for (const box of boxes) expect(box).not.toBeChecked();
+  });
+
+  it("keeps the submit button disabled until a name is entered and a scope is ticked", async () => {
     render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
 
     const submit = screen.getByRole("button", { name: enSettings.api.create.create });
     expect(submit).toBeDisabled();
 
     await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), "My key");
+    expect(submit).toBeDisabled();
+
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: (name) => name.startsWith(scopeLabels.libraryRead.label) })
+    );
     expect(submit).toBeEnabled();
+
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: (name) => name.startsWith(scopeLabels.libraryRead.label) })
+    );
+    expect(submit).toBeDisabled();
   });
 
-  it("submits a trimmed name through the create mutation", async () => {
+  it("submits a trimmed name and the ticked scopes through the create mutation", async () => {
     render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), "  Spaced  ");
+    await nameAndPick("  Spaced  ", scopeLabels.requestsWrite.label, scopeLabels.assistant.label);
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.create }));
 
-    expect(create.mutate).toHaveBeenCalledWith({ name: "Spaced" }, expect.any(Object));
+    expect(create.mutate).toHaveBeenCalledWith(
+      { name: "Spaced", scopes: ["requests:write", "mcp"] },
+      expect.any(Object)
+    );
   });
 
   it("does not call the mutation when the form is submitted without a name", () => {
@@ -90,7 +122,7 @@ describe("CreateApiKeyDialog", () => {
 
     render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), "My key");
+    await nameAndPick("My key", scopeLabels.assistant.label);
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.create }));
 
     expect(screen.getByText(enSettings.api.create.revealTitle)).toBeInTheDocument();
@@ -114,7 +146,7 @@ describe("CreateApiKeyDialog", () => {
 
     render(<CreateApiKeyDialog open onOpenChange={vi.fn()} />);
 
-    await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), "My key");
+    await nameAndPick("My key", scopeLabels.assistant.label);
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.create }));
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.copy }));
 
@@ -132,7 +164,7 @@ describe("CreateApiKeyDialog", () => {
     const onOpenChange = vi.fn();
     render(<CreateApiKeyDialog open onOpenChange={onOpenChange} />);
 
-    await userEvent.type(screen.getByLabelText(enSettings.api.create.nameAriaLabel), "My key");
+    await nameAndPick("My key", scopeLabels.assistant.label);
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.create }));
     await userEvent.click(screen.getByRole("button", { name: enSettings.api.create.done }));
 

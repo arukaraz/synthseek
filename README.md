@@ -111,6 +111,7 @@ Open the web interface and answer the first-run questions: an admin account, whi
 ### Automate it
 
 - A built-in MCP server, so assistants can search, request, manage your library and run the player
+- A REST API for your own scripts, with keys limited to the access you choose
 - A Discover board each member arranges, with mixes from Last.fm and ListenBrainz, sets and stations built from your own plays, charts, and artists and albums similar to what you play
 - Follow artists to see their releases on a calendar and get a notice when something new is out, with automatic requests as an option
 - Lidarr delegation, with tag and monitor-scope selection
@@ -144,6 +145,7 @@ Open the web interface and answer the first-run questions: an admin account, whi
 | [Users and permissions](https://docs.synthseek.dev/users-permissions/) | Accounts, roles, and what members can see         |
 | [Integrations](https://docs.synthseek.dev/integrations/)               | Plex, Navidrome, Jellyfin, Lidarr, and more       |
 | [AI assistants](https://docs.synthseek.dev/ai-assistants/)             | The MCP server and its tools                      |
+| [Public API](https://docs.synthseek.dev/public-api/)                   | A REST API for your own scripts                   |
 | [Operations](https://docs.synthseek.dev/operations/)                   | Jobs, logs, health, backups, and updates          |
 | [FAQ](https://docs.synthseek.dev/faq/)                                 | Common questions and troubleshooting              |
 

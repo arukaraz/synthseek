@@ -13,6 +13,7 @@ export function buildCredentialColumns<TCredential extends CredentialSummary>({
   onRevoke,
   revokeLabelKey,
   appOf,
+  accessOf,
 }: CredentialColumnsArgs<TCredential>): ColumnDef<TCredential>[] {
   return [
     {
@@ -20,6 +21,16 @@ export function buildCredentialColumns<TCredential extends CredentialSummary>({
       header: t("credentialTable.columns.name"),
       cell: (credential) => <span className={credentialName()}>{credential.name}</span>,
     },
+    ...(accessOf === undefined
+      ? []
+      : [
+          {
+            key: "access",
+            header: t("credentialTable.columns.access"),
+            cell: (credential: TCredential) => accessOf(credential),
+            className: "max-md:hidden",
+          },
+        ]),
     {
       key: "created",
       header: t("credentialTable.columns.created"),

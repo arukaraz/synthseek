@@ -21,20 +21,29 @@ import { useCreateApiKey } from "@hooks/api/mutations/api-keys/useCreateApiKey";
 
 import { SettingsField } from "../../components/SettingsField";
 import { SettingsTextInput } from "../../components/SettingsTextInput";
+import { ApiKeyScopePicker } from "./ApiKeyScopePicker";
 import { tokenBox } from "./styles";
-import type { CreateApiKeyDialogProps, CreatedApiKey } from "./types";
+import type { ApiKeyScope, CreateApiKeyDialogProps, CreatedApiKey } from "./types";
 
 export function CreateApiKeyDialog({ open, onOpenChange }: CreateApiKeyDialogProps) {
   const { t } = useTranslation("settings");
   const [name, setName] = useState("");
+  const [scopes, setScopes] = useState<ApiKeyScope[]>([]);
   const [created, setCreated] = useState<CreatedApiKey | null>(null);
   const { copied, markCopied, resetCopied } = useCopiedFlag();
   const create = useCreateApiKey();
 
-  const canCreate = name.trim().length > 0 && !create.isPending;
+  const canCreate = name.trim().length > 0 && scopes.length > 0 && !create.isPending;
+
+  const toggleScope = (scope: ApiKeyScope) => {
+    setScopes((current) =>
+      current.includes(scope) ? current.filter((entry) => entry !== scope) : [...current, scope]
+    );
+  };
 
   const handleClose = () => {
     setName("");
+    setScopes([]);
     setCreated(null);
     resetCopied();
     onOpenChange(false);
@@ -43,7 +52,7 @@ export function CreateApiKeyDialog({ open, onOpenChange }: CreateApiKeyDialogPro
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!canCreate) return;
-    create.mutate({ name: name.trim() }, { onSuccess: (result) => setCreated(result) });
+    create.mutate({ name: name.trim(), scopes }, { onSuccess: (result) => setCreated(result) });
   };
 
   const handleCopy = async () => {
@@ -100,6 +109,8 @@ export function CreateApiKeyDialog({ open, onOpenChange }: CreateApiKeyDialogPro
                 ariaLabel={t("api.create.nameAriaLabel")}
               />
             </SettingsField>
+
+            <ApiKeyScopePicker selected={scopes} onToggle={toggleScope} />
 
             <InlineError error={create.error} />
             <DialogFooter>

@@ -554,6 +554,11 @@
     "enrichment": {
       "title": "Metadaten-Anreicherung",
       "description": "Externe Dienste, die deine Bibliothek mit Coverbildern, Fingerprinting-Ausweichwegen und Tagging-Daten anreichern. Alle optional, aber empfohlen, leer lassen, um auf öffentliche Standardwerte zurückzugreifen oder die Funktion zu überspringen.",
+      "groups": {
+        "acoustid": "AcoustID",
+        "lastfm": "Last.fm",
+        "other": "Weitere Dienste"
+      },
       "fanartKey": {
         "label": "FanART-API-Schlüssel",
         "helper": "Bezug von Coverbildern."
@@ -572,9 +577,6 @@
         "helper": "Der Schlüssel auf deiner Kontoseite bei acoustid.org. AcoustID braucht ihn für Abfragen."
       },
       "acoustidStatus": {
-        "healthy": "AcoustID bereit",
-        "unhealthy": "AcoustID braucht Aufmerksamkeit",
-        "notConfigured": "AcoustID nicht eingerichtet",
         "soon": "AcoustID braucht bald einen Benutzerschlüssel"
       },
       "lastfmKey": {
@@ -1479,6 +1481,7 @@
       "created": "Erstellt",
       "lastUsed": "Zuletzt genutzt",
       "app": "App",
+      "access": "Zugriff",
       "actions": "Aktionen"
     },
     "neverUsed": "Nie"
@@ -1490,7 +1493,7 @@
       "loading": "Schlüssel werden geladen…",
       "newKey": "Neuer Schlüssel",
       "loadError": "Schlüssel konnten nicht geladen werden: {{message}}",
-      "description": "Für Skripte und für Assistenten, die kein OAuth nutzen können."
+      "description": "Für Skripte und Apps, die die öffentliche API nutzen, und für Assistenten, die kein OAuth nutzen können."
     },
     "row": {
       "revokeLabel": "{{name}} widerrufen"
@@ -1507,11 +1510,45 @@
       "copy": "Schlüssel kopieren",
       "copied": "Kopiert",
       "copyFailed": "Schlüssel konnte nicht kopiert werden",
-      "done": "Fertig"
+      "done": "Fertig",
+      "scopesLabel": "Zugriff",
+      "scopesHelper": "Wähle mindestens einen aus. Der Schlüssel kann nur, was du hier ankreuzt, und nie mehr als dein eigenes Konto."
+    },
+    "scopes": {
+      "assistant": {
+        "label": "KI-Assistenten",
+        "hint": "Einen Assistenten über den MCP-Endpunkt verbinden.",
+        "short": "Assistent"
+      },
+      "libraryRead": {
+        "label": "Bibliothek lesen",
+        "hint": "Titel suchen und die Summen der Bibliothek sehen.",
+        "short": "Bibliothek: lesen"
+      },
+      "requestsRead": {
+        "label": "Anfragen lesen",
+        "hint": "Anfragen und ihren Fortschritt sehen.",
+        "short": "Anfragen: lesen"
+      },
+      "requestsWrite": {
+        "label": "Anfragen stellen und verwalten",
+        "hint": "Titel, Alben und Playlists anfragen und sie erneut versuchen, pausieren oder abbrechen. Schließt das Lesen der Anfragen ein.",
+        "short": "Anfragen: schreiben"
+      },
+      "playlistsRead": {
+        "label": "Playlists lesen",
+        "hint": "Playlists und ihre Titel auflisten.",
+        "short": "Playlists: lesen"
+      },
+      "playlistsWrite": {
+        "label": "Playlists bearbeiten",
+        "hint": "Playlists erstellen, ändern und löschen. Schließt das Lesen der Playlists ein.",
+        "short": "Playlists: schreiben"
+      }
     },
     "revoke": {
       "title": "API-Schlüssel widerrufen",
-      "message": "Jeder Assistent, der diesen Schlüssel verwendet, verliert sofort den Zugriff. Dies kann nicht rückgängig gemacht werden.",
+      "message": "Jede App und jeder Assistent, der diesen Schlüssel verwendet, verliert sofort den Zugriff. Dies kann nicht rückgängig gemacht werden.",
       "confirm": "Widerrufen"
     }
   },
@@ -1527,7 +1564,7 @@
     "oauthLabel": "Anmelden (OAuth)",
     "oauthBody": "Für die Web- und nativen Connectoren von claude.ai. Füge den Endpunkt als benutzerdefinierten Connector hinzu und melde dich mit deinem Synthseek-Konto an. Kein Schlüssel nötig, und der Zugriff folgt deiner Rolle.",
     "keyLabel": "API-Schlüssel",
-    "keyBody": "Für Claude Code, Cursor oder Claude Desktop (über mcp-remote). Erstelle unten einen Schlüssel und sende ihn als Bearer-Token: Authorization: Bearer <dein Schlüssel>.",
+    "keyBody": "Für Claude Code, Cursor oder Claude Desktop (über mcp-remote). Erstelle unten einen Schlüssel mit Zugriff für KI-Assistenten und sende ihn als Bearer-Token: Authorization: Bearer <dein Schlüssel>.",
     "toolsTitle": "Verfügbare Tools",
     "toolsDocs": "Alle Tools in der Dokumentation ansehen"
   },

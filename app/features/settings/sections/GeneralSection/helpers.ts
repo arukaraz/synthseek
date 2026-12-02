@@ -1,5 +1,24 @@
 import { formatRelativeTime, formatShortDate } from "@utils/formatters";
 
+import { API_KEY_SCOPE_KEYS } from "./constants";
+import type { ApiKeyScope, ApiKeyScopeKey, ApiKeyScopeOption } from "./types";
+
+function isApiKeyScope(value: string): value is ApiKeyScope {
+  return Object.hasOwn(API_KEY_SCOPE_KEYS, value);
+}
+
+export function apiKeyScopeOptions(): ApiKeyScopeOption[] {
+  return Object.keys(API_KEY_SCOPE_KEYS)
+    .filter(isApiKeyScope)
+    .map((scope) => ({ scope, key: API_KEY_SCOPE_KEYS[scope] }));
+}
+
+export function orderedScopeKeys(scopes: readonly ApiKeyScope[]): ApiKeyScopeKey[] {
+  return apiKeyScopeOptions()
+    .filter((option) => scopes.includes(option.scope))
+    .map((option) => option.key);
+}
+
 export function lastUsedTime(date: Date | null): string | null {
   return date ? formatRelativeTime(date) : null;
 }

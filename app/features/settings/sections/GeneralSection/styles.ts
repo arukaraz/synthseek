@@ -8,6 +8,21 @@ export const credentialRevokeCell = cva("w-12 text-right");
 
 export const tokenBox = cva("bg-fg/5 ring-fg/10 text-fg block break-all rounded-lg p-3 font-mono text-xs ring-1");
 
+export const scopeList = cva("flex flex-col gap-2");
+
+export const scopeRow = cva("border-fg/10 bg-fg/5 flex cursor-pointer items-start gap-3 rounded-lg border p-3", {
+  variants: { checked: { true: "border-primary/40", false: "" } },
+  defaultVariants: { checked: false },
+});
+
+export const scopeCheckbox = cva("mt-0.5");
+
+export const scopeText = cva("flex flex-col gap-0.5");
+
+export const scopeLabel = cva("text-fg text-sm font-medium");
+
+export const scopeHint = cva("text-fg/60 text-xs leading-relaxed");
+
 export const connectMethods = cva("grid gap-3 sm:grid-cols-2");
 
 export const connectMethod = cva("border-fg/10 bg-fg/5 flex flex-col items-start gap-2 rounded-lg border p-3");

@@ -554,6 +554,11 @@
     "enrichment": {
       "title": "Enrichissement des métadonnées",
       "description": "Services externes qui enrichissent votre bibliothèque avec des illustrations, des solutions de repli par empreinte et des données de tags. Tous facultatifs mais recommandés, laissez vide pour utiliser les valeurs publiques par défaut ou ignorer la fonctionnalité.",
+      "groups": {
+        "acoustid": "AcoustID",
+        "lastfm": "Last.fm",
+        "other": "Autres services"
+      },
       "fanartKey": {
         "label": "Clé API FanART",
         "helper": "Source des illustrations."
@@ -572,9 +577,6 @@
         "helper": "La clé de la page de votre compte sur acoustid.org. AcoustID en a besoin pour les recherches."
       },
       "acoustidStatus": {
-        "healthy": "AcoustID prêt",
-        "unhealthy": "AcoustID demande votre attention",
-        "notConfigured": "AcoustID non configuré",
         "soon": "AcoustID demandera bientôt une clé utilisateur"
       },
       "lastfmKey": {
@@ -1479,6 +1481,7 @@
       "created": "Création",
       "lastUsed": "Dernière utilisation",
       "app": "App",
+      "access": "Accès",
       "actions": "Actions"
     },
     "neverUsed": "Jamais"
@@ -1490,7 +1493,7 @@
       "loading": "Chargement des clés…",
       "newKey": "Nouvelle clé",
       "loadError": "Échec du chargement des clés : {{message}}",
-      "description": "Pour les scripts et les assistants qui ne peuvent pas utiliser OAuth."
+      "description": "Pour les scripts et les applications qui utilisent l'API publique, et pour les assistants qui ne peuvent pas utiliser OAuth."
     },
     "row": {
       "revokeLabel": "Révoquer {{name}}"
@@ -1507,11 +1510,45 @@
       "copy": "Copier la clé",
       "copied": "Copiée",
       "copyFailed": "Échec de la copie de la clé",
-      "done": "Terminé"
+      "done": "Terminé",
+      "scopesLabel": "Accès",
+      "scopesHelper": "Choisissez-en au moins un. La clé ne peut faire que ce que vous cochez ici, et jamais plus que votre propre compte."
+    },
+    "scopes": {
+      "assistant": {
+        "label": "Assistants IA",
+        "hint": "Connecter un assistant via le point d'accès MCP.",
+        "short": "Assistant"
+      },
+      "libraryRead": {
+        "label": "Lire la bibliothèque",
+        "hint": "Rechercher des pistes et voir les totaux de la bibliothèque.",
+        "short": "Bibliothèque : lecture"
+      },
+      "requestsRead": {
+        "label": "Lire les demandes",
+        "hint": "Voir les demandes et leur progression.",
+        "short": "Demandes : lecture"
+      },
+      "requestsWrite": {
+        "label": "Créer et gérer les demandes",
+        "hint": "Demander des pistes, des albums et des playlists, et les relancer, les mettre en pause ou les annuler. Inclut la lecture des demandes.",
+        "short": "Demandes : écriture"
+      },
+      "playlistsRead": {
+        "label": "Lire les playlists",
+        "hint": "Lister les playlists et leurs pistes.",
+        "short": "Playlists : lecture"
+      },
+      "playlistsWrite": {
+        "label": "Modifier les playlists",
+        "hint": "Créer, modifier et supprimer des playlists. Inclut la lecture des playlists.",
+        "short": "Playlists : écriture"
+      }
     },
     "revoke": {
       "title": "Révoquer la clé API",
-      "message": "Tout assistant utilisant cette clé perdra immédiatement l'accès. Cette action est irréversible.",
+      "message": "Toute application ou tout assistant utilisant cette clé perdra immédiatement l'accès. Cette action est irréversible.",
       "confirm": "Révoquer"
     }
   },
@@ -1527,7 +1564,7 @@
     "oauthLabel": "Se connecter (OAuth)",
     "oauthBody": "Pour les connecteurs web et natifs de claude.ai. Ajoutez le point de terminaison comme connecteur personnalisé et connectez-vous avec votre compte Synthseek. Aucune clé nécessaire, et l'accès suit votre rôle.",
     "keyLabel": "Clé API",
-    "keyBody": "Pour Claude Code, Cursor ou Claude Desktop (via mcp-remote). Créez une clé ci-dessous et envoyez-la comme jeton porteur : Authorization: Bearer <votre clé>.",
+    "keyBody": "Pour Claude Code, Cursor ou Claude Desktop (via mcp-remote). Créez une clé ci-dessous avec l'accès Assistants IA et envoyez-la comme jeton porteur : Authorization: Bearer <votre clé>.",
     "toolsTitle": "Outils disponibles",
     "toolsDocs": "Voir tous les outils dans la documentation"
   },
