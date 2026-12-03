@@ -51,9 +51,22 @@ export const mixCount = cva("text-fg/50 truncate font-mono text-11 whitespace-no
 
 export const mixFootFresh = cva("text-fg/40 font-mono text-10 tracking-wide whitespace-nowrap uppercase");
 
-export const mosaicGrid = cva("grid size-full grid-cols-2 grid-rows-2");
+export const mosaicGrid = cva("grid size-full", {
+  variants: {
+    layout: {
+      one: "grid-cols-1 grid-rows-1",
+      two: "grid-cols-2 grid-rows-1",
+      three: "grid-cols-2 grid-rows-2",
+      four: "grid-cols-2 grid-rows-2",
+    },
+  },
+  defaultVariants: { layout: "four" },
+});
 
-export const mosaicTile = cva("relative size-full overflow-hidden");
+export const mosaicTile = cva("relative size-full overflow-hidden", {
+  variants: { lead: { true: "row-span-2", false: "" } },
+  defaultVariants: { lead: false },
+});
 
 export const mosaicImage = cva("object-cover");
 

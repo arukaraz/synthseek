@@ -1,0 +1,61 @@
+<dialog class="lp-tour-dialog border-glass-border bg-surface-sunken text-fg" aria-label="Larger view" data-tour-dialog>
+  <div class="lp-tour-dialog-body" data-tour-stage></div>
+  <button
+    type="button"
+    class="lp-tour-close focus-ring border-glass-border text-fg"
+    aria-label="Close the larger view"
+    data-tour-close
+  >
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke-linecap="round"></path>
+    </svg>
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-tour-dialog]");
+  const stage = dialog?.querySelector<HTMLElement>("[data-tour-stage]");
+  const closer = dialog?.querySelector<HTMLButtonElement>("[data-tour-close]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const largerOf = (figure: HTMLElement): HTMLVideoElement | HTMLImageElement | null => {
+    const video = figure.querySelector<HTMLVideoElement>("[data-tour-video]");
+    if (video) {
+      const large = document.createElement("video");
+      large.src = video.currentSrc || video.src;
+      large.poster = video.poster;
+      large.setAttribute("aria-label", video.getAttribute("aria-label") ?? "");
+      large.muted = true;
+      large.loop = true;
+      large.playsInline = true;
+      large.controls = true;
+      large.autoplay = !reducedMotion.matches;
+      return large;
+    }
+    const image = figure.querySelector<HTMLImageElement>("img.lp-tour-media");
+    if (!image) return null;
+    const large = document.createElement("img");
+    large.src = image.currentSrc || image.src;
+    large.alt = image.alt;
+    return large;
+  };
+
+  if (dialog && stage && closer) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-tour-expand]")) {
+      button.addEventListener("click", () => {
+        const figure = button.closest<HTMLElement>("[data-tour]");
+        const large = figure && largerOf(figure);
+        if (!large) return;
+        large.className = "lp-tour-dialog-media";
+        stage.replaceChildren(large);
+        dialog.showModal();
+      });
+    }
+
+    closer.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => stage.replaceChildren());
+  }
+</script>

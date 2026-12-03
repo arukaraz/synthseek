@@ -10,8 +10,6 @@ export const playSetPoster = cva("relative w-full flex-1 overflow-hidden", {
   defaultVariants: { folded: false },
 });
 
-export const singleCover = cva("object-cover");
-
 export const pinFlag = cva(
   "bg-surface/80 text-fg absolute top-2 right-2 z-10 flex size-6 items-center justify-center rounded-full [&_svg]:size-3.5"
 );

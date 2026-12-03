@@ -103,6 +103,19 @@ export function candidateCovers(candidates: readonly FeedCandidate[]): string[] 
   return candidates.flatMap((candidate) => (candidate.albumImage ? [candidate.albumImage] : []));
 }
 
+export function mosaicLayout(count: number): "one" | "two" | "three" | "four" {
+  if (count <= 1) return "one";
+  if (count === 2) return "two";
+  if (count === 3) return "three";
+  return "four";
+}
+
+export function mosaicTileSizes(layout: ReturnType<typeof mosaicLayout>, lead: boolean): string {
+  if (layout === "one") return "320px";
+  if (layout === "two" || lead) return "200px";
+  return "120px";
+}
+
 export function tileGradient(seed: string): string {
   let h = 0;
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) % 360;

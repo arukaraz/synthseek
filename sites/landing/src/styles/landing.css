@@ -488,6 +488,52 @@
   .lp-tour-toggle[data-state="paused"] .lp-tour-pause {
     display: none;
   }
+
+  .lp-tour-expand,
+  .lp-tour-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-width: 1px;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--surface-bg-sunken) 78%, transparent);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+
+  .lp-tour-expand svg,
+  .lp-tour-close svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .lp-tour-dialog {
+    width: min(1120px, 92vw);
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border-width: 1px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .lp-tour-dialog::backdrop {
+    background: color-mix(in oklch, var(--surface-bg) 78%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .lp-tour-dialog-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 86dvh;
+    object-fit: contain;
+  }
 }
 
 @layer components {

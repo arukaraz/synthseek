@@ -49,7 +49,7 @@ export interface TourItem {
 export const TOUR_ITEMS: readonly TourItem[] = [
   {
     eyebrow: "Discover",
-    title: "A board each member arranges",
+    title: "Widgets in a board each member arranges",
     body: "Add, resize and move widgets, keep a separate layout for your phone, and build your own widgets from a recipe over your library.",
     media: {
       kind: "video",
@@ -93,9 +93,9 @@ export const TOUR_ITEMS: readonly TourItem[] = [
     media: {
       kind: "image",
       width: 1280,
-      height: 460,
+      height: 960,
       file: "follow-calendar",
-      alt: "A month of releases from followed artists, with one release open to request it",
+      alt: "The Calendar page in Settings: October with releases from followed artists, and one release open to request it",
     },
   },
   {
@@ -151,8 +151,8 @@ export const TOUR_ITEMS: readonly TourItem[] = [
   },
   {
     eyebrow: "Automation",
-    title: "For assistants and scripts",
-    body: "A built-in MCP server, so assistants can search, request, manage your library and run the player or customize Synthseek's theme for you. A REST API takes keys limited to the access you choose.",
+    title: "For AI assistants and scripts",
+    body: "A built-in MCP server, so assistants can search, request, manage your library, create custom playlists, run the player or customize Synthseek's theme for you. A REST API takes keys limited to the access you choose.",
     media: {
       kind: "video",
       width: 1280,

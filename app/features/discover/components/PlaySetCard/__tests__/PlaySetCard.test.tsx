@@ -54,7 +54,7 @@ describe("PlaySetCard", () => {
     expect(screen.queryByText("12 tracks")).not.toBeInTheDocument();
   });
 
-  it("fills the poster with a single cover instead of a mosaic", () => {
+  it("fills the poster with its only cover", () => {
     render(<PlaySetCard {...props({ covers: ["https://cover/only.jpg"] })} />);
 
     expect(screen.getAllByTestId("cover")).toHaveLength(1);

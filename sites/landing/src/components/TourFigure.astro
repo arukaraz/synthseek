@@ -73,6 +73,18 @@ const posterSrc = (file: string) => `${TOUR_MEDIA_BASE}/${file}.webp`;
       </>
     )
   }
+  <button
+    type="button"
+    class="lp-tour-expand focus-ring border-glass-border text-fg"
+    aria-label={`View ${name} larger`}
+    aria-haspopup="dialog"
+    data-tour-expand
+  >
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" stroke-linecap="round" stroke-linejoin="round"
+      ></path>
+    </svg>
+  </button>
 </figure>
 
 <script>

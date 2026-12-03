@@ -28,11 +28,24 @@ describe("DiscoveryMixMosaic", () => {
     expect(images[0].getAttribute("src")).toBe("https://cover/a.jpg");
   });
 
-  it("pads the mosaic to four tiles with gradient fillers when fewer covers exist", () => {
-    const { container } = render(<DiscoveryMixMosaic covers={["https://cover/only.jpg"]} fallbackSeed="explore" />);
+  it.each([1, 2, 3])("fills the poster with %i covers and leaves no blank tile", (count) => {
+    const covers = Array.from({ length: count }, (_, i) => `https://cover/${i}.jpg`);
 
-    expect(container.querySelectorAll("img")).toHaveLength(1);
-    expect(container.querySelectorAll("div[style*='linear-gradient']")).toHaveLength(3);
+    const { container } = render(<DiscoveryMixMosaic covers={covers} fallbackSeed="explore" />);
+
+    expect(container.querySelectorAll("img")).toHaveLength(count);
+    expect(container.querySelectorAll("div[style*='linear-gradient']")).toHaveLength(0);
+    expect(container.firstElementChild?.children).toHaveLength(count);
+  });
+
+  it("lets the first of three covers span both rows so the grid has no hole", () => {
+    const covers = ["https://cover/a.jpg", "https://cover/b.jpg", "https://cover/c.jpg"];
+
+    const { container } = render(<DiscoveryMixMosaic covers={covers} fallbackSeed="explore" />);
+
+    const [first, second] = [...(container.firstElementChild?.children ?? [])];
+    expect(first?.className).toContain("row-span-2");
+    expect(second?.className).not.toContain("row-span-2");
   });
 
   it("caps the mosaic at four image tiles even with more covers", () => {

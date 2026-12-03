@@ -60,7 +60,7 @@ describe("HistoryMix", () => {
     expect(screen.queryByRole("button", { name: /^Play/ })).not.toBeInTheDocument();
   });
 
-  it("pads the covers it does not have and plays the mix from its button", () => {
+  it("fills the poster with the covers it has and plays the mix from its button", () => {
     const { container } = render(
       <HistoryMix
         kind="rewind"
@@ -70,7 +70,7 @@ describe("HistoryMix", () => {
     );
 
     expect(container.querySelectorAll("img")).toHaveLength(2);
-    expect(container.querySelectorAll("div[style*='linear-gradient']")).toHaveLength(2);
+    expect(container.querySelectorAll("div[style*='linear-gradient']")).toHaveLength(0);
     fireEvent.click(screen.getByRole("button", { name: "Play Repeat rewind" }));
     expect(playEntity).toHaveBeenCalledWith({ kind: "tracks", trackIds: ["t1", "t2"] });
   });

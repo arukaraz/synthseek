@@ -35,7 +35,7 @@ Open the web interface and answer the first-run questions: an admin account, whi
 ## A tour, screen by screen
 
 <details open>
-<summary><b>Discover</b>, a board each member arranges</summary>
+<summary><b>Discover</b>, widgets in a board each member arranges</summary>
 
 https://github.com/user-attachments/assets/320c841f-a92c-4336-955d-9e25c609b92d
 
@@ -67,7 +67,7 @@ https://github.com/user-attachments/assets/772120f5-8c6c-4fc0-b6dc-d3dc8bce8ea6
 <details>
 <summary><b>Artists you follow</b>, releases and shows on a calendar</summary>
 
-<img src="changelog-media/3.0.0/follow-calendar-poster.webp" alt="A calendar of releases and shows" />
+<img src=".github/assets/follow-calendar.webp" alt="The Calendar page in Settings: October with releases from followed artists, and one release open to request it" />
 
 - Their releases on a calendar, live and remix releases included
 - Their shows once an admin adds a Ticketmaster key, with the ones near your city marked
@@ -133,11 +133,11 @@ https://github.com/user-attachments/assets/6ac65f30-d294-4fc7-9cb9-9619b04de9b7
 </details>
 
 <details>
-<summary><b>Automation</b>, for assistants and scripts</summary>
+<summary><b>Automation</b>, for AI assistants and scripts</summary>
 
 https://github.com/user-attachments/assets/67ec0de5-ea74-4aa0-a7d1-78df47b7ca93
 
-- A built-in MCP server, so assistants can search, request, manage your library and run the player or ask the assistant to customize Synthseek's theme for you
+- A built-in MCP server, so assistants can search, request, manage your library, create custom playlists and run the player or ask the assistant to customize Synthseek's theme for you
 - A REST API with keys limited to the access you choose
 - Lidarr delegation, and notifications on Discord, ntfy or Telegram, plus a webhook or Apprise for administrators
 

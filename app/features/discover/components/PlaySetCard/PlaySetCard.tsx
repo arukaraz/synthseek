@@ -1,10 +1,8 @@
 "use client";
 
 import { Pin, Play } from "lucide-react";
-import Image from "next/image";
 
 import { InfoTooltip } from "@components/ui/InfoTooltip";
-import { artworkImage } from "@utils/artworkProxy";
 import { cn } from "@utils/cn";
 
 import { CoverRequestAction } from "../CustomWidget/CoverRequestAction";
@@ -21,7 +19,7 @@ import {
   mixTag,
   mixTitle,
 } from "../DiscoveryMixes/styles";
-import { pinFlag, playButton, playSetOpen, playSetPoster, singleCover, tagRow, tagText } from "./styles";
+import { pinFlag, playButton, playSetOpen, playSetPoster, tagRow, tagText } from "./styles";
 import type { PlaySetCardProps } from "./types";
 
 export function PlaySetCard({
@@ -42,16 +40,10 @@ export function PlaySetCard({
   pinned = false,
   folded = false,
 }: PlaySetCardProps) {
-  const [onlyCover] = covers;
-
   return (
     <article data-acc={accent} className={mixCard()}>
       <div className={playSetPoster({ folded })}>
-        {covers.length === 1 && onlyCover ? (
-          <Image {...artworkImage(onlyCover)} alt="" fill sizes="320px" className={singleCover()} />
-        ) : (
-          <DiscoveryMixMosaic covers={covers} fallbackSeed={seed} />
-        )}
+        <DiscoveryMixMosaic covers={covers} fallbackSeed={seed} />
         <span className={mixPosterTint()} />
         <span className={mixPosterShade()} />
         <span className={mixChip()}>
