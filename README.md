@@ -37,9 +37,10 @@ Open the web interface and answer the first-run questions: an admin account, whi
 <details open>
 <summary><b>Discover</b>, a board each member arranges</summary>
 
-https://github.com/user-attachments/assets/REPLACE-explore-board
+https://github.com/user-attachments/assets/320c841f-a92c-4336-955d-9e25c609b92d
+https://github.com/user-attachments/assets/e1df3328-4767-4f1c-bfd7-7ddd82dc9ef6
 
-https://github.com/user-attachments/assets/REPLACE-widget-recipe
+
 
 - Add, resize and move widgets, and keep a separate layout for your phone
 - Build widgets from a recipe over your library and your listening, or from a feed, and share them
@@ -53,7 +54,8 @@ https://github.com/user-attachments/assets/REPLACE-widget-recipe
 <details>
 <summary><b>Search and request</b>, from the top of every page</summary>
 
-https://github.com/user-attachments/assets/REPLACE-search-request
+https://github.com/user-attachments/assets/772120f5-8c6c-4fc0-b6dc-d3dc8bce8ea6
+
 
 - Search tracks, albums, artists and playlists across a provider-agnostic catalog
 - Hear a 30 second sample before you request, when the catalog has one
@@ -80,7 +82,10 @@ https://github.com/user-attachments/assets/REPLACE-search-request
 <details>
 <summary><b>The player</b>, in the browser and in your apps</summary>
 
-https://github.com/user-attachments/assets/REPLACE-stage
+
+https://github.com/user-attachments/assets/6a188b77-5585-4487-82b5-393b90ba1149
+
+
 
 - The Stage, a full screen view with the lyrics or the queue beside the cover
 - Live radio, an equalizer, and a queue kept on the server for your phone to pick up
@@ -94,7 +99,8 @@ https://github.com/user-attachments/assets/REPLACE-stage
 <details>
 <summary><b>Playlists</b>, built by hand or by a recipe</summary>
 
-https://github.com/user-attachments/assets/REPLACE-playlist-workshop
+https://github.com/user-attachments/assets/c7f971cb-1875-4956-8b6e-2a67461fab14
+
 
 - The playlist workshop: reorder by dragging, get suggestions you can filter by year, set the cover and who sees it
 - Smart playlists that refresh on the day and hour you choose, grouped into sets
@@ -107,7 +113,8 @@ https://github.com/user-attachments/assets/REPLACE-playlist-workshop
 <details>
 <summary><b>Your library, kept honest</b>, checked before it is filed</summary>
 
-https://github.com/user-attachments/assets/REPLACE-library-views
+https://github.com/user-attachments/assets/6ac65f30-d294-4fc7-9cb9-9619b04de9b7
+
 
 - Tags are checked against your request, and with a free AcoustID key the audio is identified too
 - A file that contradicts your request waits in a review queue for you
@@ -135,7 +142,9 @@ https://github.com/user-attachments/assets/REPLACE-library-views
 <details>
 <summary><b>Automation</b>, for assistants and scripts</summary>
 
-https://github.com/user-attachments/assets/REPLACE-ai-assistants
+
+https://github.com/user-attachments/assets/67ec0de5-ea74-4aa0-a7d1-78df47b7ca93
+
 
 - A built-in MCP server, so assistants can search, request, manage your library and run the player or ask the assistant to customize Synthseek's theme for you
 - A REST API with keys limited to the access you choose
