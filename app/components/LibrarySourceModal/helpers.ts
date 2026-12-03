@@ -32,6 +32,10 @@ export function watchedKeys(watch: WatchCapabilities): Array<keyof AutoWatchStat
   return keys;
 }
 
+export function importLocked(item: LibraryItem): boolean {
+  return item.contentsWithheld && !item.imported;
+}
+
 export function matchesSearch(item: LibraryItem, q: string): boolean {
   return matchesTerms(searchTerms(q), [item.name, item.subtitle]);
 }
@@ -102,6 +106,15 @@ export function modalLayoutOf(showList: boolean, linksAccepted: boolean, linkedC
 
 export function libraryTypeTone(type: LibraryItem["type"]): "playlist" | "album" | "liked" {
   return type;
+}
+
+export function bylineOf(subtitle: string | null, trackCount: string): string {
+  return subtitle ? `${subtitle} · ${trackCount}` : trackCount;
+}
+
+export function heroSelectionLabelKey(imported: boolean, target: boolean): ParseKeys<"library"> {
+  if (imported) return target ? "librarySource.detail.imported" : "librarySource.detail.importedUnselect";
+  return target ? "librarySource.detail.selectedForImport" : "librarySource.detail.selectForImport";
 }
 
 export function libraryTypeLowerLabelKey(type: LibraryItem["type"]): ParseKeys<"library"> {

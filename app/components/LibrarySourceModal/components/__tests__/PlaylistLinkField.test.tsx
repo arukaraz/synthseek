@@ -120,6 +120,22 @@ describe("PlaylistLinkField", () => {
     expect(screen.queryByText(enErrors.LIBRARY_SOURCE_PLAYLIST_UNAVAILABLE.description)).not.toBeInTheDocument();
   });
 
+  it("says under the field, on its own lines, how to import a playlist whose songs the source withholds", async () => {
+    load.mutateAsync.mockRejectedValue({ message: "no", data: { appCode: "SPOTIFY_PLAYLIST_SONGS_WITHHELD" } });
+    render(<PlaylistLinkField source={source()} connected onLoaded={vi.fn()} />);
+
+    await userEvent.type(input(), LINK);
+    await userEvent.click(loadButton());
+
+    const notice = await screen.findByRole("alert");
+    expect(notice).toHaveTextContent(enErrors.SPOTIFY_PLAYLIST_SONGS_WITHHELD.title);
+    const body = notice.querySelector("p");
+    expect(body?.textContent).toBe(enErrors.SPOTIFY_PLAYLIST_SONGS_WITHHELD.description);
+    expect(body?.textContent?.split("\n")).toHaveLength(4);
+    expect(body).toHaveClass("whitespace-pre-line");
+    expect(notice.closest("[data-playlist-link]")).not.toBeNull();
+  });
+
   it("explains that connecting comes first when the source needs it, and sends nothing", async () => {
     render(<PlaylistLinkField source={source({ needsConnection: true })} connected={false} onLoaded={vi.fn()} />);
 

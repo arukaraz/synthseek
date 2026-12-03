@@ -72,15 +72,28 @@ describe("isAdminOnlySettingsPath", () => {
     expect(isAdminOnlySettingsPath("/settings/unknown")).toBe(false);
   });
 
-  it("covers every server page", () => {
+  it("covers every server page, in the order the sidebar lists them", () => {
     expect(SERVER_PAGES.map((page) => page.id)).toEqual([
       "overview",
-      "members",
       "download",
       "library",
+      "members",
       "metadata",
       "maintenance",
       "system",
+    ]);
+  });
+
+  it("lists the personal pages in the order the sidebar shows them", () => {
+    expect(YOU_PAGES.map((page) => page.id)).toEqual([
+      "account",
+      "accessibility",
+      "connections",
+      "releases",
+      "customization",
+      "notifications",
+      "playback",
+      "privacy",
     ]);
   });
 });

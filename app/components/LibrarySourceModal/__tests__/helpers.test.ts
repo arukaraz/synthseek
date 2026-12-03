@@ -6,9 +6,12 @@ import { createMockLibraryItem } from "@test/mocks/feature-hooks.mock";
 
 import {
   aggregateToggleState,
+  bylineOf,
   compareItems,
   filterValuesFor,
   formatLastSync,
+  heroSelectionLabelKey,
+  importLocked,
   itemsWithLinked,
   libraryTypeLowerLabelKey,
   libraryTypeTone,
@@ -268,5 +271,36 @@ describe("libraryTypeLowerLabelKey", () => {
     expect(libraryTypeLowerLabelKey("playlist")).toBe("librarySource.type.playlistLower");
     expect(libraryTypeLowerLabelKey("album")).toBe("librarySource.type.albumLower");
     expect(libraryTypeLowerLabelKey("liked")).toBe("librarySource.type.likedLower");
+  });
+});
+
+describe("importLocked", () => {
+  it.each([
+    ["withheld and not imported", { contentsWithheld: true, imported: false }, true],
+    ["withheld and already imported", { contentsWithheld: true, imported: true }, false],
+    ["shared and not imported", { contentsWithheld: false, imported: false }, false],
+  ])("answers for a playlist that is %s", (_label, flags, expected) => {
+    expect(importLocked(createMockLibraryItem(flags))).toBe(expected);
+  });
+});
+
+describe("bylineOf", () => {
+  it("leads with the owner when the source named one", () => {
+    expect(bylineOf("Someone else", "300 tracks")).toBe("Someone else · 300 tracks");
+  });
+
+  it("is the track count alone when the source named no owner", () => {
+    expect(bylineOf(null, "300 tracks")).toBe("300 tracks");
+  });
+});
+
+describe("heroSelectionLabelKey", () => {
+  it.each([
+    [true, true, "librarySource.detail.imported"],
+    [true, false, "librarySource.detail.importedUnselect"],
+    [false, true, "librarySource.detail.selectedForImport"],
+    [false, false, "librarySource.detail.selectForImport"],
+  ])("labels imported %s with target %s", (imported, target, key) => {
+    expect(heroSelectionLabelKey(imported, target)).toBe(key);
   });
 });

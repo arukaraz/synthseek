@@ -265,7 +265,7 @@
           "heading": "Playlists",
           "category": "feature",
           "items": [
-            "The playlist workshop: reorder a playlist, get suggestions you can filter by year, and set its cover and files.",
+            "The playlist workshop: reorder a playlist, get suggestions you can filter by year, and set its cover and files. Its list follows the track that is playing.",
             "Smart playlists can be grouped into sets.",
             "Each member gets their own copy of a playlist they request.",
             "Import a YouTube playlist from its link, and follow the import as it runs."
@@ -297,6 +297,7 @@
             "Downloads no longer get stuck when many tracks move to their next source at once.",
             "Requesting a playlist again retries its missing tracks, and Request missing is offered while other tracks are still downloading.",
             "Playlists now reach Navidrome and Jellyfin once their tracks finish downloading.",
+            "Importing from Spotify works again with newer Spotify apps. A playlist Spotify does not share says so, with how to import it.",
             "An album's status follows its tracks after one of them is cancelled or paused, and cancelled tracks are counted apart from failed ones.",
             "The library scan walks your whole library less often, and a file you import or restore joins the library at once.",
             "A smart playlist set that cleans up after itself only removes files its own downloads brought.",

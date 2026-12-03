@@ -55,18 +55,10 @@ export const heroToolButton = cva(
   "text-fg/70 hover:bg-fg/5 hover:text-fg focus-visible:ring-primary-400 border-fg/15 grid size-9 shrink-0 place-items-center transition-colors outline-none not-first:border-l focus-visible:ring-2 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50"
 );
 
-export const playSplit = cva("inline-flex h-11 shrink-0 items-stretch overflow-hidden rounded-full", {
-  variants: {
-    mode: {
-      artist: "type-text-artist",
-      album: "type-text-album",
-      playlist: "type-text-playlist",
-    },
-  },
-});
+export const playSplit = cva("inline-flex h-11 shrink-0 items-stretch overflow-hidden rounded-full");
 
 export const playSplitMain = cva(
-  "focus-visible:ring-fg inline-flex items-center bg-current pl-4 text-sm font-semibold transition-[filter] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60 sm:pl-5 sm:text-base",
+  "focus-visible:ring-fg bg-primary-500 inline-flex items-center pl-4 text-sm font-semibold transition-[filter] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60 sm:pl-5 sm:text-base",
   {
     variants: {
       alone: {
@@ -79,10 +71,10 @@ export const playSplitMain = cva(
 );
 
 export const playSplitMore = cva(
-  "focus-visible:ring-fg border-surface/30 inline-flex w-9 items-center justify-center border-l bg-current transition-[filter] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60 sm:w-10"
+  "focus-visible:ring-fg border-primary-foreground/30 bg-primary-500 inline-flex w-9 items-center justify-center border-l transition-[filter] outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-60 sm:w-10"
 );
 
-export const playSplitInk = cva("text-surface inline-flex items-center gap-2");
+export const playSplitInk = cva("text-primary-foreground inline-flex items-center gap-2");
 
 export const playSplitLabel = cva("max-[374px]:hidden");
 

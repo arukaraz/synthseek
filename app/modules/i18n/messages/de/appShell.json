@@ -55,7 +55,8 @@
       "noMatchableTracks": "Keine Treffer für die Titel",
       "sourceHasNoTracks": "Die Quelle enthält keine Titel",
       "quotaExceeded": "Überschreitet dein Download-Kontingent",
-      "importError": "Import fehlgeschlagen"
+      "importError": "Import fehlgeschlagen",
+      "contentsWithheld": "Die Quelle gibt ihre Titel nicht frei"
     },
     "provider": {
       "spotify": "Spotify",

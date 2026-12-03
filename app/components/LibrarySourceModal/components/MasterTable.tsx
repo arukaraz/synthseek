@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useOverflowsX } from "@hooks/ui/useOverflowsX";
 import { scrollRegionProps } from "@utils/scroll-region";
 
+import { importLocked } from "../helpers";
 import { masterControls, masterEmpty, masterFooter, masterScroll, masterXScroll, table } from "../styles";
 
 import { MasterTableHeader } from "./MasterTableHeader";
@@ -44,7 +45,8 @@ export function MasterTable({ items, isLoading, draft, hiddenOnMobile, selection
                   focused={draft.state.focusedId === item.id}
                   imported={draft.selectors.targetImported(item)}
                   syncEnabled={draft.selectors.targetSyncEnabled(item)}
-                  syncAvailable={item.type === "playlist"}
+                  syncAvailable={item.type === "playlist" && !importLocked(item)}
+                  locked={importLocked(item)}
                   onClick={() => draft.setFocus(item.id)}
                   onToggleSelect={() => draft.toggleSelect(item.id)}
                   onToggleSync={() => draft.toggleSync(item)}

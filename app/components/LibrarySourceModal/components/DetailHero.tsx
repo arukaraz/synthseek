@@ -4,6 +4,7 @@ import { IconButton } from "@components/ui/IconButton";
 import { ArrowLeft, Check, ExternalLink, Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { heroSelectionLabelKey } from "../helpers";
 import {
   detailAct,
   detailActions,
@@ -21,9 +22,7 @@ import type { DetailHeroProps } from "./types";
 export function DetailHero({
   providerName,
   itemType,
-  imported,
-  importedTarget,
-  onToggleImport,
+  selection,
   externalUrl,
   name,
   crumb,
@@ -32,13 +31,6 @@ export function DetailHero({
   onBack,
 }: DetailHeroProps) {
   const { t } = useTranslation("library");
-  const primaryLabel = imported
-    ? importedTarget
-      ? t("librarySource.detail.imported")
-      : t("librarySource.detail.importedUnselect")
-    : importedTarget
-      ? t("librarySource.detail.selectedForImport")
-      : t("librarySource.detail.selectForImport");
 
   return (
     <div className={detailHero()}>
@@ -70,10 +62,12 @@ export function DetailHero({
         </div>
       </div>
       <div className={detailActions()}>
-        <button type="button" className={detailAct({ primary: importedTarget })} onClick={onToggleImport}>
-          <Check className="size-3.5" strokeWidth={2.5} />
-          {primaryLabel}
-        </button>
+        {selection === null ? null : (
+          <button type="button" className={detailAct({ primary: selection.target })} onClick={selection.onToggle}>
+            <Check className="size-3.5" strokeWidth={2.5} />
+            {t(heroSelectionLabelKey(selection.imported, selection.target))}
+          </button>
+        )}
         {externalUrl === null ? null : (
           <a
             href={externalUrl}

@@ -52,6 +52,7 @@ function preview(
       syncEnabled: false,
       lastSyncedAt: null,
       localId: null,
+      contentsWithheld: false,
       ...item,
     },
     tracks: [track(), track()],

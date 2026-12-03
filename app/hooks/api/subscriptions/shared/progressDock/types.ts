@@ -17,7 +17,8 @@ export type LibraryImportFailureReason =
   | "noMatchableTracks"
   | "sourceHasNoTracks"
   | "quotaExceeded"
-  | "importError";
+  | "importError"
+  | "contentsWithheld";
 
 export interface DockItemTracks {
   processed: number;

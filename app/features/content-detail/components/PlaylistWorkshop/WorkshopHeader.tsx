@@ -63,7 +63,7 @@ export function WorkshopHeader({
       <div className={workshopTools()}>
         {trackCount > 0 ? (
           <>
-            <HeroPlaySplit mode="playlist" name={name} onPlay={onPlay} onShuffle={onShuffle} onEnqueue={onEnqueue} />
+            <HeroPlaySplit name={name} onPlay={onPlay} onShuffle={onShuffle} onEnqueue={onEnqueue} />
             <span aria-hidden className={workshopDivider()} />
           </>
         ) : null}

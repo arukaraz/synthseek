@@ -323,6 +323,14 @@
     "title": "Spotify conectado",
     "description": "Abre Importar desde proveedores para empezar a importar tu biblioteca."
   },
+  "SPOTIFY_PLAYLIST_SONGS_WITHHELD": {
+    "title": "Spotify no comparte las canciones de esta lista",
+    "description": "Spotify solo comparte las canciones de las listas que creaste o en las que colaboras.\nPara importar esta, ábrela en Spotify, elige Agregar a otra playlist en su menú, selecciona Nueva playlist y luego importa esa copia desde tu biblioteca de abajo.\n\nSpotify está retirando esto para las apps conectadas, así que importar una lista de Spotify con su enlace se quitará en una versión posterior."
+  },
+  "SPOTIFY_PLAYLIST_NOT_RETURNED": {
+    "title": "Spotify no devolvió esta lista",
+    "description": "Puede ser privada o estar eliminada, o ser una de las listas propias de Spotify, que Spotify ya no comparte con las apps conectadas. Si puedes abrirla en Spotify, copia sus canciones a una lista tuya e importa esa copia desde tu biblioteca."
+  },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
     "title": "Lote de subida no encontrado",
     "description": "El lote ya no existe. Actualiza e inténtalo de nuevo."

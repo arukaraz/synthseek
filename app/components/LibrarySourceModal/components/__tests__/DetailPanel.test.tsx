@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import "@test/mocks/next.mock";
 import { createMockLibraryItem } from "@test/mocks/feature-hooks.mock";
+import enErrors from "@modules/i18n/messages/en/errors.json";
 import enLibrary from "@modules/i18n/messages/en/library.json";
 
 interface ItemDetail {
@@ -26,13 +27,14 @@ interface ItemDetail {
 const api = vi.hoisted(() => ({
   detail: undefined as ItemDetail | undefined,
   loading: false,
+  error: null as unknown,
   calls: [] as unknown[][],
 }));
 
 vi.mock("@hooks/api/queries/library-source/useLibrarySourceItemDetail", () => ({
   useLibrarySourceItemDetail: (...args: unknown[]) => {
     api.calls.push(args);
-    return { data: api.detail, isLoading: api.loading };
+    return { data: api.detail, isLoading: api.loading, isError: api.error !== null, error: api.error };
   },
 }));
 
@@ -84,6 +86,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   api.detail = detail();
   api.loading = false;
+  api.error = null;
   api.calls = [];
 });
 
@@ -211,5 +214,97 @@ describe("what the pane offers", () => {
     await user.click(screen.getByRole("button", { name: enLibrary.librarySource.detail.back }));
 
     expect(screen.getByText("Summer 2026")).toBeInTheDocument();
+  });
+});
+
+describe("a playlist the source withholds", () => {
+  const theirs = createMockLibraryItem({
+    id: "w",
+    name: "Theirs",
+    subtitle: "Someone else",
+    totalTracks: 300,
+    externalUrl: "https://open.spotify.com/playlist/w",
+    contentsWithheld: true,
+  });
+
+  it("says why from the listed row, without asking the source for songs it will refuse", () => {
+    api.detail = undefined;
+
+    renderPanel(theirs);
+
+    expect(api.calls.at(-1)).toEqual(["spotify", "w", "playlist", false]);
+    expect(screen.getByText("Theirs")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        `Someone else · ${enLibrary.librarySource.detail.tracksByline_other.replace("{{count}}", "300")}`
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(enLibrary.librarySource.withheld.title.replace("{{provider}}", "Spotify"))
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(enLibrary.librarySource.withheld.body.replaceAll("{{provider}}", "Spotify"))
+    ).toBeInTheDocument();
+    expect(screen.queryByText(enLibrary.librarySource.detail.loading)).not.toBeInTheDocument();
+  });
+
+  it("offers the way out to the source and no way to stage the import", () => {
+    api.detail = undefined;
+
+    renderPanel(theirs);
+
+    expect(
+      screen.getByRole("link", { name: enLibrary.librarySource.detail.openIn.replace("{{provider}}", "Spotify") })
+    ).toHaveAttribute("href", "https://open.spotify.com/playlist/w");
+    expect(
+      screen.queryByRole("button", { name: enLibrary.librarySource.detail.selectForImport })
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the way to stage the import for a playlist the source shares", () => {
+    renderPanel(createMockLibraryItem());
+
+    expect(screen.getByRole("button", { name: enLibrary.librarySource.detail.selectForImport })).toBeInTheDocument();
+    expect(
+      screen.queryByText(enLibrary.librarySource.withheld.title.replace("{{provider}}", "Spotify"))
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps what the row keeps for one already imported, and says it stopped updating", () => {
+    api.detail = undefined;
+
+    renderPanel({ ...theirs, imported: true, syncEnabled: true });
+
+    expect(
+      screen.getByText(enLibrary.librarySource.withheld.bodyImported.replaceAll("{{provider}}", "Spotify"))
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(enLibrary.librarySource.withheld.body.replaceAll("{{provider}}", "Spotify"))
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enLibrary.librarySource.detail.imported })).toBeInTheDocument();
+    expect(screen.getByRole("switch")).toBeChecked();
+  });
+});
+
+describe("a detail the source refused", () => {
+  it("says what went wrong beside the listed row instead of fetching forever", () => {
+    api.detail = undefined;
+    api.error = { message: "gone", data: { appCode: "SPOTIFY_PLAYLIST_NOT_RETURNED" } };
+
+    renderPanel(createMockLibraryItem({ name: "Vanished" }));
+
+    expect(screen.getByText("Vanished")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(enErrors.SPOTIFY_PLAYLIST_NOT_RETURNED.title);
+    expect(screen.getByRole("alert")).toHaveTextContent(enErrors.SPOTIFY_PLAYLIST_NOT_RETURNED.description);
+    expect(screen.queryByText(enLibrary.librarySource.detail.loading)).not.toBeInTheDocument();
+  });
+
+  it("keeps showing the detail it already had when a later refresh fails", () => {
+    api.error = { message: "gone", data: { appCode: "SPOTIFY_PLAYLIST_NOT_RETURNED" } };
+
+    renderPanel(createMockLibraryItem());
+
+    expect(screen.getByText("Digital Love")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

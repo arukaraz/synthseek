@@ -55,7 +55,8 @@
       "noMatchableTracks": "No matches for its tracks",
       "sourceHasNoTracks": "The source has no tracks",
       "quotaExceeded": "Over your download quota",
-      "importError": "Failed to import"
+      "importError": "Failed to import",
+      "contentsWithheld": "The source does not share its tracks"
     },
     "provider": {
       "spotify": "Spotify",

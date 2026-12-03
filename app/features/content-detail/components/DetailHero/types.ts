@@ -55,7 +55,6 @@ export interface DetailHeroProps {
 }
 
 export interface HeroPlaySplitProps {
-  mode: DetailMode;
   name: string;
   onPlay: () => Promise<void>;
   onShuffle?: () => Promise<void>;

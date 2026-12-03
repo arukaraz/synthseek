@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders, screen, waitFor } from "@test/test-utils";
 import userEvent from "@testing-library/user-event";
@@ -34,31 +34,38 @@ vi.mock("@hooks/ui/player/stageOnPhone", () => ({
 vi.mock("@hooks/ui/useEntityPlayback", () => ({
   useEntityPlayback: () => ({ playEntityFrom, enqueueEntity: vi.fn(), playNextEntity: vi.fn() }),
 }));
-vi.mock("../WorkshopTrackRow", () => ({
-  WorkshopTrackRow: ({
-    track,
-    onRemove,
-    onNudge,
-    onPlay,
-  }: {
-    track: { title: string };
-    onRemove: () => void;
-    onNudge: (delta: number) => void;
-    onPlay?: () => Promise<unknown>;
-  }) => (
-    <li>
-      <button type="button" onClick={() => void onPlay?.()}>
-        play {track.title}
-      </button>
-      <button type="button" onClick={onRemove}>
-        remove {track.title}
-      </button>
-      <button type="button" onClick={() => onNudge(1)}>
-        lower {track.title}
-      </button>
-    </li>
-  ),
-}));
+const centerWithin = vi.hoisted(() => vi.fn());
+vi.mock("@utils/scroll-within", () => ({ centerWithin }));
+vi.mock("../WorkshopTrackRow", async () => {
+  const { rowMarks } = await vi.importActual<typeof import("../helpers")>("../helpers");
+  return {
+    WorkshopTrackRow: ({
+      track,
+      presence,
+      onRemove,
+      onNudge,
+      onPlay,
+    }: {
+      track: { title: string };
+      presence: string;
+      onRemove: () => void;
+      onNudge: (delta: number) => void;
+      onPlay?: () => Promise<unknown>;
+    }) => (
+      <li data-testid={`row ${track.title}`} {...rowMarks(presence === "playing" || presence === "paused", false)}>
+        <button type="button" onClick={() => void onPlay?.()}>
+          play {track.title}
+        </button>
+        <button type="button" onClick={onRemove}>
+          remove {track.title}
+        </button>
+        <button type="button" onClick={() => onNudge(1)}>
+          lower {track.title}
+        </button>
+      </li>
+    ),
+  };
+});
 
 import { usePlaylistOrder } from "../../../hooks/usePlaylistOrder";
 import { WorkshopTracks } from "../WorkshopTracks";
@@ -228,5 +235,44 @@ describe("WorkshopTracks removal", () => {
 
     await waitFor(() => expect(remove).toHaveBeenCalledTimes(1));
     expect(next).not.toHaveBeenCalled();
+  });
+});
+
+describe("WorkshopTracks following the playing song", () => {
+  afterEach(() => {
+    playing.id = "a";
+  });
+
+  it("brings the playing song into view when the list opens", () => {
+    tracks();
+
+    const row = screen.getByTestId("row Title a");
+    expect(centerWithin).toHaveBeenCalledTimes(1);
+    expect(centerWithin).toHaveBeenCalledWith(row, row.closest("div"));
+  });
+
+  it("moves to the next song when it starts playing", () => {
+    const view = tracks();
+    centerWithin.mockClear();
+
+    playing.id = "b";
+    view.rerender(<Harness lock={null} stored={STORED} />);
+
+    expect(centerWithin).toHaveBeenCalledTimes(1);
+    expect(centerWithin.mock.calls[0]?.[0]).toBe(screen.getByTestId("row Title b"));
+  });
+
+  it("follows the playing song on a playlist that cannot be edited too", () => {
+    tracks("synced");
+
+    expect(centerWithin).toHaveBeenCalledTimes(1);
+    expect(centerWithin.mock.calls[0]?.[0]).toBe(screen.getByTestId("row Title a"));
+  });
+
+  it("leaves the list alone when the song playing is not in this playlist", () => {
+    playing.id = "elsewhere";
+    tracks();
+
+    expect(centerWithin).not.toHaveBeenCalled();
   });
 });

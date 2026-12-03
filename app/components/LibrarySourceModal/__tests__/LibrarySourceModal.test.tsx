@@ -588,6 +588,21 @@ describe("LibrarySourceModal", () => {
     expect(capturedDraft?.state.selectedIds.has("b")).toBe(true);
   });
 
+  it("leaves a row the source withholds out of the selection when space is pressed on it", () => {
+    libraryItems.data = [createMockLibraryItem({ id: "w", name: "Theirs", contentsWithheld: true })];
+    render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+    });
+    expect(screen.getByTestId("detail-panel")).toHaveAttribute("data-focused", "w");
+
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { code: "Space" }));
+    });
+    expect(capturedDraft?.state.selectedIds.size).toBe(0);
+  });
+
   it("ignores keyboard navigation when typing in an input", () => {
     render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
 

@@ -136,6 +136,7 @@ const FAILURE_REASON_KEYS: Record<LibraryImportFailureReason, AppShellKey> = {
   sourceHasNoTracks: "progressDock.failureReason.sourceHasNoTracks",
   quotaExceeded: "progressDock.failureReason.quotaExceeded",
   importError: "progressDock.failureReason.importError",
+  contentsWithheld: "progressDock.failureReason.contentsWithheld",
 };
 
 export function failureReasonKey(reason: LibraryImportFailureReason | undefined): AppShellKey {

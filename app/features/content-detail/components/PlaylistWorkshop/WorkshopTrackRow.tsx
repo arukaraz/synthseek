@@ -11,6 +11,7 @@ import { isRemovableTrack } from "../../helpers";
 import { PlaylistRowFigures, PlaylistRowIdentity } from "../PlaylistTracklist";
 import { playlistRow, playlistRowStatus } from "../PlaylistTracklist/styles";
 import { TrackStatusMark } from "../Tracklist";
+import { rowMarks } from "./helpers";
 import { rowDragging, rowGrip, rowRemove, rowSelect } from "./styles";
 import { TrashNextIcon } from "./TrashNextIcon";
 import type { WorkshopTrackRowProps } from "./types";
@@ -62,7 +63,13 @@ export function WorkshopTrackRow({
     </>
   );
 
-  if (!editable) return <li className={playlistRow({ current })}>{body}</li>;
+  if (!editable) {
+    return (
+      <li className={playlistRow({ current })} {...rowMarks(current, false)}>
+        {body}
+      </li>
+    );
+  }
 
   const removeLabel = current ? "workshop.tracks.removeAndNext" : "workshop.tracks.remove";
 
@@ -71,6 +78,7 @@ export function WorkshopTrackRow({
       value={track.requestId}
       as="li"
       className={cn(playlistRow({ current, selected }), dragging && rowDragging())}
+      {...rowMarks(current, dragging)}
       dragListener={false}
       dragControls={controls}
       onDragStart={() => setDragging(true)}

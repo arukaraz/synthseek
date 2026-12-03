@@ -83,7 +83,8 @@
       "deselect": "Deselect",
       "enabled": "Enabled",
       "disabled": "Disabled",
-      "syncUnavailable": "Sync not available for albums"
+      "syncUnavailable": "Sync not available for albums",
+      "withheld": "Not shared"
     },
     "type": {
       "playlist": "Playlist",
@@ -104,6 +105,11 @@
       "lastSyncNever": "Never",
       "tracksByline_one": "{{count}} track",
       "tracksByline_other": "{{count}} tracks"
+    },
+    "withheld": {
+      "title": "{{provider}} does not share this playlist's songs",
+      "body": "{{provider}} only shares the songs of playlists you created or collaborate on. To import its songs, copy them to a playlist of your own in {{provider}}, then import that copy from this list.",
+      "bodyImported": "{{provider}} only shares the songs of playlists you created or collaborate on, so this one no longer updates from {{provider}}. To keep it updating, copy its songs to a playlist of your own in {{provider}}, then import that copy from this list."
     },
     "syncConfig": {
       "title": "Sync configuration",

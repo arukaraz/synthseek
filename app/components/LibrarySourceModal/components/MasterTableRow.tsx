@@ -32,31 +32,42 @@ export function MasterTableRow({
   imported,
   syncEnabled,
   syncAvailable,
+  locked,
   onClick,
   onToggleSelect,
   onToggleSync,
 }: MasterTableRowProps) {
   const { t } = useTranslation("library");
   const importedTone = imported ? "imported" : "disabled";
-  const importedLabel = imported ? t("librarySource.row.enabled") : t("librarySource.row.disabled");
+  const importedLabel = locked
+    ? t("librarySource.row.withheld")
+    : imported
+      ? t("librarySource.row.enabled")
+      : t("librarySource.row.disabled");
   const lastSyncFull = imported ? formatLastSyncFull(item.lastSyncedAt) : undefined;
 
   return (
-    <tr className={tableRow({ selected, focused })} onClick={onClick} data-master-row-id={item.id}>
-      <td
-        className="py-2 pr-2 pl-4"
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggleSelect();
-        }}
-      >
-        <span
-          className={checkBox({ on: selected })}
-          aria-label={selected ? t("librarySource.row.deselect") : t("librarySource.row.select")}
+    <tr className={tableRow({ selected, focused, locked })} onClick={onClick} data-master-row-id={item.id}>
+      {locked ? (
+        <td className="py-2 pr-2 pl-4">
+          <span className={checkBox({ on: false, locked })} aria-label={t("librarySource.row.withheld")} />
+        </td>
+      ) : (
+        <td
+          className="py-2 pr-2 pl-4"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleSelect();
+          }}
         >
-          {selected && <Check className="size-3" strokeWidth={3} />}
-        </span>
-      </td>
+          <span
+            className={checkBox({ on: selected })}
+            aria-label={selected ? t("librarySource.row.deselect") : t("librarySource.row.select")}
+          >
+            {selected && <Check className="size-3" strokeWidth={3} />}
+          </span>
+        </td>
+      )}
       <td className={tableCellName()}>
         {item.type === "liked" ? (
           <span className={heartThumb()}>
@@ -104,7 +115,11 @@ export function MasterTableRow({
             {syncEnabled ? t("librarySource.row.enabled") : t("librarySource.row.disabled")}
           </button>
         ) : (
-          <span className={syncDash()} role="img" aria-label={t("librarySource.row.syncUnavailable")}>
+          <span
+            className={syncDash()}
+            role="img"
+            aria-label={locked ? t("librarySource.row.withheld") : t("librarySource.row.syncUnavailable")}
+          >
             -
           </span>
         )}

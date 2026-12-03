@@ -11,7 +11,7 @@ import { useLoadPlaylistFromLink } from "@hooks/api/mutations/library-source/use
 import { resolveFriendlyError, type FriendlyError } from "@modules/errors";
 import { announce } from "@utils/announcer";
 
-import { linkBar, linkForm, linkLabel, linkNote } from "../styles";
+import { failureBody, linkBar, linkForm, linkLabel, linkNote } from "../styles";
 import type { PlaylistLinkFieldProps } from "./types";
 
 export function PlaylistLinkField({ source, connected, onLoaded }: PlaylistLinkFieldProps) {
@@ -76,7 +76,7 @@ export function PlaylistLinkField({ source, connected, onLoaded }: PlaylistLinkF
       {busy ? <p className={linkNote()}>{t("librarySource.link.busy", { provider })}</p> : null}
       {failure ? (
         <Notice variant="danger" title={failure.title}>
-          {failure.description}
+          {failure.description ? <p className={failureBody()}>{failure.description}</p> : null}
         </Notice>
       ) : null}
     </div>

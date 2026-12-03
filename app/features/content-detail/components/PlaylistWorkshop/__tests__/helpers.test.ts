@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { arrangeTracks, gathered, nudged, removalsOf, sameOrder, totalMinutes, workshopTracks } from "../helpers";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "../constants";
+import {
+  arrangeTracks,
+  gathered,
+  nudged,
+  removalsOf,
+  rowMarks,
+  sameOrder,
+  totalMinutes,
+  workshopTracks,
+} from "../helpers";
 import type { WorkshopTrack } from "../types";
 
 function track(requestId: string, overrides?: Partial<WorkshopTrack>): WorkshopTrack {
@@ -42,6 +52,15 @@ describe("arrangeTracks", () => {
 
   it("places a repeated id once", () => {
     expect(ids(arrangeTracks(stored, ["b", "b", "a", "c"]))).toEqual(["b", "a", "c"]);
+  });
+});
+
+describe("rowMarks", () => {
+  it("marks the playing row, the dragged row, both, or neither", () => {
+    expect(rowMarks(true, false)).toEqual({ [CURRENT_ROW_ATTR]: "" });
+    expect(rowMarks(false, true)).toEqual({ [DRAGGING_ROW_ATTR]: "" });
+    expect(rowMarks(true, true)).toEqual({ [CURRENT_ROW_ATTR]: "", [DRAGGING_ROW_ATTR]: "" });
+    expect(rowMarks(false, false)).toEqual({});
   });
 });
 

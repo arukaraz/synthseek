@@ -23,7 +23,14 @@ import { SelectionBulkBar } from "./components/SelectionBulkBar";
 import { ConnectPrompt } from "./components/ConnectPrompt";
 import { PlaylistLinkField } from "./components/PlaylistLinkField";
 import { PROVIDER_ERROR_CATEGORY } from "./constants";
-import { aggregateToggleState, itemsWithLinked, modalLayoutOf, resolveToggleTarget, withLinkedItem } from "./helpers";
+import {
+  aggregateToggleState,
+  importLocked,
+  itemsWithLinked,
+  modalLayoutOf,
+  resolveToggleTarget,
+  withLinkedItem,
+} from "./helpers";
 import { useFilteredItems } from "./hooks/useFilteredItems";
 import { useLibraryDraftState } from "./hooks/useLibraryDraftState";
 import { detailPaneWrapper, linkPromptBody, modalGrid, modalRoot, split } from "./styles";
@@ -100,6 +107,7 @@ export function LibrarySourceModal({ provider, open, onOpenChange }: LibrarySour
 
   const { setFocus, toggleSelect } = draft;
   const focusedId = draft.state.focusedId;
+  const focusedLocked = focusedItem !== null && importLocked(focusedItem);
   const allows = useShortcutGate();
 
   useEffect(() => {
@@ -126,13 +134,13 @@ export function LibrarySourceModal({ provider, open, onOpenChange }: LibrarySour
       } else if ((e.key === " " || e.code === "Space") && allows(e)) {
         if (focusedId) {
           e.preventDefault();
-          toggleSelect(focusedId);
+          if (!focusedLocked) toggleSelect(focusedId);
         }
       }
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
-  }, [open, visibleItems, focusedId, setFocus, toggleSelect, allows]);
+  }, [open, visibleItems, focusedId, focusedLocked, setFocus, toggleSelect, allows]);
 
   useEffect(() => {
     if (!focusedId) return;

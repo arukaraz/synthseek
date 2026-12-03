@@ -11,3 +11,7 @@ export const WORKSHOP_TABS = ["tracks", "suggested", "details"] as const;
 export const JSPF_EXTENSION = "jspf";
 
 export const WORKSHOP_TABS_LAYOUT_ID = "playlist-workshop-tabs";
+
+export const CURRENT_ROW_ATTR = "data-current-row";
+
+export const DRAGGING_ROW_ATTR = "data-dragging-row";

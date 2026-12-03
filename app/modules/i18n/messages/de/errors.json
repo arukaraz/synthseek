@@ -323,6 +323,14 @@
     "title": "Spotify verbunden",
     "description": "Öffne Von Anbietern importieren, um deine Bibliothek zu importieren."
   },
+  "SPOTIFY_PLAYLIST_SONGS_WITHHELD": {
+    "title": "Spotify gibt die Titel dieser Playlist nicht frei",
+    "description": "Spotify gibt nur die Titel von Playlists frei, die du erstellt hast oder an denen du mitarbeitest.\nUm diese zu importieren, öffne sie in Spotify, wähle in ihrem Menü Zu anderer Playlist hinzufügen, dann Neue Playlist, und importiere diese Kopie aus deiner Liste unten.\n\nSpotify stellt dies für verbundene Apps ein, daher wird der Import einer Spotify-Playlist über ihren Link in einer späteren Version entfernt."
+  },
+  "SPOTIFY_PLAYLIST_NOT_RETURNED": {
+    "title": "Spotify hat diese Playlist nicht zurückgegeben",
+    "description": "Sie ist möglicherweise privat oder gelöscht oder eine von Spotifys eigenen Playlists, die Spotify nicht mehr für verbundene Apps freigibt. Wenn du sie in Spotify öffnen kannst, kopiere ihre Titel in eine eigene Playlist und importiere diese Kopie aus deiner Liste."
+  },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
     "title": "Upload-Stapel nicht gefunden",
     "description": "Der Stapel existiert nicht mehr. Aktualisiere und versuche es erneut."

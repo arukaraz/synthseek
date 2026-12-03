@@ -323,6 +323,14 @@
     "title": "Spotify connected",
     "description": "Open Import from providers to start importing your library."
   },
+  "SPOTIFY_PLAYLIST_SONGS_WITHHELD": {
+    "title": "Spotify does not share this playlist's songs",
+    "description": "Spotify only shares the songs of playlists you created or collaborate on.\nTo import this one, open it in Spotify, choose Add to other playlist from its menu, pick New playlist, then import that copy from your list below.\n\nSpotify is withdrawing this for connected apps, so importing a Spotify playlist by link will be removed in a later version."
+  },
+  "SPOTIFY_PLAYLIST_NOT_RETURNED": {
+    "title": "Spotify did not return this playlist",
+    "description": "It may be private or deleted, or one of Spotify's own playlists, which Spotify no longer shares with connected apps. If you can open it in Spotify, copy its songs to a playlist of your own and import that copy from your list."
+  },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
     "title": "Upload batch not found",
     "description": "The batch no longer exists. Refresh and try again."

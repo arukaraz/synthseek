@@ -13,7 +13,7 @@ const idle = () => vi.fn(async () => undefined);
 describe("HeroPlaySplit", () => {
   it("plays with one click on the main half", async () => {
     const onPlay = idle();
-    const { user } = renderWithProviders(<HeroPlaySplit mode="playlist" name="Road Trip" onPlay={onPlay} />);
+    const { user } = renderWithProviders(<HeroPlaySplit name="Road Trip" onPlay={onPlay} />);
 
     await user.click(screen.getByRole("button", { name: PLAY }));
 
@@ -21,7 +21,7 @@ describe("HeroPlaySplit", () => {
   });
 
   it("offers no menu when playing is the only way to listen", () => {
-    renderWithProviders(<HeroPlaySplit mode="playlist" name="Road Trip" onPlay={idle()} />);
+    renderWithProviders(<HeroPlaySplit name="Road Trip" onPlay={idle()} />);
 
     expect(screen.queryByRole("button", { name: MORE })).not.toBeInTheDocument();
   });
@@ -33,7 +33,6 @@ describe("HeroPlaySplit", () => {
     const onEnqueue = idle();
     const { user } = renderWithProviders(
       <HeroPlaySplit
-        mode="artist"
         name="Road Trip"
         onPlay={onPlay}
         onShuffle={onShuffle}
@@ -62,9 +61,7 @@ describe("HeroPlaySplit", () => {
   });
 
   it("lists only the ways the window was given", async () => {
-    const { user } = renderWithProviders(
-      <HeroPlaySplit mode="playlist" name="Road Trip" onPlay={idle()} onShuffle={idle()} />
-    );
+    const { user } = renderWithProviders(<HeroPlaySplit name="Road Trip" onPlay={idle()} onShuffle={idle()} />);
 
     await user.click(screen.getByRole("button", { name: MORE }));
 
@@ -79,9 +76,7 @@ describe("HeroPlaySplit", () => {
           finish = resolve;
         })
     );
-    const { user } = renderWithProviders(
-      <HeroPlaySplit mode="album" name="Road Trip" onPlay={onPlay} onShuffle={idle()} />
-    );
+    const { user } = renderWithProviders(<HeroPlaySplit name="Road Trip" onPlay={onPlay} onShuffle={idle()} />);
     const button = screen.getByRole("button", { name: PLAY });
 
     await user.click(button);

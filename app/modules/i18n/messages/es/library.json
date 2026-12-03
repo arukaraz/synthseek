@@ -83,7 +83,8 @@
       "deselect": "Quitar selección",
       "enabled": "Activada",
       "disabled": "Desactivada",
-      "syncUnavailable": "La sincronización no está disponible para álbumes"
+      "syncUnavailable": "La sincronización no está disponible para álbumes",
+      "withheld": "No compartida"
     },
     "type": {
       "playlist": "Lista",
@@ -104,6 +105,11 @@
       "lastSyncNever": "Nunca",
       "tracksByline_one": "{{count}} canción",
       "tracksByline_other": "{{count}} canciones"
+    },
+    "withheld": {
+      "title": "{{provider}} no comparte las canciones de esta lista",
+      "body": "{{provider}} solo comparte las canciones de las listas que creaste o en las que colaboras. Para importar sus canciones, cópialas a una lista tuya en {{provider}} y luego importa esa copia desde aquí.",
+      "bodyImported": "{{provider}} solo comparte las canciones de las listas que creaste o en las que colaboras, así que esta ya no se actualiza desde {{provider}}. Para que siga actualizándose, copia sus canciones a una lista tuya en {{provider}} y luego importa esa copia desde aquí."
     },
     "syncConfig": {
       "title": "Configuración de sincronización",

@@ -1,9 +1,17 @@
 import type { RemovedPlaylistTrack } from "@hooks/api/mutations/playlists/types";
 
 import { isRemovableTrack } from "../../helpers";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "./constants";
 import type { WorkshopTrack } from "./types";
 
 const MS_PER_MINUTE = 60_000;
+
+export function rowMarks(current: boolean, dragging: boolean): Record<string, string> {
+  return {
+    ...(current ? { [CURRENT_ROW_ATTR]: "" } : {}),
+    ...(dragging ? { [DRAGGING_ROW_ATTR]: "" } : {}),
+  };
+}
 
 export function arrangeTracks(tracks: readonly WorkshopTrack[], order: readonly string[] | null): WorkshopTrack[] {
   if (order === null) return [...tracks];

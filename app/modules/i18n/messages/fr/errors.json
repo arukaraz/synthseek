@@ -323,6 +323,14 @@
     "title": "Spotify connecté",
     "description": "Ouvrez Importer depuis les fournisseurs pour commencer à importer votre bibliothèque."
   },
+  "SPOTIFY_PLAYLIST_SONGS_WITHHELD": {
+    "title": "Spotify ne partage pas les morceaux de cette playlist",
+    "description": "Spotify ne partage que les morceaux des playlists que vous avez créées ou auxquelles vous collaborez.\nPour importer celle-ci, ouvrez-la dans Spotify, choisissez Ajouter à une autre playlist dans son menu, puis Nouvelle playlist, et importez cette copie depuis votre liste ci-dessous.\n\nSpotify retire cette possibilité aux applications connectées, donc l'import d'une playlist Spotify par son lien sera supprimé dans une version ultérieure."
+  },
+  "SPOTIFY_PLAYLIST_NOT_RETURNED": {
+    "title": "Spotify n'a pas renvoyé cette playlist",
+    "description": "Elle est peut-être privée ou supprimée, ou c'est l'une des playlists de Spotify, que Spotify ne partage plus avec les applications connectées. Si vous pouvez l'ouvrir dans Spotify, copiez ses morceaux dans une playlist à vous et importez cette copie depuis votre liste."
+  },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
     "title": "Lot de téléversement introuvable",
     "description": "Le lot n'existe plus. Actualisez et réessayez."

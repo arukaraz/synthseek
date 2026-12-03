@@ -305,6 +305,7 @@ export function createMockLibraryItem(
     syncEnabled: false,
     lastSyncedAt: null,
     localId: null,
+    contentsWithheld: false,
     ...overrides,
   };
 }

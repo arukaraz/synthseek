@@ -144,7 +144,6 @@ function DetailHeroComponent({
               <div className={heroActions({ crowded: quiet ? onOpenWorkshop !== undefined : actionCount > 2 })}>
                 {onPlay ? (
                   <HeroPlaySplit
-                    mode={mode}
                     name={name}
                     onPlay={onPlay}
                     onShuffle={onShuffle}

@@ -17,7 +17,7 @@ import {
 } from "./styles";
 import type { HeroPlaySplitProps } from "./types";
 
-export function HeroPlaySplit({ mode, name, onPlay, onShuffle, onStartRadio, onEnqueue }: HeroPlaySplitProps) {
+export function HeroPlaySplit({ name, onPlay, onShuffle, onStartRadio, onEnqueue }: HeroPlaySplitProps) {
   const { t } = useTranslation("contentDetail");
   const [busy, setBusy] = useState(false);
   const hasMenu = Boolean(onShuffle ?? onStartRadio ?? onEnqueue);
@@ -36,7 +36,7 @@ export function HeroPlaySplit({ mode, name, onPlay, onShuffle, onStartRadio, onE
   );
 
   return (
-    <div className={playSplit({ mode })}>
+    <div className={playSplit()}>
       <button
         type="button"
         className={playSplitMain({ alone: !hasMenu })}

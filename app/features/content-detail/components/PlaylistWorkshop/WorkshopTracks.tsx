@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 
 import { isRemovableTrack, playableTrackId } from "../../helpers";
 import { useDetailPlayback } from "../../hooks/useDetailPlayback";
+import { useFollowCurrentRow } from "../../hooks/useFollowCurrentRow";
 import { gathered, nudged, removalsOf } from "./helpers";
 import {
   tracksBulk,
@@ -104,6 +105,13 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
     },
   ];
 
+  const presences = ordered.map((track) => {
+    const playableId = playableTrackId(track);
+    return playableId === null ? "absent" : presenceOf(playableId);
+  });
+  const currentAt = presences.findIndex((presence) => presence === "playing" || presence === "paused");
+  const scrollerRef = useFollowCurrentRow(ordered[currentAt]?.requestId ?? null);
+
   const rows = ordered.map((track, position) => {
     const playableId = playableTrackId(track);
     return (
@@ -111,7 +119,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
         key={track.requestId}
         track={track}
         position={position}
-        presence={playableId === null ? "absent" : presenceOf(playableId)}
+        presence={presences[position] ?? "absent"}
         editable={editable}
         selected={selection.isSelected(track.requestId)}
         onSelect={(extend) => {
@@ -138,7 +146,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
   });
 
   return (
-    <motion.div layoutScroll className={workshopScroll()}>
+    <motion.div layoutScroll ref={scrollerRef} className={workshopScroll()}>
       {editable && ordered.length === 0 ? null : editable ? (
         <div className={tracksHead()}>
           <label className={tracksSelectAll()}>

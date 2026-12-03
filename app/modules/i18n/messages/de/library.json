@@ -83,7 +83,8 @@
       "deselect": "Abwählen",
       "enabled": "Aktiviert",
       "disabled": "Deaktiviert",
-      "syncUnavailable": "Synchronisierung für Alben nicht verfügbar"
+      "syncUnavailable": "Synchronisierung für Alben nicht verfügbar",
+      "withheld": "Nicht freigegeben"
     },
     "type": {
       "playlist": "Playlist",
@@ -104,6 +105,11 @@
       "lastSyncNever": "Nie",
       "tracksByline_one": "{{count}} Titel",
       "tracksByline_other": "{{count}} Titel"
+    },
+    "withheld": {
+      "title": "{{provider}} gibt die Titel dieser Playlist nicht frei",
+      "body": "{{provider}} gibt nur die Titel von Playlists frei, die du erstellt hast oder an denen du mitarbeitest. Um ihre Titel zu importieren, kopiere sie in {{provider}} in eine eigene Playlist und importiere dann diese Kopie aus dieser Liste.",
+      "bodyImported": "{{provider}} gibt nur die Titel von Playlists frei, die du erstellt hast oder an denen du mitarbeitest, daher wird diese nicht mehr aus {{provider}} aktualisiert. Damit sie weiter aktualisiert wird, kopiere ihre Titel in {{provider}} in eine eigene Playlist und importiere dann diese Kopie aus dieser Liste."
     },
     "syncConfig": {
       "title": "Synchronisierungskonfiguration",

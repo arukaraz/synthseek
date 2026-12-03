@@ -12,6 +12,8 @@
 - Explore is now a board you arrange yourself: add, resize and move widgets, and choose a separate layout for your phone.
 - Build your own widgets in the Widget workshop, from presets, charts, your listening, smart playlists, outside feeds and your media server, and share them.
 - Overview, listening history, catalog and library widgets are redrawn, and charts and top lists can lead with their top entry.
+- Your year and Your month recap what you played.
+- Board Customization sets the board's density, text size and background, and saves layouts as templates you can import and export.
 - Search everything from the Omnibar at the top of every page.
 
 ---
@@ -22,14 +24,20 @@
 - On phones the player sits in the masthead, and playing a track opens the full screen player.
 - Preview a catalog track for 30 seconds before you request it.
 - Listening now shows what others on this server are playing, for those who choose to share it.
+- Live radio: add stations from an open directory or by address, and play them from Library or the board.
+- The player is see-through, Stop sits on the play button, and the row of the track that is playing pauses and resumes it.
 
 ---
 
 ### Requests
 
-- Follow artists. A release calendar shows what they are putting out, live and remix releases included, and new releases can be requested for you.
+- Follow artists. A calendar shows what they are putting out, live and remix releases included, and where they play. New releases can be requested for you.
 - Save how you like to request as presets, and pick one from the request button.
+- Keep requesting takes you back to where you were after a request, so you can request something else.
+- Lossless can be Strict, FLAC only, or Flexible, FLAC first and else the best lossy file.
+- An album can list the stores that sell it, and the files you bought can be added from there.
 - A request lists its tracks in order, and you can act on several at once.
+- The request list loads more as you scroll, and can show only Cancelled or Needs review.
 - Files waiting for your review are grouped by the request they belong to.
 
 ---
@@ -37,6 +45,8 @@
 ### Library
 
 - On phones the library is a shelf, with its options in sheets from the bottom of the screen.
+- Sort by recently played, most played by you or most played by everyone, and see a Plays column in Tracks.
+- Searching the library ignores accents.
 - An album's edition is decided once for the whole folder.
 - Synthseek asks before settling duplicates, clears folders left without music and fills in missing covers.
 - Large libraries list faster, and covers are sized for the screen that shows them.
@@ -45,8 +55,10 @@
 
 ### Playlists
 
-- The playlist workshop: reorder a playlist, get suggestions you can filter by year, and set its cover and files.
+- The playlist workshop: reorder a playlist, get suggestions you can filter by year, and set its cover and files. Its list follows the track that is playing.
 - Smart playlists can be grouped into sets.
+- Each member gets their own copy of a playlist they request.
+- Import a YouTube playlist from its link, and follow the import as it runs.
 
 ---
 
@@ -56,7 +68,12 @@
 - Choose for your account who can see your playlists, requests and listening.
 - Customization holds a Custom theme for your account.
 - Charts each have their own country.
-- Charts and top lists can come from other listening sources, not only Last.fm.
+- Charts and top lists can come from other listening sources, not only Last.fm, and Synthseek warns when Last.fm stops accepting its key.
+- An Accessibility page, with accessibility mode, calmer motion, more contrast, larger text and button names.
+- A new sign-in screen, with single sign-on (OpenID Connect) and Jellyfin accounts as ways to sign in.
+- Members & access gathers the members, their privacy and the ways to sign in.
+- A public REST API, with API keys you create and limit in Connections, and more tools for agents connected over MCP.
+- System status warns when AcoustID will need your own user key, and where to add it.
 - Admins see what is new after a major or minor update.
 
 ---
@@ -67,6 +84,8 @@
 - A correct download credited to more than one artist is no longer rejected, and a request with files to review waits for you instead of failing.
 - Downloads no longer get stuck when many tracks move to their next source at once.
 - Requesting a playlist again retries its missing tracks, and Request missing is offered while other tracks are still downloading.
+- Playlists now reach Navidrome and Jellyfin once their tracks finish downloading.
+- Importing from Spotify works again with newer Spotify apps. A playlist Spotify does not share says so, with how to import it.
 - An album's status follows its tracks after one of them is cancelled or paused, and cancelled tracks are counted apart from failed ones.
 - The library scan walks your whole library less often, and a file you import or restore joins the library at once.
 - A smart playlist set that cleans up after itself only removes files its own downloads brought.

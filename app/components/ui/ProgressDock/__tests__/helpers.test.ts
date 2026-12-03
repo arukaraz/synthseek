@@ -39,6 +39,10 @@ describe("failureReasonKey", () => {
     expect(failureReasonKey("quotaExceeded")).toBe("progressDock.failureReason.quotaExceeded");
   });
 
+  it("explains a playlist refused because its source withholds the songs", () => {
+    expect(failureReasonKey("contentsWithheld")).toBe("progressDock.failureReason.contentsWithheld");
+  });
+
   it("falls back to the plain failed label when no reason came with the failure", () => {
     expect(failureReasonKey(undefined)).toBe("progressDock.itemState.failed");
   });

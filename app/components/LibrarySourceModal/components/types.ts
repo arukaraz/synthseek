@@ -94,6 +94,7 @@ export interface MasterTableRowProps {
   imported: boolean;
   syncEnabled: boolean;
   syncAvailable: boolean;
+  locked: boolean;
   onClick: () => void;
   onToggleSelect: () => void;
   onToggleSync: () => void;
@@ -107,12 +108,16 @@ export interface DetailPanelProps {
   onBack?: () => void;
 }
 
+export interface DetailHeroSelection {
+  imported: boolean;
+  target: boolean;
+  onToggle: () => void;
+}
+
 export interface DetailHeroProps {
   providerName: string;
   itemType: LibraryItemType;
-  imported: boolean;
-  importedTarget: boolean;
-  onToggleImport: () => void;
+  selection: DetailHeroSelection | null;
   externalUrl: string | null;
   name: string;
   crumb: string;

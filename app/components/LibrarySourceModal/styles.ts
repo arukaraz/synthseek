@@ -32,6 +32,8 @@ export const linkLabel = cva("text-fg/70 text-xs font-medium");
 
 export const linkNote = cva("text-fg/60 flex items-center gap-2 text-xs");
 
+export const failureBody = cva("whitespace-pre-line");
+
 export const linkPromptBody = cva("min-h-0");
 
 export const masterFooter = cva("border-t border-fg/10");
@@ -119,8 +121,9 @@ export const tableRow = cva("cursor-pointer border-b border-fg/[0.04] transition
   variants: {
     selected: { true: "bg-primary-500/[0.06]", false: "" },
     focused: { true: "bg-primary-500/[0.14] shadow-[inset_2px_0_0_var(--color-primary-400)]", false: "" },
+    locked: { true: "opacity-55", false: "" },
   },
-  defaultVariants: { selected: false, focused: false },
+  defaultVariants: { selected: false, focused: false, locked: false },
   compoundVariants: [{ selected: true, focused: true, className: "bg-primary-500/[0.14]" }],
 });
 
@@ -188,9 +191,15 @@ export const checkBox = cva(
     variants: {
       on: {
         true: "border-transparent bg-linear-to-br from-primary-500 to-primary-700 text-fg",
-        false: "border-fg/20 bg-fg/[0.02] hover:border-primary-500/50",
+        false: "border-fg/20 bg-fg/[0.02]",
+      },
+      locked: {
+        true: "cursor-not-allowed border-dashed",
+        false: "",
       },
     },
+    defaultVariants: { locked: false },
+    compoundVariants: [{ on: false, locked: false, className: "hover:border-primary-500/50" }],
   }
 );
 

@@ -83,7 +83,8 @@
       "deselect": "Désélectionner",
       "enabled": "Activé",
       "disabled": "Désactivé",
-      "syncUnavailable": "Synchro non disponible pour les albums"
+      "syncUnavailable": "Synchro non disponible pour les albums",
+      "withheld": "Non partagée"
     },
     "type": {
       "playlist": "Playlist",
@@ -104,6 +105,11 @@
       "lastSyncNever": "Jamais",
       "tracksByline_one": "{{count}} piste",
       "tracksByline_other": "{{count}} pistes"
+    },
+    "withheld": {
+      "title": "{{provider}} ne partage pas les morceaux de cette playlist",
+      "body": "{{provider}} ne partage que les morceaux des playlists que vous avez créées ou auxquelles vous collaborez. Pour importer ses morceaux, copiez-les dans une playlist à vous dans {{provider}}, puis importez cette copie depuis cette liste.",
+      "bodyImported": "{{provider}} ne partage que les morceaux des playlists que vous avez créées ou auxquelles vous collaborez, donc celle-ci ne se met plus à jour depuis {{provider}}. Pour qu'elle continue à se mettre à jour, copiez ses morceaux dans une playlist à vous dans {{provider}}, puis importez cette copie depuis cette liste."
     },
     "syncConfig": {
       "title": "Configuration de la synchronisation",

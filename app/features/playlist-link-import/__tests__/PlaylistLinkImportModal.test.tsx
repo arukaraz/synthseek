@@ -78,6 +78,7 @@ function playlist(
       syncEnabled: false,
       lastSyncedAt: null,
       localId: null,
+      contentsWithheld: false,
       ...item,
     },
     tracks: [

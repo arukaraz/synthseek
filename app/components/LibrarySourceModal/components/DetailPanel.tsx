@@ -1,10 +1,13 @@
 "use client";
 
+import { Notice } from "@components/ui/Notice";
 import { useLibrarySourceItemDetail } from "@hooks/api/queries/library-source/useLibrarySourceItemDetail";
+import { resolveFriendlyError } from "@modules/errors";
 import { cn } from "@utils/cn";
 import { useTranslation } from "react-i18next";
 
-import { detailLoading, detailPane } from "../styles";
+import { bylineOf, importLocked } from "../helpers";
+import { detailLoading, detailPane, detailSection, failureBody } from "../styles";
 
 import { DetailEmptyState } from "./DetailEmptyState";
 import { DetailHero } from "./DetailHero";
@@ -15,17 +18,73 @@ import type { DetailPanelProps } from "./types";
 
 export function DetailPanel({ provider, providerName, focusedItem, draft, onBack }: DetailPanelProps) {
   const { t } = useTranslation("library");
+  const withheld = focusedItem !== null && focusedItem.contentsWithheld;
   const detail = useLibrarySourceItemDetail(
     provider,
     focusedItem?.id ?? null,
     focusedItem?.type ?? null,
-    Boolean(focusedItem)
+    focusedItem !== null && !withheld
   );
 
   if (!focusedItem) {
     return (
       <div className={cn(detailPane(), "hidden md:flex")}>
         <DetailEmptyState />
+      </div>
+    );
+  }
+
+  const handleBack = onBack ?? (() => draft.setFocus(null));
+  const locked = importLocked(focusedItem);
+  const importedTarget = draft.selectors.targetImported(focusedItem);
+  const selection = locked
+    ? null
+    : {
+        imported: focusedItem.imported,
+        target: importedTarget,
+        onToggle: () => draft.toggleImport(focusedItem),
+      };
+  const syncConfig =
+    focusedItem.type !== "album" && importedTarget ? (
+      <DetailSyncConfig
+        itemType={focusedItem.type}
+        syncEnabled={draft.selectors.targetSyncEnabled(focusedItem)}
+        onToggle={() => draft.toggleSync(focusedItem)}
+      />
+    ) : null;
+  const failure = detail.isError && !detail.data ? resolveFriendlyError(detail.error) : null;
+
+  if (withheld || failure !== null) {
+    return (
+      <div className={detailPane()}>
+        <DetailHero
+          providerName={providerName}
+          itemType={focusedItem.type}
+          selection={selection}
+          externalUrl={focusedItem.externalUrl}
+          name={focusedItem.name}
+          crumb={t(`librarySource.type.${focusedItem.type}`)}
+          byline={bylineOf(
+            focusedItem.subtitle,
+            t("librarySource.detail.tracksByline", { count: focusedItem.totalTracks })
+          )}
+          image={focusedItem.image}
+          onBack={handleBack}
+        />
+        <div className={detailSection()}>
+          {failure !== null ? (
+            <Notice variant="danger" title={failure.title}>
+              {failure.description ? <p className={failureBody()}>{failure.description}</p> : null}
+            </Notice>
+          ) : (
+            <Notice variant="info" title={t("librarySource.withheld.title", { provider: providerName })}>
+              {t(locked ? "librarySource.withheld.body" : "librarySource.withheld.bodyImported", {
+                provider: providerName,
+              })}
+            </Notice>
+          )}
+        </div>
+        {syncConfig}
       </div>
     );
   }
@@ -38,37 +97,22 @@ export function DetailPanel({ provider, providerName, focusedItem, draft, onBack
     );
   }
 
-  const handleBack = onBack ?? (() => draft.setFocus(null));
-
   const d = detail.data;
-  const byParts: string[] = [];
-  if (d.subtitle) byParts.push(d.subtitle);
-  byParts.push(t("librarySource.detail.tracksByline", { count: d.totalTracks }));
-  const byline = byParts.join(" · ");
-
-  const importedTarget = draft.selectors.targetImported(focusedItem);
-  const syncTarget = draft.selectors.targetSyncEnabled(focusedItem);
-  const syncSupported = d.type !== "album";
-  const showSyncConfig = syncSupported && importedTarget;
 
   return (
     <div className={detailPane()}>
       <DetailHero
         providerName={providerName}
         itemType={d.type}
-        imported={focusedItem.imported}
-        importedTarget={importedTarget}
-        onToggleImport={() => draft.toggleImport(focusedItem)}
+        selection={selection}
         externalUrl={d.externalUrl}
         name={d.name}
         crumb={d.crumb}
-        byline={byline}
+        byline={bylineOf(d.subtitle, t("librarySource.detail.tracksByline", { count: d.totalTracks }))}
         image={d.image}
         onBack={handleBack}
       />
-      {showSyncConfig && (
-        <DetailSyncConfig itemType={d.type} syncEnabled={syncTarget} onToggle={() => draft.toggleSync(focusedItem)} />
-      )}
+      {syncConfig}
       <DetailMetadata sourceId={d.sourceId} released={d.released} label={d.label} lastSyncedAt={d.lastSyncedAt} />
       <DetailTracklist
         totalTracks={d.totalTracks}

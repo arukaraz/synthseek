@@ -1,4 +1,4 @@
-import { readMotionReduced } from "@modules/accessibility";
+import { centerWithin } from "@utils/scroll-within";
 
 const ANCHOR_ATTR = "data-anchor-target";
 const GLOW_ATTR = "data-glow";
@@ -14,29 +14,11 @@ function findAnchorTarget(hash: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[${ANCHOR_ATTR}="${CSS.escape(hash)}"]`);
 }
 
-function offsetWithin(target: HTMLElement, scroller: HTMLElement): number {
-  let top = 0;
-  let node: Element | null = target;
-  while (node instanceof HTMLElement && node !== scroller) {
-    top += node.offsetTop;
-    node = node.offsetParent;
-  }
-  return top;
-}
-
-function centerInScroller(target: HTMLElement, scroller: HTMLElement): void {
-  const slack = Math.max(0, (scroller.clientHeight - target.offsetHeight) / 2);
-  scroller.scrollTo({
-    top: Math.max(0, offsetWithin(target, scroller) - slack),
-    behavior: readMotionReduced() ? "auto" : "smooth",
-  });
-  target.focus({ preventScroll: true });
-}
-
 function revealTarget(target: HTMLElement): void {
   const scroller = target.closest<HTMLElement>(`[${SCROLLER_ATTR}]`);
   if (scroller) {
-    centerInScroller(target, scroller);
+    centerWithin(target, scroller);
+    target.focus({ preventScroll: true });
     return;
   }
   target.scrollIntoView({ behavior: "smooth", block: "center" });
