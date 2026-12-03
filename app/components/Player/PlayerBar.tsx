@@ -35,6 +35,7 @@ import {
   barSubtitleAlbum,
   barSubtitleRow,
   barTitle,
+  barTrack,
   barTransport,
   clock,
   iconButton,
@@ -56,74 +57,76 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
       ) : null}
 
       <div className={barTop()} data-names-area="bar-top">
-        <div className={barIdentity({ placement })}>
-          <button
-            type="button"
-            className={barCoverButton()}
-            onClick={actions.toggleFullscreen}
-            {...labelledAfterContent(t("controls.openTrack"), [
-              view.track.artworkUrl === null ? viewInitials(view) : null,
-            ])}
-            data-player-open-track
-          >
-            <TrackCover
-              initials={viewInitials(view)}
-              tone={view.track.tone}
-              size="bar"
-              artworkUrl={view.track.artworkUrl}
-            />
-          </button>
-          <span className={barTextColumn()}>
-            <span className={barNameRow()}>
-              <button type="button" className={barNameButton()} onClick={actions.toggleFullscreen} tabIndex={-1}>
-                <span className={barTitle()}>{view.track.title}</span>
-              </button>
-              {placement === "dock" ? (
-                <button
-                  type="button"
-                  className={cn(
-                    iconButton({ tone: view.chainVisible ? "remote" : "muted", size: "inline" }),
-                    "@max-player:hidden"
-                  )}
-                  onClick={actions.toggleChain}
-                  {...labelled(t("controls.chain"))}
-                  aria-pressed={view.chainVisible}
-                >
-                  <Info className="size-3.5" />
+        <div className={barIdentity({ placement })} data-bar-area="identity">
+          <span className={barTrack()} data-bar-area="track">
+            <button
+              type="button"
+              className={barCoverButton()}
+              onClick={actions.toggleFullscreen}
+              {...labelledAfterContent(t("controls.openTrack"), [
+                view.track.artworkUrl === null ? viewInitials(view) : null,
+              ])}
+              data-player-open-track
+            >
+              <TrackCover
+                initials={viewInitials(view)}
+                tone={view.track.tone}
+                size="bar"
+                artworkUrl={view.track.artworkUrl}
+              />
+            </button>
+            <span className={barTextColumn()}>
+              <span className={barNameRow()}>
+                <button type="button" className={barNameButton()} onClick={actions.toggleFullscreen} tabIndex={-1}>
+                  <span className={barTitle()}>{view.track.title}</span>
                 </button>
-              ) : null}
-            </span>
-            <span className={cn(barSubtitleRow(), view.activeDevice.local ? undefined : "hidden")}>
-              {view.live === null ? (
-                <span className={barSubtitle()}>
-                  {view.track.artist}
-                  <span className={barSubtitleAlbum()}> · {view.track.album}</span>
-                </span>
-              ) : (
-                <LiveLine live={view.live} text={view.track.artist} textClassName={barSubtitle()} />
-              )}
-              {view.chain.source !== null && !view.chain.source.local ? (
-                <span className={barSourceChip()} title={`${t("chain.source")} · ${view.chain.source.label}`}>
-                  {view.chain.source.label}
-                </span>
-              ) : null}
-            </span>
-            <span className={barDeviceLine({ remote: !view.activeDevice.local })}>
-              <MonitorSpeaker className="size-3.5 shrink-0" />
-              {view.activeDevice.name}
+                {placement === "dock" ? (
+                  <button
+                    type="button"
+                    className={cn(
+                      iconButton({ tone: view.chainVisible ? "remote" : "muted", size: "inline" }),
+                      "@max-player:hidden"
+                    )}
+                    onClick={actions.toggleChain}
+                    {...labelled(t("controls.chain"))}
+                    aria-pressed={view.chainVisible}
+                  >
+                    <Info className="size-3.5" />
+                  </button>
+                ) : null}
+              </span>
+              <span className={cn(barSubtitleRow(), view.activeDevice.local ? undefined : "hidden")}>
+                {view.live === null ? (
+                  <span className={barSubtitle()}>
+                    {view.track.artist}
+                    <span className={barSubtitleAlbum()}> · {view.track.album}</span>
+                  </span>
+                ) : (
+                  <LiveLine live={view.live} text={view.track.artist} textClassName={barSubtitle()} />
+                )}
+                {view.chain.source !== null && !view.chain.source.local ? (
+                  <span className={barSourceChip()} title={`${t("chain.source")} · ${view.chain.source.label}`}>
+                    {view.chain.source.label}
+                  </span>
+                ) : null}
+              </span>
+              <span className={barDeviceLine({ remote: !view.activeDevice.local })}>
+                <MonitorSpeaker className="size-3.5 shrink-0" />
+                {view.activeDevice.name}
+              </span>
             </span>
           </span>
           <FavouriteButton view={view} actions={actions} className="@player:grid hidden" />
           <UpgradeButton view={view} actions={actions} className="@player:grid hidden" />
         </div>
 
-        <div className={barTransport()}>
+        <div className={barTransport()} data-bar-area="transport">
           <FavouriteButton view={view} actions={actions} className="@player:hidden" />
           <PlayerTransport view={view} actions={actions} size="bar" joined={placement === "dock"} />
         </div>
 
         <div className={barExtras()} data-names-area="bar-extras">
-          <div className={barDesktopExtras()}>
+          <div className={barDesktopExtras()} data-bar-area="desktop-extras">
             <PlayerExtraControls view={view} actions={actions} besideMoreMenu />
           </div>
           <button

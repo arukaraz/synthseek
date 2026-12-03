@@ -1,6 +1,7 @@
 {
   "accessibility": {
     "feedback": {
+      "label": "Suggestions",
       "body": "Making Synthseek available, usable and easy to understand for everyone is one of my priorities while I build it. If you have a suggestion, I would be happy to read it and take it into account to make getting around the app better.",
       "link": "Share a suggestion on GitHub",
       "newTab": "(opens in a new tab)"

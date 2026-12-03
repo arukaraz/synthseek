@@ -253,19 +253,131 @@
   border-radius: var(--radius-md);
 }
 
-@media (min-width: 58rem) {
-  :root[data-a11y-names="on"] {
-    --height-player-bar-wide: 11.5rem;
+@media (min-width: 59.5rem) {
+  :root[data-a11y-names="on"]:not([data-a11y-text]) {
+    --height-player-bar-wide: 20rem;
   }
+}
 
+@media (min-width: 66.9375rem) {
+  :root[data-a11y-names="on"][data-a11y-text="large"] {
+    --height-player-bar-wide: 20rem;
+  }
+}
+
+@media (min-width: 74.375rem) {
+  :root[data-a11y-names="on"][data-a11y-text="larger"] {
+    --height-player-bar-wide: 20rem;
+  }
+}
+
+@media (min-width: 89.25rem) {
+  :root[data-a11y-names="on"][data-a11y-text="largest"] {
+    --height-player-bar-wide: 20rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  :root[data-a11y-names="on"]:not([data-a11y-text]) {
+    --height-player-bar-wide: 17rem;
+  }
+}
+
+@media (min-width: 84.375rem) {
+  :root[data-a11y-names="on"][data-a11y-text="large"] {
+    --height-player-bar-wide: 17rem;
+  }
+}
+
+@media (min-width: 93.75rem) {
+  :root[data-a11y-names="on"][data-a11y-text="larger"] {
+    --height-player-bar-wide: 17rem;
+  }
+}
+
+@media (min-width: 112.5rem) {
+  :root[data-a11y-names="on"][data-a11y-text="largest"] {
+    --height-player-bar-wide: 17rem;
+  }
+}
+
+@container (min-width: 58rem) {
   :root[data-a11y-names="on"] [data-placement="dock"] > [data-names-area="bar-top"] {
     flex-wrap: wrap;
-    row-gap: 0.25rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem 0.25rem;
+    reading-flow: flex-visual;
   }
 
-  :root[data-a11y-names="on"] [data-placement="dock"] [data-names-area="bar-extras"] {
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="identity"],
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-names-area="bar-extras"],
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="desktop-extras"],
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-transport-side] {
+    display: contents;
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="track"] {
+    display: flex;
+    min-width: 0;
+    max-width: 16rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="transport"] {
+    order: 1;
     flex-basis: 100%;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="volume"] {
+    display: flex;
+    order: 2;
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-bar-area="volume"] [role="slider"] {
+    flex: 1;
+    width: auto;
+    margin-top: 0.5rem;
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-button-name]:not([data-button-name-below]) {
+    grid-template-rows: 1.5rem auto;
+    align-content: start;
+  }
+
+  :root[data-a11y-names="on"]
+    [data-placement="dock"]
+    [data-bar-area="transport"]
+    [data-button-name]:not([data-button-name-below]) {
+    grid-template-rows: 2.375rem auto;
+    padding-top: 0;
+  }
+
+  :root[data-a11y-names="on"]
+    [data-placement="dock"]
+    [data-play-cluster]
+    > [data-button-name-below]
+    + [data-button-name-below] {
+    margin-top: 0.4375rem;
+  }
+
+  :root[data-a11y-names="on"]
+    [data-placement="dock"]
+    [data-play-cluster]
+    > [data-button-name-below]
+    + [data-button-name-below]::after {
+    top: calc(100% + 0.5625rem);
+  }
+
+  :root[data-a11y-names="on"] [data-placement="dock"] [data-button-name] > [data-scrobble-mark] {
+    top: 0.875rem;
+    right: calc(50% - 0.875rem);
+    bottom: auto;
   }
 }
 

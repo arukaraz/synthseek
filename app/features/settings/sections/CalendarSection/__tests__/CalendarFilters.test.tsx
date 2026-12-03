@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { TooltipProvider } from "@components/ui/Tooltip";
 import type { ShowsLocation } from "@hooks/api/queries/concerts/types";
 import { createShowCity } from "@test/factories";
 import { FakeFollowServer } from "@test/follow-server";
@@ -31,14 +32,19 @@ function renderFilters(overrides: Partial<CalendarFiltersProps> = {}, fake = ser
     showsShown: true,
     releaseCount: 7,
     showCount: 2,
-    showsAvailable: true,
+    showsAvailability: "ready",
     location: MONTERREY,
     locationFailed: false,
     onReleasesShown: vi.fn(),
     onShowsShown: vi.fn(),
     ...overrides,
   };
-  render(<CalendarFilters {...props} />, { wrapper: fake.wrapper() });
+  render(
+    <TooltipProvider>
+      <CalendarFilters {...props} />
+    </TooltipProvider>,
+    { wrapper: fake.wrapper() }
+  );
   return { props, fake, user: userEvent.setup() };
 }
 
@@ -57,8 +63,24 @@ describe("CalendarFilters", () => {
     expect(screen.getByRole("button", { name: "Releases 7" })).toBeInTheDocument();
   });
 
-  it("leaves the Shows chip out on a server with no concert source", () => {
-    renderFilters({ showsAvailable: false });
+  it("shows the Shows chip disabled on a server with no concert source, and says on hover where to add one", async () => {
+    const { user } = renderFilters({ showsAvailability: "missing" });
+    const chip = screen.getByRole("button", { name: "Shows" });
+
+    expect(chip).toHaveAttribute("aria-disabled", "true");
+    expect(chip.querySelector(".cursor-not-allowed")).not.toBeNull();
+    expect(chip.querySelector(".cursor-pointer")).toBeNull();
+    await user.hover(chip);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Shows aren't set up on this server. An administrator can add a concert source in Settings > Metadata."
+    );
+    await user.click(chip);
+    expect(screen.queryByRole("dialog", { name: "Shows" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Releases 7" })).toBeInTheDocument();
+  });
+
+  it("leaves the Shows chip out until the server has said whether shows are set up", () => {
+    renderFilters({ showsAvailability: "pending" });
 
     expect(screen.queryByRole("button", { name: /^Shows/ })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Releases 7" })).toBeInTheDocument();

@@ -5,6 +5,10 @@ export function cardTotal(entry: WhatsNewEntry): number {
   return (entry.highlights?.length ?? 0) + 1;
 }
 
+export function hasHighlightMedia(entry: WhatsNewEntry): boolean {
+  return (entry.highlights ?? []).some((highlight) => highlight.media !== undefined);
+}
+
 export function clampCard(index: number, total: number): number {
   return Math.max(0, Math.min(total - 1, index));
 }

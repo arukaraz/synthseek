@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -9,7 +8,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover"
 import { PHONE_QUERY } from "@hooks/ui/constants";
 import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
-import { filterChip, filterChipBar, filterChipCount, filterChipOff, filterMenu, filterMenuPopover } from "../styles";
+import { filterChip, filterMenu, filterMenuPopover } from "../styles";
+import { FilterChipFace } from "./FilterChipFace";
 import type { FilterChipProps } from "./types";
 
 export function FilterChip({ label, tone, on, count, hint, anchor, children }: FilterChipProps) {
@@ -18,17 +18,10 @@ export function FilterChip({ label, tone, on, count, hint, anchor, children }: F
   const [open, setOpen] = useState(false);
   const name = `${label} ${on ? count : t("filters.off")}`;
 
-  const face = (
-    <>
-      <span className={filterChipBar({ tone: on ? tone : "off" })} aria-hidden />
-      {label}
-      {on ? (
-        <span className={filterChipCount()}>{count}</span>
-      ) : (
-        <span className={filterChipOff()}>{t("filters.off")}</span>
-      )}
-      <ChevronDown aria-hidden />
-    </>
+  const face = on ? (
+    <FilterChipFace label={label} state="on" tone={tone} count={count} />
+  ) : (
+    <FilterChipFace label={label} state="off" />
   );
 
   if (phone) {

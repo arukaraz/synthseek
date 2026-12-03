@@ -39,8 +39,8 @@ export function ScrobbleStatus({ state, actionable, lock, size, onToggle }: Play
       aria-pressed={state !== "off"}
     >
       <Radio className={icon} />
-      <span className={scrobbleDot({ state })} />
-      <Sign aria-hidden className={scrobbleSign()} />
+      <span className={scrobbleDot({ state })} data-scrobble-mark />
+      <Sign aria-hidden className={scrobbleSign()} data-scrobble-mark />
     </button>
   );
 }

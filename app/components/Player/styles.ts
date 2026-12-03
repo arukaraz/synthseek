@@ -163,6 +163,8 @@ export const pickerFill = cva("text-fg-muted flex cursor-pointer items-center ga
 
 export const barSubtitleAlbum = cva("hidden @player:inline");
 
+export const barTrack = cva("contents");
+
 export const barTransport = cva("order-3 flex shrink-0 items-center gap-1 @player:order-none @player:gap-3.5");
 
 export const barProgress = cva("hidden w-full min-w-0 items-center gap-3 @player:flex");

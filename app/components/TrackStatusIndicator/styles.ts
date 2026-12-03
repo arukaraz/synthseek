@@ -1,6 +1,16 @@
 import { cva } from "class-variance-authority";
 
-export const indicatorRow = cva("flex items-center gap-2");
+export const indicatorRow = cva("items-center gap-x-2", {
+  variants: {
+    stacked: {
+      true: "grid grid-cols-[auto_auto_auto] justify-start gap-y-0.5",
+      false: "flex",
+    },
+  },
+  defaultVariants: { stacked: false },
+});
+
+export const indicatorDetail = cva("col-start-2 flex");
 
 export const indicatorLabel = cva("truncate text-xs font-medium", {
   variants: {

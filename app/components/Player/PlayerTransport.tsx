@@ -22,7 +22,7 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
 
   return (
     <>
-      <div className={transportSide({ layout: metrics.sides, at: "start" })}>
+      <div className={transportSide({ layout: metrics.sides, at: "start" })} data-transport-side>
         {live ? (
           <LockedControl
             icon={Shuffle}
@@ -82,7 +82,7 @@ export function PlayerTransport({ view, actions, size, joined = false }: PlayerT
           folds={metrics.folds}
         />
       )}
-      <div className={transportSide({ layout: metrics.sides, at: "end" })}>
+      <div className={transportSide({ layout: metrics.sides, at: "end" })} data-transport-side>
         <SkipButton view={view} actions={actions} direction="next" size={metrics.skip} iconClassName={metrics.arrow} />
         {live ? (
           <LockedControl

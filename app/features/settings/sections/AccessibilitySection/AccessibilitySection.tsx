@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { AccessibilityControls } from "@components/AccessibilityControls";
 import { REPO_ISSUES_URL } from "@utils/version";
 
+import { Pill } from "../../components/Pill";
 import { SettingsPageHeader } from "../../components/SettingsPageHeader";
 import { SETTINGS_PAGE_BY_ID } from "../../constants";
 import { contentRoot, settingsCard } from "../../styles";
@@ -21,7 +22,8 @@ export function AccessibilitySection() {
       <section className={settingsCard()} aria-label={t(page.labelKey)}>
         <AccessibilityControls scope="account" />
       </section>
-      <aside className={feedbackNote()} aria-label={t("accessibility.feedback.link")}>
+      <aside className={feedbackNote()} aria-label={t("accessibility.feedback.label")}>
+        <Pill tone="muted">{t("accessibility.feedback.label")}</Pill>
         <p>{t("accessibility.feedback.body")}</p>
         <a href={`${REPO_ISSUES_URL}/new`} target="_blank" rel="noopener noreferrer" className={feedbackLink()}>
           {t("accessibility.feedback.link")}

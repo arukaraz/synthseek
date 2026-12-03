@@ -35,6 +35,10 @@ vi.mock("@hooks/api/queries/useUpdateCheck", () => ({
   useUpdateCheck: () => createMockQuery(checkData),
 }));
 
+vi.mock("@modules/providers/AuthProvider", () => ({
+  useAuthContext: () => ({ isAdmin: true, currentUser: null, isLoading: false }),
+}));
+
 vi.mock("@hooks/api/queries/useWhatsNew", () => ({
   useWhatsNew: () => createMockQuery(undefined),
 }));

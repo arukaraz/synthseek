@@ -9,6 +9,10 @@ export type WhatsNewHighlight = NonNullable<WhatsNewEntry["highlights"]>[number]
 export type WhatsNewMedia = NonNullable<WhatsNewHighlight["media"]>;
 export type WhatsNewGallerySlide = Extract<WhatsNewMedia, { type: "gallery" }>["slides"][number];
 
+export interface WhatsNewButtonProps {
+  entry: WhatsNewEntry;
+}
+
 export interface WhatsNewDialogProps {
   entry: WhatsNewEntry;
   mediaPath: string | null;

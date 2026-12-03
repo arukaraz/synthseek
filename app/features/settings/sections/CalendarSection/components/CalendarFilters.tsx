@@ -9,6 +9,7 @@ import { RELEASE_TYPES_ANCHOR, SHOWS_ANCHOR } from "../constants";
 import { showsScopeLabel } from "../helpers";
 import { filterChips } from "../styles";
 import { FilterChip } from "./FilterChip";
+import { LockedFilterChip } from "./LockedFilterChip";
 import { ReleasesMenu } from "./ReleasesMenu";
 import { ShowsMenu } from "./ShowsMenu";
 import type { CalendarFiltersProps } from "./types";
@@ -18,7 +19,7 @@ export function CalendarFilters({
   showsShown,
   releaseCount,
   showCount,
-  showsAvailable,
+  showsAvailability,
   location,
   locationFailed,
   onReleasesShown,
@@ -40,7 +41,10 @@ export function CalendarFilters({
       >
         <ReleasesMenu shown={releasesShown} onShownChange={onReleasesShown} />
       </FilterChip>
-      {showsAvailable ? (
+      {showsAvailability === "missing" ? (
+        <LockedFilterChip label={t("filters.shows")} hint={`${t("shows.notSetUp")} ${t("shows.notSetUpWho")}`} />
+      ) : null}
+      {showsAvailability === "ready" ? (
         <FilterChip
           label={t("filters.shows")}
           tone="show"

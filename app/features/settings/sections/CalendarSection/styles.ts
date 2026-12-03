@@ -21,14 +21,14 @@ export const todayButton = cva(
 export const typesStrip = cva("flex flex-wrap items-center gap-2");
 
 export const typeChip = cva(
-  "focus-visible:ring-primary-400 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none focus-visible:ring-2",
+  "focus-visible:ring-primary-400 inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none focus-visible:ring-2",
   {
     variants: {
       on: {
         true: "type-text-album border-current/40 bg-current/10",
         false: "text-fg/60 border-fg/15 hover:bg-fg/10",
       },
-      locked: { true: "cursor-not-allowed", false: "" },
+      locked: { true: "cursor-not-allowed", false: "cursor-pointer" },
     },
     defaultVariants: { on: false, locked: false },
   }
@@ -125,10 +125,13 @@ export const showEntry = cva("", {
 export const filterChips = cva("flex flex-wrap items-center gap-2");
 
 export const filterChip = cva(
-  "border-fg/15 hover:bg-fg/10 focus-visible:ring-primary-400 inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-2.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 aria-expanded:bg-fg/[0.06] [&_svg]:size-4",
+  "border-fg/15 focus-visible:ring-primary-400 inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 aria-expanded:bg-fg/[0.06] [&_svg]:size-4",
   {
-    variants: { on: { true: "text-fg", false: "text-fg/60" } },
-    defaultVariants: { on: true },
+    variants: {
+      on: { true: "text-fg", false: "text-fg/60" },
+      locked: { true: "cursor-not-allowed opacity-60", false: "hover:bg-fg/10 cursor-pointer" },
+    },
+    defaultVariants: { on: true, locked: false },
   }
 );
 

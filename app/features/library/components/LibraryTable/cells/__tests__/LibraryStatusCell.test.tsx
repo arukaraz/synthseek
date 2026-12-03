@@ -7,7 +7,12 @@ vi.mock("@utils/formatters", () => ({
 }));
 
 vi.mock("@components/TrackStatusIndicator", () => ({
-  TrackStatusIndicator: ({ status }: { status: string }) => <span>status:{status}</span>,
+  TrackStatusIndicator: ({ status, detail }: { status: string; detail?: React.ReactNode }) => (
+    <span>
+      status:{status}
+      <span data-testid="detail">{detail}</span>
+    </span>
+  ),
 }));
 
 import { LibraryStatusCell } from "../LibraryStatusCell";
@@ -15,9 +20,9 @@ import { LibraryStatusCell } from "../LibraryStatusCell";
 describe("LibraryStatusCell", () => {
   it("shows the status with the time it was requested under it", () => {
     const createdAt = new Date("2024-01-01T00:00:00.000Z");
-    const { getByText } = render(<LibraryStatusCell status="complete" createdAt={createdAt} />);
+    const { getByText, getByTestId } = render(<LibraryStatusCell status="complete" createdAt={createdAt} />);
 
     expect(getByText("status:complete")).toBeInTheDocument();
-    expect(getByText("relative:2024-01-01T00:00:00.000Z")).toBeInTheDocument();
+    expect(getByTestId("detail")).toHaveTextContent("relative:2024-01-01T00:00:00.000Z");
   });
 });

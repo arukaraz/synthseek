@@ -33,6 +33,18 @@ vi.mock("@hooks/api/queries/useCurrentVersion", () => ({
   useCurrentVersion: () => currentQuery,
 }));
 
+vi.mock("@modules/providers/AuthProvider", () => ({
+  useAuthContext: () => ({ isAdmin: true, currentUser: null, isLoading: false }),
+}));
+
+vi.mock("@hooks/api/queries/useWhatsNew", () => ({
+  useWhatsNew: () => createMockQuery(undefined),
+}));
+
+vi.mock("@hooks/api/mutations/updates/useDismissWhatsNew", () => ({
+  useDismissWhatsNew: () => ({ mutate: vi.fn() }),
+}));
+
 import { PatchNotesTimeline } from "../PatchNotesTimeline";
 
 beforeAll(() => {

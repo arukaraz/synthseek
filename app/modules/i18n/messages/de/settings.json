@@ -1,6 +1,7 @@
 {
   "accessibility": {
     "feedback": {
+      "label": "Vorschläge",
       "body": "Synthseek für alle zugänglich, nutzbar und leicht verständlich zu machen, ist eine meiner Prioritäten bei der Entwicklung. Wenn du einen Vorschlag hast, lese ich ihn gern und berücksichtige ihn, um die Bedienung der App zu verbessern.",
       "link": "Einen Vorschlag auf GitHub teilen",
       "newTab": "(öffnet sich in einem neuen Tab)"

@@ -97,11 +97,11 @@ describe("ReleasesSection", () => {
     expect(fake.callsTo("concerts.calendar")[0]?.input).toEqual({ from: "2026-11-01", to: "2026-11-30" });
   });
 
-  it("says shows are not set up, with no Shows chip, on a server with no concert source", async () => {
+  it("says shows are not set up, with the Shows chip disabled, on a server with no concert source", async () => {
     renderSection(serverWith(() => ({ shows: [], source: null })));
 
     expect(await screen.findByText("Shows aren't set up on this server.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^Shows/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Shows" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.queryByRole("link", { name: "Open Metadata settings" })).not.toBeInTheDocument();
     expect(screen.queryByText(/^Shows from/)).not.toBeInTheDocument();
   });

@@ -5,7 +5,7 @@ import type { FollowedArtist, FollowFilter, FollowRelease, FollowSort } from "@h
 import type { Show, ShowsLocation } from "@hooks/api/queries/concerts/types";
 import type { Selection } from "@hooks/ui/useSelection";
 
-import type { CalendarView, DayGroup, EntryFocus, GridDay, MonthRef, OpenDay } from "../types";
+import type { CalendarView, DayGroup, EntryFocus, GridDay, MonthRef, OpenDay, ShowsAvailability } from "../types";
 
 export interface ReleaseCardsProps {
   releases: readonly FollowRelease[];
@@ -42,6 +42,15 @@ export interface FilterChipProps {
   children: ReactNode;
 }
 
+export type FilterChipFaceProps =
+  | { label: string; state: "on"; tone: FilterChipProps["tone"]; count: number }
+  | { label: string; state: "off" | "locked" };
+
+export interface LockedFilterChipProps {
+  label: string;
+  hint: string;
+}
+
 export interface KindSwitchRowProps {
   label: string;
   description: string;
@@ -68,7 +77,7 @@ export interface CalendarFiltersProps {
   showsShown: boolean;
   releaseCount: number;
   showCount: number;
-  showsAvailable: boolean;
+  showsAvailability: ShowsAvailability;
   location: ShowsLocation | undefined;
   locationFailed: boolean;
   onReleasesShown: (shown: boolean) => void;

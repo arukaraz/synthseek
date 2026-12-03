@@ -6,22 +6,26 @@ import { useTranslation } from "react-i18next";
 
 import { useDismissWhatsNew } from "@hooks/api/mutations/updates/useDismissWhatsNew";
 import { useWhatsNew } from "@hooks/api/queries/useWhatsNew";
+import { useAuthContext } from "@modules/providers/AuthProvider";
 
 import { WhatsNewDialog } from "./WhatsNewDialog";
+import { hasHighlightMedia } from "./helpers";
 import { openButton, openButtonIcon } from "./styles";
+import type { WhatsNewButtonProps } from "./types";
 
-export function WhatsNewButton() {
+export function WhatsNewButton({ entry }: WhatsNewButtonProps) {
   const { t } = useTranslation("settings");
+  const { isAdmin } = useAuthContext();
   const { data } = useWhatsNew();
   const dismiss = useDismissWhatsNew();
   const [open, setOpen] = useState(false);
 
-  const entry = data?.entry;
-  if (!entry) return null;
+  const mediaPath = data?.entry?.version === entry.version ? (data.mediaPath ?? null) : null;
+  if (!isAdmin || mediaPath === null || !hasHighlightMedia(entry)) return null;
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
-    if (!next && data.pending) dismiss.mutate({ version: entry.version });
+    if (!next && data?.pending) dismiss.mutate({ version: entry.version });
   };
 
   return (
@@ -30,7 +34,7 @@ export function WhatsNewButton() {
         <Sparkles className={openButtonIcon()} />
         {t("updates.whatsNew.open")}
       </button>
-      <WhatsNewDialog entry={entry} mediaPath={data.mediaPath} open={open} onOpenChange={handleOpenChange} />
+      <WhatsNewDialog entry={entry} mediaPath={mediaPath} open={open} onOpenChange={handleOpenChange} />
     </>
   );
 }

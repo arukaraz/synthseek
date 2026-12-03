@@ -7,7 +7,7 @@ import { HelpCircle } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { indicatorLabel, indicatorRow, reasonButton } from "./styles";
+import { indicatorDetail, indicatorLabel, indicatorRow, reasonButton } from "./styles";
 import { TrackStatusIcon } from "./TrackStatusIcon";
 import type { TrackStatusIndicatorProps } from "./types";
 
@@ -15,6 +15,7 @@ export function TrackStatusIndicator({
   status,
   failureReason,
   hideLabel = false,
+  detail,
   className,
 }: TrackStatusIndicatorProps) {
   const { t } = useTranslation("components");
@@ -33,7 +34,7 @@ export function TrackStatusIndicator({
       : tStatus(`request.${status}.description`);
 
   return (
-    <div className={cn(indicatorRow(), className)}>
+    <div className={cn(indicatorRow({ stacked: detail !== undefined }), className)}>
       <TrackStatusIcon status={status} />
       <span className={cn(indicatorLabel({ hidden: hideLabel }), statusConfig.color)}>{label}</span>
       {reasonConfig && (
@@ -48,6 +49,7 @@ export function TrackStatusIndicator({
           </PopoverContent>
         </Popover>
       )}
+      {detail !== undefined && <span className={indicatorDetail()}>{detail}</span>}
     </div>
   );
 }

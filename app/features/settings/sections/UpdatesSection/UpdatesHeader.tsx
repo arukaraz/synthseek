@@ -10,7 +10,6 @@ import { useUpdateCheck } from "@hooks/api/queries/useUpdateCheck";
 import { cn } from "@utils/cn";
 import { formatRelativeTime } from "@utils/formatters";
 
-import { WhatsNewButton } from "../../components/WhatsNew";
 import { backToSections } from "../../styles";
 import {
   checkButton,
@@ -63,7 +62,6 @@ export function UpdatesHeader() {
         </div>
       </div>
       <div className={headerActions()}>
-        <WhatsNewButton />
         <button type="button" className={checkButton()} onClick={() => check.refetch()} disabled={check.isFetching}>
           <RefreshCw className={cn("size-4", check.isFetching && "animate-spin")} />
           {check.isFetching ? t("updates.header.checking") : t("updates.header.checkNow")}

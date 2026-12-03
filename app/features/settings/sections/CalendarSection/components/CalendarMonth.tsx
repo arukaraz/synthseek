@@ -85,7 +85,7 @@ export function CalendarMonth({ empty }: CalendarMonthProps) {
       showsShown={showsShown}
       releaseCount={releases.length}
       showCount={shows.length}
-      showsAvailable={showsSource !== null}
+      showsAvailability={showsCalendar.data === undefined ? "pending" : showsSource === null ? "missing" : "ready"}
       location={location.data}
       locationFailed={location.isError}
       onReleasesShown={(shown) => setReleasesSwitch(shown ? "on" : "off")}

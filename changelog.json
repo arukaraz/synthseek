@@ -121,7 +121,7 @@
             "type": "video",
             "file": "accessibility.mp4",
             "poster": "accessibility-poster.webp",
-            "alt": "The Accessibility page: accessibility mode turned on, then the player's buttons show their names and the text grows to Larger"
+            "alt": "The Accessibility page: accessibility mode turned on, then the player's buttons show their names in three rows across the player and the text grows to Larger"
           }
         },
         {

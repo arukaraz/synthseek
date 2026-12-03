@@ -17,7 +17,7 @@ export function PlayerVolume({ view, actions, size }: PlayerVolumeProps) {
   const silent = view.muted || (mode && percent === 0);
 
   return (
-    <div className={volumeGroup({ size })}>
+    <div className={volumeGroup({ size })} data-bar-area={size === "bar" ? "volume" : undefined}>
       <button
         type="button"
         className={iconButton({ size: size === "bar" ? undefined : "stage" })}

@@ -37,6 +37,21 @@ describe("TrackStatusIndicator", () => {
     expect(await screen.findByRole("dialog", { name: label })).toBeInTheDocument();
   });
 
+  it("puts a detail in the label's own column, under the label rather than under the icon", () => {
+    render(<TrackStatusIndicator status={RequestStatus.enum.complete} detail="3mo ago" />);
+
+    const detail = screen.getByText("3mo ago");
+    expect(detail).toHaveClass("col-start-2");
+    expect(detail.parentElement).toHaveClass("grid");
+  });
+
+  it("keeps a single row when there is no detail", () => {
+    const { container } = render(<TrackStatusIndicator status={RequestStatus.enum.complete} />);
+
+    expect(container.firstElementChild).toHaveClass("flex");
+    expect(container.firstElementChild).not.toHaveClass("grid");
+  });
+
   it("falls back to the status label when there is no failure reason", () => {
     render(<TrackStatusIndicator status={RequestStatus.enum.failed} />);
 

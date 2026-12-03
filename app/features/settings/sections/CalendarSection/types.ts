@@ -5,6 +5,8 @@ export type CalendarView = "month" | "list";
 
 export type KindSwitch = "on" | "off";
 
+export type ShowsAvailability = "ready" | "missing" | "pending";
+
 export interface MonthRef {
   year: number;
   month: number;
