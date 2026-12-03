@@ -5,7 +5,7 @@ const centerWithin = vi.hoisted(() => vi.fn());
 
 vi.mock("@utils/scroll-within", () => ({ centerWithin }));
 
-import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "../../components/PlaylistWorkshop/constants";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "../constants";
 import { useFollowCurrentRow } from "../useFollowCurrentRow";
 
 function List({ ids, current, dragging = null }: { ids: string[]; current: string | null; dragging?: string | null }) {

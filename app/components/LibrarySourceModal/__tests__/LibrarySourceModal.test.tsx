@@ -180,6 +180,7 @@ vi.mock("../components/DetailPanel", () => ({
       data-provider={props.provider}
       data-provider-name={props.providerName}
       data-focused={props.focusedItem?.id ?? "none"}
+      data-withheld={String(props.focusedItem?.contentsWithheld ?? false)}
     />
   ),
 }));
@@ -804,6 +805,23 @@ describe("LibrarySourceModal", () => {
       expect(saveMutateAsync.mock.calls[0][0].toImport).toEqual([
         expect.objectContaining({ id: "PL9", syncEnabled: true }),
       ]);
+    });
+
+    it("opens a listed row the listing marked withheld once its link shows the source shares it", () => {
+      sources = [linkSource()];
+      libraryItems = {
+        ...libraryItems,
+        data: [createMockLibraryItem({ id: "w", type: "playlist", name: "Theirs", contentsWithheld: true })],
+      };
+      render(<LibrarySourceModal provider="spotify" open onOpenChange={vi.fn()} />);
+
+      act(() => {
+        linkFieldProps?.onLoaded(createMockLibraryItem({ id: "w", type: "playlist", contentsWithheld: false }));
+      });
+
+      expect(screen.getByTestId("master-table")).toHaveAttribute("data-ids", "w");
+      expect(screen.getByTestId("detail-panel")).toHaveAttribute("data-focused", "w");
+      expect(screen.getByTestId("detail-panel")).toHaveAttribute("data-withheld", "false");
     });
 
     it("puts a linked playlist that is already listed in focus without listing it twice", () => {

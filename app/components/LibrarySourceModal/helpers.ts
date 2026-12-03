@@ -96,7 +96,12 @@ export function withLinkedItem(linked: ReadonlyArray<LibraryItem>, item: Library
 
 export function itemsWithLinked(linked: ReadonlyArray<LibraryItem>, listed: ReadonlyArray<LibraryItem>): LibraryItem[] {
   const listedIds = new Set(listed.map((item) => item.id));
-  return [...linked.filter((item) => !listedIds.has(item.id)), ...listed];
+  const linkedById = new Map(linked.map((item) => [item.id, item]));
+  const confirmed = listed.map((item) => {
+    const read = linkedById.get(item.id);
+    return read === undefined ? item : { ...item, contentsWithheld: read.contentsWithheld };
+  });
+  return [...linked.filter((item) => !listedIds.has(item.id)), ...confirmed];
 }
 
 export function modalLayoutOf(showList: boolean, linksAccepted: boolean, linkedCount: number): ModalLayout {

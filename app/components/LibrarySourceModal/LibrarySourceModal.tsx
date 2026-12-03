@@ -191,9 +191,7 @@ export function LibrarySourceModal({ provider, open, onOpenChange }: LibrarySour
   };
 
   const handleLoaded = (item: LibraryItem) => {
-    if (!listedItems.some((candidate) => candidate.id === item.id)) {
-      setLinkedItems((current) => withLinkedItem(current, item));
-    }
+    setLinkedItems((current) => withLinkedItem(current, item));
     if (!item.imported) draft.setImportForItems([item], true);
     setFocus(item.id);
   };

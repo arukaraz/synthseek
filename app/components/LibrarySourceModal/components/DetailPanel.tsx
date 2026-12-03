@@ -18,12 +18,11 @@ import type { DetailPanelProps } from "./types";
 
 export function DetailPanel({ provider, providerName, focusedItem, draft, onBack }: DetailPanelProps) {
   const { t } = useTranslation("library");
-  const withheld = focusedItem !== null && focusedItem.contentsWithheld;
   const detail = useLibrarySourceItemDetail(
     provider,
     focusedItem?.id ?? null,
     focusedItem?.type ?? null,
-    focusedItem !== null && !withheld
+    focusedItem !== null && !focusedItem.contentsWithheld
   );
 
   if (!focusedItem) {
@@ -35,7 +34,9 @@ export function DetailPanel({ provider, providerName, focusedItem, draft, onBack
   }
 
   const handleBack = onBack ?? (() => draft.setFocus(null));
-  const locked = importLocked(focusedItem);
+  const shown = detail.data !== undefined && !detail.data.contentsWithheld ? detail.data : null;
+  const withheld = focusedItem.contentsWithheld || detail.data?.contentsWithheld === true;
+  const locked = importLocked({ ...focusedItem, contentsWithheld: withheld });
   const importedTarget = draft.selectors.targetImported(focusedItem);
   const selection = locked
     ? null
@@ -89,7 +90,7 @@ export function DetailPanel({ provider, providerName, focusedItem, draft, onBack
     );
   }
 
-  if (detail.isLoading || !detail.data) {
+  if (shown === null) {
     return (
       <div className={detailPane()}>
         <div className={detailLoading()}>{t("librarySource.detail.loading")}</div>
@@ -97,7 +98,7 @@ export function DetailPanel({ provider, providerName, focusedItem, draft, onBack
     );
   }
 
-  const d = detail.data;
+  const d = shown;
 
   return (
     <div className={detailPane()}>

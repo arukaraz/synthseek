@@ -40,6 +40,15 @@ describe("itemsWithLinked", () => {
 
     expect(itemsWithLinked(linked, listed).map((item) => item.id)).toEqual(["PL1", "a", "b"]);
   });
+
+  it("takes whether a listed playlist's songs are shared from its link, and the rest from the listing", () => {
+    const listed = [createMockLibraryItem({ id: "a", contentsWithheld: true, imported: true, name: "Listed" })];
+    const linked = [createMockLibraryItem({ id: "a", contentsWithheld: false, imported: false, name: "Linked" })];
+
+    expect(itemsWithLinked(linked, listed)).toEqual([
+      { ...listed[0], contentsWithheld: false, imported: true, name: "Listed" },
+    ]);
+  });
 });
 
 describe("modalLayoutOf", () => {

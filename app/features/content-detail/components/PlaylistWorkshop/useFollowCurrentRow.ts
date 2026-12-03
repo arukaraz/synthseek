@@ -4,7 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 
 import { centerWithin } from "@utils/scroll-within";
 
-import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "../components/PlaylistWorkshop/constants";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "./constants";
 
 export function useFollowCurrentRow(currentId: string | null): RefObject<HTMLDivElement | null> {
   const scroller = useRef<HTMLDivElement | null>(null);

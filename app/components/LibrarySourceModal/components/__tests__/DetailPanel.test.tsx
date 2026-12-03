@@ -8,7 +8,14 @@ import { createMockLibraryItem } from "@test/mocks/feature-hooks.mock";
 import enErrors from "@modules/i18n/messages/en/errors.json";
 import enLibrary from "@modules/i18n/messages/en/library.json";
 
+interface WithheldDetail {
+  contentsWithheld: true;
+  id: string;
+  type: "playlist";
+}
+
 interface ItemDetail {
+  contentsWithheld: false;
   type: string;
   name: string;
   crumb: string | null;
@@ -25,7 +32,7 @@ interface ItemDetail {
 }
 
 const api = vi.hoisted(() => ({
-  detail: undefined as ItemDetail | undefined,
+  detail: undefined as ItemDetail | WithheldDetail | undefined,
   loading: false,
   error: null as unknown,
   calls: [] as unknown[][],
@@ -60,6 +67,7 @@ function Harness({ focusedItem, onBack }: { focusedItem: LibraryItem | null; onB
 
 function detail(overrides: Partial<ItemDetail> = {}): ItemDetail {
   return {
+    contentsWithheld: false,
     type: "playlist",
     name: "Summer 2026",
     crumb: "Playlist",
@@ -283,6 +291,34 @@ describe("a playlist the source withholds", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: enLibrary.librarySource.detail.imported })).toBeInTheDocument();
     expect(screen.getByRole("switch")).toBeChecked();
+  });
+
+  it("locks a row the listing left open once the source answers that it withholds the songs", () => {
+    api.detail = { contentsWithheld: true, id: "u", type: "playlist" };
+
+    renderPanel(createMockLibraryItem({ id: "u", name: "Unmarked", contentsWithheld: false }));
+
+    expect(screen.getByText("Unmarked")).toBeInTheDocument();
+    expect(
+      screen.getByText(enLibrary.librarySource.withheld.body.replaceAll("{{provider}}", "Spotify"))
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: enLibrary.librarySource.detail.selectForImport })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(/removed in a later version/)).not.toBeInTheDocument();
+    expect(screen.queryByText(enLibrary.librarySource.detail.loading)).not.toBeInTheDocument();
+  });
+
+  it("says an imported row the listing left open stopped updating once the source withholds its songs", () => {
+    api.detail = { contentsWithheld: true, id: "u", type: "playlist" };
+
+    renderPanel(createMockLibraryItem({ id: "u", contentsWithheld: false, imported: true, syncEnabled: true }));
+
+    expect(
+      screen.getByText(enLibrary.librarySource.withheld.bodyImported.replaceAll("{{provider}}", "Spotify"))
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: enLibrary.librarySource.detail.imported })).toBeInTheDocument();
   });
 });
 

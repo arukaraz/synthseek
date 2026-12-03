@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 
 import { isRemovableTrack, playableTrackId } from "../../helpers";
 import { useDetailPlayback } from "../../hooks/useDetailPlayback";
-import { useFollowCurrentRow } from "../../hooks/useFollowCurrentRow";
+import { useFollowCurrentRow } from "./useFollowCurrentRow";
 import { gathered, nudged, removalsOf } from "./helpers";
 import {
   tracksBulk,
