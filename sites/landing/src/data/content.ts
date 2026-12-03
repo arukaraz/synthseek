@@ -27,16 +27,145 @@ export const SETUP_STEPS = [
   },
 ];
 
-export const COMPARISON_ROWS = [
-  { label: "Search that ranks every candidate", synthseek: "yes", diy: "scripts" },
-  { label: "Fingerprint verification before import", synthseek: "with a free key", diy: "no" },
-  { label: "Tagging with embedded art and album positions", synthseek: "yes", diy: "manual runs" },
-  { label: "Playlists that sync to your media server", synthseek: "yes", diy: "no" },
-  { label: "A player built into the web app", synthseek: "yes", diy: "another container" },
-  { label: "Play straight from any Subsonic music app", synthseek: "opt-in", diy: "another container" },
-  { label: "Accounts, roles, and per-user requests", synthseek: "yes", diy: "no" },
-  { label: "An AI assistant that can request for you", synthseek: "yes", diy: "no" },
-  { label: "Containers to maintain", synthseek: "2, with slskd", diy: "4 to 6" },
+export const TOUR_MEDIA_BASE = "/tour";
+
+export interface TourClip {
+  label: string;
+  file: string;
+  alt: string;
+}
+
+export type TourMedia =
+  | { kind: "video"; width: number; height: number; clips: readonly [TourClip, ...TourClip[]] }
+  | { kind: "image"; width: number; height: number; file: string; alt: string };
+
+export interface TourItem {
+  eyebrow: string;
+  title: string;
+  body: string;
+  media: TourMedia;
+}
+
+export const TOUR_ITEMS: readonly TourItem[] = [
+  {
+    eyebrow: "Discover",
+    title: "A board each member arranges",
+    body: "Add, resize and move widgets, keep a separate layout for your phone, and build your own widgets from a recipe over your library.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 720,
+      clips: [
+        {
+          label: "The board",
+          file: "explore-board",
+          alt: "Scrolling down a Discover board, from the trending banner to the last widget",
+        },
+        {
+          label: "A widget recipe",
+          file: "widget-recipe",
+          alt: "Building a widget from a recipe: top tracks over a year, the Posters look in cyan, then its name, description and icon, and saving it",
+        },
+      ],
+    },
+  },
+  {
+    eyebrow: "Search and request",
+    title: "From the top of every page",
+    body: "Search tracks, albums, artists and playlists, hear a 30 second sample when the catalog has one, and request with one click on a saved preset.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 720,
+      clips: [
+        {
+          label: "Search and request",
+          file: "search-request",
+          alt: "Searching from the top bar, requesting a song from the results, then following it in Requests until it is complete",
+        },
+      ],
+    },
+  },
+  {
+    eyebrow: "Artists you follow",
+    title: "Releases and shows on a calendar",
+    body: "Their releases on a calendar, live and remix releases included, and their shows once an admin adds a Ticketmaster key.",
+    media: {
+      kind: "image",
+      width: 1280,
+      height: 460,
+      file: "follow-calendar",
+      alt: "A month of releases from followed artists, with one release open to request it",
+    },
+  },
+  {
+    eyebrow: "The player",
+    title: "In the browser and in your apps",
+    body: "The Stage puts the lyrics or the queue beside the cover, and Subsonic apps such as Feishin and Symfonium can play from it once you turn it on.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 560,
+      clips: [
+        {
+          label: "The Stage",
+          file: "stage",
+          alt: "The Stage full screen: lyrics open beside the cover, then the controls fade away while the lyrics keep moving",
+        },
+      ],
+    },
+  },
+  {
+    eyebrow: "Playlists",
+    title: "Built by hand or by a recipe",
+    body: "Reorder by dragging and add from suggestions, or let a smart playlist refresh on the day and hour you choose.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 720,
+      clips: [
+        {
+          label: "The playlist workshop",
+          file: "playlist-workshop",
+          alt: "The playlist workshop: a track is dragged from fifth to second, then the Suggested column lists tracks to request and add",
+        },
+      ],
+    },
+  },
+  {
+    eyebrow: "Your library, kept honest",
+    title: "Checked before it is filed",
+    body: "Every track, album and artist one menu away. Tags are checked against your request, and nothing in your library is deleted outright.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 720,
+      clips: [
+        {
+          label: "Your library",
+          file: "library-views",
+          alt: "Switching Library between its views: tracks, albums, artists, playlists and live radio",
+        },
+      ],
+    },
+  },
+  {
+    eyebrow: "Automation",
+    title: "For assistants and scripts",
+    body: "A built-in MCP server, so assistants can search, request, manage your library and run the player or customize Synthseek's theme for you. A REST API takes keys limited to the access you choose.",
+    media: {
+      kind: "video",
+      width: 1280,
+      height: 720,
+      clips: [
+        {
+          label: "AI assistants",
+          file: "ai-assistants",
+          alt: "Settings, AI assistants: copying the connector address, then creating a key named Claude Code limited to the assistant, the player and requests",
+        },
+      ],
+    },
+  },
 ];
 
 export const FAQ_ITEMS = [

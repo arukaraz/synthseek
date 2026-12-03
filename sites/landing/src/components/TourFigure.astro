@@ -1,0 +1,147 @@
+---
+import { TOUR_MEDIA_BASE, type TourMedia } from "../data/content";
+
+interface Props {
+  name: string;
+  media: TourMedia;
+}
+
+const { name, media } = Astro.props;
+const videoSrc = (file: string) => `${TOUR_MEDIA_BASE}/${file}.mp4`;
+const posterSrc = (file: string) => `${TOUR_MEDIA_BASE}/${file}.webp`;
+---
+
+<figure class="lp-tour border-glass-border bg-surface-sunken" data-tour>
+  {
+    media.kind === "image" ? (
+      <img
+        class="lp-tour-media"
+        src={posterSrc(media.file)}
+        width={media.width}
+        height={media.height}
+        alt={media.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <>
+        {media.clips.length > 1 && (
+          <div class="lp-tour-switch border-glass-border" role="group" aria-label={`${name} recordings`}>
+            {media.clips.map((clip, index) => (
+              <button
+                type="button"
+                class="focus-ring text-fg-muted aria-pressed:bg-surface-overlay aria-pressed:text-fg"
+                aria-pressed={index === 0 ? "true" : "false"}
+                data-tour-clip
+                data-src={videoSrc(clip.file)}
+                data-poster={posterSrc(clip.file)}
+                data-alt={clip.alt}
+              >
+                {clip.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <video
+          class="lp-tour-media"
+          src={videoSrc(media.clips[0].file)}
+          poster={posterSrc(media.clips[0].file)}
+          width={media.width}
+          height={media.height}
+          aria-label={media.clips[0].alt}
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-tour-video
+        />
+        <button
+          type="button"
+          class="lp-tour-toggle focus-ring border-glass-border text-fg"
+          aria-label="Play the video"
+          data-state="paused"
+          data-tour-toggle
+        >
+          <svg class="lp-tour-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
+            <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
+          </svg>
+          <svg class="lp-tour-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" />
+          </svg>
+        </button>
+      </>
+    )
+  }
+</figure>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onScreen = new WeakSet<HTMLVideoElement>();
+  const heldByReader = new WeakSet<HTMLVideoElement>();
+
+  const start = (video: HTMLVideoElement) => {
+    video.preload = "auto";
+    video.play().catch(() => undefined);
+  };
+
+  const mayAutoplay = (video: HTMLVideoElement) =>
+    onScreen.has(video) && !heldByReader.has(video) && !reducedMotion.matches;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!(entry.target instanceof HTMLVideoElement)) continue;
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          onScreen.add(video);
+          if (mayAutoplay(video)) start(video);
+        } else {
+          onScreen.delete(video);
+          video.pause();
+        }
+      }
+    },
+    { threshold: 0.35 },
+  );
+
+  for (const figure of document.querySelectorAll<HTMLElement>("[data-tour]")) {
+    const video = figure.querySelector<HTMLVideoElement>("[data-tour-video]");
+    const toggle = figure.querySelector<HTMLButtonElement>("[data-tour-toggle]");
+    if (!video || !toggle) continue;
+
+    const showState = () => {
+      const playing = !video.paused;
+      toggle.dataset.state = playing ? "playing" : "paused";
+      toggle.setAttribute("aria-label", playing ? "Pause the video" : "Play the video");
+    };
+    video.addEventListener("emptied", showState);
+    video.addEventListener("play", showState);
+    video.addEventListener("pause", showState);
+
+    toggle.addEventListener("click", () => {
+      if (video.paused) {
+        heldByReader.delete(video);
+        start(video);
+      } else {
+        heldByReader.add(video);
+        video.pause();
+      }
+    });
+
+    const clips = [...figure.querySelectorAll<HTMLButtonElement>("[data-tour-clip]")];
+    for (const clip of clips) {
+      clip.addEventListener("click", () => {
+        const { src, poster, alt } = clip.dataset;
+        if (!src || !poster || !alt) return;
+        for (const other of clips) other.setAttribute("aria-pressed", String(other === clip));
+        video.poster = poster;
+        video.src = src;
+        video.setAttribute("aria-label", alt);
+        if (mayAutoplay(video)) start(video);
+      });
+    }
+
+    observer.observe(video);
+  }
+</script>

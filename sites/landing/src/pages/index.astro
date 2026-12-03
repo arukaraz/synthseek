@@ -2,17 +2,17 @@
 import Button from "@synthseek/sites-shared/components/Button.astro";
 import GithubIcon from "@synthseek/sites-shared/components/GithubIcon.astro";
 
-import ComparisonTable from "../components/ComparisonTable.astro";
 import DeviceShowcase from "../components/DeviceShowcase.astro";
 import HeroCollage from "../components/HeroCollage.astro";
 import PipelineRow from "../components/PipelineRow.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import TourFigure from "../components/TourFigure.astro";
 import DownloadFigure from "../components/figures/DownloadFigure.astro";
 import ImportFigure from "../components/figures/ImportFigure.astro";
 import ScoreFigure from "../components/figures/ScoreFigure.astro";
 import SearchFigure from "../components/figures/SearchFigure.astro";
 import VerifyFigure from "../components/figures/VerifyFigure.astro";
-import { DOCS_URL, FAQ_ITEMS, GITHUB_URL, SETUP_STEPS } from "../data/content";
+import { DOCS_URL, FAQ_ITEMS, GITHUB_URL, SETUP_STEPS, TOUR_ITEMS } from "../data/content";
 import "../styles/landing.css";
 ---
 
@@ -159,14 +159,27 @@ import "../styles/landing.css";
       </div>
     </section>
 
-    <section class="border-fg/10 bg-primary-600/4 border-t">
-      <div class="lp-pad mx-auto max-w-[860px] py-[60px]">
-        <h2 class="mb-2 text-center text-[32px] font-[750] tracking-[-0.025em]">All the bells. None of the glue.</h2>
-        <p class="text-fg-muted mb-[30px] text-center text-[15px]">
-          The pieces a hand-built stack bolts together, already working together.
+    <section class="border-fg/10 border-t">
+      <div class="lp-pad mx-auto max-w-[1020px] pt-[60px] pb-2.5">
+        <h2 class="mb-2 text-center text-[32px] font-[750] tracking-[-0.025em]">Then make it yours</h2>
+        <p class="text-fg-muted mb-5 text-center text-[15px]">
+          What arrives is yours to arrange, play and share, member by member.
         </p>
-        <ComparisonTable />
       </div>
+
+      {
+        TOUR_ITEMS.map((item, index) => (
+          <PipelineRow
+            eyebrow={item.eyebrow}
+            title={item.title}
+            body={item.body}
+            reversed={index % 2 === 1}
+            last={index === TOUR_ITEMS.length - 1}
+          >
+            <TourFigure name={item.eyebrow} media={item.media} />
+          </PipelineRow>
+        ))
+      }
     </section>
 
     <section class="border-fg/10 bg-primary-600/4 border-t">

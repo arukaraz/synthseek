@@ -8,34 +8,11 @@
 
 Self-hosted, multi-user music library automation.
 
-Synthseek searches across music providers, downloads through the sources you enable, such as [slskd](https://github.com/slskd/slskd), Usenet, torrent or yt-dlp, checks that what arrived is what you asked for, and keeps your library organized afterwards. It is multi-user, provider-agnostic, and ships a built-in MCP server so assistants can drive your library.
+Synthseek searches across music providers, downloads through the sources you enable, checks that what arrived is what you asked for, and keeps your library organized afterwards.
 
 **[Website](https://synthseek.dev) · [Documentation](https://docs.synthseek.dev) · [Patch notes](https://docs.synthseek.dev/patch-notes/)**
 
-## Demos
-
-<details open>
-<summary><b>Discover</b></summary>
-
-https://github.com/user-attachments/assets/4a320ff1-4176-4860-8125-b6fb3325c6a2
-
-</details>
-
-<details>
-<summary><b>Request content</b></summary>
-
-https://github.com/user-attachments/assets/3dfa1953-d164-43ba-bced-10db29ced01e
-
-</details>
-
-<details>
-<summary><b>Browse and import your library</b></summary>
-
-https://github.com/user-attachments/assets/674fdded-77cd-4d66-988b-7789bd033654
-
-https://github.com/user-attachments/assets/50c3988e-7ec1-41dc-9a9e-a8407043b552
-
-</details>
+<p align="center"><img src=".github/assets/discover.webp" alt="The Discover board, opening on what is trending" /></p>
 
 ## Why Synthseek
 
@@ -55,82 +32,118 @@ docker compose up -d
 
 Open the web interface and answer the first-run questions: an admin account, which needs a setup token printed in the container log, then optionally a media server, slskd and a MusicBrainz contact email. Your music folder is the `/music` volume in the compose file. The full walkthrough is in [Getting Started](https://docs.synthseek.dev/getting-started/).
 
-## What it does
+## A tour, screen by screen
 
-### Find and request
+<details open>
+<summary><b>Discover</b>, a board each member arranges</summary>
 
-- Search tracks, albums, artists, and playlists across a provider-agnostic catalog
-- Hear a 30 second sample of a song before you request it, when the catalog has one
-- Request a single track, a whole album, or an entire playlist
-- Request with one click on your preset, or, as a trusted member or administrator, choose the quality and the source order per request
-- A queue you can reorder, pause, and resume, with live progress
+https://github.com/user-attachments/assets/REPLACE-explore-board
 
-[Features](https://docs.synthseek.dev/features/)
+https://github.com/user-attachments/assets/REPLACE-widget-recipe
 
-### Get the files
+- Add, resize and move widgets, and keep a separate layout for your phone
+- Build widgets from a recipe over your library and your listening, or from a feed, and share them
+- Your year and Your month recap what you played
+- Save a board as a template, and import or export one
 
-- slskd for peer-to-peer, Usenet through your own indexer and SABnzbd, torrent through your own indexer and qBittorrent, and another Subsonic server, with yt-dlp, SoundCloud and the Internet Archive as fallbacks
-- A Usenet or torrent release downloaded for one track is kept for a while, so the other tracks on the same album can come from it
-- Every download's tags are checked against your request, and with a free AcoustID key its audio is identified too, so a file whose tags look right but whose audio is by another artist is refused
-- A file that positively contradicts your request waits in a review queue for you to approve or discard
+[The board](https://docs.synthseek.dev/features/#the-board)
 
-[Download sources](https://docs.synthseek.dev/download-sources/) · [The download engine](https://docs.synthseek.dev/download-engine/)
+</details>
 
-### Keep your library honest
+<details>
+<summary><b>Search and request</b>, from the top of every page</summary>
 
-- Synthseek keeps its own index of the audio files on your disk, so music you copied in by hand is found and identified, and you can match or ignore what it cannot recognise
-- A file that moved is followed to its new location instead of being counted as one loss and one arrival
-- Keep your music in more than one library path, such as a second disk, with rules that decide which music goes where, by artist, genre, year, who asked for it and more
-- You decide the folders and filename every track gets in each path, and a preview shows every change before anything moves
-- Files already on disk can be brought in line with that format, or left exactly where they are
-- Tracks with more than one copy are listed a track at a time and wait for you. If you turn it on, a lesser copy that sounds like the same recording in the same album folder is settled automatically
-- What it cannot prove waits for you, with every copy playable before you choose
-- Nothing is deleted outright: replaced files go to a recycle bin with a restore, for as long as the retention window keeps them
+https://github.com/user-attachments/assets/REPLACE-search-request
 
-[Operations](https://docs.synthseek.dev/operations/)
+- Search tracks, albums, artists and playlists across a provider-agnostic catalog
+- Hear a 30 second sample before you request, when the catalog has one
+- Request with one click on a saved preset, or, as a trusted member or administrator, choose Strict or Flexible lossless per request while slskd is one of the sources
+- An album can list the stores that sell it, and the files you buy can be added from there
 
-### Listen anywhere
+[Features](https://docs.synthseek.dev/features/) · [Download sources](https://docs.synthseek.dev/download-sources/)
 
-- Play your library in the web app, with media keys, a lock screen and a full screen view, and nothing to turn on first
-- On a larger screen, the player can shrink into the top bar, or pop out into a small floating window where your browser supports one
-- Your queue and position are kept on the server, so they survive a reload and are the same ones your phone picks up
-- With autoplay on, the queue does not run out: the player adds the closest tracks your library has to what you chose, and you can start a radio from any track, album or artist
-- Live radio: each member keeps a list of internet radio stations, found in an open directory or added by address, and plays them in the same player
-- An equalizer, a preamp, a compressor and gapless or blended transitions in the player, with presets or curves of your own, kept per browser
-- Volume evened out between tracks
-- Once you turn it on, play your library in Subsonic and OpenSubsonic apps such as Feishin and Symfonium, with no media server in between
-- Apps can change things, not only play them: favourites, playlists you create and reorder, what you played, and a queue you can pick up on another device
-- A stream is converted on the fly when an app asks for a lower quality than the file on disk
-- Send what you play to Last.fm and ListenBrainz
-- Read the lyrics in the full screen view, following the song where they come with timings
-- Sync playlists to Plex, Navidrome or Jellyfin, one at a time or all at once
-- Play a track from Plex, Navidrome or Jellyfin when Synthseek has no file for it
+</details>
 
-[Features](https://docs.synthseek.dev/features/)
+<details>
+<summary><b>Artists you follow</b>, releases and shows on a calendar</summary>
 
-### Automate it
+<img src="changelog-media/3.0.0/follow-calendar-poster.webp" alt="A calendar of releases and shows" />
 
-- A built-in MCP server, so assistants can search, request, manage your library and run the player
-- A REST API for your own scripts, with keys limited to the access you choose
-- A Discover board each member arranges, with mixes from Last.fm and ListenBrainz, sets and stations built from your own plays, charts, and artists and albums similar to what you play
-- Follow artists to see their releases on a calendar and get a notice when something new is out, with automatic requests as an option
-- Lidarr delegation, with tag and monitor-scope selection
-- Library import from Spotify, playlist import from Plex, Navidrome or Jellyfin, and import from its link of a YouTube playlist, or of a Spotify playlist you created or collaborate on
-- Playlist import from JSPF, XSPF, or CSV, tracks from an M3U file added to a playlist you have, and export as JSPF, or as M3U with each file's path on the server
+- Their releases on a calendar, live and remix releases included
+- Their shows once an admin adds a Ticketmaster key, with the ones near your city marked
+- New releases can be requested for you
 
-[AI assistants](https://docs.synthseek.dev/ai-assistants/) · [Integrations](https://docs.synthseek.dev/integrations/)
+[Follow artists](https://docs.synthseek.dev/features/#follow-artists)
 
-### Run it
+</details>
 
-- Multi-user, with sign-in by password, Plex, Jellyfin or your own OpenID Connect provider, member management, and per-user libraries
-- An accessibility mode, with options for motion, transparency, contrast and text size
-- Optional approval for members' requests, and download quotas per member and for the whole library
-- A responsive web interface that works on a phone as well as a desktop
-- Available in English, Español, Deutsch, and Français
-- Logs viewer, background job controls, a system status page, listening, library and download numbers on the settings overview, and in-app update notifications
-- Notifications on Discord, ntfy or Telegram, plus a webhook or Apprise for administrators, with each member picking what they receive
+<details>
+<summary><b>The player</b>, in the browser and in your apps</summary>
 
-[Users and permissions](https://docs.synthseek.dev/users-permissions/) · [Configuration](https://docs.synthseek.dev/configuration/)
+https://github.com/user-attachments/assets/REPLACE-stage
+
+- The Stage, a full screen view with the lyrics or the queue beside the cover
+- Live radio, an equalizer, and a queue kept on the server for your phone to pick up
+- Listening now shows what others on this server are playing, for those who choose to share it
+- Subsonic and OpenSubsonic apps such as Feishin and Symfonium, once you turn it on
+
+[Play it in the web app](https://docs.synthseek.dev/features/#play-it-in-the-web-app)
+
+</details>
+
+<details>
+<summary><b>Playlists</b>, built by hand or by a recipe</summary>
+
+https://github.com/user-attachments/assets/REPLACE-playlist-workshop
+
+- The playlist workshop: reorder by dragging, get suggestions you can filter by year, set the cover and who sees it
+- Smart playlists that refresh on the day and hour you choose, grouped into sets
+- Import from Spotify, YouTube, Plex, Navidrome, Jellyfin or a playlist file, and sync back to your media server
+
+[Playlists](https://docs.synthseek.dev/features/#playlists)
+
+</details>
+
+<details>
+<summary><b>Your library, kept honest</b>, checked before it is filed</summary>
+
+https://github.com/user-attachments/assets/REPLACE-library-views
+
+- Tags are checked against your request, and with a free AcoustID key the audio is identified too
+- A file that contradicts your request waits in a review queue for you
+- Library paths with rules, and a preview of every folder and filename change
+- Nothing in your library is deleted outright: replaced files go to a recycle bin, with a restore for as long as the retention window keeps them
+
+[The download engine](https://docs.synthseek.dev/download-engine/) · [Operations](https://docs.synthseek.dev/operations/)
+
+</details>
+
+<details>
+<summary><b>You and this server</b>, colors, privacy and access</summary>
+
+<img src="changelog-media/3.0.0/custom-theme-poster.webp" alt="Customization with a custom theme" />
+
+- A custom theme of your own colors, kept with your account on every device
+- An accessibility mode for motion, contrast, text size and button names
+- A Privacy page that decides where your plays go, with a private session from the player
+- Sign-in by password, Plex, Jellyfin or OpenID Connect, with optional request approval and quotas
+
+[Custom themes](https://docs.synthseek.dev/custom-themes/) · [Users and permissions](https://docs.synthseek.dev/users-permissions/)
+
+</details>
+
+<details>
+<summary><b>Automation</b>, for assistants and scripts</summary>
+
+https://github.com/user-attachments/assets/REPLACE-ai-assistants
+
+- A built-in MCP server, so assistants can search, request, manage your library and run the player or ask the assistant to customize Synthseek's theme for you
+- A REST API with keys limited to the access you choose
+- Lidarr delegation, and notifications on Discord, ntfy or Telegram, plus a webhook or Apprise for administrators
+
+[AI assistants](https://docs.synthseek.dev/ai-assistants/) · [Public API](https://docs.synthseek.dev/public-api/)
+
+</details>
 
 ## Documentation
 
@@ -146,6 +159,8 @@ Open the web interface and answer the first-run questions: an admin account, whi
 | [Integrations](https://docs.synthseek.dev/integrations/)               | Plex, Navidrome, Jellyfin, Lidarr, and more       |
 | [AI assistants](https://docs.synthseek.dev/ai-assistants/)             | The MCP server and its tools                      |
 | [Public API](https://docs.synthseek.dev/public-api/)                   | A REST API for your own scripts                   |
+| [Custom themes](https://docs.synthseek.dev/custom-themes/)             | Your own colors, and the fields a theme accepts   |
+| [Widget templates](https://docs.synthseek.dev/widget-templates/)       | The fields of a widget and a board template       |
 | [Operations](https://docs.synthseek.dev/operations/)                   | Jobs, logs, health, backups, and updates          |
 | [FAQ](https://docs.synthseek.dev/faq/)                                 | Common questions and troubleshooting              |
 

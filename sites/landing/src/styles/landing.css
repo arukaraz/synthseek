@@ -428,6 +428,69 @@
 }
 
 @layer components {
+  .lp-tour {
+    position: relative;
+    overflow: hidden;
+    border-width: 1px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .lp-tour-media {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lp-tour-switch {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-width: 1px;
+    border-radius: 10px;
+    background: color-mix(in oklch, var(--surface-bg-sunken) 78%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .lp-tour-switch button {
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lp-tour-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-width: 1px;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--surface-bg-sunken) 78%, transparent);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+
+  .lp-tour-toggle svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .lp-tour-toggle[data-state="playing"] .lp-tour-play,
+  .lp-tour-toggle[data-state="paused"] .lp-tour-pause {
+    display: none;
+  }
+}
+
+@layer components {
   .lp-fig [class*="lp-anim-"] {
     animation-play-state: paused;
   }

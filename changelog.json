@@ -15,7 +15,7 @@
             "type": "video",
             "file": "explore-board.mp4",
             "poster": "explore-board-poster.webp",
-            "alt": "Scrolling down a whole Explore board, from the trending banner to the last widget"
+            "alt": "Scrolling down a whole Discover board, from the trending banner to the last widget"
           }
         },
         {
@@ -99,7 +99,7 @@
             "type": "video",
             "file": "playlist-workshop.mp4",
             "poster": "playlist-workshop-poster.webp",
-            "alt": "The playlist workshop: a track is dragged from fifth to second, then the Suggested tab lists tracks to request and add"
+            "alt": "The playlist workshop: a track is dragged from fifth to second, then the Suggested column lists tracks to request and add"
           }
         },
         {
