@@ -208,6 +208,10 @@
         {
           "level": "important",
           "body": "This update changes your database. Before it does, Synthseek saves a copy in `/data/backups`. To go back to 2.9.4, put that copy back in place of `/data/db/synthseek.db`."
+        },
+        {
+          "level": "note",
+          "body": "After the update, Synthseek downloads its listening models and listens to your whole library once in the background. On a large library this takes hours. Choose how fast it runs in Settings, Library."
         }
       ],
       "sections": [
@@ -239,14 +243,15 @@
           "heading": "Requests",
           "category": "feature",
           "items": [
-            "Follow artists. A calendar shows what they are putting out, live and remix releases included, and where they play. New releases can be requested for you.",
+            "Follow artists. A calendar shows what they are putting out, live and remix releases included and reissues marked, and where they play. New releases can be requested for you.",
             "Save how you like to request as presets, and pick one from the request button.",
             "Keep requesting takes you back to where you were after a request, so you can request something else.",
             "Lossless can be Strict, FLAC only, or Flexible, FLAC first and else the best lossy file.",
             "An album can list the stores that sell it, and the files you bought can be added from there.",
             "A request lists its tracks in order, and you can act on several at once.",
             "The request list loads more as you scroll, and can show only Cancelled or Needs review.",
-            "Files waiting for your review are grouped by the request they belong to."
+            "Files waiting for your review are grouped by the request they belong to.",
+            "YouTube downloads look for the recording by its ISRC first, then by its artist and title."
           ]
         },
         {
@@ -257,7 +262,9 @@
             "Sort by recently played, most played by you or most played by everyone, and see a Plays column in Tracks.",
             "Searching the library ignores accents.",
             "An album's edition is decided once for the whole folder.",
-            "Synthseek asks before settling duplicates, clears folders left without music and fills in missing covers.",
+            "Synthseek clears folders left without music and fills in missing covers.",
+            "Copies of the same song can wait for your choice. A new server asks, and an updated one settles them on its own until you pick Ask me in Duplicated tracks.",
+            "Synthseek listens to each track to learn its mood, energy and tempo, for mood lists and to find songs that sound alike.",
             "Large libraries list faster, and covers are sized for the screen that shows them."
           ]
         },
@@ -282,6 +289,8 @@
             "Charts and top lists can come from other listening sources, not only Last.fm, and Synthseek warns when Last.fm stops accepting its key.",
             "An Accessibility page, with accessibility mode, calmer motion, more contrast, larger text and button names.",
             "A new sign-in screen, with single sign-on (OpenID Connect) and Jellyfin accounts as ways to sign in.",
+            "An admin can let someone who signs in with single sign-on or Jellyfin for the first time get an account, which waits for approval before it can sign in.",
+            "Repeated failed sign-ins are slowed down.",
             "Members & access gathers the members, their privacy and the ways to sign in.",
             "A public REST API, with API keys you create and limit in Connections, and more tools for agents connected over MCP.",
             "System status warns when AcoustID will need your own user key, and where to add it.",
