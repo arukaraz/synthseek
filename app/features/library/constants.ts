@@ -18,6 +18,8 @@ export const LIBRARY_VIEWS: readonly LibraryView[] = ["tracks", "albums", "artis
 
 export const LIBRARY_DENSITY_STORAGE_KEY = "synthseek.library.density";
 
+export const IMPORT_BATCH_PARAM = "importBatch";
+
 export const GRID_ITEMS_SELECTOR = "[data-library-grid]";
 
 export const GRID_JUMP_MAX_FRAMES = 60;

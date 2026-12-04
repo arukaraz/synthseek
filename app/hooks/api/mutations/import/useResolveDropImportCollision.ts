@@ -19,7 +19,6 @@ export function useResolveDropImportCollision() {
     onError: (error) => errorToast(error, "dropImport.collisionFailed"),
     onSettled: () => {
       void utils.import.getBatch.invalidate();
-      void utils.import.listBatches.invalidate();
     },
   });
 }

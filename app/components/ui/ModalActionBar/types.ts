@@ -9,8 +9,8 @@ export interface ModalAction {
 export interface ModalActionBarProps {
   start?: ReactNode;
   choice?: ReactNode;
-  cancel: ModalAction;
-  save: ModalAction;
+  cancel?: ModalAction;
+  save?: ModalAction;
 }
 
 export interface ModalChoiceProps {

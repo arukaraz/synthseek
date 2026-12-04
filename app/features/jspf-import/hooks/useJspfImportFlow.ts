@@ -1,10 +1,19 @@
+import type { MusicTrack } from "@api/__generated__/types";
 import { useImportCommit } from "@hooks/api/mutations/portability/useImportCommit";
 import { useImportPreview } from "@hooks/api/mutations/portability/useImportPreview";
 import { buildDockItems, deriveTerminalStatus, seedDockJob, setDockJobStatus } from "@hooks/api/subscriptions";
 import { useCallback, useEffect, useState } from "react";
 
-import { buildSelectionArray, generateJobId, trackKey } from "../helpers";
-import type { ImportFormat, ImportStep } from "../types";
+import {
+  buildPicks,
+  buildSelectionArray,
+  generateJobId,
+  importCounts,
+  matchedSelection,
+  trackEntries,
+  trackKey,
+} from "../helpers";
+import type { CommitImportReport, ImportCounts, ImportFlow, ImportFormat, ImportStep, PickedTrack } from "../types";
 
 interface LoadedSource {
   content: string;
@@ -12,24 +21,19 @@ interface LoadedSource {
   filename: string;
 }
 
-export function useJspfImportFlow(onOpenChange: (open: boolean) => void) {
-  const [step, setStep] = useState<ImportStep>("source");
+export function useJspfImportFlow(): ImportFlow {
+  const [step, setStep] = useState<ImportStep>("choose");
   const [source, setSource] = useState<LoadedSource | null>(null);
   const [jobId, setJobId] = useState<string>("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [picks, setPicks] = useState<Map<string, PickedTrack>>(new Map());
+  const [report, setReport] = useState<CommitImportReport | null>(null);
+  const [committed, setCommitted] = useState<ImportCounts | null>(null);
   const preview = useImportPreview();
   const commit = useImportCommit();
 
   useEffect(() => {
-    const data = preview.data;
-    if (!data) return;
-    const next = new Set<string>();
-    data.collections.forEach((collection, collectionIndex) =>
-      collection.tracks.forEach((track, trackIndex) => {
-        if (track.matched) next.add(trackKey(collectionIndex, trackIndex));
-      })
-    );
-    setSelected(next);
+    if (preview.data) setSelected(matchedSelection(preview.data));
   }, [preview.data]);
 
   const loadPayload = useCallback(
@@ -37,26 +41,33 @@ export function useJspfImportFlow(onOpenChange: (open: boolean) => void) {
       const id = generateJobId();
       setSource({ content, format, filename });
       setJobId(id);
-      setStep("preview");
+      setPicks(new Map());
+      setStep("check");
       preview.mutate({ content, format, filename, jobId: id });
     },
     [preview]
   );
 
-  const toggleTrack = useCallback((collectionIndex: number, trackIndex: number) => {
+  const toggleTrack = useCallback((collection: number, track: number) => {
     setSelected((prev) => {
       const next = new Set(prev);
-      const key = trackKey(collectionIndex, trackIndex);
+      const key = trackKey(collection, track);
       if (next.has(key)) next.delete(key);
       else next.add(key);
       return next;
     });
   }, []);
 
+  const pickTrack = useCallback((collection: number, track: number, song: MusicTrack) => {
+    const key = trackKey(collection, track);
+    setPicks((prev) => new Map(prev).set(key, { collection, track, song }));
+    setSelected((prev) => new Set(prev).add(key));
+  }, []);
+
   const confirm = useCallback(() => {
     const data = preview.data;
     if (!source || !data) return;
-    const selection = buildSelectionArray(data, selected);
+    const entries = trackEntries(data, picks);
 
     seedDockJob({
       id: jobId,
@@ -66,21 +77,32 @@ export function useJspfImportFlow(onOpenChange: (open: boolean) => void) {
       ),
       status: "running",
     });
-    onOpenChange(false);
 
     commit.mutate(
-      { ...source, jobId, selection },
+      { ...source, jobId, selection: buildSelectionArray(data, selected), picks: buildPicks(picks, selected) },
       {
-        onSuccess: (report) => setDockJobStatus(jobId, deriveTerminalStatus(report.imported, report.failed)),
+        onSuccess: (result) => {
+          setDockJobStatus(jobId, deriveTerminalStatus(result.imported, result.failed));
+          const landed = new Set(result.collections.map((collection) => collection.index));
+          setCommitted(
+            importCounts(
+              entries.filter((entry) => landed.has(entry.collection)),
+              selected
+            )
+          );
+          setReport(result);
+          setStep("done");
+        },
         onError: () => setDockJobStatus(jobId, "failed"),
       }
     );
-  }, [commit, source, jobId, onOpenChange, preview.data, selected]);
+  }, [commit, source, jobId, preview.data, selected, picks]);
 
   const back = useCallback(() => {
     preview.reset();
-    setStep("source");
-  }, [preview]);
+    commit.reset();
+    setStep("choose");
+  }, [preview, commit]);
 
   const reset = useCallback(() => {
     preview.reset();
@@ -88,7 +110,10 @@ export function useJspfImportFlow(onOpenChange: (open: boolean) => void) {
     setSource(null);
     setJobId("");
     setSelected(new Set());
-    setStep("source");
+    setPicks(new Map());
+    setReport(null);
+    setCommitted(null);
+    setStep("choose");
   }, [preview, commit]);
 
   return {
@@ -99,7 +124,11 @@ export function useJspfImportFlow(onOpenChange: (open: boolean) => void) {
     isCommitting: commit.isPending,
     errorMessage: preview.error?.message ?? null,
     selected,
+    picks,
+    report,
+    committed,
     toggleTrack,
+    pickTrack,
     loadPayload,
     confirm,
     back,

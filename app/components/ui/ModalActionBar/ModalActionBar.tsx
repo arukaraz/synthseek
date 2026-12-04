@@ -12,18 +12,22 @@ export function ModalActionBar({ start, choice, cancel, save }: ModalActionBarPr
       <div className={actionBarEnd()}>
         {choice}
         <div className={actionBarButtons()}>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={cancel.onClick}
-            disabled={cancel.disabled}
-            className={actionBarButton()}
-          >
-            {cancel.label}
-          </Button>
-          <Button size="sm" onClick={save.onClick} disabled={save.disabled} className={actionBarButton()}>
-            {save.label}
-          </Button>
+          {cancel ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={cancel.onClick}
+              disabled={cancel.disabled}
+              className={actionBarButton()}
+            >
+              {cancel.label}
+            </Button>
+          ) : null}
+          {save ? (
+            <Button size="sm" onClick={save.onClick} disabled={save.disabled} className={actionBarButton()}>
+              {save.label}
+            </Button>
+          ) : null}
         </div>
       </div>
     </div>

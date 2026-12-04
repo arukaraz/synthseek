@@ -12,7 +12,6 @@ export function useMatchDropImportFile() {
     onError: (error) => errorToast(error, "dropImport.matchFailed"),
     onSettled: () => {
       void utils.import.getBatch.invalidate();
-      void utils.import.listBatches.invalidate();
     },
   });
 }

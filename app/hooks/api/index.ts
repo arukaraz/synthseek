@@ -94,12 +94,10 @@ export { usePlaylistSyncAllProgress } from "./subscriptions/usePlaylistSyncAllPr
 export { useHoldRequestListRefresh } from "./subscriptions/useHoldRequestListRefresh";
 export { useHoldRequestListRows } from "./subscriptions/useHoldRequestListRows";
 
-export { useDropImportBatches } from "./queries/import/useDropImportBatches";
 export { useDropImportBatch } from "./queries/import/useDropImportBatch";
 export { useMatchDropImportFile } from "./mutations/import/useMatchDropImportFile";
 export { useDiscardDropImportFile } from "./mutations/import/useDiscardDropImportFile";
 export { useResolveDropImportCollision } from "./mutations/import/useResolveDropImportCollision";
-export { useDeleteDropImportBatch } from "./mutations/import/useDeleteDropImportBatch";
 export { useDropImportUpload } from "./mutations/import/useDropImportUpload";
 export type {
   DropImportRejectedEntry,

@@ -50,6 +50,7 @@ vi.mock("../components/TracksViewMode", () => ({ TracksViewMode: () => <div>trac
 vi.mock("../components/AlbumsViewMode", () => ({ AlbumsViewMode: () => <div>albums-view</div> }));
 vi.mock("../components/ArtistsViewMode", () => ({ ArtistsViewMode: () => <div>artists-view</div> }));
 vi.mock("../components/PlaylistsViewMode", () => ({ PlaylistsViewMode: () => <div>playlists-view</div> }));
+vi.mock("../components/ImportBatchFromLink", () => ({ ImportBatchFromLink: () => null }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({ useAuthContext: () => ({ isAdmin: true }) }));
 vi.mock("@hooks/api/queries/useLibraryPaths", () => ({ useLibraryPaths: () => ({ data: undefined }) }));

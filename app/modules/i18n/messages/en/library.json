@@ -184,45 +184,85 @@
   "jspfImport": {
     "modal": {
       "title": "Import playlist",
-      "description": "Import a playlist or album from a JSPF, XSPF or CSV file. Tracks are matched against your library before anything downloads."
+      "description": {
+        "choose": "Bring in a playlist saved from another app.",
+        "check": "Check what we found before anything downloads.",
+        "done": "All done."
+      },
+      "steps": {
+        "label": "Import steps",
+        "choose": "Choose",
+        "check": "Check",
+        "done": "Done"
+      }
     },
     "source": {
       "uploadAria": "Upload a playlist file",
-      "dropTitle": "Drop a .jspf / .xspf / .csv file or click to browse",
-      "dropHint": "JSPF from Synthseek or ListenBrainz, XSPF or CSV exports from other tools",
-      "orFromUrl": "or from URL",
+      "dropTitle": "Drag & drop a playlist file here",
+      "dropActive": "Drop it here",
+      "dropHint": "or click to choose it. JSPF, XSPF or CSV",
+      "orFromUrl": "or paste a link",
       "urlPlaceholder": "https://gist.githubusercontent.com/.../raw/flow.jspf",
-      "fetching": "Fetching...",
-      "fetch": "Fetch",
+      "fetching": "Loading...",
+      "fetch": "Load",
       "errorWrongFile": "Use a .jspf, .xspf or .csv file",
       "errorReadFile": "Could not read file",
       "errorWrongUrl": "The URL must point to a .jspf, .xspf or .csv file",
       "errorFetchUrl": "Could not fetch URL"
     },
-    "preview": {
-      "creatingRequests": "Creating requests",
-      "matchingTracks": "Matching tracks",
-      "matchingTracksDots": "Matching tracks...",
-      "matchedHeader": "{{matched}}/{{total}} matched",
-      "newDownloads": "{{count}} new downloads",
-      "selectedDuration": "{{duration}} selected",
-      "filterPlaceholder": "Filter tracks...",
+    "check": {
+      "matching": "Looking for the songs",
+      "creating": "Adding them to your library",
+      "count": "{{done}} of {{total}}",
+      "progressAria": "Import progress",
+      "unreadableTitle": "We couldn't read this playlist",
+      "close": "Close",
+      "tryAnother": "Try another file",
       "back": "Back",
-      "import_one": "Import {{count}} track",
-      "import_other": "Import {{count}} tracks"
+      "noteReview": "Nothing downloads until you press Import.",
+      "noteRunning": "You can close this. It keeps going and lets you know when it ends.",
+      "import_one": "Import {{count}} song",
+      "import_other": "Import {{count}} songs"
     },
-    "coverage": {
-      "matched": "{{matched}}/{{total}} matched",
-      "alreadyInLibrary": "{{count}} already in library",
-      "unmatched": "{{count}} unmatched"
+    "review": {
+      "collections_one": "{{count}} playlist",
+      "collections_other": "{{count}} playlists",
+      "toDownload": "{{count}} to download",
+      "held": "{{count}} already yours",
+      "notFound_one": "{{count}} song not found, it stays out",
+      "notFound_other": "{{count}} songs not found, they stay out",
+      "findIt": "Find it",
+      "findItAria": "Find {{title}}",
+      "found": "Found",
+      "filter": "Filter songs"
     },
     "track": {
-      "selectAria": "Select {{title}}",
-      "notFound": "Not found",
-      "inLibrary": "In library",
-      "willDownload": "Will download",
-      "approxMatch": "≈ match",
-      "exactMatch": "exact"
+      "selectAria": "Include {{title}}",
+      "download": "Will download",
+      "held": "Already yours",
+      "close": "Close match",
+      "picked": "You picked it"
+    },
+    "done": {
+      "titleOne": "{{name}} is in your library",
+      "titleMany": "{{count}} playlists are in your library",
+      "lineDownloading_one": "{{count}} song. {{downloads}} downloading.",
+      "lineDownloading_other": "{{count}} songs. {{downloads}} downloading.",
+      "lineReady_one": "{{count}} song, ready to play. Nothing to download.",
+      "lineReady_other": "{{count}} songs, ready to play. Nothing to download.",
+      "downloading_one": "{{count}} song downloading",
+      "downloading_other": "{{count}} songs downloading",
+      "held_one": "{{count}} song you already had, ready to play",
+      "held_other": "{{count}} songs you already had, ready to play",
+      "leftOut_one": "{{count}} song not found, left out",
+      "leftOut_other": "{{count}} songs not found, left out",
+      "notImported_one": "{{count}} list could not be imported",
+      "notImported_other": "{{count}} lists could not be imported",
+      "noteDownloads": "Downloads keep going after you close this.",
+      "failedTitle": "Nothing could be imported",
+      "failedBody": "None of the songs you chose could be added. Try another file.",
+      "done": "Done",
+      "openPlaylist": "Open playlist"
     },
     "errors": {
       "fileTooLarge": "File is too large to import",
@@ -735,17 +775,28 @@
   "dropImport": {
     "modal": {
       "title": "Import files",
-      "description": "Upload your own audio files (or a .zip). Synthseek identifies each file and adds it to your library."
+      "description": {
+        "upload": "Add music files from your computer. A .zip works too.",
+        "check": "We are adding them to your library.",
+        "done": "All done."
+      },
+      "steps": {
+        "label": "Import steps",
+        "upload": "Upload",
+        "check": "Check",
+        "done": "Done"
+      }
     },
     "upload": {
       "aria": "Upload audio files",
-      "dropTitle": "Drag & drop audio files here",
-      "dropHint": "or click to browse. Supported: MP3, FLAC, M4A, OGG, WAV, OPUS, AAC, WMA, ZIP",
+      "dropTitle": "Drag & drop music files here",
+      "dropActive": "Drop them here",
+      "dropHint": "or click to choose them. MP3, FLAC, M4A and more, or a .zip",
       "uploading": "Uploading... {{percent}}%"
     },
     "rejected": {
-      "title_one": "{{count}} file was not accepted",
-      "title_other": "{{count}} files were not accepted",
+      "title_one": "{{count}} file can't be added",
+      "title_other": "{{count}} files can't be added",
       "reason": {
         "unsupportedType": "Unsupported file type",
         "zipSlip": "Archive rejected for unsafe paths",
@@ -754,71 +805,73 @@
         "extractionError": "Could not extract the archive"
       }
     },
-    "batches": {
-      "title": "Recent uploads",
-      "empty": "No uploads yet.",
-      "loadError": "Failed to load uploads.",
-      "files_one": "{{count}} file",
-      "files_other": "{{count}} files",
-      "summary": "{{processed}}/{{total}} processed, {{time}}",
-      "openAria_one": "Open batch of {{count}} file",
-      "openAria_other": "Open batch of {{count}} files",
-      "delete": "Delete batch",
-      "confirmDelete": {
-        "title": "Delete batch",
-        "message": "This removes the batch and any files still waiting for you. Imported tracks stay in your library.",
-        "confirm": "Delete"
-      }
-    },
-    "batchStatus": {
-      "queued": "Queued",
-      "processing": "Processing",
-      "completed": "Completed",
-      "partial": "Partial",
-      "failed": "Failed"
-    },
     "fileStatus": {
-      "received": "Received",
-      "identified": "Identified",
-      "importing": "Importing",
-      "imported": "Imported",
-      "already_in_library": "Already in library",
-      "pending_match": "Needs match",
-      "awaiting_choice": "Copy already there",
-      "discarded": "Discarded",
-      "failed": "Failed"
+      "received": "Waiting",
+      "identified": "Adding",
+      "importing": "Adding",
+      "imported": "Added",
+      "already_in_library": "You had it",
+      "pending_match": "Needs you",
+      "awaiting_choice": "Needs you",
+      "discarded": "Removed",
+      "failed": "Not added"
     },
-    "detail": {
-      "back": "Back to uploads",
-      "loadError": "Failed to load this batch.",
-      "title": "{{processed}}/{{total}} files processed",
-      "imported_one": "{{count}} imported",
-      "imported_other": "{{count}} imported",
-      "alreadyInLibrary_one": "{{count}} already in your library",
-      "alreadyInLibrary_other": "{{count}} already in your library",
-      "pending_one": "{{count}} waits for you",
-      "pending_other": "{{count}} wait for you",
-      "failed_one": "{{count}} failed",
-      "failed_other": "{{count}} failed",
-      "discarded_one": "{{count}} discarded",
-      "discarded_other": "{{count}} discarded"
+    "check": {
+      "loadError": "This upload could not be loaded.",
+      "adding": "Adding your songs",
+      "needs_one": "{{count}} file needs your help",
+      "needs_other": "{{count}} files need your help",
+      "count": "{{done}} of {{total}} done",
+      "progressAria": "Import progress",
+      "needsTitle": "Needs your help",
+      "noteWaiting": "Everything else is done.",
+      "noteRunning": "You can close this. It keeps going and lets you know when it ends.",
+      "close": "Close",
+      "skip": "Skip for now"
     },
     "match": {
-      "findAria": "Find a match for {{name}}",
-      "discardAria": "Discard {{name}}",
-      "searchPlaceholder": "Search the catalog...",
-      "searchError": "Search failed. Try again.",
-      "noResults": "No results.",
-      "pick": "Use match",
-      "close": "Close"
+      "which": "Which song is this?",
+      "pickOne": "Pick the song this file is",
+      "findIt": "Find it",
+      "discardAria": "Remove {{name}}"
     },
     "collision": {
-      "sameAs": "Sounds the same as the copy from \"{{album}}\", another catalog entry",
-      "inLibrary": "In the library:",
-      "yours": "Your file:",
-      "unreadable": "Could not be read",
-      "useExisting": "Use the one already there",
-      "useMine": "Use my file"
+      "which": "You already have this song. Which copy do you keep?",
+      "unreadable": "You already have this song, and this file could not be read.",
+      "groupAria": "Which copy to keep",
+      "keepOld": "Keep old",
+      "useNew": "Use new",
+      "unknownQuality": "unknown"
+    },
+    "done": {
+      "title_one": "{{count}} song added to your library",
+      "title_other": "{{count}} songs added to your library",
+      "allHeld_one": "You already had this song",
+      "allHeld_other": "You already had all {{count}} songs",
+      "subtitleMore_one": "{{title}} and {{count}} more",
+      "subtitleMore_other": "{{title}} and {{count}} more",
+      "stillNeeds_one": "{{count}} file still needs your help",
+      "stillNeeds_other": "{{count}} files still need your help",
+      "failedTitle": "None of these could be added",
+      "failedBody": "They could not be read or recognised, or you removed them.",
+      "tryOther": "Try other files",
+      "done": "Done"
+    },
+    "playlist": {
+      "title": "Put them in a playlist?",
+      "new": "New playlist",
+      "name": "Name",
+      "defaultName": "Imported {{date}}",
+      "includeHeld_one": "Also add the {{count}} song you already had",
+      "includeHeld_other": "Also add the {{count}} songs you already had",
+      "add": "Add to playlist",
+      "addTo": "Add to {{name}}",
+      "create": "Create playlist",
+      "added_one": "Added {{count}} song to {{name}}.",
+      "added_other": "Added {{count}} songs to {{name}}.",
+      "created_one": "Created \"{{name}}\" with {{count}} song.",
+      "created_other": "Created \"{{name}}\" with {{count}} songs.",
+      "open": "Open playlist"
     }
   }
 }

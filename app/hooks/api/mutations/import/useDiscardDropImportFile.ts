@@ -12,7 +12,6 @@ export function useDiscardDropImportFile() {
     onError: (error) => errorToast(error, "dropImport.discardFailed"),
     onSettled: () => {
       void utils.import.getBatch.invalidate();
-      void utils.import.listBatches.invalidate();
     },
   });
 }

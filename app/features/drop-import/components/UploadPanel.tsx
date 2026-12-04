@@ -49,7 +49,9 @@ export function UploadPanel({ onResult }: UploadPanelProps) {
         }}
       >
         <Upload className="text-fg/40 size-6" />
-        <span className={dropzoneTitle()}>{t("dropImport.upload.dropTitle")}</span>
+        <span className={dropzoneTitle()}>
+          {t(dragActive ? "dropImport.upload.dropActive" : "dropImport.upload.dropTitle")}
+        </span>
         <span className={dropzoneHint()}>{t("dropImport.upload.dropHint")}</span>
         <input
           ref={inputRef}

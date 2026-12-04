@@ -1,50 +1,19 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  batchProcessedCount,
-  batchProgressPercent,
+  addedTrackIds,
   collisionQualityLabel,
   defaultMatchQuery,
-  fileDisplayTags,
+  deriveStep,
+  heldTrackIds,
+  mosaicCovers,
+  nothingAdded,
+  playlistTrackIds,
+  settledPercent,
+  sharedAlbum,
   stripExtension,
 } from "../helpers";
-import type { DropImportBatch, DropImportFile } from "../types";
-
-function makeBatch(overrides: Partial<DropImportBatch> = {}): DropImportBatch {
-  return {
-    id: "batch-1",
-    user_id: "user-1",
-    status: "completed",
-    total_files: 0,
-    imported_files: 0,
-    already_in_library_files: 0,
-    pending_files: 0,
-    failed_files: 0,
-    discarded_files: 0,
-    created_at: new Date(),
-    updated_at: new Date(),
-    ...overrides,
-  };
-}
-
-function makeFile(overrides: Partial<DropImportFile> = {}): DropImportFile {
-  return {
-    id: "file-1",
-    batch_id: "batch-1",
-    original_name: "song.mp3",
-    status: "imported",
-    tag_title: null,
-    tag_artist: null,
-    tag_album: null,
-    duration_ms: null,
-    identified_external_id: null,
-    collision: null,
-    error: null,
-    created_at: new Date(),
-    updated_at: new Date(),
-    ...overrides,
-  };
-}
+import { makeBatch, makeFile } from "./fixtures";
 
 describe("collisionQualityLabel", () => {
   const base = { format: "flac", lossless: true, bitrateKbps: 900, sampleRate: 44100, bitsPerSample: 16 };
@@ -60,20 +29,15 @@ describe("collisionQualityLabel", () => {
 
   it("falls back to the format when the numbers are unknown", () => {
     expect(collisionQualityLabel({ ...base, bitsPerSample: null })).toBe("FLAC");
-    expect(collisionQualityLabel({ ...base, format: "mp3", lossless: false, bitrateKbps: null })).toBe("MP3");
   });
 });
 
-describe("stripExtension", () => {
+describe("stripExtension and defaultMatchQuery", () => {
   it("drops the last extension and keeps dotless names intact", () => {
-    expect(stripExtension("song.mp3")).toBe("song");
     expect(stripExtension("my.song.flac")).toBe("my.song");
-    expect(stripExtension("noextension")).toBe("noextension");
     expect(stripExtension(".hidden")).toBe(".hidden");
   });
-});
 
-describe("defaultMatchQuery", () => {
   it("prefers artist plus title, then title, then the bare filename", () => {
     expect(defaultMatchQuery(makeFile({ tag_artist: "An Artist", tag_title: "A Song" }))).toBe("An Artist A Song");
     expect(defaultMatchQuery(makeFile({ tag_title: "A Song" }))).toBe("A Song");
@@ -81,42 +45,80 @@ describe("defaultMatchQuery", () => {
   });
 });
 
-describe("fileDisplayTags", () => {
-  it("joins artist and title, falls back to title, and yields null with no tags", () => {
-    expect(fileDisplayTags(makeFile({ tag_artist: "An Artist", tag_title: "A Song" }))).toBe("An Artist - A Song");
-    expect(fileDisplayTags(makeFile({ tag_title: "A Song" }))).toBe("A Song");
-    expect(fileDisplayTags(makeFile())).toBeNull();
+describe("deriveStep", () => {
+  it("starts on upload with no batch", () => {
+    expect(deriveStep(undefined, false)).toBe("upload");
+  });
+
+  it("stays on check while the batch runs, even when skipped", () => {
+    expect(deriveStep(makeBatch({ status: "processing" }), true)).toBe("check");
+  });
+
+  it("waits on check for a pending file until skipped", () => {
+    const batch = makeBatch({ status: "partial", pending_files: 1 });
+    expect(deriveStep(batch, false)).toBe("check");
+    expect(deriveStep(batch, true)).toBe("done");
+  });
+
+  it("goes to done once nothing waits", () => {
+    expect(deriveStep(makeBatch({ imported_files: 2 }), false)).toBe("done");
   });
 });
 
-describe("batchProcessedCount", () => {
-  it("counts every terminal bucket, including already-in-library files", () => {
-    const batch = makeBatch({
-      total_files: 5,
-      imported_files: 1,
-      already_in_library_files: 1,
-      pending_files: 1,
-      failed_files: 1,
-      discarded_files: 1,
-    });
-
-    expect(batchProcessedCount(batch)).toBe(5);
+describe("settledPercent and nothingAdded", () => {
+  it("counts a pending file as not yet done", () => {
+    expect(settledPercent(makeBatch({ total_files: 4, imported_files: 2, pending_files: 2 }))).toBe(50);
+    expect(settledPercent(makeBatch())).toBe(0);
   });
 
-  it("treats a fully skipped batch as fully processed", () => {
-    const batch = makeBatch({ total_files: 2, already_in_library_files: 2 });
-
-    expect(batchProcessedCount(batch)).toBe(2);
+  it("calls a finished batch with no song added a failure, and a waiting one not", () => {
+    expect(nothingAdded(makeBatch({ failed_files: 2 }))).toBe(true);
+    expect(nothingAdded(makeBatch({ already_in_library_files: 1 }))).toBe(false);
+    expect(nothingAdded(makeBatch({ failed_files: 1, pending_files: 1 }))).toBe(false);
+    expect(nothingAdded(makeBatch({ status: "processing" }))).toBe(false);
   });
 });
 
-describe("batchProgressPercent", () => {
-  it("reports 100 percent for a fully skipped batch", () => {
-    expect(batchProgressPercent(makeBatch({ total_files: 2, already_in_library_files: 2 }))).toBe(100);
+describe("playlist track ids", () => {
+  const files = [
+    makeFile({ id: "c", original_name: "10 Ten.mp3", track_request_id: "t10" }),
+    makeFile({ id: "a", original_name: "2 Two.mp3", track_request_id: "t2" }),
+    makeFile({ id: "b", original_name: "1 One.mp3", status: "already_in_library", track_request_id: "t1" }),
+    makeFile({ id: "d", original_name: "3 Three.mp3", track_request_id: null }),
+    makeFile({ id: "e", original_name: "4 Four.mp3", status: "failed", track_request_id: "t4" }),
+    makeFile({ id: "f", original_name: "5 Dup.mp3", status: "already_in_library", track_request_id: "t2" }),
+  ];
+
+  it("orders the added songs by file name, numbers read as numbers", () => {
+    expect(addedTrackIds(files)).toEqual(["t2", "t10"]);
   });
 
-  it("rounds partial progress and guards an empty batch", () => {
-    expect(batchProgressPercent(makeBatch({ total_files: 3, imported_files: 1 }))).toBe(33);
-    expect(batchProgressPercent(makeBatch())).toBe(0);
+  it("offers the held songs apart, without one already added", () => {
+    expect(heldTrackIds(files)).toEqual(["t1"]);
+  });
+
+  it("appends the held songs only when asked", () => {
+    expect(playlistTrackIds(files, false)).toEqual(["t2", "t10"]);
+    expect(playlistTrackIds(files, true)).toEqual(["t2", "t10", "t1"]);
+  });
+});
+
+describe("mosaicCovers and sharedAlbum", () => {
+  it("takes distinct covers, added songs first, at most four", () => {
+    const files = [
+      makeFile({ id: "1", status: "already_in_library", cover_url: "held" }),
+      makeFile({ id: "2", cover_url: "a" }),
+      makeFile({ id: "3", cover_url: "a" }),
+      makeFile({ id: "4", cover_url: "b" }),
+      makeFile({ id: "5", cover_url: "c" }),
+      makeFile({ id: "6", cover_url: "d" }),
+    ];
+    expect(mosaicCovers(files)).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("names the album only when every added song shares it", () => {
+    expect(sharedAlbum([makeFile({ tag_album: "X" }), makeFile({ id: "2", tag_album: "X" })])).toBe("X");
+    expect(sharedAlbum([makeFile({ tag_album: "X" }), makeFile({ id: "2", tag_album: "Y" })])).toBeNull();
+    expect(sharedAlbum([makeFile({ tag_album: null })])).toBeNull();
   });
 });

@@ -359,10 +359,6 @@
     "title": "Fichier en cours d'import",
     "description": "Attendez la fin de l'import, puis réessayez."
   },
-  "DROP_IMPORT_BATCH_BUSY": {
-    "title": "Lot occupé",
-    "description": "Un fichier de ce lot est encore en cours d'import. Réessayez dans un instant."
-  },
   "RECYCLE_BIN_BUSY": {
     "title": "La corbeille est occupée",
     "description": "Un remplacement pour montée en qualité est en cours. Réessayez dans un instant."

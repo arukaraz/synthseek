@@ -1,13 +1,33 @@
 import type { ParseKeys } from "i18next";
 
-import type { DropImportBatchStatus, DropImportFileStatus } from "@api/__generated__/types";
+import { DropImportFileStatus } from "@api/__generated__/types";
 import type { DropImportRejectedReason } from "@hooks/api";
 
 import type { StatusChipTone } from "./styles";
+import type { DropImportStep } from "./types";
 
 export const ACCEPTED_UPLOAD_EXTENSIONS = ".mp3,.flac,.m4a,.ogg,.wav,.opus,.aac,.wma,.zip";
 
-export const MATCH_SEARCH_LIMIT = 10;
+export const MOSAIC_TILES = 4;
+
+export const DROP_IMPORT_STEPS: readonly DropImportStep[] = ["upload", "check", "done"];
+
+export const STEP_LABEL_KEYS: Record<DropImportStep, ParseKeys<"library">> = {
+  upload: "dropImport.modal.steps.upload",
+  check: "dropImport.modal.steps.check",
+  done: "dropImport.modal.steps.done",
+};
+
+export const STEP_DESCRIPTION_KEYS: Record<DropImportStep, ParseKeys<"library">> = {
+  upload: "dropImport.modal.description.upload",
+  check: "dropImport.modal.description.check",
+  done: "dropImport.modal.description.done",
+};
+
+export const NEEDS_HELP_STATUSES: ReadonlySet<DropImportFileStatus> = new Set([
+  DropImportFileStatus.enum.pending_match,
+  DropImportFileStatus.enum.awaiting_choice,
+]);
 
 export const FILE_STATUS_KEYS: Record<DropImportFileStatus, ParseKeys<"library">> = {
   received: "dropImport.fileStatus.received",
@@ -21,31 +41,15 @@ export const FILE_STATUS_KEYS: Record<DropImportFileStatus, ParseKeys<"library">
   failed: "dropImport.fileStatus.failed",
 };
 
-export const BATCH_STATUS_KEYS: Record<DropImportBatchStatus, ParseKeys<"library">> = {
-  queued: "dropImport.batchStatus.queued",
-  processing: "dropImport.batchStatus.processing",
-  completed: "dropImport.batchStatus.completed",
-  partial: "dropImport.batchStatus.partial",
-  failed: "dropImport.batchStatus.failed",
-};
-
 export const FILE_STATUS_TONES: Record<DropImportFileStatus, StatusChipTone> = {
   received: "neutral",
-  identified: "info",
+  identified: "active",
   importing: "active",
   imported: "success",
   already_in_library: "info",
   pending_match: "warning",
   awaiting_choice: "warning",
   discarded: "neutral",
-  failed: "danger",
-};
-
-export const BATCH_STATUS_TONES: Record<DropImportBatchStatus, StatusChipTone> = {
-  queued: "neutral",
-  processing: "active",
-  completed: "success",
-  partial: "warning",
   failed: "danger",
 };
 

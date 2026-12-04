@@ -359,10 +359,6 @@
     "title": "File is importing",
     "description": "Wait for the import to finish, then retry."
   },
-  "DROP_IMPORT_BATCH_BUSY": {
-    "title": "Batch is busy",
-    "description": "A file in this batch is still importing. Try again shortly."
-  },
   "RECYCLE_BIN_BUSY": {
     "title": "Recycle bin is busy",
     "description": "A quality upgrade replacement is in flight. Try again in a moment."

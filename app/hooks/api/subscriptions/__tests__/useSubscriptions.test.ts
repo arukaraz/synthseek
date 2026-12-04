@@ -63,7 +63,6 @@ const utilsStub = vi.hoisted(() => ({
     systemStatus: { invalidate: vi.fn() },
   },
   import: {
-    listBatches: { invalidate: vi.fn() },
     getBatch: { invalidate: vi.fn() },
   },
   playback: {
@@ -105,7 +104,6 @@ const everyPushFedInvalidate = [
   utilsStub.requests.getPlaylistSyncAllState.invalidate,
   utilsStub.requests.playlistSyncTargets.invalidate,
   utilsStub.settings.get.invalidate,
-  utilsStub.import.listBatches.invalidate,
   utilsStub.import.getBatch.invalidate,
   utilsStub.maintenance.counts.invalidate,
   utilsStub.maintenance.systemStatus.invalidate,

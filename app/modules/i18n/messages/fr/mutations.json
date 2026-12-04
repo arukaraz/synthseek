@@ -421,8 +421,6 @@
     "collisionKeptExisting": "La copie de votre bibliothèque est conservée",
     "collisionUsedMine": "Votre fichier est importé à la place de la copie",
     "collisionFailed": "Impossible d'appliquer votre choix",
-    "batchDeleted": "Lot supprimé",
-    "deleteFailed": "Impossible de supprimer le lot",
     "uploadComplete_one": "Téléversement terminé, {{count}} fichier reçu",
     "uploadComplete_other": "Téléversement terminé, {{count}} fichiers reçus",
     "uploadError": {

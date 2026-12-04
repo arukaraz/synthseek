@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@components/ui/Button";
-import { cn } from "@utils/cn";
 import { Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +14,6 @@ import {
   dropzoneTitle,
   errorText,
   sectionDivider,
-  stepContainer,
   urlInput,
   urlRow,
 } from "../styles";
@@ -66,9 +64,9 @@ export function SourceStep({ onLoaded }: SourceStepProps) {
   };
 
   return (
-    <div className={stepContainer()}>
+    <>
       <div
-        className={cn(dropzone({ active: dragActive }))}
+        className={dropzone({ active: dragActive })}
         role="button"
         tabIndex={0}
         aria-label={t("jspfImport.source.uploadAria")}
@@ -88,7 +86,9 @@ export function SourceStep({ onLoaded }: SourceStepProps) {
         }}
       >
         <Upload className="text-fg/40 size-6" />
-        <span className={dropzoneTitle()}>{t("jspfImport.source.dropTitle")}</span>
+        <span className={dropzoneTitle()}>
+          {t(dragActive ? "jspfImport.source.dropActive" : "jspfImport.source.dropTitle")}
+        </span>
         <span className={dropzoneHint()}>{t("jspfImport.source.dropHint")}</span>
         <input
           ref={inputRef}
@@ -120,6 +120,6 @@ export function SourceStep({ onLoaded }: SourceStepProps) {
       </div>
 
       {error ? <span className={errorText()}>{error}</span> : null}
-    </div>
+    </>
   );
 }

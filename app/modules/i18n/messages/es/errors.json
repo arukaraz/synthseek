@@ -359,10 +359,6 @@
     "title": "El archivo se está importando",
     "description": "Espera a que termine la importación y vuelve a intentarlo."
   },
-  "DROP_IMPORT_BATCH_BUSY": {
-    "title": "El lote está ocupado",
-    "description": "Un archivo de este lote todavía se está importando. Inténtalo de nuevo en un momento."
-  },
   "RECYCLE_BIN_BUSY": {
     "title": "La papelera está ocupada",
     "description": "Hay un reemplazo por mejora de calidad en curso. Inténtalo de nuevo en un momento."

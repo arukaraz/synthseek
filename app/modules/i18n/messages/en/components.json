@@ -1,4 +1,11 @@
 {
+  "catalogTrackPicker": {
+    "placeholder": "Search for the song...",
+    "close": "Close",
+    "error": "Search failed. Try again.",
+    "empty": "No results.",
+    "pick": "This one"
+  },
   "accessibilityPanel": {
     "open": "Accessibility",
     "title": "Accessibility",

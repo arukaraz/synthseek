@@ -6,13 +6,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover"
 import { Spinner } from "@components/ui/Spinner";
 import { useAddTracksToPlaylist } from "@hooks/api/mutations/playlists/useAddTracksToPlaylist";
 import { useCreatePlaylist } from "@hooks/api/mutations/playlists/useCreatePlaylist";
-import { useLibraryPlaylists } from "@hooks/api/queries/library/useLibraryPlaylists";
+import { useEditablePlaylists } from "@hooks/api/queries/library/useEditablePlaylists";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { EDITABLE_PLAYLISTS_INPUT } from "./constants";
-import { isEditablePlaylist } from "./helpers";
 import {
   dropdownContent,
   emptyState,
@@ -31,11 +29,11 @@ export function AddToPlaylistDropdown({ trackIds, onDone, trigger }: AddToPlayli
   const [open, setOpen] = useState(false);
   const [newName, setNewName] = useState("");
 
-  const playlists = useLibraryPlaylists(EDITABLE_PLAYLISTS_INPUT, open);
+  const playlists = useEditablePlaylists(open);
   const addTracks = useAddTracksToPlaylist();
   const createPlaylist = useCreatePlaylist();
 
-  const editable = (playlists.items ?? []).filter(isEditablePlaylist);
+  const editable = playlists.items;
   const isBusy = addTracks.isPending || createPlaylist.isPending;
 
   const finish = () => {

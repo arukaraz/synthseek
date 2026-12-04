@@ -1,4 +1,11 @@
 {
+  "catalogTrackPicker": {
+    "placeholder": "Busca la canción...",
+    "close": "Cerrar",
+    "error": "La búsqueda falló. Inténtalo de nuevo.",
+    "empty": "Sin resultados.",
+    "pick": "Esta"
+  },
   "accessibilityPanel": {
     "open": "Accesibilidad",
     "title": "Accesibilidad",

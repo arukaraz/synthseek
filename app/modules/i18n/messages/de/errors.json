@@ -359,10 +359,6 @@
     "title": "Datei wird importiert",
     "description": "Warte, bis der Import abgeschlossen ist, und versuche es erneut."
   },
-  "DROP_IMPORT_BATCH_BUSY": {
-    "title": "Stapel ist beschäftigt",
-    "description": "Eine Datei in diesem Stapel wird noch importiert. Versuche es gleich noch einmal."
-  },
   "RECYCLE_BIN_BUSY": {
     "title": "Papierkorb ist beschäftigt",
     "description": "Ein Qualitäts-Upgrade-Austausch läuft gerade. Versuche es gleich noch einmal."

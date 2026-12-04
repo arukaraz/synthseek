@@ -29,6 +29,6 @@ describe("RejectedFilesList", () => {
     expect(screen.getByText("Nested archives are not supported")).toBeInTheDocument();
     expect(screen.getByText("Batch file limit reached")).toBeInTheDocument();
     expect(screen.getByText("Could not extract the archive")).toBeInTheDocument();
-    expect(screen.getByText("5 files were not accepted")).toBeInTheDocument();
+    expect(screen.getByText("5 files can't be added")).toBeInTheDocument();
   });
 });

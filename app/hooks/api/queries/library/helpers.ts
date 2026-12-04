@@ -1,6 +1,12 @@
+import type { LibraryPlaylistItem } from "./types";
+
 interface PageWithItemsAndTotal {
   items: unknown[];
   total: number;
+}
+
+export function isEditablePlaylist(item: LibraryPlaylistItem): boolean {
+  return !item.smart && (item.source_provider == null || !item.sync_enabled);
 }
 
 export function getNextOffset(lastPage: PageWithItemsAndTotal, allPages: PageWithItemsAndTotal[]): number | undefined {

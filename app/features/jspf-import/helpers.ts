@@ -3,7 +3,7 @@ import { matchesTerms, searchTerms } from "@utils/search";
 import { generateUuid } from "@utils/uuid";
 
 import { MAX_FILE_BYTES } from "./constants";
-import type { CollectionCoverage, ImportFormat, ImportPreviewResult, TrackCoverage } from "./types";
+import type { ImportCounts, ImportFormat, ImportPreviewResult, PickedTrack, TrackEntry, TrackStatus } from "./types";
 
 export function formatFromName(name: string): ImportFormat | null {
   const lower = name.toLowerCase();
@@ -49,23 +49,6 @@ export async function fetchTextFromUrl(url: string): Promise<string> {
   return response.text();
 }
 
-export function coverageLabel(collection: CollectionCoverage): string {
-  const parts = [
-    i18n.t("library:jspfImport.coverage.matched", { matched: collection.matched, total: collection.total }),
-  ];
-  if (collection.alreadyInLibrary > 0) {
-    parts.push(i18n.t("library:jspfImport.coverage.alreadyInLibrary", { count: collection.alreadyInLibrary }));
-  }
-  if (collection.unmatched > 0) {
-    parts.push(i18n.t("library:jspfImport.coverage.unmatched", { count: collection.unmatched }));
-  }
-  return parts.join(" · ");
-}
-
-export function totalMatched(preview: { collections: CollectionCoverage[] }): number {
-  return preview.collections.reduce((sum, collection) => sum + collection.matched, 0);
-}
-
 export function trackKey(collectionIndex: number, trackIndex: number): string {
   return `${collectionIndex}:${trackIndex}`;
 }
@@ -76,22 +59,59 @@ export function matchConfidence(method: string): "exact" | "approx" | null {
   return "exact";
 }
 
-function statusRank(track: TrackCoverage): number {
-  if (!track.matched) return 0;
-  if (matchConfidence(track.method) === "approx") return 1;
-  if (track.alreadyInLibrary) return 3;
-  return 2;
+export function trackEntries(preview: ImportPreviewResult, picks: ReadonlyMap<string, PickedTrack>): TrackEntry[] {
+  return preview.collections.flatMap((collection, collectionIndex) =>
+    collection.tracks.map((track, index) => ({
+      collection: collectionIndex,
+      index,
+      track,
+      picked: picks.get(trackKey(collectionIndex, index))?.song ?? null,
+    }))
+  );
 }
 
-export function orderedTrackEntries(tracks: TrackCoverage[], search: string): Array<[number, TrackCoverage]> {
+export function trackStatus(entry: TrackEntry): TrackStatus {
+  if (entry.picked !== null) return "picked";
+  if (entry.track.alreadyInLibrary) return "held";
+  if (matchConfidence(entry.track.method) === "approx") return "close";
+  return "download";
+}
+
+export function isFound(entry: TrackEntry): boolean {
+  return entry.track.matched || entry.picked !== null;
+}
+
+function statusRank(entry: TrackEntry): number {
+  if (entry.picked !== null || matchConfidence(entry.track.method) === "approx") return 0;
+  if (entry.track.alreadyInLibrary) return 2;
+  return 1;
+}
+
+export function foundEntries(entries: readonly TrackEntry[], search: string): TrackEntry[] {
   const terms = searchTerms(search);
-  const entries: Array<[number, TrackCoverage]> = tracks.map((track, index) => [index, track]);
+  const found = entries.filter(isFound);
   const filtered =
-    terms.length > 0 ? entries.filter(([, track]) => matchesTerms(terms, [track.title, track.artist])) : entries;
-  return filtered.sort(([, a], [, b]) => statusRank(a) - statusRank(b));
+    terms.length > 0 ? found.filter((entry) => matchesTerms(terms, [entry.track.title, entry.track.artist])) : found;
+  return filtered.sort((a, b) => statusRank(a) - statusRank(b));
 }
 
-export function buildSelectionArray(preview: ImportPreviewResult, selected: Set<string>): number[][] {
+export function importCounts(entries: readonly TrackEntry[], selected: ReadonlySet<string>): ImportCounts {
+  let downloads = 0;
+  let held = 0;
+  let notFound = 0;
+  for (const entry of entries) {
+    if (!isFound(entry)) {
+      notFound++;
+      continue;
+    }
+    if (!selected.has(trackKey(entry.collection, entry.index))) continue;
+    if (entry.picked === null && entry.track.alreadyInLibrary) held++;
+    else downloads++;
+  }
+  return { downloads, held, notFound };
+}
+
+export function buildSelectionArray(preview: ImportPreviewResult, selected: ReadonlySet<string>): number[][] {
   return preview.collections.map((collection, collectionIndex) =>
     collection.tracks
       .map((_, trackIndex) => trackIndex)
@@ -99,32 +119,21 @@ export function buildSelectionArray(preview: ImportPreviewResult, selected: Set<
   );
 }
 
-export function newDownloadsCount(preview: ImportPreviewResult, selected: Set<string>): number {
-  let count = 0;
-  preview.collections.forEach((collection, collectionIndex) => {
-    collection.tracks.forEach((track, trackIndex) => {
-      if (track.matched && !track.alreadyInLibrary && selected.has(trackKey(collectionIndex, trackIndex))) count++;
-    });
-  });
-  return count;
+export function buildPicks(
+  picks: ReadonlyMap<string, PickedTrack>,
+  selected: ReadonlySet<string>
+): { collection: number; track: number; externalId: string }[] {
+  return [...picks.entries()]
+    .filter(([key]) => selected.has(key))
+    .map(([, pick]) => ({ collection: pick.collection, track: pick.track, externalId: pick.song.id }));
 }
 
-export function selectedCount(preview: ImportPreviewResult, selected: Set<string>): number {
-  let count = 0;
-  preview.collections.forEach((collection, collectionIndex) => {
-    collection.tracks.forEach((_, trackIndex) => {
-      if (selected.has(trackKey(collectionIndex, trackIndex))) count++;
-    });
-  });
-  return count;
-}
-
-export function selectedDurationMs(preview: ImportPreviewResult, selected: Set<string>): number {
-  let ms = 0;
-  preview.collections.forEach((collection, collectionIndex) => {
+export function matchedSelection(preview: ImportPreviewResult): Set<string> {
+  const next = new Set<string>();
+  preview.collections.forEach((collection, collectionIndex) =>
     collection.tracks.forEach((track, trackIndex) => {
-      if (selected.has(trackKey(collectionIndex, trackIndex))) ms += track.durationMs;
-    });
-  });
-  return ms;
+      if (track.matched) next.add(trackKey(collectionIndex, trackIndex));
+    })
+  );
+  return next;
 }

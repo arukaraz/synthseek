@@ -19,13 +19,11 @@ vi.mock("../../../../queries/requests/requestListCache", async (importOriginal) 
 type BatchWithFiles = DropImportBatchRow & { files: DropImportFileRow[] };
 
 const cache = vi.hoisted(() => ({
-  list: undefined as unknown,
   batches: new Map<string, unknown>(),
 }));
 
 const spies = vi.hoisted(() => ({
   invalidateGetBatch: vi.fn(),
-  invalidateListBatches: vi.fn(),
   invalidateAll: vi.fn(),
   invalidateAlbums: vi.fn(),
   invalidateTracks: vi.fn(),
@@ -40,12 +38,6 @@ vi.mock("@utils/trpc", () => ({
           invalidate: spies.invalidateGetBatch,
           setData: (input: { batchId: string }, update: (old: unknown) => unknown) => {
             cache.batches.set(input.batchId, update(cache.batches.get(input.batchId)));
-          },
-        },
-        listBatches: {
-          invalidate: spies.invalidateListBatches,
-          setData: (_input: undefined, update: (old: unknown) => unknown) => {
-            cache.list = update(cache.list);
           },
         },
       },
@@ -105,6 +97,8 @@ function makeFile(overrides: Partial<DropImportFileRow> = {}): DropImportFileRow
     tag_album: null,
     duration_ms: null,
     identified_external_id: null,
+    track_request_id: null,
+    cover_url: null,
     collision: null,
     error: null,
     created_at: new Date(1_000),
@@ -127,7 +121,6 @@ describe("handleDropImportUpdate", () => {
     vi.useFakeTimers();
     resetThrottledInvalidations();
     vi.clearAllMocks();
-    cache.list = undefined;
     cache.batches.clear();
   });
 
@@ -135,36 +128,31 @@ describe("handleDropImportUpdate", () => {
     vi.useRealTimers();
   });
 
-  it("writes the batch and the file it names into both caches, and asks the server for neither", () => {
-    const other = makeBatch({ id: "batch-0" });
+  it("writes the batch and the file it names into the batch cache, and asks the server for nothing", () => {
     const second = makeFile({ id: "f2", original_name: "b.mp3" });
-    cache.list = [makeBatch(), other];
     cache.batches.set("batch-1", { ...makeBatch(), files: [makeFile(), second] } satisfies BatchWithFiles);
-    const landed = makeFile({ status: "imported", tag_title: "Airbag" });
+    const landed = makeFile({ status: "imported", tag_title: "Airbag", track_request_id: "tr-1" });
 
     handleDropImportUpdate(makeEvent({ imported_files: 1 }, landed), utils(), queryClient);
 
-    expect(cache.list).toEqual([makeBatch({ imported_files: 1 }), other]);
     expect(cache.batches.get("batch-1")).toEqual({ ...makeBatch({ imported_files: 1 }), files: [landed, second] });
     expect(spies.invalidateGetBatch).not.toHaveBeenCalled();
-    expect(spies.invalidateListBatches).not.toHaveBeenCalled();
   });
 
-  it("puts a batch the list has not seen first, and leaves the files alone when the event names none", () => {
-    const older = makeBatch({ id: "batch-0" });
-    cache.list = [older];
+  it("appends a file the batch has not seen, and leaves the files alone when the event names none", () => {
     cache.batches.set("batch-1", { ...makeBatch(), files: [makeFile()] } satisfies BatchWithFiles);
+    const fresh = makeFile({ id: "f9", original_name: "z.mp3" });
 
-    handleDropImportUpdate(makeEvent({ status: "processing", pending_files: 1 }), utils(), queryClient);
-
-    expect(cache.list).toEqual([makeBatch({ pending_files: 1 }), older]);
+    handleDropImportUpdate(makeEvent({ pending_files: 1 }), utils(), queryClient);
     expect(cache.batches.get("batch-1")).toEqual({ ...makeBatch({ pending_files: 1 }), files: [makeFile()] });
+
+    handleDropImportUpdate(makeEvent({}, fresh), utils(), queryClient);
+    expect(cache.batches.get("batch-1")).toEqual({ ...makeBatch(), files: [makeFile(), fresh] });
   });
 
   it("leaves a cache nobody has loaded empty, so the first read still comes from the server", () => {
     handleDropImportUpdate(makeEvent({}, makeFile({ status: "importing" })), utils(), queryClient);
 
-    expect(cache.list).toBeUndefined();
     expect(cache.batches.get("batch-1")).toBeUndefined();
   });
 

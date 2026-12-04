@@ -1,26 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { MusicTrack } from "@api/__generated__/types";
 import enLibrary from "@modules/i18n/messages/en/library.json";
 
 import { MAX_FILE_BYTES } from "../constants";
 import {
+  buildPicks,
   buildSelectionArray,
-  coverageLabel,
   fetchTextFromUrl,
   filenameFromUrl,
   formatFromName,
   formatFromUrl,
+  foundEntries,
   generateJobId,
+  importCounts,
   matchConfidence,
-  newDownloadsCount,
-  orderedTrackEntries,
+  matchedSelection,
   readFileAsText,
-  selectedCount,
-  selectedDurationMs,
-  totalMatched,
+  trackEntries,
   trackKey,
 } from "../helpers";
-import type { CollectionCoverage, ImportPreviewResult, TrackCoverage } from "../types";
+import type { CollectionCoverage, ImportPreviewResult, PickedTrack, TrackCoverage } from "../types";
 
 function coverage(overrides: Partial<TrackCoverage> = {}): TrackCoverage {
   return {
@@ -148,38 +148,6 @@ describe("fetching the playlist behind a URL", () => {
   });
 });
 
-describe("coverageLabel", () => {
-  it("reports how much of the playlist was matched", () => {
-    const label = coverageLabel(collection([coverage(), coverage({ matched: false, method: "unmatched" })]));
-
-    expect(label).toContain("1");
-    expect(label).toContain("2");
-  });
-
-  it("mentions the tracks the library already holds", () => {
-    const label = coverageLabel(collection([coverage({ alreadyInLibrary: true })]));
-
-    expect(label).toContain(enLibrary.jspfImport.coverage.alreadyInLibrary.replace("{{count}}", "1"));
-  });
-
-  it("says nothing about matters that do not apply to this playlist", () => {
-    const label = coverageLabel(collection([coverage()]));
-
-    expect(label).not.toContain(enLibrary.jspfImport.coverage.unmatched.replace("{{count}}", "0"));
-    expect(label.split(" · ")).toHaveLength(1);
-  });
-});
-
-describe("totalMatched", () => {
-  it("adds the matches across every playlist in the file", () => {
-    expect(totalMatched(preview([collection([coverage()]), collection([coverage(), coverage()])]))).toBe(3);
-  });
-
-  it("counts nothing for an empty file", () => {
-    expect(totalMatched(preview([]))).toBe(0);
-  });
-});
-
 describe("matchConfidence", () => {
   it("calls a track nothing matched it at all", () => {
     expect(matchConfidence("unmatched")).toBeNull();
@@ -194,48 +162,73 @@ describe("matchConfidence", () => {
   });
 });
 
-describe("orderedTrackEntries", () => {
-  it("puts what needs the listener's attention first and what is settled last", () => {
-    const tracks = [
+const PICKED = {
+  id: "deezer:9",
+  title: "Picked Song",
+  artist: "Someone",
+  duration_ms: 1000,
+  images: [],
+  album: { images: [] },
+} as unknown as MusicTrack;
+
+function entriesOf(tracks: TrackCoverage[], picks = new Map<string, PickedTrack>()) {
+  return trackEntries(preview([collection(tracks)]), picks);
+}
+
+describe("foundEntries", () => {
+  it("leaves the songs nobody found out, and puts what needs a look first and what is held last", () => {
+    const entries = entriesOf([
       coverage({ title: "settled", alreadyInLibrary: true }),
       coverage({ title: "will download" }),
       coverage({ title: "needs a look", method: "smart-search" }),
       coverage({ title: "no match", matched: false, method: "unmatched" }),
-    ];
+    ]);
 
-    expect(orderedTrackEntries(tracks, "").map(([, track]) => track.title)).toEqual([
-      "no match",
+    expect(foundEntries(entries, "").map((entry) => entry.track.title)).toEqual([
       "needs a look",
       "will download",
       "settled",
     ]);
   });
 
-  it("keeps the original index so a toggle still points at the right track", () => {
-    const tracks = [
-      coverage({ title: "settled", alreadyInLibrary: true }),
-      coverage({ title: "no match", matched: false }),
-    ];
+  it("brings a song the listener picked into the found list, keeping its place in the file", () => {
+    const picks = new Map([[trackKey(0, 1), { collection: 0, track: 1, song: PICKED }]]);
+    const entries = entriesOf([coverage({ title: "a" }), coverage({ title: "lost", matched: false })], picks);
 
-    expect(orderedTrackEntries(tracks, "").map(([index]) => index)).toEqual([1, 0]);
+    const found = foundEntries(entries, "");
+    expect(found.map((entry) => entry.index)).toEqual([1, 0]);
+    expect(found[0].picked).toBe(PICKED);
   });
 
-  it("filters on the title and on the artist together", () => {
-    const tracks = [coverage({ title: "Digital Love" }), coverage({ title: "Windowlicker", artist: "Aphex Twin" })];
+  it("filters on the title and on the artist, ignoring case and padding", () => {
+    const entries = entriesOf([
+      coverage({ title: "Digital Love" }),
+      coverage({ title: "Windowlicker", artist: "Aphex Twin" }),
+    ]);
 
-    expect(orderedTrackEntries(tracks, "aphex").map(([, track]) => track.title)).toEqual(["Windowlicker"]);
+    expect(foundEntries(entries, "  APHEX ").map((entry) => entry.track.title)).toEqual(["Windowlicker"]);
+    expect(foundEntries(entries, "   ")).toHaveLength(2);
+  });
+});
+
+describe("importCounts", () => {
+  it("counts the chosen songs to download, the chosen ones already held, and every song not found", () => {
+    const entries = entriesOf([
+      coverage({ alreadyInLibrary: true }),
+      coverage(),
+      coverage(),
+      coverage({ matched: false }),
+    ]);
+    const selected = new Set([trackKey(0, 0), trackKey(0, 1)]);
+
+    expect(importCounts(entries, selected)).toEqual({ downloads: 1, held: 1, notFound: 1 });
   });
 
-  it("ignores the case and the padding the listener typed", () => {
-    const tracks = [coverage({ title: "Digital Love" }), coverage({ title: "Windowlicker" })];
+  it("counts a picked song as a download, not as not found", () => {
+    const picks = new Map([[trackKey(0, 0), { collection: 0, track: 0, song: PICKED }]]);
+    const entries = entriesOf([coverage({ matched: false })], picks);
 
-    expect(orderedTrackEntries(tracks, "  DIGITAL  ")).toHaveLength(1);
-  });
-
-  it("keeps every track when the search box is empty", () => {
-    const tracks = [coverage({ title: "Digital Love" }), coverage({ title: "Windowlicker" })];
-
-    expect(orderedTrackEntries(tracks, "   ")).toHaveLength(2);
+    expect(importCounts(entries, new Set([trackKey(0, 0)]))).toEqual({ downloads: 1, held: 0, notFound: 0 });
   });
 });
 
@@ -259,24 +252,18 @@ describe("the selection", () => {
     expect(buildSelectionArray(twoCollections, new Set([trackKey(0, 0)]))).toEqual([[0], []]);
   });
 
-  it("counts everything the listener chose", () => {
-    expect(selectedCount(twoCollections, new Set([trackKey(0, 0), trackKey(1, 0)]))).toBe(2);
+  it("starts with every matched song chosen and none of the missing ones", () => {
+    const mixed = preview([collection([coverage(), coverage({ matched: false })]), collection([coverage()])]);
+
+    expect([...matchedSelection(mixed)]).toEqual([trackKey(0, 0), trackKey(1, 0)]);
   });
 
-  it("counts only what will actually be downloaded, not what the library already holds", () => {
-    const mixed = preview([
-      collection([coverage({ alreadyInLibrary: true }), coverage(), coverage({ matched: false })]),
+  it("sends a pick only while its song stays chosen", () => {
+    const picks = new Map([
+      [trackKey(0, 1), { collection: 0, track: 1, song: PICKED }],
+      [trackKey(1, 0), { collection: 1, track: 0, song: PICKED }],
     ]);
-    const all = new Set([trackKey(0, 0), trackKey(0, 1), trackKey(0, 2)]);
 
-    expect(newDownloadsCount(mixed, all)).toBe(1);
-  });
-
-  it("adds up how long the chosen tracks run", () => {
-    expect(selectedDurationMs(twoCollections, new Set([trackKey(0, 0), trackKey(0, 1)]))).toBe(602_000);
-  });
-
-  it("adds up to nothing when the listener chose nothing", () => {
-    expect(selectedDurationMs(twoCollections, new Set())).toBe(0);
+    expect(buildPicks(picks, new Set([trackKey(0, 1)]))).toEqual([{ collection: 0, track: 1, externalId: "deezer:9" }]);
   });
 });

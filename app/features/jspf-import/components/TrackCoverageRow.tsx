@@ -1,63 +1,43 @@
 "use client";
 
-import { formatTrackDuration } from "@utils/formatters";
 import { useTranslation } from "react-i18next";
 
-import { matchConfidence } from "../helpers";
-import {
-  confidenceBadge,
-  statusChip,
-  trackArtist,
-  trackChips,
-  trackInfo,
-  trackMeta,
-  trackRow,
-  trackThumb,
-  trackThumbFallback,
-  trackTitle,
-} from "../styles";
+import { artworkProxySrc } from "@utils/artworkProxy";
+
+import { TRACK_STATUS_KEYS } from "../constants";
+import { trackStatus } from "../helpers";
+import { statusChip, trackArtist, trackInfo, trackRow, trackThumb, trackThumbFallback, trackTitle } from "../styles";
 import type { TrackCoverageRowProps } from "../types";
 
-export function TrackCoverageRow({ track, selected, onToggle }: TrackCoverageRowProps) {
+export function TrackCoverageRow({ entry, selected, onToggle }: TrackCoverageRowProps) {
   const { t } = useTranslation("library");
-  const confidence = matchConfidence(track.method);
-  const statusVariant = !track.matched ? "unmatched" : track.alreadyInLibrary ? "already" : "matched";
-  const statusText = !track.matched
-    ? t("jspfImport.track.notFound")
-    : track.alreadyInLibrary
-      ? t("jspfImport.track.inLibrary")
-      : t("jspfImport.track.willDownload");
+  const { track, picked } = entry;
+  const title = picked?.title ?? track.title;
+  const artist = picked?.artist ?? track.artist;
+  const pickedImage = picked ? (picked.album.images[0]?.url ?? picked.images[0]?.url ?? null) : null;
+  const image = pickedImage ? artworkProxySrc(pickedImage) : track.image;
+  const status = trackStatus(entry);
 
   return (
-    <div className={trackRow()}>
+    <li className={trackRow()}>
       <input
         type="checkbox"
         className="accent-primary-500 size-4 shrink-0 cursor-pointer"
         checked={selected}
-        disabled={!track.matched}
         onChange={onToggle}
-        aria-label={t("jspfImport.track.selectAria", { title: track.title })}
+        aria-label={t("jspfImport.track.selectAria", { title })}
       />
-      {track.image ? (
+      {image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={track.image} alt="" loading="lazy" className={trackThumb()} />
+        <img src={image} alt="" loading="lazy" className={trackThumb()} />
       ) : (
         <div className={trackThumbFallback()} aria-hidden="true" />
       )}
       <div className={trackInfo()}>
-        <span className={trackTitle()}>{track.title}</span>
-        <span className={trackArtist()}>{track.artist}</span>
+        <span className={trackTitle()}>{title}</span>
+        <span className={trackArtist()}>{artist}</span>
       </div>
-      <span className={trackMeta()}>{formatTrackDuration(track.durationMs)}</span>
-      <div className={trackChips()}>
-        {confidence === "approx" ? (
-          <span className={confidenceBadge({ kind: "approx" })}>{t("jspfImport.track.approxMatch")}</span>
-        ) : null}
-        {confidence === "exact" ? (
-          <span className={confidenceBadge({ kind: "exact" })}>{t("jspfImport.track.exactMatch")}</span>
-        ) : null}
-        <span className={statusChip({ status: statusVariant })}>{statusText}</span>
-      </div>
-    </div>
+      <span className={statusChip({ status })}>{t(TRACK_STATUS_KEYS[status])}</span>
+    </li>
   );
 }

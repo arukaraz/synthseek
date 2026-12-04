@@ -184,45 +184,85 @@
   "jspfImport": {
     "modal": {
       "title": "Importer une playlist",
-      "description": "Importez une playlist ou un album depuis un fichier JSPF, XSPF ou CSV. Les pistes sont comparées à votre bibliothèque avant tout téléchargement."
+      "description": {
+        "choose": "Importez une playlist enregistrée depuis une autre app.",
+        "check": "Vérifiez ce que nous avons trouvé avant tout téléchargement.",
+        "done": "Terminé."
+      },
+      "steps": {
+        "label": "Étapes de l'import",
+        "choose": "Choisir",
+        "check": "Vérifier",
+        "done": "Terminé"
+      }
     },
     "source": {
       "uploadAria": "Téléverser un fichier de playlist",
-      "dropTitle": "Déposez un fichier .jspf / .xspf / .csv ou cliquez pour parcourir",
-      "dropHint": "JSPF de Synthseek ou ListenBrainz, exports XSPF ou CSV d'autres outils",
-      "orFromUrl": "ou depuis une URL",
+      "dropTitle": "Glissez-déposez un fichier de playlist ici",
+      "dropActive": "Déposez-le ici",
+      "dropHint": "ou cliquez pour le choisir. JSPF, XSPF ou CSV",
+      "orFromUrl": "ou collez un lien",
       "urlPlaceholder": "https://gist.githubusercontent.com/.../raw/flow.jspf",
-      "fetching": "Récupération...",
-      "fetch": "Récupérer",
+      "fetching": "Chargement...",
+      "fetch": "Charger",
       "errorWrongFile": "Utilisez un fichier .jspf, .xspf ou .csv",
       "errorReadFile": "Impossible de lire le fichier",
       "errorWrongUrl": "L'URL doit pointer vers un fichier .jspf, .xspf ou .csv",
       "errorFetchUrl": "Impossible de récupérer l'URL"
     },
-    "preview": {
-      "creatingRequests": "Création des demandes",
-      "matchingTracks": "Correspondance des pistes",
-      "matchingTracksDots": "Correspondance des pistes...",
-      "matchedHeader": "{{matched}}/{{total}} correspondances",
-      "newDownloads": "{{count}} nouveaux téléchargements",
-      "selectedDuration": "{{duration}} sélectionnés",
-      "filterPlaceholder": "Filtrer les pistes...",
+    "check": {
+      "matching": "Recherche des titres",
+      "creating": "Ajout à votre bibliothèque",
+      "count": "{{done}} sur {{total}}",
+      "progressAria": "Progression de l'import",
+      "unreadableTitle": "Impossible de lire cette playlist",
+      "close": "Fermer",
+      "tryAnother": "Essayer un autre fichier",
       "back": "Retour",
-      "import_one": "Importer {{count}} piste",
-      "import_other": "Importer {{count}} pistes"
+      "noteReview": "Rien n'est téléchargé avant que vous appuyiez sur Importer.",
+      "noteRunning": "Vous pouvez fermer. L'import continue et vous prévient à la fin.",
+      "import_one": "Importer {{count}} titre",
+      "import_other": "Importer {{count}} titres"
     },
-    "coverage": {
-      "matched": "{{matched}}/{{total}} correspondances",
-      "alreadyInLibrary": "{{count}} déjà dans la bibliothèque",
-      "unmatched": "{{count}} sans correspondance"
+    "review": {
+      "collections_one": "{{count}} playlist",
+      "collections_other": "{{count}} playlists",
+      "toDownload": "{{count}} à télécharger",
+      "held": "{{count}} déjà à vous",
+      "notFound_one": "{{count}} titre introuvable, il reste de côté",
+      "notFound_other": "{{count}} titres introuvables, ils restent de côté",
+      "findIt": "Trouver",
+      "findItAria": "Trouver {{title}}",
+      "found": "Trouvés",
+      "filter": "Filtrer les titres"
     },
     "track": {
-      "selectAria": "Sélectionner {{title}}",
-      "notFound": "Introuvable",
-      "inLibrary": "Dans la bibliothèque",
-      "willDownload": "Sera téléchargée",
-      "approxMatch": "≈ correspondance",
-      "exactMatch": "exacte"
+      "selectAria": "Inclure {{title}}",
+      "download": "Sera téléchargé",
+      "held": "Déjà à vous",
+      "close": "Proche",
+      "picked": "Choisi par vous"
+    },
+    "done": {
+      "titleOne": "{{name}} est dans votre bibliothèque",
+      "titleMany": "{{count}} playlists sont dans votre bibliothèque",
+      "lineDownloading_one": "{{count}} titre. {{downloads}} en téléchargement.",
+      "lineDownloading_other": "{{count}} titres. {{downloads}} en téléchargement.",
+      "lineReady_one": "{{count}} titre, prêt à écouter. Rien à télécharger.",
+      "lineReady_other": "{{count}} titres, prêts à écouter. Rien à télécharger.",
+      "downloading_one": "{{count}} titre en téléchargement",
+      "downloading_other": "{{count}} titres en téléchargement",
+      "held_one": "{{count}} titre que vous aviez déjà, prêt à écouter",
+      "held_other": "{{count}} titres que vous aviez déjà, prêts à écouter",
+      "leftOut_one": "{{count}} titre introuvable, laissé de côté",
+      "leftOut_other": "{{count}} titres introuvables, laissés de côté",
+      "notImported_one": "{{count}} liste n'a pas pu être importée",
+      "notImported_other": "{{count}} listes n'ont pas pu être importées",
+      "noteDownloads": "Les téléchargements continuent après la fermeture.",
+      "failedTitle": "Rien n'a pu être importé",
+      "failedBody": "Aucun des titres choisis n'a pu être ajouté. Essayez un autre fichier.",
+      "done": "Terminé",
+      "openPlaylist": "Ouvrir la playlist"
     },
     "errors": {
       "fileTooLarge": "Le fichier est trop volumineux pour être importé",
@@ -735,17 +775,28 @@
   "dropImport": {
     "modal": {
       "title": "Importer des fichiers",
-      "description": "Téléversez vos propres fichiers audio (ou un .zip). Synthseek identifie chaque fichier et l'ajoute à votre bibliothèque."
+      "description": {
+        "upload": "Ajoutez des fichiers musicaux depuis votre ordinateur. Un .zip fonctionne aussi.",
+        "check": "Nous les ajoutons à votre bibliothèque.",
+        "done": "Terminé."
+      },
+      "steps": {
+        "label": "Étapes de l'import",
+        "upload": "Envoyer",
+        "check": "Vérifier",
+        "done": "Terminé"
+      }
     },
     "upload": {
       "aria": "Téléverser des fichiers audio",
-      "dropTitle": "Glissez-déposez vos fichiers audio ici",
-      "dropHint": "ou cliquez pour parcourir. Formats pris en charge : MP3, FLAC, M4A, OGG, WAV, OPUS, AAC, WMA, ZIP",
+      "dropTitle": "Glissez-déposez vos fichiers musicaux ici",
+      "dropActive": "Déposez-les ici",
+      "dropHint": "ou cliquez pour les choisir. MP3, FLAC, M4A et plus, ou un .zip",
       "uploading": "Téléversement... {{percent}}%"
     },
     "rejected": {
-      "title_one": "{{count}} fichier n'a pas été accepté",
-      "title_other": "{{count}} fichiers n'ont pas été acceptés",
+      "title_one": "{{count}} fichier ne peut pas être ajouté",
+      "title_other": "{{count}} fichiers ne peuvent pas être ajoutés",
       "reason": {
         "unsupportedType": "Type de fichier non pris en charge",
         "zipSlip": "Archive rejetée pour chemins dangereux",
@@ -754,71 +805,73 @@
         "extractionError": "Impossible d'extraire l'archive"
       }
     },
-    "batches": {
-      "title": "Téléversements récents",
-      "empty": "Aucun téléversement pour l'instant.",
-      "loadError": "Impossible de charger les téléversements.",
-      "files_one": "{{count}} fichier",
-      "files_other": "{{count}} fichiers",
-      "summary": "{{processed}}/{{total}} traités, {{time}}",
-      "openAria_one": "Ouvrir le lot de {{count}} fichier",
-      "openAria_other": "Ouvrir le lot de {{count}} fichiers",
-      "delete": "Supprimer le lot",
-      "confirmDelete": {
-        "title": "Supprimer le lot",
-        "message": "Cela supprime le lot et les fichiers en attente de votre choix. Les titres importés restent dans votre bibliothèque.",
-        "confirm": "Supprimer"
-      }
-    },
-    "batchStatus": {
-      "queued": "En file d'attente",
-      "processing": "En cours",
-      "completed": "Terminé",
-      "partial": "Partiel",
-      "failed": "Échoué"
-    },
     "fileStatus": {
-      "received": "Reçu",
-      "identified": "Identifié",
-      "importing": "Importation",
-      "imported": "Importé",
-      "already_in_library": "Déjà dans la bibliothèque",
-      "pending_match": "Correspondance requise",
-      "awaiting_choice": "Copie déjà présente",
-      "discarded": "Écarté",
-      "failed": "Échoué"
+      "received": "En attente",
+      "identified": "Ajout",
+      "importing": "Ajout",
+      "imported": "Ajouté",
+      "already_in_library": "Vous l'aviez",
+      "pending_match": "Vous attend",
+      "awaiting_choice": "Vous attend",
+      "discarded": "Retiré",
+      "failed": "Non ajouté"
     },
-    "detail": {
-      "back": "Retour aux téléversements",
-      "loadError": "Impossible de charger ce lot.",
-      "title": "{{processed}}/{{total}} fichiers traités",
-      "imported_one": "{{count}} importé",
-      "imported_other": "{{count}} importés",
-      "alreadyInLibrary_one": "{{count}} déjà dans votre bibliothèque",
-      "alreadyInLibrary_other": "{{count}} déjà dans votre bibliothèque",
-      "pending_one": "{{count}} attend votre choix",
-      "pending_other": "{{count}} attendent votre choix",
-      "failed_one": "{{count}} échoué",
-      "failed_other": "{{count}} échoués",
-      "discarded_one": "{{count}} écarté",
-      "discarded_other": "{{count}} écartés"
+    "check": {
+      "loadError": "Impossible de charger cet envoi.",
+      "adding": "Ajout de vos titres",
+      "needs_one": "{{count}} fichier a besoin de vous",
+      "needs_other": "{{count}} fichiers ont besoin de vous",
+      "count": "{{done}} sur {{total}} terminés",
+      "progressAria": "Progression de l'import",
+      "needsTitle": "A besoin de vous",
+      "noteWaiting": "Tout le reste est terminé.",
+      "noteRunning": "Vous pouvez fermer. L'import continue et vous prévient à la fin.",
+      "close": "Fermer",
+      "skip": "Passer pour l'instant"
     },
     "match": {
-      "findAria": "Trouver une correspondance pour {{name}}",
-      "discardAria": "Écarter {{name}}",
-      "searchPlaceholder": "Rechercher dans le catalogue...",
-      "searchError": "La recherche a échoué. Réessayez.",
-      "noResults": "Aucun résultat.",
-      "pick": "Utiliser",
-      "close": "Fermer"
+      "which": "Quel titre est-ce ?",
+      "pickOne": "Choisissez le titre de ce fichier",
+      "findIt": "Trouver",
+      "discardAria": "Retirer {{name}}"
     },
     "collision": {
-      "sameAs": "Sonne comme la copie de « {{album}} », une autre entrée du catalogue",
-      "inLibrary": "Dans la bibliothèque :",
-      "yours": "Votre fichier :",
-      "unreadable": "Illisible",
-      "useExisting": "Garder celle déjà présente",
-      "useMine": "Utiliser mon fichier"
+      "which": "Vous avez déjà ce titre. Quelle copie gardez-vous ?",
+      "unreadable": "Vous avez déjà ce titre, et ce fichier n'a pas pu être lu.",
+      "groupAria": "Copie à garder",
+      "keepOld": "Garder l'ancienne",
+      "useNew": "Prendre la nouvelle",
+      "unknownQuality": "inconnue"
+    },
+    "done": {
+      "title_one": "{{count}} titre ajouté à votre bibliothèque",
+      "title_other": "{{count}} titres ajoutés à votre bibliothèque",
+      "allHeld_one": "Vous aviez déjà ce titre",
+      "allHeld_other": "Vous aviez déjà ces {{count}} titres",
+      "subtitleMore_one": "{{title}} et {{count}} autre",
+      "subtitleMore_other": "{{title}} et {{count}} autres",
+      "stillNeeds_one": "{{count}} fichier a encore besoin de vous",
+      "stillNeeds_other": "{{count}} fichiers ont encore besoin de vous",
+      "failedTitle": "Aucun n'a pu être ajouté",
+      "failedBody": "Ils n'ont pas pu être lus ni reconnus, ou vous les avez retirés.",
+      "tryOther": "Essayer d'autres fichiers",
+      "done": "Terminé"
+    },
+    "playlist": {
+      "title": "Les mettre dans une playlist ?",
+      "new": "Nouvelle playlist",
+      "name": "Nom",
+      "defaultName": "Importés le {{date}}",
+      "includeHeld_one": "Ajouter aussi le {{count}} titre que vous aviez déjà",
+      "includeHeld_other": "Ajouter aussi les {{count}} titres que vous aviez déjà",
+      "add": "Ajouter à une playlist",
+      "addTo": "Ajouter à {{name}}",
+      "create": "Créer la playlist",
+      "added_one": "{{count}} titre ajouté à {{name}}.",
+      "added_other": "{{count}} titres ajoutés à {{name}}.",
+      "created_one": "« {{name}} » créée avec {{count}} titre.",
+      "created_other": "« {{name}} » créée avec {{count}} titres.",
+      "open": "Ouvrir la playlist"
     }
   }
 }

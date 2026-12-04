@@ -1,4 +1,11 @@
 {
+  "catalogTrackPicker": {
+    "placeholder": "Rechercher le titre...",
+    "close": "Fermer",
+    "error": "La recherche a échoué. Réessayez.",
+    "empty": "Aucun résultat.",
+    "pick": "Celui-ci"
+  },
   "accessibilityPanel": {
     "open": "Accessibilité",
     "title": "Accessibilité",

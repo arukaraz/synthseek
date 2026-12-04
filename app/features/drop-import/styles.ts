@@ -1,21 +1,15 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-export const modalContent = cva(
-  [
-    "flex w-full flex-col p-4 sm:p-6",
-    "h-[100dvh] max-w-none !max-h-[100dvh] !top-0 !left-0 !translate-x-0 !rounded-none",
-    "sm:h-auto sm:max-w-xl sm:!max-h-[90vh] sm:!top-[50%] sm:!left-[50%] sm:!translate-x-[-50%] sm:!translate-y-[-50%] sm:!rounded-2xl",
-  ].join(" ")
-);
+export const modalContent = cva("sm:h-auto sm:max-h-[90vh] sm:max-w-xl");
 
-export const modalBody = cva("flex min-h-0 flex-1 flex-col gap-3 sm:gap-4");
+export const modalHeader = cva("flex flex-col gap-4 px-4 pt-4 pr-14 sm:px-6 sm:pt-6 sm:pr-16");
 
-export const modalHeader = cva("flex flex-col gap-1.5");
+export const modalHeading = cva("flex flex-col gap-1.5");
 
-export const overviewContainer = cva("flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto sm:gap-4");
+export const modalBody = cva("flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-4 pt-4 pb-5 sm:px-6");
 
 export const dropzone = cva(
-  "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-7 text-center transition-colors sm:py-10",
+  "flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-7 text-center transition-colors sm:py-10",
   {
     variants: {
       active: {
@@ -35,11 +29,9 @@ export const progressWrap = cva("flex flex-col gap-2 py-2");
 
 export const progressLabel = cva("text-fg/60 text-center text-xs");
 
-export const sectionHeader = cva("text-fg/50 pt-1 text-11 font-medium tracking-wide uppercase");
+export const sectionHeader = cva("text-fg/50 text-11 font-medium tracking-wide uppercase");
 
 export const errorText = cva("text-destructive-vivid text-xs");
-
-export const mutedText = cva("text-fg/60 text-sm");
 
 export const rejectedPanel = cva("border-destructive/25 bg-destructive/5 flex flex-col gap-1.5 rounded-lg border p-3");
 
@@ -49,19 +41,7 @@ export const rejectedName = cva("text-fg/80 min-w-0 truncate");
 
 export const rejectedReason = cva("text-fg/50 shrink-0");
 
-export const batchList = cva("flex flex-col gap-1");
-
-export const batchRow = cva("hover:bg-fg/5 flex items-center gap-2 rounded-lg px-2 py-1.5");
-
-export const batchRowButton = cva("flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left");
-
-export const batchRowInfo = cva("flex min-w-0 flex-1 flex-col");
-
-export const batchRowTitle = cva("text-fg truncate text-sm");
-
-export const batchRowMeta = cva("text-fg/50 truncate text-xs");
-
-export const statusChip = cva("inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-10 font-medium", {
+export const statusChip = cva("text-10 inline-flex shrink-0 items-center rounded px-1.5 py-0.5 font-medium", {
   variants: {
     tone: {
       neutral: "bg-fg/10 text-fg/60",
@@ -77,31 +57,26 @@ export const statusChip = cva("inline-flex shrink-0 items-center rounded px-1.5 
 
 export type StatusChipTone = NonNullable<VariantProps<typeof statusChip>["tone"]>;
 
-export const detailHeader = cva("flex flex-wrap items-center gap-2");
+export const progressHead = cva("flex items-baseline justify-between gap-3 text-13");
 
-export const detailCounts = cva("text-fg/50 flex flex-wrap gap-x-3 gap-y-0.5 text-xs");
+export const progressTitle = cva("text-fg font-medium");
 
-export const fileList = cva("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto");
+export const progressCount = cva("text-fg/60 shrink-0 tabular-nums");
 
-export const fileRow = cva("hover:bg-fg/5 flex gap-2.5 rounded-lg px-2 py-1.5", {
-  variants: {
-    align: {
-      center: "items-center",
-      start: "items-start",
-    },
-  },
-  defaultVariants: { align: "center" },
+export const needsBox = cva("border-warning-vivid/30 bg-warning-vivid/5 flex flex-col gap-1 rounded-xl border p-3");
+
+export const needsTitle = cva("text-warning-vivid text-11 px-1 pb-1.5 font-medium tracking-wide uppercase");
+
+export const needsRow = cva("flex flex-col", {
+  variants: { divided: { true: "border-warning-vivid/20 border-t", false: "" } },
+  defaultVariants: { divided: false },
 });
 
-export const collisionText = cva("text-fg/70 pt-1 text-xs");
+export const needsRowLine = cva("flex flex-wrap items-center gap-x-3 gap-y-2 px-1 py-2");
 
-export const collisionQualities = cva("text-fg/60 grid grid-cols-[auto_1fr] gap-x-2 pt-1 text-xs");
+export const needsPicker = cva("mx-1 mb-2");
 
-export const collisionQualityValue = cva("text-fg/80 tabular-nums");
-
-export const collisionActions = cva("flex flex-wrap items-center gap-2 pt-2");
-
-export const fileInfo = cva("flex min-w-0 flex-1 flex-col");
+export const fileInfo = cva("flex min-w-[10rem] flex-1 basis-40 flex-col");
 
 export const fileName = cva("text-fg truncate text-sm");
 
@@ -109,26 +84,107 @@ export const fileMeta = cva("text-fg/50 truncate text-xs");
 
 export const fileError = cva("text-destructive-vivid truncate text-xs");
 
-export const fileActions = cva("flex shrink-0 items-center gap-1.5");
+export const rowActions = cva("flex shrink-0 items-center gap-2");
 
-export const matchPanel = cva("border-fg/10 bg-surface/40 mx-2 mb-1.5 flex flex-col gap-2 rounded-lg border p-2.5");
+export const copyGroup = cva("flex flex-wrap gap-2");
 
-export const matchSearchInput = cva(
-  "bg-surface/40 border-fg/15 focus:border-primary-400 text-fg h-8 w-full rounded-lg border px-2.5 text-xs outline-none"
+export const copyOption = cva(
+  "border-fg/15 bg-surface/40 hover:border-primary-400 text-12 inline-flex h-7.5 items-center gap-1.5 rounded-md border px-2.5 font-medium whitespace-nowrap disabled:opacity-50"
 );
 
-export const matchResultList = cva("flex max-h-56 flex-col gap-1 overflow-y-auto");
+export const copyDot = cva("border-fg/35 size-3 shrink-0 rounded-full border-[1.5px]");
 
-export const matchResultRow = cva("hover:bg-fg/5 flex items-center gap-2.5 rounded-lg px-2 py-1.5");
+export const copyQuality = cva("text-fg/50 text-11 font-medium");
 
-export const trackThumb = cva("size-9 shrink-0 rounded object-cover");
+export const fileList = cva("flex flex-col gap-0.5");
 
-export const trackThumbFallback = cva("bg-fg/10 size-9 shrink-0 rounded");
+export const fileRow = cva("flex items-center gap-2.5 rounded-lg px-2 py-1.5");
 
-export const trackInfo = cva("flex min-w-0 flex-1 flex-col");
+export const doneHeader = cva("flex items-center gap-3.5");
 
-export const trackTitle = cva("text-fg truncate text-sm");
+export const doneHeading = cva("flex min-w-0 flex-col gap-0.5");
 
-export const trackArtist = cva("text-fg/50 truncate text-xs");
+export const doneTitle = cva("text-fg text-lg font-bold tracking-tight");
 
-export const trackMeta = cva("text-fg/40 hidden shrink-0 text-11 tabular-nums sm:block");
+export const doneSubtitle = cva("text-fg/60 truncate text-13");
+
+export const mosaic = cva(
+  "bg-fg/10 grid size-16 shrink-0 grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-xl shadow-lg"
+);
+
+export const mosaicTile = cva("size-full object-cover", {
+  variants: { span: { true: "col-span-2 row-span-2", false: "" } },
+  defaultVariants: { span: false },
+});
+
+export const mosaicFallback = cva("text-fg/40 col-span-2 row-span-2 grid place-items-center");
+
+export const waitingChip = cva(
+  "bg-warning-vivid/15 text-warning-vivid text-12 inline-flex items-center gap-1.5 self-start rounded-md px-2 py-0.5 font-medium"
+);
+
+export const pickerSection = cva("border-fg/10 flex flex-col gap-2 border-t pt-3.5");
+
+export const pickerTitle = cva("text-fg text-sm font-semibold");
+
+export const pickerList = cva("flex max-h-49 flex-col gap-0.5 overflow-y-auto");
+
+export const pickerRow = cva("flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-sm", {
+  variants: {
+    checked: {
+      true: "border-primary-400/60 bg-primary-500/10",
+      false: "hover:bg-fg/5 border-transparent",
+    },
+  },
+  defaultVariants: { checked: false },
+});
+
+export const pickerRadio = cva("size-4 shrink-0 rounded-full", {
+  variants: {
+    checked: {
+      true: "border-primary-500 border-[5px]",
+      false: "border-fg/35 border-[1.5px]",
+    },
+  },
+  defaultVariants: { checked: false },
+});
+
+export const pickerName = cva("min-w-0 flex-1 truncate");
+
+export const pickerCount = cva("text-fg/50 text-xs tabular-nums");
+
+export const pickerField = cva("text-fg/60 flex flex-col gap-1.5 text-xs");
+
+export const pickerInclude = cva("text-fg/80 flex cursor-pointer items-center gap-2 pt-1 text-xs");
+
+export const noticeBox = cva("flex items-center gap-3 rounded-xl border p-3.5", {
+  variants: {
+    tone: {
+      success: "border-success-vivid/30 bg-success-vivid/10",
+      danger: "border-destructive/30 bg-destructive/10 items-start",
+    },
+  },
+  defaultVariants: { tone: "success" },
+});
+
+export const noticeIcon = cva("size-4.5 shrink-0", {
+  variants: {
+    tone: {
+      success: "text-success-vivid",
+      danger: "text-destructive-vivid mt-0.5",
+    },
+  },
+  defaultVariants: { tone: "success" },
+});
+
+export const noticeText = cva("text-fg min-w-0 flex-1 text-sm");
+
+export const noticeBody = cva("flex flex-col gap-1");
+
+export const noticeTitle = cva("text-fg text-sm font-semibold");
+
+export const noticeDetail = cva("text-fg/60 text-13");
+
+export const noticeLink = cva("text-primary-400 shrink-0 text-sm underline underline-offset-4");
+
+export const footerNote = cva("text-fg/60 text-xs");

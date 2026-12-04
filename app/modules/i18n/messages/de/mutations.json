@@ -421,8 +421,6 @@
     "collisionKeptExisting": "Die Kopie in deiner Bibliothek bleibt",
     "collisionUsedMine": "Deine Datei wird statt der Kopie importiert",
     "collisionFailed": "Deine Wahl konnte nicht angewendet werden",
-    "batchDeleted": "Stapel gelöscht",
-    "deleteFailed": "Stapel konnte nicht gelöscht werden",
     "uploadComplete_one": "Upload abgeschlossen, {{count}} Datei empfangen",
     "uploadComplete_other": "Upload abgeschlossen, {{count}} Dateien empfangen",
     "uploadError": {

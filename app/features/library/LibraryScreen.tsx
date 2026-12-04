@@ -10,6 +10,7 @@ import { useState } from "react";
 
 import { AlbumsViewMode } from "./components/AlbumsViewMode";
 import { ArtistsViewMode } from "./components/ArtistsViewMode";
+import { ImportBatchFromLink } from "./components/ImportBatchFromLink";
 import { LibraryFileFlow } from "./components/LibraryFileFlow";
 import { LibraryToolbar } from "./components/LibraryToolbar/LibraryToolbar";
 import { PlaylistsViewMode } from "./components/PlaylistsViewMode";
@@ -105,6 +106,7 @@ export function LibraryScreen() {
           if (spendsSelection(request)) clearSelections();
         }}
       />
+      <ImportBatchFromLink />
     </div>
   );
 }

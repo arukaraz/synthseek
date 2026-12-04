@@ -13,17 +13,16 @@ const SETTLED_FILE_STATUSES = new Set<DropImportFileStatus>([
   DropImportFileStatus.enum.already_in_library,
 ]);
 
-function withRow<T extends { id: string }>(rows: T[], row: T, whenNew: "first" | "last"): T[] {
-  if (!rows.some((existing) => existing.id === row.id)) return whenNew === "first" ? [row, ...rows] : [...rows, row];
+function withRow<T extends { id: string }>(rows: T[], row: T): T[] {
+  if (!rows.some((existing) => existing.id === row.id)) return [...rows, row];
   return rows.map((existing) => (existing.id === row.id ? row : existing));
 }
 
 function writeBatch(event: DropImportUpdatePayload, utils: Utils): void {
   const { batch, file } = event;
-  utils.import.listBatches.setData(undefined, (old) => (old === undefined ? old : withRow(old, batch, "first")));
   utils.import.getBatch.setData({ batchId: batch.id }, (old) => {
     if (old === undefined) return old;
-    return { ...batch, files: file === undefined ? old.files : withRow(old.files, file, "last") };
+    return { ...batch, files: file === undefined ? old.files : withRow(old.files, file) };
   });
 }
 
