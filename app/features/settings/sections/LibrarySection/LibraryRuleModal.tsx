@@ -11,6 +11,7 @@ import { Input } from "@components/ui/Input";
 import { Notice } from "@components/ui/Notice";
 import { SegmentedControl } from "@components/ui/SegmentedControl";
 import { useCreateLibraryRule, useUpdateLibraryRule } from "@hooks/api/mutations/library/useLibraryRules";
+import { generateUuid } from "@utils/uuid";
 
 import { SettingsField } from "../../components/SettingsField";
 import { ConditionRow } from "./ConditionRow";
@@ -28,8 +29,8 @@ export function LibraryRuleModal({ rule, members, onClose }: LibraryRuleModalPro
   const [matchMode, setMatchMode] = useState<RuleMatchMode>(rule?.matchMode ?? "all");
   const [drafts, setDrafts] = useState<readonly ConditionDraft[]>(() =>
     rule === null
-      ? [draftForField("genre", crypto.randomUUID(), null)]
-      : rule.conditions.map((condition) => draftFromCondition(condition, crypto.randomUUID()))
+      ? [draftForField("genre", generateUuid(), null)]
+      : rule.conditions.map((condition) => draftFromCondition(condition, generateUuid()))
   );
   const [refusal, setRefusal] = useState<RuleWriteRefusal | null>(null);
 
@@ -149,7 +150,7 @@ export function LibraryRuleModal({ rule, members, onClose }: LibraryRuleModalPro
                   edit(() =>
                     setDrafts((list) => [
                       ...list,
-                      draftForField("quality", crypto.randomUUID(), members[0]?.id ?? null),
+                      draftForField("quality", generateUuid(), members[0]?.id ?? null),
                     ])
                   )
                 }

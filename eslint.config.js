@@ -174,6 +174,21 @@ const eslintConfig = [
   },
 
   {
+    files: ["app/**/*.ts", "app/**/*.tsx"],
+    ignores: ["app/utils/uuid.ts", "app/**/*.test.ts", "app/**/*.test.tsx", "app/**/__tests__/**"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          property: "randomUUID",
+          message:
+            "crypto.randomUUID is undefined outside a secure context (plain HTTP on a LAN address). Use generateUuid from @utils/uuid.",
+        },
+      ],
+    },
+  },
+
+  {
     files: ["**/__tests__/**/*", "**/*.test.ts", "**/*.test.tsx", "app/api/**/*.ts", "app/api/**/*.tsx"],
     rules: {
       "max-lines": "off",

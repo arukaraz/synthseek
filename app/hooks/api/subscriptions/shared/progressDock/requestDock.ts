@@ -1,4 +1,5 @@
 import { codedErrorOf } from "@modules/errors";
+import { generateUuid } from "@utils/uuid";
 
 import { REQUEST_DOCK_AUTO_DISMISS_MS } from "./constants";
 import {
@@ -22,7 +23,7 @@ function requestDockItems(name: string, trackCount: number): DockItem[] {
 }
 
 export function seedRequestDockJob(args: { name: string; trackCount: number }): string {
-  const id = crypto.randomUUID();
+  const id = generateUuid();
   seedDockJob({
     id,
     kind: "request",

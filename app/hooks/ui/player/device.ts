@@ -1,4 +1,5 @@
 import type { PlayerDeviceKind } from "@components/Player";
+import { generateUuid } from "@utils/uuid";
 
 import { DEVICE_CLAIM_CHANNEL, DEVICE_ID_STORAGE_KEY } from "./constants";
 
@@ -63,7 +64,7 @@ export function noDeviceIdYet(): null {
 }
 
 function mint(name: string, kind: PlayerDeviceKind): DeviceIdentity {
-  const id = window.crypto.randomUUID();
+  const id = generateUuid();
   window.sessionStorage.setItem(DEVICE_ID_STORAGE_KEY, id);
   return { id, name, kind };
 }
@@ -75,7 +76,7 @@ export function deviceIdentity(): DeviceIdentity {
   const kind = deviceKindFrom(window.navigator.userAgent);
   const stored = window.sessionStorage.getItem(DEVICE_ID_STORAGE_KEY);
   identity = stored !== null && stored.length > 0 ? { id: stored, name, kind } : mint(name, kind);
-  claim = { id: identity.id, claimedAt: Date.now(), nonce: window.crypto.randomUUID() };
+  claim = { id: identity.id, claimedAt: Date.now(), nonce: generateUuid() };
   return identity;
 }
 
@@ -99,7 +100,7 @@ export function claimDeviceId(onReplaced: (id: string) => void): () => void {
     const previous = deviceIdentity();
     const fresh = mint(previous.name, previous.kind);
     identity = fresh;
-    claim = { id: fresh.id, claimedAt: Date.now(), nonce: window.crypto.randomUUID() };
+    claim = { id: fresh.id, claimedAt: Date.now(), nonce: generateUuid() };
     announce();
     onReplaced(fresh.id);
     for (const listener of idListeners) listener();
