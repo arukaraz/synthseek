@@ -148,10 +148,7 @@ export function LibraryRuleModal({ rule, members, onClose }: LibraryRuleModalPro
                 size="sm"
                 onClick={() =>
                   edit(() =>
-                    setDrafts((list) => [
-                      ...list,
-                      draftForField("quality", generateUuid(), members[0]?.id ?? null),
-                    ])
+                    setDrafts((list) => [...list, draftForField("quality", generateUuid(), members[0]?.id ?? null)])
                   )
                 }
                 disabled={drafts.length >= MAX_RULE_CONDITIONS}
