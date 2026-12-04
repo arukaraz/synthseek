@@ -81,6 +81,15 @@ AcoustID identifies a recording from the audio itself rather than from its filen
 
 Its keys are free from acoustid.org and are listed under [Configuration](/configuration). Without the AcoustID key, neither of the above runs, and verification falls back to tag comparison alone.
 
+AcoustID asks for two keys. Both go under **Settings › Metadata**, and both need an account at acoustid.org:
+
+| Key               | What it identifies                                                                  | Where to get it                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| AcoustID API key  | The application asking.                                                             | Register an application at [acoustid.org/new-application](https://acoustid.org/new-application). |
+| AcoustID user key | You. AcoustID requires it from the date in its [Configuration](/configuration) row. | Copy it from [acoustid.org/api-key](https://acoustid.org/api-key).                               |
+
+That account page calls your user key "API key". Paste it into **AcoustID user key**, not into **AcoustID API key**. If you generate a new one there, paste the new one into Synthseek too.
+
 ## Metadata providers
 
 The catalog provides the primary picture of a track, album, artist, or playlist. Deezer is the default adapter and needs no key, no account, and no authentication.
