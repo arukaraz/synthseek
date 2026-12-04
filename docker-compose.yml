@@ -1,3 +1,7 @@
+# First run: the setup page asks for a setup token. Read it from the container log with:
+#   docker logs synthseek 2>&1 | grep "Enter this setup token" | tail -1
+# A new token is printed on every start until the first account exists, and only the latest one works.
+
 services:
   synthseek:
     image: ghcr.io/arukaraz/synthseek:latest

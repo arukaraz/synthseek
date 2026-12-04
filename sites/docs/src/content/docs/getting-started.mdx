@@ -92,7 +92,13 @@ The first time you open Synthseek, setup asks you four questions, one per screen
 
 ### The setup token
 
-The account question asks for a **setup token** first. The server writes it to its log each time it starts while no account exists. Read it from the container log, for example with `docker logs synthseek`, and paste it in. Each start prints a new one, and repeated wrong tokens are refused for a while. If you set the `ADMIN_MIGRATION_*` variables described under [Configuration](/configuration#one-shot-migration), the account comes from them and there is no token.
+The account question asks for a **setup token** first. The server writes it to its log each time it starts while no account exists. Read it from the container log and paste it in:
+
+```bash
+docker logs synthseek 2>&1 | grep "Enter this setup token" | tail -1
+```
+
+If you named your container something else, use that name instead of `synthseek`. Each start prints a new one and only the latest works, and repeated wrong tokens are refused for a while. If you set the `ADMIN_MIGRATION_*` variables described under [Configuration](/configuration#one-shot-migration), the account comes from them and there is no token.
 
 ### Skipping, and what comes after
 
