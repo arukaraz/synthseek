@@ -2,13 +2,16 @@
 
 ---
 
-# v3.0.0, November 25, 2026
+# v3.0.0, December 4, 2026
 
 > [!IMPORTANT]
 > This update changes your database. Before it does, Synthseek saves a copy in `/data/backups`. To go back to 2.9.4, put that copy back in place of `/data/db/synthseek.db`.
 
 > [!NOTE]
 > After the update, Synthseek downloads its listening models and listens to your whole library once in the background. On a large library this takes hours. Choose how fast it runs in Settings, Library.
+
+> [!NOTE]
+> Import files no longer lists your recent uploads. The notification Synthseek sends when an upload finishes opens the files it added in Library. The badge that said some sources were unavailable on an artist or album page is gone.
 
 ### A new look, your own board with widgets, a playlist workshop, custom themes, artists you follow and more!
 
@@ -18,6 +21,7 @@
 - Your year and Your month recap what you played.
 - Board Customization sets the board's density, text size and background, and saves layouts as templates you can import and export.
 - Search everything from the Omnibar at the top of every page.
+- Search results and genre pages are redrawn, show what you already have, and can hide it.
 
 ---
 
@@ -65,6 +69,7 @@
 - Smart playlists can be grouped into sets.
 - Each member gets their own copy of a playlist they request.
 - Import a YouTube playlist from its link, and follow the import as it runs.
+- Put the songs you just added from files into a playlist, and search for a song a playlist import could not find.
 
 ---
 
@@ -96,6 +101,7 @@
 - Importing from Spotify works again with newer Spotify apps. A playlist Spotify does not share says so, with how to import it.
 - An album's status follows its tracks after one of them is cancelled or paused, and cancelled tracks are counted apart from failed ones.
 - The library scan walks your whole library less often, and a file you import or restore joins the library at once.
+- A song you add with Import files shows in your library at once, even one you never requested.
 - A smart playlist set that cleans up after itself only removes files its own downloads brought.
 - Clearing leftover files no longer takes other files that share their name.
 - A member's player no longer shows up on, or pauses, an admin's player.
@@ -105,6 +111,7 @@
 - A track already within your chosen bitrate plays as the original file.
 - On Auto, lossless is no longer offered when your sources leave out Soulseek.
 - The setup wizard can skip the Soulseek step, and an empty library says it is empty instead of filtered.
+- Opening Synthseek over plain HTTP on a local network address no longer crashes the app.
 - Waits longer than a day are shown in days.
 
 ---
