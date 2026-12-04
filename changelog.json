@@ -212,10 +212,6 @@
         {
           "level": "note",
           "body": "After the update, Synthseek downloads its listening models and listens to your whole library once in the background. On a large library this takes hours. Choose how fast it runs in Settings, Library."
-        },
-        {
-          "level": "note",
-          "body": "Import files no longer lists your recent uploads. The notification Synthseek sends when an upload finishes opens the files it added in Library. The badge that said some sources were unavailable on an artist or album page is gone."
         }
       ],
       "sections": [

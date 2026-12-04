@@ -10,9 +10,6 @@
 > [!NOTE]
 > After the update, Synthseek downloads its listening models and listens to your whole library once in the background. On a large library this takes hours. Choose how fast it runs in Settings, Library.
 
-> [!NOTE]
-> Import files no longer lists your recent uploads. The notification Synthseek sends when an upload finishes opens the files it added in Library. The badge that said some sources were unavailable on an artist or album page is gone.
-
 ### A new look, your own board with widgets, a playlist workshop, custom themes, artists you follow and more!
 
 - Explore is now a board you arrange yourself: add, resize and move widgets, and choose a separate layout for your phone.
