@@ -19,7 +19,11 @@
       "reviewApproveDone": "Freigegebene Dateien importiert",
       "linkImportRunning": "{{name}} wird importiert",
       "linkImportDone": "{{name}} importiert",
-      "linkImportFailed": "{{name}} konnte nicht importiert werden"
+      "linkImportFailed": "{{name}} konnte nicht importiert werden",
+      "dropImportRunning": "Deine Dateien werden importiert",
+      "dropImportDone": "Dateien importiert",
+      "dropImportPartial": "Dateien geprüft",
+      "dropImportFailed": "Deine Dateien konnten nicht importiert werden"
     },
     "subtitle": {
       "ofTotal": "von {{total}}",
@@ -39,7 +43,16 @@
       "songsInLibrary_one": "{{count}} bereits in der Bibliothek",
       "songsInLibrary_other": "{{count}} bereits in der Bibliothek",
       "songsNotFound_one": "{{count}} nicht gefunden",
-      "songsNotFound_other": "{{count}} nicht gefunden"
+      "songsNotFound_other": "{{count}} nicht gefunden",
+      "filesChecked": "{{done}} von {{total}} geprüft",
+      "filesDone_one": "{{count}} erledigt",
+      "filesDone_other": "{{count}} erledigt",
+      "filesHeld_one": "{{count}} hattest du schon",
+      "filesHeld_other": "{{count}} hattest du schon",
+      "filesNeedYou_one": "{{count}} braucht dich",
+      "filesNeedYou_other": "{{count}} brauchen dich",
+      "filesFailed_one": "{{count}} fehlgeschlagen",
+      "filesFailed_other": "{{count}} fehlgeschlagen"
     },
     "itemSkippedReason": "Bereits in der Bibliothek",
     "mobileMeta": "{{done}} von {{total}} · {{current}}",
@@ -48,7 +61,8 @@
       "importing": "Wird importiert",
       "done": "Fertig",
       "failed": "Fehlgeschlagen",
-      "skipped": "Übersprungen"
+      "skipped": "Übersprungen",
+      "waiting": "Braucht dich"
     },
     "failureReason": {
       "notInLibrary": "Nicht in deiner Bibliothek",
@@ -72,7 +86,8 @@
     "minimize": "Minimieren",
     "expand": "Erweitern",
     "dismiss": "Schließen",
-    "viewPlaylist": "Playlist ansehen"
+    "viewPlaylist": "Playlist ansehen",
+    "open": "Öffnen"
   },
   "systemStatusBanner": {
     "label": "Systemprobleme",

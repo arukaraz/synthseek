@@ -3,6 +3,7 @@ import type { DockItem, DockItemState, DockJob, DockJobKind, DockJobStatus } fro
 export interface DockCounts {
   done: number;
   skipped: number;
+  waiting: number;
   failed: number;
   total: number;
 }
@@ -21,9 +22,10 @@ export type DockPresentation =
 export interface DockControls {
   toggle: boolean;
   close: boolean;
+  open: boolean;
 }
 
-export type DockSummary = "counts" | "request" | "playlist";
+export type DockSummary = "counts" | "request" | "playlist" | "files";
 
 export interface DockCardSummary {
   subtitle: DockSubtitle;
@@ -55,6 +57,7 @@ export interface ProgressDockCardProps {
   reduced: boolean;
   onToggleMinimize: () => void;
   onDismiss: () => void;
+  onOpen: () => void;
 }
 
 export interface DockRingProps {

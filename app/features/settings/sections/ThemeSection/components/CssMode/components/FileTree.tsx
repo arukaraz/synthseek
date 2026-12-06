@@ -1,9 +1,8 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "@components/ui/IconButton";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { SelectMenu } from "@components/ui/SelectMenu";
 import { COMPONENTS_DIRECTORY, TOKENS_DIRECTORY } from "@theme/custom";
 
@@ -26,12 +25,12 @@ export function FileTree({ folder, model, open, draft, onOpen, onDelete, onCreat
           <SelectMenu value={open} options={options} onChange={onOpen} ariaLabel={t("css.file")} />
         </div>
         {removable ? (
-          <IconButton
-            type="button"
-            icon={Trash2}
-            variant="ghostRed"
+          <DeleteButton
+            iconOnly
+            shape="ghost"
+            size="md"
             animated={false}
-            aria-label={t("css.deleteFile", { file: open })}
+            label={t("css.deleteFile", { file: open })}
             onClick={() => onDelete(open)}
           />
         ) : null}

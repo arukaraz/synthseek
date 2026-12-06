@@ -1,7 +1,9 @@
 import type { inferRouterOutputs } from "@trpc/server";
+import type { ParseKeys } from "i18next";
 
-import type { AppRouter } from "@api/__generated__/types";
-import type { DropImportRejectedEntry, DropImportUploadResult } from "@hooks/api";
+import type { AppRouter, DropImportFileStatus } from "@api/__generated__/types";
+import type { FilterSortFilterOption } from "@components/ui/FilterSortDropdown";
+import type { DropImportRejectedEntry, DropImportUploadOutcome, DropImportUploadProgress } from "@hooks/api";
 import type { LibraryPlaylistItem } from "@hooks/api/queries/library/types";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
@@ -10,8 +12,12 @@ export type DropImportBatchWithFiles = RouterOutputs["import"]["getBatch"];
 export type DropImportFile = DropImportBatchWithFiles["files"][number];
 export type DropImportCollision = NonNullable<DropImportFile["collision"]>;
 export type CollisionQuality = NonNullable<DropImportCollision["existing"]>;
+export type DropImportIdentityConflict = NonNullable<DropImportFile["identity_conflict"]>;
+export type ConflictHintKeys = Record<"known" | "unknown", ParseKeys<"library">>;
 
 export type DropImportStep = "upload" | "check" | "done";
+
+export type ChosenStep = Exclude<DropImportStep, "upload"> | null;
 
 export type PlaylistTarget = { kind: "existing"; id: string; name: string } | { kind: "new" };
 
@@ -44,8 +50,23 @@ export interface DropImportModalProps {
   initialBatchId?: string | null;
 }
 
+export interface DropImportUploader {
+  upload: (files: File[]) => Promise<DropImportUploadOutcome>;
+  isUploading: boolean;
+  progress: DropImportUploadProgress | null;
+}
+
 export interface UploadPanelProps {
-  onResult: (result: DropImportUploadResult) => void;
+  uploader: DropImportUploader;
+  onResult: (result: DropImportUploadOutcome) => void;
+}
+
+export interface UploadProgressView {
+  started: boolean;
+  ratio: number;
+  percent: number;
+  sent: string;
+  total: string;
 }
 
 export interface RejectedFilesListProps {
@@ -60,12 +81,70 @@ export interface CheckStepProps {
 export interface CheckFooterProps {
   batch: DropImportBatchWithFiles;
   onClose: () => void;
-  onSkip: () => void;
+  onForward: () => void;
 }
 
 export interface NeedsHelpRowProps {
   file: DropImportFile;
   divided: boolean;
+  expanded: boolean;
+  onToggle: () => void;
+  searching: boolean;
+  onSearchingChange: (searching: boolean) => void;
+  picking: boolean;
+  onPick: (externalId: string) => void;
+}
+
+export type CheckTab = "identified" | "needs";
+
+export interface BatchSegment {
+  status: DropImportFileStatus;
+  count: number;
+}
+
+export interface BatchProgressProps {
+  batch: DropImportBatchWithFiles;
+}
+
+export type NeedsReason = "unknown" | "conflict" | "copy";
+
+export type NeedsFilter = "all" | NeedsReason;
+
+export type IdentifiedFilter = "all" | DropImportFileStatus;
+
+export interface CheckToolbarProps<F extends string> {
+  query: string;
+  onQueryChange: (query: string) => void;
+  filter: F;
+  onFilterChange: (filter: F) => void;
+  filterLabel: string;
+  options: ReadonlyArray<FilterSortFilterOption<F>>;
+}
+
+export interface FileDetailsProps {
+  id: string;
+  file: DropImportFile;
+  hint: string;
+}
+
+export interface UseAnywayButtonProps {
+  fileId: string;
+  conflict: DropImportIdentityConflict;
+}
+
+export interface ConflictTableProps {
+  conflict: DropImportIdentityConflict;
+  caption: string;
+}
+
+export interface TagTableProps {
+  file: DropImportFile;
+  caption: string;
+}
+
+export interface CopyTableProps {
+  collision: DropImportCollision;
+  caption: string;
 }
 
 export interface CopyChoiceProps {
@@ -87,6 +166,7 @@ export interface DoneStepProps {
   batch: DropImportBatchWithFiles;
   handoff: PlaylistHandoff;
   onBackToCheck: () => void;
+  onBack: () => void;
   onClose: () => void;
   onRestart: () => void;
 }

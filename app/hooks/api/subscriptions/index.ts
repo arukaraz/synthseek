@@ -31,8 +31,17 @@ export {
   REQUEST_DOCK_AUTO_DISMISS_MS,
   REVIEW_DOCK_ID,
   useDockJobs,
+  removeDockJob,
+  forgetDockJobDismissal,
+  isDockJobDismissed,
+  requestDockJobOpen,
+  clearDockJobOpenRequest,
+  useDockJobOpenRequest,
+  dropImportDockJobId,
+  putDropImportDockJob,
 } from "./shared/progressDock";
 export type {
+  DropImportDockBatch,
   DockItem,
   DockItemResult,
   DockItemState,

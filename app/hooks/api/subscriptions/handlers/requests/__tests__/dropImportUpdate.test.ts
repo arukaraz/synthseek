@@ -100,6 +100,7 @@ function makeFile(overrides: Partial<DropImportFileRow> = {}): DropImportFileRow
     track_request_id: null,
     cover_url: null,
     collision: null,
+    identity_conflict: null,
     error: null,
     created_at: new Date(1_000),
     updated_at: new Date(2_000),

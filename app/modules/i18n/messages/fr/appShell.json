@@ -19,7 +19,11 @@
       "reviewApproveDone": "Fichiers validés importés",
       "linkImportRunning": "Importation de {{name}}",
       "linkImportDone": "{{name}} importée",
-      "linkImportFailed": "Impossible d'importer {{name}}"
+      "linkImportFailed": "Impossible d'importer {{name}}",
+      "dropImportRunning": "Import de vos fichiers",
+      "dropImportDone": "Fichiers importés",
+      "dropImportPartial": "Fichiers vérifiés",
+      "dropImportFailed": "Impossible d'importer vos fichiers"
     },
     "subtitle": {
       "ofTotal": "sur {{total}}",
@@ -39,7 +43,16 @@
       "songsInLibrary_one": "{{count}} déjà dans la bibliothèque",
       "songsInLibrary_other": "{{count}} déjà dans la bibliothèque",
       "songsNotFound_one": "{{count}} introuvable",
-      "songsNotFound_other": "{{count}} introuvables"
+      "songsNotFound_other": "{{count}} introuvables",
+      "filesChecked": "{{done}} sur {{total}} vérifiés",
+      "filesDone_one": "{{count}} terminé",
+      "filesDone_other": "{{count}} terminés",
+      "filesHeld_one": "{{count}} que vous aviez",
+      "filesHeld_other": "{{count}} que vous aviez",
+      "filesNeedYou_one": "{{count}} a besoin de vous",
+      "filesNeedYou_other": "{{count}} ont besoin de vous",
+      "filesFailed_one": "{{count}} en échec",
+      "filesFailed_other": "{{count}} en échec"
     },
     "itemSkippedReason": "Déjà dans la bibliothèque",
     "mobileMeta": "{{done}} sur {{total}} · {{current}}",
@@ -48,7 +61,8 @@
       "importing": "Importation",
       "done": "Terminé",
       "failed": "En échec",
-      "skipped": "Ignoré"
+      "skipped": "Ignoré",
+      "waiting": "A besoin de vous"
     },
     "failureReason": {
       "notInLibrary": "Pas dans votre bibliothèque",
@@ -72,7 +86,8 @@
     "minimize": "Réduire",
     "expand": "Agrandir",
     "dismiss": "Ignorer",
-    "viewPlaylist": "Voir la playlist"
+    "viewPlaylist": "Voir la playlist",
+    "open": "Ouvrir"
   },
   "systemStatusBanner": {
     "label": "Problèmes du système",

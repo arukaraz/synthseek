@@ -1,9 +1,10 @@
 "use client";
 
-import { BadgeCheck, ShieldCheck, Trash2, User as UserIcon } from "lucide-react";
+import { BadgeCheck, ShieldCheck, User as UserIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { Role } from "@api/__generated__/types";
 
 import { bulkBar, bulkCount, bulkSpacer } from "../styles";
@@ -28,10 +29,7 @@ export function BulkEditBar({ count, isPending, onSetRole, onDelete, onClear }: 
         {t("members.bulk.makeAdmin")}
       </Button>
       <div className={bulkSpacer()} />
-      <Button size="sm" variant="destructive" onClick={onDelete} disabled={isPending}>
-        <Trash2 />
-        {t("members.bulk.delete")}
-      </Button>
+      <DeleteButton shape="solid" label={t("members.bulk.delete")} onClick={onDelete} disabled={isPending} />
       <Button size="sm" variant="ghost" onClick={onClear} disabled={isPending}>
         {t("members.bulk.clear")}
       </Button>

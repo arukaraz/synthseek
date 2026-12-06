@@ -125,6 +125,16 @@
   "infoTooltip": {
     "trigger": "Más información"
   },
+  "compareTable": {
+    "field": "Campo",
+    "verdict": "Coincide",
+    "differs": "no coincide",
+    "matches": "coincide"
+  },
+  "disclosure": {
+    "show": "Mostrar los detalles de {{name}}",
+    "hide": "Ocultar los detalles de {{name}}"
+  },
   "tip": {
     "label": "Tip"
   },

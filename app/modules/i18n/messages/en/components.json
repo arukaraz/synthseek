@@ -125,6 +125,16 @@
   "infoTooltip": {
     "trigger": "More information"
   },
+  "compareTable": {
+    "field": "Field",
+    "verdict": "Matches",
+    "differs": "differs",
+    "matches": "matches"
+  },
+  "disclosure": {
+    "show": "Show details of {{name}}",
+    "hide": "Hide details of {{name}}"
+  },
   "tip": {
     "label": "Tip"
   },

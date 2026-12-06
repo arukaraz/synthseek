@@ -117,7 +117,7 @@ export function finalizeDockJob(jobId: string): void {
   const job = jobs.get(jobId);
   if (!job) return;
   const counts = countDockItems(job.items);
-  setDockJobStatus(jobId, deriveTerminalStatus(counts.done + counts.skipped, counts.failed));
+  setDockJobStatus(jobId, deriveTerminalStatus(counts.done + counts.skipped + counts.waiting, counts.failed));
 }
 
 export function dismissDockJob(jobId: string): void {
@@ -159,12 +159,57 @@ export function appendDockItems(jobId: string, seed: ReadonlyArray<Omit<DockItem
   publish();
 }
 
+export function putDockJob(job: Omit<DockJob, "updatedAt">): void {
+  if (dismissed.has(job.id)) return;
+  jobs.set(job.id, { ...job, updatedAt: jobs.get(job.id)?.updatedAt ?? Date.now() });
+  publish();
+}
+
+export function removeDockJob(jobId: string): void {
+  clearDismissTimer(jobId);
+  if (jobs.delete(jobId)) publish();
+}
+
+export function forgetDockJobDismissal(jobId: string): void {
+  dismissed.delete(jobId);
+}
+
+let openRequest: string | null = null;
+const openListeners = new Set<() => void>();
+
+function subscribeOpenRequest(listener: () => void): () => void {
+  openListeners.add(listener);
+  return () => {
+    openListeners.delete(listener);
+  };
+}
+
+function getOpenRequest(): string | null {
+  return openRequest;
+}
+
+export function requestDockJobOpen(jobId: string): void {
+  openRequest = jobId;
+  openListeners.forEach((listener) => listener());
+}
+
+export function clearDockJobOpenRequest(): void {
+  if (openRequest === null) return;
+  openRequest = null;
+  openListeners.forEach((listener) => listener());
+}
+
+export function useDockJobOpenRequest(): string | null {
+  return useSyncExternalStore(subscribeOpenRequest, getOpenRequest, () => null);
+}
+
 export function resetDockStore(): void {
   for (const handle of dismissTimers.values()) clearTimeout(handle);
   dismissTimers.clear();
   jobs.clear();
   dismissed.clear();
   pendingTerminalByRequestId.clear();
+  openRequest = null;
   publish();
 }
 

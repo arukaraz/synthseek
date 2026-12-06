@@ -16,7 +16,14 @@ export {
   useDockJobs,
   getDockJob,
   appendDockItems,
+  removeDockJob,
+  forgetDockJobDismissal,
+  requestDockJobOpen,
+  clearDockJobOpenRequest,
+  useDockJobOpenRequest,
 } from "./store";
+export { dropImportDockJobId, putDropImportDockJob } from "./dropImportDock";
+export type { DropImportDockBatch } from "./dropImportDock";
 export { countDockItems, deriveTerminalStatus, terminalStatusFromCounts } from "./helpers";
 export {
   seedRequestDockJob,

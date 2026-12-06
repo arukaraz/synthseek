@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronDown, ChevronUp, Send, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { Button } from "@components/ui/Button";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { Switch } from "@components/ui/Switch";
 import {
   useRemoveNotificationDestination,
@@ -131,10 +132,7 @@ export function DestinationRow({
                 <Send className="size-4" />
                 {test.isPending ? t("notifications.actions.testing") : t("notifications.actions.test")}
               </Button>
-              <Button variant="ghost" size="sm" onClick={onRemove} disabled={remove.isPending}>
-                <Trash2 className="size-4" />
-                {t("notifications.actions.remove")}
-              </Button>
+              <DeleteButton label={t("notifications.actions.remove")} onClick={onRemove} disabled={remove.isPending} />
               {dirty ? <span className={toggleHelper()}>{t("notifications.actions.saveBeforeTest")}</span> : null}
             </div>
           ) : null}

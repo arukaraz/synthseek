@@ -66,7 +66,7 @@ function finishedBatch(overrides: Parameters<typeof makeBatch>[0] = {}) {
 }
 
 function renderDone(batch = finishedBatch()) {
-  const props = { onBackToCheck: vi.fn(), onClose: vi.fn(), onRestart: vi.fn() };
+  const props = { onBackToCheck: vi.fn(), onBack: vi.fn(), onClose: vi.fn(), onRestart: vi.fn() };
   render(<HandoffDone batch={batch} {...props} />);
   return props;
 }
@@ -81,7 +81,7 @@ describe("DoneStep", () => {
     renderDone();
 
     expect(screen.getByText("2 songs added to your library")).toBeInTheDocument();
-    expect(screen.getByText("A and 1 more")).toBeInTheDocument();
+    expect(screen.queryByText(/and 1 more/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add to playlist" })).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: "Also add the 1 song you already had" })).toBeChecked();
   });
@@ -134,7 +134,7 @@ describe("DoneStep", () => {
     spies.addMutate.mockImplementation((_input, options: { onSuccess: () => void }) => options.onSuccess());
     const batch = finishedBatch();
     const { rerender } = render(
-      <HandoffDone batch={batch} onBackToCheck={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />
+      <HandoffDone batch={batch} onBackToCheck={vi.fn()} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />
     );
     await userEvent.click(screen.getByRole("radio", { name: /Corridos/ }));
     await userEvent.click(screen.getByRole("button", { name: "Add to Corridos" }));
@@ -144,7 +144,9 @@ describe("DoneStep", () => {
       imported_files: 3,
       files: [...batch.files, makeFile({ id: "d", original_name: "04 D.mp3", track_request_id: "t4" })],
     });
-    rerender(<HandoffDone batch={later} onBackToCheck={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />);
+    rerender(
+      <HandoffDone batch={later} onBackToCheck={vi.fn()} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />
+    );
 
     expect(screen.getByRole("radio", { name: /Corridos/ })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(screen.getByRole("button", { name: "Add to Corridos" }));

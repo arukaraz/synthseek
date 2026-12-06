@@ -1,7 +1,7 @@
 "use client";
 
 import { DIALOG_COMPANION_ATTRIBUTE } from "@components/ui/Dialog/constants";
-import { countDockItems, dismissDockJob, useDockJobs } from "@hooks/api/subscriptions";
+import { countDockItems, dismissDockJob, requestDockJobOpen, useDockJobs } from "@hooks/api/subscriptions";
 import { useMotionReduced } from "@hooks/ui/useMotionReduced";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -111,6 +111,7 @@ export function ProgressDock() {
                   reduced={reduced}
                   onToggleMinimize={() => onToggleMinimize(job.id)}
                   onDismiss={() => onDismiss(job.id)}
+                  onOpen={() => requestDockJobOpen(job.id)}
                 />
               </motion.div>
             );

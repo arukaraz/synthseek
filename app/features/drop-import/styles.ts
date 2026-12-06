@@ -2,9 +2,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 export const modalContent = cva("sm:h-auto sm:max-h-[90vh] sm:max-w-xl");
 
-export const modalHeader = cva("flex flex-col gap-4 px-4 pt-4 pr-14 sm:px-6 sm:pt-6 sm:pr-16");
+export const modalHeader = cva("flex shrink-0 flex-col gap-5 px-4 pt-4 sm:px-6");
 
-export const modalHeading = cva("flex flex-col gap-1.5");
+export const modalHeading = cva("flex min-h-9 flex-col justify-center gap-1.5", {
+  variants: {
+    minimizable: {
+      true: "pr-22",
+      false: "pr-12",
+    },
+  },
+  defaultVariants: { minimizable: false },
+});
 
 export const modalBody = cva("flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-4 pt-4 pb-5 sm:px-6");
 
@@ -27,8 +35,9 @@ export const dropzoneHint = cva("text-fg/50 text-xs");
 
 export const progressWrap = cva("flex flex-col gap-2 py-2");
 
-export const progressLabel = cva("text-fg/60 text-center text-xs");
+export const progressLabel = cva("text-fg/60 text-center text-xs tabular-nums");
 
+export const progressNotice = cva("text-fg/50 text-center text-xs text-pretty");
 export const sectionHeader = cva("text-fg/50 text-11 font-medium tracking-wide uppercase");
 
 export const errorText = cva("text-destructive-vivid text-xs");
@@ -55,24 +64,66 @@ export const statusChip = cva("text-10 inline-flex shrink-0 items-center rounded
   defaultVariants: { tone: "neutral" },
 });
 
+export const toneFill = cva("", {
+  variants: {
+    tone: {
+      neutral: "bg-fg/35",
+      active: "bg-primary-500",
+      info: "bg-secondary-500",
+      success: "bg-success-vivid",
+      warning: "bg-warning-vivid",
+      danger: "bg-destructive",
+    },
+  },
+  defaultVariants: { tone: "neutral" },
+});
+
+export const segmentTrack = cva("bg-fg/10 flex h-2 w-full gap-px overflow-hidden rounded-full");
+
+export const segmentFill = cva("h-full transition-[width] duration-500 ease-out");
+
+export const segmentLegend = cva("text-fg/60 flex flex-wrap gap-x-3 gap-y-1 text-xs");
+
+export const segmentLegendItem = cva("flex items-center gap-1.5 tabular-nums");
+
+export const segmentDot = cva("size-2 shrink-0 rounded-full");
+
 export type StatusChipTone = NonNullable<VariantProps<typeof statusChip>["tone"]>;
 
 export const progressHead = cva("flex items-baseline justify-between gap-3 text-13");
 
 export const progressTitle = cva("text-fg font-medium");
 
+export const progressTitleGroup = cva("flex items-center gap-1.5");
+
 export const progressCount = cva("text-fg/60 shrink-0 tabular-nums");
 
 export const needsBox = cva("border-warning-vivid/30 bg-warning-vivid/5 flex flex-col gap-1 rounded-xl border p-3");
 
-export const needsTitle = cva("text-warning-vivid text-11 px-1 pb-1.5 font-medium tracking-wide uppercase");
+export const checkTabs = cva("shrink-0");
+
+export const checkToolbar = cva("flex shrink-0 items-center gap-2");
+
+export const checkSearch = cva("min-w-0 flex-1");
+
+export const tabEmpty = cva("text-fg/50 px-1 py-3 text-13");
 
 export const needsRow = cva("flex flex-col", {
   variants: { divided: { true: "border-warning-vivid/20 border-t", false: "" } },
   defaultVariants: { divided: false },
 });
 
-export const needsRowLine = cva("flex flex-wrap items-center gap-x-3 gap-y-2 px-1 py-2");
+export const needsRowLine = cva("flex min-w-0 items-center gap-2 px-1 py-2");
+
+export const rowFileName = cva("text-fg min-w-0 flex-1 truncate text-sm");
+
+export const useAnyway = cva("self-start");
+
+export const detailsPanel = cva("flex min-w-0 flex-col gap-2 px-1 pb-3");
+
+export const detailsHint = cva("text-fg/70 text-xs");
+
+export const pickerHint = cva("text-fg/60 px-1 pb-2 text-xs");
 
 export const needsPicker = cva("mx-1 mb-2");
 
@@ -105,8 +156,6 @@ export const doneHeader = cva("flex items-center gap-3.5");
 export const doneHeading = cva("flex min-w-0 flex-col gap-0.5");
 
 export const doneTitle = cva("text-fg text-lg font-bold tracking-tight");
-
-export const doneSubtitle = cva("text-fg/60 truncate text-13");
 
 export const mosaic = cva(
   "bg-fg/10 grid size-16 shrink-0 grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-xl shadow-lg"

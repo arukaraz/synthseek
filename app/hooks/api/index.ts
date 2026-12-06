@@ -103,6 +103,8 @@ export type {
   DropImportRejectedEntry,
   DropImportRejectedReason,
   DropImportUploadErrorCode,
+  DropImportUploadOutcome,
+  DropImportUploadProgress,
   DropImportUploadResult,
 } from "./mutations/import/useDropImportUpload";
 

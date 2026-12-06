@@ -346,12 +346,8 @@
       "held": "retenido {{age}}"
     },
     "compare": {
-      "field": "Campo",
-      "verdict": "Coincide",
       "requested": "Pedido",
       "found": "Este archivo",
-      "differs": "no coincide",
-      "matches": "coincide",
       "artist": "Artista",
       "title": "Título",
       "length": "Duración",

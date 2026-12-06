@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import enErrors from "@modules/i18n/messages/en/errors.json";
 
 import {
+  buildFilesSubtitle,
   buildLinkImportSubtitle,
   buildRequestSubtitle,
   buildSubtitle,
@@ -50,7 +51,7 @@ describe("failureReasonKey", () => {
 import type { DockCounts, DockItem, DockJob } from "../types";
 
 function counts(partial: Partial<DockCounts>): DockCounts {
-  return { done: 0, skipped: 0, failed: 0, total: 0, ...partial };
+  return { done: 0, skipped: 0, waiting: 0, failed: 0, total: 0, ...partial };
 }
 
 const t = ((key: string, params?: Record<string, unknown>) =>
@@ -130,20 +131,59 @@ describe("ProgressDock helpers", () => {
 
   describe("controlsFor", () => {
     it("keeps toggle and close for the three existing kinds", () => {
-      expect(controlsFor("playlist-sync", "running")).toEqual({ toggle: true, close: true });
-      expect(controlsFor("library-import", "complete")).toEqual({ toggle: true, close: true });
+      expect(controlsFor("playlist-sync", "running")).toEqual({ toggle: true, close: true, open: false });
+      expect(controlsFor("library-import", "complete")).toEqual({ toggle: true, close: true, open: false });
     });
 
     it("hides every control while a request runs and shows only close once terminal", () => {
-      expect(controlsFor("request", "running")).toEqual({ toggle: false, close: false });
-      expect(controlsFor("request", "complete")).toEqual({ toggle: false, close: true });
-      expect(controlsFor("request", "failed")).toEqual({ toggle: false, close: true });
+      expect(controlsFor("request", "running")).toEqual({ toggle: false, close: false, open: false });
+      expect(controlsFor("request", "complete")).toEqual({ toggle: false, close: true, open: false });
+      expect(controlsFor("request", "failed")).toEqual({ toggle: false, close: true, open: false });
     });
 
     it("withholds close while approved imports run, because dismissing would strand their rows", () => {
-      expect(controlsFor("review-approve", "running")).toEqual({ toggle: true, close: false });
-      expect(controlsFor("review-approve", "complete")).toEqual({ toggle: true, close: true });
-      expect(controlsFor("review-approve", "partial")).toEqual({ toggle: true, close: true });
+      expect(controlsFor("review-approve", "running")).toEqual({ toggle: true, close: false, open: false });
+      expect(controlsFor("review-approve", "complete")).toEqual({ toggle: true, close: true, open: false });
+      expect(controlsFor("review-approve", "partial")).toEqual({ toggle: true, close: true, open: false });
+    });
+
+    it("lets uploaded files be reopened at any time but dismissed only once their batch settles", () => {
+      expect(controlsFor("drop-import", "running")).toEqual({ toggle: false, close: false, open: true });
+      expect(controlsFor("drop-import", "partial")).toEqual({ toggle: false, close: true, open: true });
+      expect(controlsFor("drop-import", "complete")).toEqual({ toggle: false, close: true, open: true });
+    });
+  });
+
+  describe("buildFilesSubtitle", () => {
+    it("counts every settled file as checked while the batch runs", () => {
+      expect(buildFilesSubtitle(counts({ done: 3, skipped: 1, waiting: 2, failed: 1, total: 10 }), false, t)).toEqual({
+        accent: "",
+        accentTone: "sync",
+        rest: 'progressDock.subtitle.filesChecked:{"done":7,"total":10}',
+      });
+    });
+
+    it("names only the outcomes a settled batch has, and turns red when one failed", () => {
+      expect(buildFilesSubtitle(counts({ done: 8, total: 8 }), true, t).rest).toBe(
+        'progressDock.subtitle.filesDone:{"count":8}'
+      );
+      const mixed = buildFilesSubtitle(counts({ done: 4, skipped: 1, waiting: 2, failed: 1, total: 8 }), true, t);
+      expect(mixed.rest).toBe(
+        'progressDock.subtitle.filesDone:{"count":4} · progressDock.subtitle.filesHeld:{"count":1} · progressDock.subtitle.filesNeedYou:{"count":2} · progressDock.subtitle.filesFailed:{"count":1}'
+      );
+      expect(mixed.accentTone).toBe("error");
+    });
+
+    it("never counts a file the library already held as done", () => {
+      expect(buildFilesSubtitle(counts({ skipped: 5, done: 1, total: 6 }), true, t).rest).toBe(
+        'progressDock.subtitle.filesDone:{"count":1} · progressDock.subtitle.filesHeld:{"count":5}'
+      );
+    });
+
+    it("titles a settled batch with files still waiting as checked, not imported", () => {
+      expect(titleKey("drop-import", "partial")).toBe("progressDock.title.dropImportPartial");
+      expect(titleKey("drop-import", "complete")).toBe("progressDock.title.dropImportDone");
+      expect(titleKey("library-import", "partial")).toBe("progressDock.title.libraryImportDone");
     });
   });
 
@@ -232,7 +272,7 @@ describe("ProgressDock helpers", () => {
     });
 
     it("can be closed while it runs and has no list to fold", () => {
-      expect(controlsFor("link-import", "running")).toEqual({ toggle: false, close: true });
+      expect(controlsFor("link-import", "running")).toEqual({ toggle: false, close: true, open: false });
     });
 
     it("is named after its playlist whatever the playlist's state", () => {

@@ -415,6 +415,8 @@
   },
   "dropImport": {
     "fileMatched": "Datei zugeordnet und zum Import eingereiht",
+    "fileStillDiffers": "Es klingt nach einem anderen Song. Sieh dir seine Zeile an, um ihn trotzdem zu verwenden.",
+    "fileNeedsChoice": "Eine Kopie ist schon in deiner Bibliothek. Wähle eine in ihrer Zeile.",
     "matchFailed": "Datei konnte nicht zugeordnet werden",
     "fileDiscarded": "Datei verworfen",
     "discardFailed": "Datei konnte nicht verworfen werden",

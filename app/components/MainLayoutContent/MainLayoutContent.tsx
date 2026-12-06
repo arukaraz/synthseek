@@ -10,6 +10,7 @@ import { SystemStatusBanner } from "@components/SystemStatusBanner";
 import { ThemePreviewStrip } from "@components/ThemePreviewStrip";
 import { TopHeader } from "@components/TopHeader";
 import type { FilterType } from "@api/__generated__/types";
+import { DropImportDockHost } from "@features/drop-import";
 import { ContentRequestFlow } from "@features/search/components/ContentRequestFlow";
 import { getActiveFilter } from "@features/search/components/SearchResultsWidget/helpers";
 import { WhatsNewGate } from "@features/settings/components/WhatsNew";
@@ -55,6 +56,7 @@ export function MainLayoutContent({ children }: MainLayoutContentProps) {
         >
           {children}
         </ContentShell>
+        <DropImportDockHost />
       </ContentRequestFlow>
       <BottomNav />
       <ProgressDock />

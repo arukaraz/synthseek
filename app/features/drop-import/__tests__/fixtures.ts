@@ -14,6 +14,7 @@ export function makeFile(overrides: Partial<DropImportFile> = {}): DropImportFil
     track_request_id: null,
     cover_url: null,
     collision: null,
+    identity_conflict: null,
     error: null,
     created_at: new Date("2026-12-04T10:00:00Z"),
     updated_at: new Date("2026-12-04T10:00:00Z"),

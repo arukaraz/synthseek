@@ -415,6 +415,8 @@
   },
   "dropImport": {
     "fileMatched": "Fichier associé et mis en file pour l'import",
+    "fileStillDiffers": "Il ressemble à un autre morceau. Voyez sa ligne pour l'utiliser quand même.",
+    "fileNeedsChoice": "Une copie est déjà dans votre bibliothèque. Choisissez-en une dans sa ligne.",
     "matchFailed": "Impossible d'associer le fichier",
     "fileDiscarded": "Fichier écarté",
     "discardFailed": "Impossible d'écarter le fichier",

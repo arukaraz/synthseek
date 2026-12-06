@@ -1,10 +1,10 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
-import { IconButton } from "@components/ui/IconButton";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { SelectMenu } from "@components/ui/SelectMenu";
 
 import { defaultRuleFor, ruleText } from "./helpers";
@@ -63,11 +63,10 @@ export function WhereStep({ workshop, rules, fields, limits, people }: WhereStep
               >
                 {text}
               </button>
-              <IconButton
-                icon={Trash2}
-                size="sm"
+              <DeleteButton
+                iconOnly
                 animated={false}
-                aria-label={t("rules.remove", { rule: text })}
+                label={t("rules.remove", { rule: text })}
                 onClick={() => workshop.removeRule(index)}
               />
             </div>

@@ -1,16 +1,15 @@
 "use client";
 
-import { Disc3, Trash2, X } from "lucide-react";
+import { Disc3, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { EmptyState } from "@components/ui/EmptyState";
 import { IconButton } from "@components/ui/IconButton";
 import { SegmentTabs } from "@components/ui/SegmentTabs";
-import { Spinner } from "@components/ui/Spinner";
 import { useClearStagedReleases, useRemoveStagedRelease } from "@hooks/api/mutations/settings/useStagedReleases";
 import { useStagedReleases } from "@hooks/api/queries/useStagedReleases";
 import { useDownloadSourceLabel } from "@hooks/ui/useDownloadSourceLabel";
@@ -61,10 +60,13 @@ export function DownloadedAlbumsSection() {
           ariaLabel={t("maintenance.downloadedAlbums.filterLabel")}
         />
         {shown.length > 0 ? (
-          <Button variant="outline" size="sm" onClick={() => setConfirmOpen(true)} disabled={busy}>
-            {clearAll.isPending ? <Spinner size="sm" /> : <Trash2 className="size-4" />}
-            {t("maintenance.downloadedAlbums.clearAll")}
-          </Button>
+          <DeleteButton
+            shape="outline"
+            label={t("maintenance.downloadedAlbums.clearAll")}
+            busy={clearAll.isPending}
+            onClick={() => setConfirmOpen(true)}
+            disabled={busy}
+          />
         ) : null}
       </div>
 

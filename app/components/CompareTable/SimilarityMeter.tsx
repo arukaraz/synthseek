@@ -1,8 +1,8 @@
 "use client";
 
-import { METER_MID_SCORE } from "../constants";
-import { compareLabelCell, compareValueCell, meterFill, meterLabel, meterRow, meterTrack } from "../styles";
-import type { SimilarityMeterProps } from "../types";
+import { METER_MID_SCORE } from "./constants";
+import { compareLabelCell, compareValueCell, meterFill, meterLabel, meterRow, meterTrack } from "./styles";
+import type { SimilarityMeterProps } from "./types";
 
 export function SimilarityMeter({ label, score, caption }: SimilarityMeterProps) {
   const clamped = Math.min(100, Math.max(0, score));

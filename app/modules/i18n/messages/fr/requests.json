@@ -346,12 +346,8 @@
       "held": "conservé {{age}}"
     },
     "compare": {
-      "field": "Champ",
-      "verdict": "Correspondance",
       "requested": "Demandé",
       "found": "Ce fichier",
-      "differs": "différent",
-      "matches": "identique",
       "artist": "Artiste",
       "title": "Titre",
       "length": "Durée",

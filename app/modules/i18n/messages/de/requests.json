@@ -346,12 +346,8 @@
       "held": "zurückgehalten {{age}}"
     },
     "compare": {
-      "field": "Feld",
-      "verdict": "Übereinstimmung",
       "requested": "Angefordert",
       "found": "Diese Datei",
-      "differs": "abweichend",
-      "matches": "gleich",
       "artist": "Künstler",
       "title": "Titel",
       "length": "Dauer",

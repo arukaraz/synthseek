@@ -33,6 +33,7 @@ vi.mock("@features/search/components/ContentRequestFlow", () => ({
 }));
 
 vi.mock("@features/settings/components/WhatsNew", () => ({ WhatsNewGate: () => null }));
+vi.mock("@features/drop-import", () => ({ DropImportDockHost: () => null }));
 vi.mock("@components/SystemStatusBanner", () => ({ SystemStatusBanner: () => null }));
 vi.mock("@components/ThemePreviewStrip", () => ({ ThemePreviewStrip: () => null }));
 vi.mock("@components/PlayerDock", () => ({ PlayerDock: () => null }));

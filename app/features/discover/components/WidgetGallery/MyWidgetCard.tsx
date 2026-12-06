@@ -1,9 +1,10 @@
 "use client";
 
-import { Braces, Check, Copy, ListMusic, Pencil, Trash2 } from "lucide-react";
+import { Braces, Check, Copy, ListMusic, Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { IconButton } from "@components/ui/IconButton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@components/ui/Tooltip";
 
@@ -110,12 +111,12 @@ export function MyWidgetCard({ widget, free, onAdd, onEdit, onDuplicate, onCopyJ
               title={t("mine.duplicate")}
               onClick={onDuplicate}
             />
-            <IconButton
-              icon={Trash2}
+            <DeleteButton
+              iconOnly
+              shape="ghost"
               size="lg"
-              variant="ghostRed"
               animated={false}
-              aria-label={t("mine.deleteNamed", { name })}
+              label={t("mine.deleteNamed", { name })}
               title={t("mine.delete")}
               onClick={onDelete}
             />

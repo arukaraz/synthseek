@@ -4,20 +4,19 @@ import { useTranslation } from "react-i18next";
 
 import { useResolveDropImportCollision } from "@hooks/api";
 
-import { collisionQualityLabel } from "../helpers";
+import { qualityText } from "../helpers";
 import { copyDot, copyGroup, copyOption, copyQuality } from "../styles";
-import type { CollisionQuality, CopyChoiceProps, CopyOption } from "../types";
+import type { CopyChoiceProps, CopyOption } from "../types";
 
 export function CopyChoice({ file, collision }: CopyChoiceProps) {
   const { t } = useTranslation("library");
   const resolve = useResolveDropImportCollision();
 
-  const quality = (value: CollisionQuality | null): string =>
-    value === null ? t("dropImport.collision.unknownQuality") : collisionQualityLabel(value);
+  const unknown = t("dropImport.collision.unknownQuality");
 
   const options: CopyOption[] = [
-    { choice: "existing", label: t("dropImport.collision.keepOld"), quality: quality(collision.existing) },
-    { choice: "mine", label: t("dropImport.collision.useNew"), quality: quality(collision.candidate) },
+    { choice: "existing", label: t("dropImport.collision.keepOld"), quality: qualityText(collision.existing, unknown) },
+    { choice: "mine", label: t("dropImport.collision.useNew"), quality: qualityText(collision.candidate, unknown) },
   ];
 
   return (

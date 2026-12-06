@@ -1,11 +1,10 @@
 "use client";
 
-import { Loader2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { useRemoveLibraryPath } from "@hooks/api/mutations/library/useLibraryPaths";
 
 import type { RemovePathActionProps } from "./types";
@@ -19,20 +18,12 @@ export function RemovePathAction({ path, songCount = null, onRemoved, onBlocked 
 
   return (
     <>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="text-destructive-vivid"
+      <DeleteButton
+        label={forgetting ? t("libraryPaths.remove.forgetAction") : t("libraryPaths.remove.action")}
+        busy={remove.isPending}
         onClick={() => setConfirming(true)}
         disabled={remove.isPending}
-      >
-        {remove.isPending ? (
-          <Loader2 className="size-4 animate-spin" aria-hidden />
-        ) : (
-          <Trash2 className="size-4" aria-hidden />
-        )}
-        {forgetting ? t("libraryPaths.remove.forgetAction") : t("libraryPaths.remove.action")}
-      </Button>
+      />
       <ConfirmationModal
         isOpen={confirming}
         onClose={() => setConfirming(false)}

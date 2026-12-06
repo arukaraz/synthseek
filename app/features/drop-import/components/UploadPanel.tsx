@@ -5,17 +5,17 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ProgressBar } from "@components/ui/ProgressBar";
-import { useDropImportUpload } from "@hooks/api";
 
 import { ACCEPTED_UPLOAD_EXTENSIONS } from "../constants";
-import { dropzone, dropzoneHint, dropzoneTitle, progressLabel, progressWrap } from "../styles";
+import { uploadProgressView } from "../helpers";
+import { dropzone, dropzoneHint, dropzoneTitle, progressLabel, progressNotice, progressWrap } from "../styles";
 import type { UploadPanelProps } from "../types";
 
-export function UploadPanel({ onResult }: UploadPanelProps) {
+export function UploadPanel({ uploader, onResult }: UploadPanelProps) {
   const { t } = useTranslation("library");
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
-  const { upload, isUploading, progress } = useDropImportUpload();
+  const { upload, isUploading, progress } = uploader;
 
   const handleFiles = async (files: File[]) => {
     if (files.length === 0 || isUploading) return;
@@ -23,7 +23,7 @@ export function UploadPanel({ onResult }: UploadPanelProps) {
     onResult(result);
   };
 
-  const percent = Math.round(progress * 100);
+  const view = uploadProgressView(progress);
 
   return (
     <div className="flex flex-col gap-2">
@@ -69,10 +69,13 @@ export function UploadPanel({ onResult }: UploadPanelProps) {
 
       {isUploading ? (
         <div className={progressWrap()}>
-          <ProgressBar progress={percent} isActive />
+          <ProgressBar progress={view.ratio * 100} isActive />
           <span className={progressLabel()} role="status">
-            {t("dropImport.upload.uploading", { percent })}
+            {view.started
+              ? t("dropImport.upload.uploadingBytes", { sent: view.sent, total: view.total, percent: view.percent })
+              : t("dropImport.upload.preparing")}
           </span>
+          <span className={progressNotice()}>{t("dropImport.upload.keepTabOpen")}</span>
         </div>
       ) : null}
     </div>

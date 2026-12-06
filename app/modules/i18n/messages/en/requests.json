@@ -346,12 +346,8 @@
       "held": "held {{age}}"
     },
     "compare": {
-      "field": "Field",
-      "verdict": "Matches",
       "requested": "Requested",
       "found": "This file",
-      "differs": "differs",
-      "matches": "matches",
       "artist": "Artist",
       "title": "Title",
       "length": "Length",

@@ -1,5 +1,4 @@
 import type { inferRouterOutputs } from "@trpc/server";
-import type { ReactNode } from "react";
 
 import type { AppRouter } from "@api/__generated__/types";
 
@@ -35,17 +34,6 @@ export interface ReviewTrackGroup {
 export interface ReviewRequestGroup {
   request: ImportReviewRequest;
   tracks: ReviewTrackGroup[];
-}
-
-export interface DiffToken {
-  text: string;
-  changed: boolean;
-}
-
-export interface WordDiff {
-  requested: DiffToken[];
-  found: DiffToken[];
-  differs: boolean;
 }
 
 export interface ImportReviewModalProps {
@@ -89,24 +77,6 @@ export type ReviewComparison =
 export interface ReviewCompareRowsProps {
   comparison: ReviewComparison;
   track: ImportReviewTrack;
-}
-
-export interface CompareRowProps {
-  label: string;
-  requested: ReactNode;
-  found: ReactNode;
-  differs: boolean;
-}
-
-export interface SimilarityMeterProps {
-  label: string;
-  score: number;
-  caption: string;
-}
-
-export interface DiffTextProps {
-  tokens: DiffToken[];
-  side: "requested" | "found";
 }
 
 export interface ReviewReasonBadgeProps {

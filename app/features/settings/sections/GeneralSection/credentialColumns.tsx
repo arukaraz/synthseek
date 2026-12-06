@@ -1,6 +1,4 @@
-import { Trash2 } from "lucide-react";
-
-import { IconButton } from "@components/ui/IconButton";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import type { ColumnDef } from "@components/ui/Table";
 
 import { createdTime, lastUsedTime } from "./helpers";
@@ -60,11 +58,9 @@ export function buildCredentialColumns<TCredential extends CredentialSummary>({
       key: "revoke",
       header: <span className="sr-only">{t("credentialTable.columns.actions")}</span>,
       cell: (credential) => (
-        <IconButton
-          icon={Trash2}
-          variant="red"
-          size="sm"
-          aria-label={t(revokeLabelKey, { name: credential.name })}
+        <DeleteButton
+          iconOnly
+          label={t(revokeLabelKey, { name: credential.name })}
           onClick={() => onRevoke(credential)}
           disabled={revoking}
         />

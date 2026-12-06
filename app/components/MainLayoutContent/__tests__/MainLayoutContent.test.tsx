@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
-import { render, renderWithUser, screen } from "@test/test-utils";
+import { render, renderWithUser, screen, within } from "@test/test-utils";
 
 import { MainLayoutContent } from "../MainLayoutContent";
 
@@ -77,11 +77,17 @@ vi.mock("@components/PlayerDock", () => ({
 }));
 
 vi.mock("@features/search/components/ContentRequestFlow", () => ({
-  ContentRequestFlow: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  ContentRequestFlow: ({ children }: { children: React.ReactNode }) => (
+    <div data-testid="content-request-flow">{children}</div>
+  ),
 }));
 
 vi.mock("@features/settings/components/WhatsNew", () => ({
   WhatsNewGate: () => <div data-testid="whats-new-gate" />,
+}));
+
+vi.mock("@features/drop-import", () => ({
+  DropImportDockHost: () => <div data-testid="drop-import-dock-host" />,
 }));
 
 describe("MainLayoutContent", () => {
@@ -122,6 +128,16 @@ describe("MainLayoutContent", () => {
     );
 
     expect(screen.getByTestId("whats-new-gate")).toBeInTheDocument();
+  });
+
+  it("mounts the minimized file import on every page inside the request flow its Done step uses", () => {
+    render(
+      <MainLayoutContent>
+        <p>child</p>
+      </MainLayoutContent>
+    );
+
+    expect(within(screen.getByTestId("content-request-flow")).getByTestId("drop-import-dock-host")).toBeInTheDocument();
   });
 
   it("mounts the system status notice in the content shell's banner slot, so it spans every page", () => {

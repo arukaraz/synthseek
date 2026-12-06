@@ -1,12 +1,12 @@
 "use client";
 
-import { ShieldCheck, Trash2 } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 import { HashLink, inlineLink } from "@components/HashLink";
-import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { EmptyState } from "@components/ui/EmptyState";
 import { Switch } from "@components/ui/Switch";
 
@@ -74,10 +74,12 @@ export function QuarantineSection({ initial, sourceTrust }: QuarantineCardProps)
       <div className={quarantineListHeader()}>
         <span className={cardSectionHeader()}>{t("quarantine.list.title")}</span>
         {hasEntries ? (
-          <Button variant="outline" size="sm" onClick={() => setConfirmOpen(true)} disabled={clearAll.isPending}>
-            <Trash2 className="size-4" />
-            {t("quarantine.list.clearAll")}
-          </Button>
+          <DeleteButton
+            shape="outline"
+            label={t("quarantine.list.clearAll")}
+            onClick={() => setConfirmOpen(true)}
+            disabled={clearAll.isPending}
+          />
         ) : null}
       </div>
 

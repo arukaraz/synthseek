@@ -1,20 +1,20 @@
 "use client";
 
-import { CircleAlert } from "lucide-react";
+import { ArrowLeft, CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { playlistLibraryTarget } from "@features/content-detail";
 import { useContentRequestFlow } from "@features/search/components/ContentRequestFlow";
+import { Button } from "@components/ui/Button";
 import { ModalActionBar } from "@components/ui/ModalActionBar";
 import type { ModalAction } from "@components/ui/ModalActionBar";
 import { useEditablePlaylists } from "@hooks/api/queries/library/useEditablePlaylists";
 import { formatDate } from "@utils/formatters";
 
-import { firstAddedTitle, heldTrackIds, mosaicCovers, nothingAdded, playlistTrackIds, sharedAlbum } from "../helpers";
+import { heldTrackIds, mosaicCovers, nothingAdded, playlistTrackIds, sharedAlbum } from "../helpers";
 import {
   doneHeader,
   doneHeading,
-  doneSubtitle,
   doneTitle,
   modalBody,
   noticeBody,
@@ -29,7 +29,7 @@ import { CoverMosaic } from "./CoverMosaic";
 import { PlacedNotice } from "./PlacedNotice";
 import { PlaylistPicker } from "./PlaylistPicker";
 
-export function DoneStep({ batch, handoff, onBackToCheck, onClose, onRestart }: DoneStepProps) {
+export function DoneStep({ batch, handoff, onBackToCheck, onBack, onClose, onRestart }: DoneStepProps) {
   const { t } = useTranslation("library");
   const { openForTarget } = useContentRequestFlow();
   const failed = nothingAdded(batch);
@@ -41,7 +41,6 @@ export function DoneStep({ batch, handoff, onBackToCheck, onClose, onRestart }: 
   const remaining = handoff.remainingOf(trackIds);
   const playlists = useEditablePlaylists(!failed);
   const showPicker = !failed && remaining.length > 0;
-  const firstTitle = firstAddedTitle(batch.files);
 
   const openPlaylist = () => {
     if (handoff.placed === null) return;
@@ -92,13 +91,6 @@ export function DoneStep({ batch, handoff, onBackToCheck, onClose, onRestart }: 
                     ? t("dropImport.done.allHeld", { count: batch.already_in_library_files })
                     : t("dropImport.done.title", { count: batch.imported_files })}
                 </span>
-                {firstTitle ? (
-                  <span className={doneSubtitle()}>
-                    {batch.imported_files > 1
-                      ? t("dropImport.done.subtitleMore", { title: firstTitle, count: batch.imported_files - 1 })
-                      : firstTitle}
-                  </span>
-                ) : null}
               </div>
             </div>
 
@@ -125,7 +117,15 @@ export function DoneStep({ batch, handoff, onBackToCheck, onClose, onRestart }: 
           </>
         )}
       </div>
-      <ModalActionBar {...footer} />
+      <ModalActionBar
+        start={
+          <Button variant="ghost" size="sm" onClick={onBack}>
+            <ArrowLeft aria-hidden />
+            {t("dropImport.done.back")}
+          </Button>
+        }
+        {...footer}
+      />
     </>
   );
 }

@@ -15,8 +15,6 @@ export const REVIEW_CLIP_KEY_PREFIX = "held:";
 
 export const REVIEW_TRACK_ANCHOR_PREFIX = "review-track-";
 
-export const METER_MID_SCORE = 50;
-
 export const RETENTION_INPUT_ID = "import-review-retention-days";
 
 export const RETENTION_ERROR_ID = "import-review-retention-days-error";

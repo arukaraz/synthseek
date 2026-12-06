@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -86,7 +86,18 @@ function parseUploadResponse(status: number, body: string): DropImportUploadResu
   return { ok: false, code: DropImportUploadErrorCode.enum.uploadFailed, rejected: [] };
 }
 
-function sendUpload(files: File[], onProgress: (ratio: number) => void): Promise<DropImportUploadResult> {
+export interface DropImportUploadProgress {
+  sentBytes: number;
+  totalBytes: number;
+}
+
+export type DropImportUploadOutcome = DropImportUploadResult | { ok: false; code: "cancelled"; rejected: [] };
+
+function sendUpload(
+  files: File[],
+  onProgress: (progress: DropImportUploadProgress) => void,
+  signal: AbortSignal
+): Promise<DropImportUploadOutcome> {
   return new Promise((resolve) => {
     const form = new FormData();
     for (const file of files) form.append("files", file, file.name);
@@ -96,10 +107,12 @@ function sendUpload(files: File[], onProgress: (ratio: number) => void): Promise
     xhr.withCredentials = true;
 
     xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable && event.total > 0) onProgress(event.loaded / event.total);
+      if (event.lengthComputable && event.total > 0) onProgress({ sentBytes: event.loaded, totalBytes: event.total });
     };
     xhr.onerror = () => resolve({ ok: false, code: DropImportUploadErrorCode.enum.uploadFailed, rejected: [] });
+    xhr.onabort = () => resolve({ ok: false, code: "cancelled", rejected: [] });
     xhr.onload = () => resolve(parseUploadResponse(xhr.status, xhr.responseText));
+    signal.addEventListener("abort", () => xhr.abort(), { once: true });
 
     xhr.send(form);
   });
@@ -107,24 +120,32 @@ function sendUpload(files: File[], onProgress: (ratio: number) => void): Promise
 
 export function useDropImportUpload() {
   const [isUploading, setIsUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState<DropImportUploadProgress | null>(null);
+  const controllerRef = useRef<AbortController | null>(null);
 
-  const upload = useCallback(async (files: File[]): Promise<DropImportUploadResult> => {
+  const upload = useCallback(async (files: File[]): Promise<DropImportUploadOutcome> => {
+    const controller = new AbortController();
+    controllerRef.current = controller;
     setIsUploading(true);
-    setProgress(0);
+    setProgress(null);
     try {
-      const result = await sendUpload(files, setProgress);
+      const result = await sendUpload(files, setProgress, controller.signal);
       if (result.ok) {
         toast.success(i18n.t("mutations:dropImport.uploadComplete", { count: result.totalFiles }));
-      } else {
+      } else if (result.code !== "cancelled") {
         toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[result.code]}`));
       }
       return result;
     } finally {
+      controllerRef.current = null;
       setIsUploading(false);
-      setProgress(0);
+      setProgress(null);
     }
   }, []);
 
-  return { upload, isUploading, progress };
+  const cancel = useCallback(() => {
+    controllerRef.current?.abort();
+  }, []);
+
+  return { upload, cancel, isUploading, progress };
 }

@@ -22,15 +22,18 @@ export function ReviewTrackCard({ group }: ReviewTrackCardProps) {
       data-track-id={track.id}
       aria-label={t("review.trackDisplay", { title: track.title, artist: track.artist })}
     >
-      <div className={trackCardHeader()}>
-        <div className="min-w-0">
-          <div className={itemTitle()}>{track.title}</div>
-          <div className={trackCardArtist()}>{track.artist}</div>
-        </div>
-        {siblings > 0 ? <span className={filesCount()}>{t("review.card.files", { count: items.length })}</span> : null}
-      </div>
-
-      <TrackRetrySchedule nextRetryAt={track.nextRetryAt} retryCount={track.retryCount} />
+      {siblings > 0 ? (
+        <>
+          <div className={trackCardHeader()}>
+            <div className="min-w-0">
+              <div className={itemTitle()}>{track.title}</div>
+              <div className={trackCardArtist()}>{track.artist}</div>
+            </div>
+            <span className={filesCount()}>{t("review.card.files", { count: items.length })}</span>
+          </div>
+          <TrackRetrySchedule nextRetryAt={track.nextRetryAt} retryCount={track.retryCount} />
+        </>
+      ) : null}
 
       {shown.map((item) => (
         <ReviewCandidate key={item.id} item={item} index={items.indexOf(item)} siblings={siblings} />

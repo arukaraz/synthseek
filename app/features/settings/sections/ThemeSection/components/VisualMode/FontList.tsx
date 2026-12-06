@@ -1,12 +1,11 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
-import { IconButton } from "@components/ui/IconButton";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { useRemoveThemeFont } from "@hooks/api/mutations/theme";
 import { formatBytes } from "@utils/formatters";
 
@@ -41,12 +40,12 @@ export function FontList({ fonts, onUse }: FontListProps) {
                   {t("fonts.useShort")}
                 </Button>
               )}
-              <IconButton
-                icon={Trash2}
-                variant="ghostRed"
+              <DeleteButton
+                iconOnly
+                shape="ghost"
                 size="md"
                 animated={false}
-                aria-label={t("fonts.remove", { file: font.file })}
+                label={t("fonts.remove", { file: font.file })}
                 title={t("fonts.remove", { file: font.file })}
                 onClick={() => setPending(font.file)}
               />

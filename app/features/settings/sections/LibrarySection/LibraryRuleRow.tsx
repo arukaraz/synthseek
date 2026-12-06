@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown, ChevronUp, Pencil, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { IconButton } from "@components/ui/IconButton";
 
 import { pill } from "../../styles";
@@ -78,13 +79,7 @@ export function LibraryRuleRow({
             <Pencil className="size-4" aria-hidden />
             {t("libraryRules.edit")}
           </Button>
-          <IconButton
-            icon={Trash2}
-            size="sm"
-            variant="red"
-            aria-label={t("libraryRules.delete", { name: rule.name })}
-            onClick={onDelete}
-          />
+          <DeleteButton iconOnly label={t("libraryRules.delete", { name: rule.name })} onClick={onDelete} />
         </div>
       </div>
     </li>

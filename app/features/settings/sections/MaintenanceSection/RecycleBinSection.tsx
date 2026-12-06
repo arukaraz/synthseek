@@ -1,11 +1,10 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { useEmptyRecycleBin, useUpdateLibraryRecycleBin } from "@hooks/api/mutations/settings/useRecycleBin";
 import { useRecycleBinStatus } from "@hooks/api/queries/useRecycleBin";
 import { useSettings } from "@hooks/api/queries/useSettings";
@@ -43,10 +42,12 @@ export function RecycleBinSection() {
           <div className={quarantineListHeader()}>
             <span className={cardSectionHeader()}>{t("quality.recycleBin.sectionTitle")}</span>
             {hasEntries ? (
-              <Button variant="outline" size="sm" onClick={() => setConfirmOpen(true)} disabled={emptyBin.isPending}>
-                <Trash2 className="size-4" />
-                {t("quality.recycleBin.empty.action")}
-              </Button>
+              <DeleteButton
+                shape="outline"
+                label={t("quality.recycleBin.empty.action")}
+                onClick={() => setConfirmOpen(true)}
+                disabled={emptyBin.isPending}
+              />
             ) : null}
           </div>
 

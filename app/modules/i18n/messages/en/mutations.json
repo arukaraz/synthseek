@@ -415,6 +415,8 @@
   },
   "dropImport": {
     "fileMatched": "File matched and queued for import",
+    "fileStillDiffers": "It sounds like another song. Check its row to use it anyway.",
+    "fileNeedsChoice": "A copy is already in your library. Choose one in its row.",
     "matchFailed": "Could not match the file",
     "fileDiscarded": "File discarded",
     "discardFailed": "Could not discard the file",

@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -26,8 +26,10 @@ import { ReviewCandidate } from "../components/ReviewCandidate";
 import type { ImportReviewItem } from "../types";
 import { makeReviewItem } from "./factories";
 
-function renderCandidate(item: ImportReviewItem, options: { siblings?: number } = {}) {
-  return render(<ReviewCandidate item={item} index={0} siblings={options.siblings ?? 0} />);
+function renderCandidate(item: ImportReviewItem, options: { siblings?: number; open?: boolean } = {}) {
+  const view = render(<ReviewCandidate item={item} index={0} siblings={options.siblings ?? 0} />);
+  if (options.open ?? true) fireEvent.click(screen.getByRole("button", { name: /^Show details of / }));
+  return view;
 }
 
 describe("ReviewCandidate", () => {
@@ -41,6 +43,33 @@ describe("ReviewCandidate", () => {
     cleanup();
     resetTrackPreview();
     vi.unstubAllGlobals();
+  });
+
+  it("starts closed as one row: play, the song with its artist, the reason, and the chevron", () => {
+    renderCandidate(makeReviewItem(), { open: false });
+
+    expect(screen.getByRole("button", { name: /^Play the file / })).toBeInTheDocument();
+    expect(screen.getByText("Requested Song")).toBeInTheDocument();
+    expect(screen.getByText("Requested Artist")).toBeInTheDocument();
+    expect(screen.getByText("Fingerprint mismatch")).toBeInTheDocument();
+    const toggle = screen.getByRole("button", { name: "Show details of Requested Song - Requested Artist" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Approve" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Discard" })).not.toBeInTheDocument();
+
+    fireEvent.click(toggle);
+
+    expect(screen.getByRole("button", { name: /^Hide details of / })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("table")).toBeInTheDocument();
+  });
+
+  it("names a file by its number, source and size when the track holds more than one", () => {
+    renderCandidate(makeReviewItem(), { open: false, siblings: 1 });
+
+    expect(screen.getByText("File 1")).toBeInTheDocument();
+    expect(screen.getByText("Slskd · 12.0 MB")).toBeInTheDocument();
+    expect(screen.queryByText("Requested Song")).not.toBeInTheDocument();
   });
 
   it("compares the requested artist and title against what the fingerprint found, marking the words that differ", () => {

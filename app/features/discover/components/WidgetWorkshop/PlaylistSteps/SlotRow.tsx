@@ -1,8 +1,9 @@
 "use client";
 
-import { Pin, Trash2 } from "lucide-react";
+import { Pin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { IconButton } from "@components/ui/IconButton";
 import { InfoTooltip } from "@components/ui/InfoTooltip";
 import { Input } from "@components/ui/Input";
@@ -79,12 +80,11 @@ export function SlotRow({ slot, index, set, grammar, result, onChange }: SlotRow
             onClick={() => update((current) => ({ ...current, pinned: !current.pinned }))}
           />
         )}
-        <IconButton
-          icon={Trash2}
-          size="sm"
+        <DeleteButton
+          iconOnly
           animated={false}
           disabled={set.slots.length === 1}
-          aria-label={t("set.removeList", { name: shown })}
+          label={t("set.removeList", { name: shown })}
           onClick={() =>
             onChange((current) => ({ ...current, slots: current.slots.filter((entry) => entry.id !== slot.id) }))
           }

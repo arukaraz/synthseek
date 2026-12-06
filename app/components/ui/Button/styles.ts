@@ -7,6 +7,9 @@ export const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-ring",
+        destructiveOutline:
+          "border-4 border-destructive/60 bg-background text-destructive-vivid hover:border-destructive hover:bg-destructive/10 focus-visible:ring-destructive",
+        destructiveGhost: "text-destructive-vivid hover:bg-destructive/10 focus-visible:ring-ring",
         outline:
           "border-4 border-primary/60 bg-background text-primary more-contrast:text-primary-400 hover:border-primary hover:bg-accent/60 focus-visible:ring-primary",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-ring",

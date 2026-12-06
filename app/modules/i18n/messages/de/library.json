@@ -777,7 +777,6 @@
       "title": "Dateien importieren",
       "description": {
         "upload": "Füge Musikdateien von deinem Computer hinzu. Eine .zip geht auch.",
-        "check": "Wir fügen sie deiner Bibliothek hinzu.",
         "done": "Fertig."
       },
       "steps": {
@@ -785,14 +784,23 @@
         "upload": "Hochladen",
         "check": "Prüfen",
         "done": "Fertig"
-      }
+      },
+      "minimize": "Minimieren"
+    },
+    "stopUpload": {
+      "title": "Hochladen abbrechen?",
+      "message": "Was bereits gesendet wurde, wird verworfen, und es wird nichts importiert.",
+      "confirm": "Hochladen abbrechen",
+      "cancel": "Weiter hochladen"
     },
     "upload": {
       "aria": "Audiodateien hochladen",
       "dropTitle": "Musikdateien hierher ziehen",
       "dropActive": "Hier ablegen",
       "dropHint": "oder klicken zum Auswählen. MP3, FLAC, M4A und mehr, oder eine .zip",
-      "uploading": "Wird hochgeladen... {{percent}}%"
+      "preparing": "Hochladen wird vorbereitet...",
+      "uploadingBytes": "{{sent}} von {{total}} hochgeladen ({{percent}} %)",
+      "keepTabOpen": "Lass diesen Tab geöffnet, bis das Hochladen fertig ist. Du kannst Synthseek in einem anderen Tab weiter nutzen."
     },
     "rejected": {
       "title_one": "{{count}} Datei kann nicht hinzugefügt werden",
@@ -807,12 +815,10 @@
     },
     "fileStatus": {
       "received": "Wartet",
-      "identified": "Wird hinzugefügt",
       "importing": "Wird hinzugefügt",
       "imported": "Hinzugefügt",
       "already_in_library": "Hattest du schon",
       "pending_match": "Braucht dich",
-      "awaiting_choice": "Braucht dich",
       "discarded": "Entfernt",
       "failed": "Nicht hinzugefügt"
     },
@@ -821,19 +827,52 @@
       "adding": "Deine Songs werden hinzugefügt",
       "needs_one": "{{count}} Datei braucht deine Hilfe",
       "needs_other": "{{count}} Dateien brauchen deine Hilfe",
+      "needsInfo": {
+        "trigger": "Warum Dateien deine Hilfe brauchen",
+        "title": "Diese Dateien wurden noch nicht hinzugefügt",
+        "unknown": "Wir konnten nicht erkennen, welcher Song es ist.",
+        "conflict": "Klang oder Tags verweisen auf einen anderen Song als den gefundenen.",
+        "copy": "Derselbe Song ist schon in deiner Bibliothek, also wählst du, welche Kopie bleibt.",
+        "action": "Nichts wird hinzugefügt, bevor du entscheidest: Wähle mit Finden den richtigen Song, wähle eine Kopie oder entferne die Datei. Jede wartet aus einem dieser Gründe:"
+      },
       "count": "{{done}} von {{total}} fertig",
       "progressAria": "Importfortschritt",
-      "needsTitle": "Braucht deine Hilfe",
-      "noteWaiting": "Alles andere ist fertig.",
+      "legendAria": "Wo jede Datei steht",
+      "tabs": {
+        "aria": "Dateien dieses Uploads",
+        "identified": "Erkannt",
+        "needs": "Brauchen deine Hilfe",
+        "noneIdentified": "Noch keine Datei erkannt.",
+        "noneNeeds": "Keine Datei braucht deine Hilfe."
+      },
+      "filter": {
+        "search": "Nach Datei, Titel, Künstler oder Album suchen",
+        "reason": "Grund",
+        "result": "Ergebnis",
+        "all": "Alle",
+        "unknown": "Unbekannter Song",
+        "conflict": "Verweist auf einen anderen Song",
+        "copy": "Kopie wählen",
+        "noMatches": "Keine Datei passt."
+      },
       "noteRunning": "Du kannst das schließen. Es läuft weiter und meldet sich, wenn es fertig ist.",
       "close": "Schließen",
-      "skip": "Vorerst überspringen"
+      "skip": "Vorerst überspringen",
+      "continue": "Weiter"
     },
     "match": {
       "which": "Welcher Song ist das?",
       "pickOne": "Wähle den Song zu dieser Datei",
       "findIt": "Finden",
+      "useAnyway": "Trotzdem verwenden",
+      "useAnywayAria": "Trotzdem als {{song}} hinzufügen",
       "discardAria": "{{name}} entfernen"
+    },
+    "conflict": {
+      "audio": "Klingt nach {{observed}}, nicht nach {{matched}}",
+      "audioUnknown": "Klingt nicht nach {{matched}}",
+      "tags": "Die Tags sagen {{observed}}, erkannt wurde aber {{matched}}",
+      "tagsUnknown": "Die Tags passen nicht zu {{matched}}"
     },
     "collision": {
       "which": "Diesen Song hast du schon. Welche Kopie behältst du?",
@@ -843,13 +882,26 @@
       "useNew": "Neue verwenden",
       "unknownQuality": "unbekannt"
     },
+    "details": {
+      "weFound": "Gefunden",
+      "itsSound": "Ihr Klang",
+      "itsTags": "Ihre Tags",
+      "inLibrary": "In deiner Bibliothek",
+      "thisFile": "Diese Datei",
+      "artist": "Künstler",
+      "title": "Titel",
+      "album": "Album",
+      "length": "Länge",
+      "quality": "Qualität",
+      "missing": "nicht in ihren Tags",
+      "unknown": "unbekannt"
+    },
     "done": {
       "title_one": "{{count}} Song zu deiner Bibliothek hinzugefügt",
       "title_other": "{{count}} Songs zu deiner Bibliothek hinzugefügt",
       "allHeld_one": "Diesen Song hattest du schon",
       "allHeld_other": "Alle {{count}} Songs hattest du schon",
-      "subtitleMore_one": "{{title}} und {{count}} weiterer",
-      "subtitleMore_other": "{{title}} und {{count}} weitere",
+      "back": "Zurück",
       "stillNeeds_one": "{{count}} Datei braucht noch deine Hilfe",
       "stillNeeds_other": "{{count}} Dateien brauchen noch deine Hilfe",
       "failedTitle": "Keine davon konnte hinzugefügt werden",

@@ -47,6 +47,7 @@ export function ProgressDockCard({
   reduced,
   onToggleMinimize,
   onDismiss,
+  onOpen,
 }: ProgressDockCardProps) {
   const { t } = useTranslation("appShell");
   const showBody = controls.toggle && !minimized && counts.total > 0;
@@ -88,6 +89,11 @@ export function ProgressDockCard({
             <Link href={target} className={dockLink()} onClick={onDismiss}>
               {t("progressDock.viewPlaylist")}
             </Link>
+          ) : null}
+          {controls.open ? (
+            <button type="button" className={dockLink()} onClick={onOpen}>
+              {t("progressDock.open")}
+            </button>
           ) : null}
         </div>
 

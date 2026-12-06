@@ -1,67 +1,85 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DropImportFileStatus } from "@api/__generated__/types";
 import { CatalogTrackPicker } from "@components/CatalogTrackPicker";
 import { Button } from "@components/ui/Button";
-import { IconButton } from "@components/ui/IconButton";
-import { useDiscardDropImportFile, useMatchDropImportFile } from "@hooks/api";
+import { DeleteButton } from "@components/ui/DeleteButton";
+import { DisclosureToggle } from "@components/ui/DisclosureToggle";
+import { PreviewButton } from "@components/ui/PreviewButton";
+import { useDiscardDropImportFile } from "@hooks/api";
+import { useTrackPreview } from "@hooks/ui/trackPreview";
 
-import { defaultMatchQuery, fileTitle } from "../helpers";
-import { fileError, fileInfo, fileMeta, fileName, needsPicker, needsRow, needsRowLine, rowActions } from "../styles";
+import { conflictHint, defaultMatchQuery, stagedFileClip } from "../helpers";
+import { needsPicker, needsRow, needsRowLine, pickerHint, rowActions, rowFileName } from "../styles";
 import type { NeedsHelpRowProps } from "../types";
-import { CopyChoice } from "./CopyChoice";
+import { FileDetails } from "./FileDetails";
 
-export function NeedsHelpRow({ file, divided }: NeedsHelpRowProps) {
+export function NeedsHelpRow({
+  file,
+  divided,
+  expanded,
+  onToggle,
+  searching,
+  onSearchingChange,
+  picking,
+  onPick,
+}: NeedsHelpRowProps) {
   const { t } = useTranslation("library");
-  const [searching, setSearching] = useState(false);
-  const match = useMatchDropImportFile();
+  const panelId = useId();
   const discard = useDiscardDropImportFile();
+  const audition = useTrackPreview(stagedFileClip(file));
 
   const isPendingMatch = file.status === DropImportFileStatus.enum.pending_match;
   const collision = file.status === DropImportFileStatus.enum.awaiting_choice ? file.collision : null;
+  const conflictText = isPendingMatch && file.identity_conflict ? conflictHint(file.identity_conflict) : null;
+  const pendingHint = conflictText ? t(conflictText.key, conflictText.values) : t("dropImport.match.which");
   const hint = isPendingMatch
-    ? t(searching ? "dropImport.match.pickOne" : "dropImport.match.which")
+    ? pendingHint
     : t(collision ? "dropImport.collision.which" : "dropImport.collision.unreadable");
 
   return (
     <div className={needsRow({ divided })} data-status={file.status}>
       <div className={needsRowLine()}>
-        <div className={fileInfo()}>
-          <span className={fileName()} title={file.original_name}>
-            {fileTitle(file)}
-          </span>
-          <span className={fileMeta()}>{hint}</span>
-          {file.error ? <span className={fileError()}>{file.error}</span> : null}
-        </div>
+        <DisclosureToggle expanded={expanded} onToggle={onToggle} name={file.original_name} controls={panelId} />
+        <PreviewButton
+          title={file.original_name}
+          subject="file"
+          status={audition.status}
+          clock={audition.clock}
+          available
+          onToggle={audition.toggle}
+        />
+        <span className={rowFileName()} title={file.original_name}>
+          {file.original_name}
+        </span>
         <div className={rowActions()}>
           {isPendingMatch && !searching ? (
-            <Button size="sm" onClick={() => setSearching(true)}>
+            <Button size="sm" onClick={() => onSearchingChange(true)}>
               {t("dropImport.match.findIt")}
             </Button>
           ) : null}
-          {collision ? <CopyChoice file={file} collision={collision} /> : null}
           {collision ? null : (
-            <IconButton
-              icon={Trash2}
-              size="sm"
-              aria-label={t("dropImport.match.discardAria", { name: file.original_name })}
+            <DeleteButton
+              iconOnly
+              label={t("dropImport.match.discardAria", { name: file.original_name })}
               onClick={() => discard.mutate({ fileId: file.id })}
               disabled={discard.isPending}
             />
           )}
         </div>
       </div>
+      {expanded ? <FileDetails id={panelId} file={file} hint={hint} /> : null}
       {isPendingMatch && searching ? (
         <div className={needsPicker()}>
+          <p className={pickerHint()}>{t("dropImport.match.pickOne")}</p>
           <CatalogTrackPicker
             initialQuery={defaultMatchQuery(file)}
-            busy={match.isPending}
-            onPick={(track) => match.mutate({ fileId: file.id, externalId: track.id })}
-            onClose={() => setSearching(false)}
+            busy={picking}
+            onPick={(track) => onPick(track.id)}
+            onClose={() => onSearchingChange(false)}
           />
         </div>
       ) : null}

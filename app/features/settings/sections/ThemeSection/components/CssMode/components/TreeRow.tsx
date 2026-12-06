@@ -1,9 +1,8 @@
 "use client";
 
-import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "@components/ui/IconButton";
+import { DeleteButton } from "@components/ui/DeleteButton";
 
 import { dirtyDot, treeLabel, treeLine, treeRow } from "../styles";
 import type { TreeRowProps } from "../types";
@@ -23,13 +22,11 @@ export function TreeRow({ file, current, top, onOpen, onDelete }: TreeRowProps) 
         {file.dirty ? <span role="img" aria-label={t("css.notSaved")} className={dirtyDot()} /> : null}
       </button>
       {onDelete === undefined ? null : (
-        <IconButton
-          type="button"
-          icon={Trash2}
-          size="sm"
-          variant="ghostRed"
+        <DeleteButton
+          iconOnly
+          shape="ghost"
           animated={false}
-          aria-label={t("css.deleteFile", { file: file.label })}
+          label={t("css.deleteFile", { file: file.label })}
           onClick={() => onDelete(file.path)}
         />
       )}

@@ -415,6 +415,8 @@
   },
   "dropImport": {
     "fileMatched": "Archivo emparejado y en cola para importar",
+    "fileStillDiffers": "Suena a otra canción. Revisa su fila para usarla igual.",
+    "fileNeedsChoice": "Ya hay una copia en tu biblioteca. Elige una en su fila.",
     "matchFailed": "No se pudo emparejar el archivo",
     "fileDiscarded": "Archivo descartado",
     "discardFailed": "No se pudo descartar el archivo",

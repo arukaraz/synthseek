@@ -6,6 +6,8 @@ export const closeButton = cva(
     variants: {
       position: {
         topRight: "top-[max(1rem,env(safe-area-inset-top,0px))] right-[max(1rem,env(safe-area-inset-right,0px))]",
+        beforeClose:
+          "top-[max(1rem,env(safe-area-inset-top,0px))] right-[calc(max(1rem,env(safe-area-inset-right,0px))+2.75rem)]",
       },
       surface: {
         frosted:

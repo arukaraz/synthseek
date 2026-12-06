@@ -125,6 +125,16 @@
   "infoTooltip": {
     "trigger": "Plus d'informations"
   },
+  "compareTable": {
+    "field": "Champ",
+    "verdict": "Correspondance",
+    "differs": "différent",
+    "matches": "identique"
+  },
+  "disclosure": {
+    "show": "Afficher les détails de {{name}}",
+    "hide": "Masquer les détails de {{name}}"
+  },
   "tip": {
     "label": "Astuce"
   },

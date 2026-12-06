@@ -1,9 +1,10 @@
 "use client";
 
-import { Check, Pencil, SlidersHorizontal, Trash2, X } from "lucide-react";
+import { Check, Pencil, SlidersHorizontal, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Role } from "@api/__generated__/types";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { IconButton } from "@components/ui/IconButton";
 
 import { actionsCell } from "../styles";
@@ -64,11 +65,9 @@ export function MemberActionsCell({
         aria-label={t("members.actions.edit", { username: member.username })}
         onClick={onEdit}
       />
-      <IconButton
-        icon={Trash2}
-        variant="red"
-        size="sm"
-        aria-label={t("members.actions.delete", { username: member.username })}
+      <DeleteButton
+        iconOnly
+        label={t("members.actions.delete", { username: member.username })}
         onClick={onDelete}
         disabled={deleteDisabled}
       />

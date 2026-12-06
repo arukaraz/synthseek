@@ -2,14 +2,11 @@
 
 import { useTranslation } from "react-i18next";
 
+import { CompareRow, compareMuted, diffAdded, DiffText, SimilarityMeter, wordDiff } from "@components/CompareTable";
 import { formatTrackDuration } from "@utils/formatters";
 
-import { durationDelta, wordDiff } from "../helpers";
-import { compareMuted, diffAdded } from "../styles";
+import { durationDelta } from "../helpers";
 import type { ReviewCompareRowsProps } from "../types";
-import { CompareRow } from "./CompareRow";
-import { DiffText } from "./DiffText";
-import { SimilarityMeter } from "./SimilarityMeter";
 
 export function ReviewCompareRows({ comparison, track }: ReviewCompareRowsProps) {
   const { t } = useTranslation("requests");
