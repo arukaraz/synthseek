@@ -22,6 +22,13 @@ function buildSchema() {
 
 const SCHEMA = buildSchema();
 
+function clearedFilterParams(): Record<string, string | null> {
+  const changes: Record<string, string | null> = {};
+  for (const key of LIBRARY_ALL_FILTER_KEYS) changes[key] = null;
+  for (const key of LIBRARY_FACET_SEARCH_KEYS) changes[`fs_${key}`] = null;
+  return changes;
+}
+
 function isSortDirection(value: string | undefined): value is SortDirection {
   return value === "asc" || value === "desc";
 }
@@ -104,11 +111,22 @@ export function useLibraryUrlState() {
   );
 
   const clearFilters = useCallback(() => {
-    const changes: Record<string, string | null> = {};
-    for (const key of LIBRARY_ALL_FILTER_KEYS) changes[key] = null;
-    for (const key of LIBRARY_FACET_SEARCH_KEYS) changes[`fs_${key}`] = null;
-    setMany(changes);
+    setMany(clearedFilterParams());
   }, [setMany]);
+
+  const showArtistTracks = useCallback(
+    (artist: string) => {
+      setMany({
+        ...clearedFilterParams(),
+        tab: "tracks",
+        sort: null,
+        dir: null,
+        q: null,
+        artist: serializeFilterValues([artist]),
+      });
+    },
+    [setMany]
+  );
 
   return {
     view,
@@ -127,6 +145,7 @@ export function useLibraryUrlState() {
     setOrphan,
     setFacetSearch,
     clearFilters,
+    showArtistTracks,
   };
 }
 

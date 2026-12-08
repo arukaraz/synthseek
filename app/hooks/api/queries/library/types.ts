@@ -33,6 +33,13 @@ export type LibraryPlaylistItem = LibraryPlaylistsResult["items"][number];
 export type LibraryFacetValue = LibraryTracksResult["facets"][string][number];
 export type LibraryLetterIndexEntry = LibraryArtistsResult["letterIndex"][number];
 
+export type LocalTrackCandidate = LibraryOutputs["local"]["candidates"]["candidates"][number];
+export type LocalLinkPreview = LibraryOutputs["local"]["linkPreview"];
+export type LocalSongFacts = LocalLinkPreview["now"];
+export type LocalSongCopy = NonNullable<LocalLinkPreview["own"]>;
+export type LocalTrackTags = LibraryOutputs["local"]["tags"]["tags"];
+export type LocalJoinKeep = LibraryInputs["local"]["join"]["keep"];
+
 export type LibraryFileSelection = LibraryInputs["files"]["previewMove"]["selection"];
 export type LibraryMovePreview = LibraryOutputs["files"]["previewMove"];
 export type LibraryFilesStatus = LibraryOutputs["files"]["status"];

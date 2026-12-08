@@ -51,7 +51,7 @@ describe("failureReasonKey", () => {
 import type { DockCounts, DockItem, DockJob } from "../types";
 
 function counts(partial: Partial<DockCounts>): DockCounts {
-  return { done: 0, skipped: 0, waiting: 0, failed: 0, total: 0, ...partial };
+  return { done: 0, skipped: 0, waiting: 0, ready: 0, failed: 0, total: 0, ...partial };
 }
 
 const t = ((key: string, params?: Record<string, unknown>) =>
@@ -172,6 +172,21 @@ describe("ProgressDock helpers", () => {
         'progressDock.subtitle.filesDone:{"count":4} · progressDock.subtitle.filesHeld:{"count":1} · progressDock.subtitle.filesNeedYou:{"count":2} · progressDock.subtitle.filesFailed:{"count":1}'
       );
       expect(mixed.accentTone).toBe("error");
+    });
+
+    it("leads with the files ready to add and drops a zero done count beside them", () => {
+      expect(buildFilesSubtitle(counts({ ready: 3, waiting: 1, total: 4 }), true, t).rest).toBe(
+        'progressDock.subtitle.filesReady:{"count":3} · progressDock.subtitle.filesNeedYou:{"count":1}'
+      );
+      expect(buildFilesSubtitle(counts({ ready: 2, done: 5, total: 7 }), true, t).rest).toBe(
+        'progressDock.subtitle.filesReady:{"count":2} · progressDock.subtitle.filesDone:{"count":5}'
+      );
+    });
+
+    it("counts a ready file as checked while the rest is still read", () => {
+      expect(buildFilesSubtitle(counts({ ready: 2, done: 1, total: 6 }), false, t).rest).toBe(
+        'progressDock.subtitle.filesChecked:{"done":3,"total":6}'
+      );
     });
 
     it("never counts a file the library already held as done", () => {

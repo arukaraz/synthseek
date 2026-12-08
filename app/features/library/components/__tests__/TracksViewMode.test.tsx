@@ -94,6 +94,8 @@ function createTrack(): LibraryTrackPageItem {
     artist: "Daft Punk",
     status: "complete",
     source: "deezer",
+    local: false,
+    tagsEditable: false,
     format: "flac",
     request_type: "track",
     bitrate: 1411,
@@ -133,6 +135,7 @@ function makeProps(
     controller: createLibraryController(overrides),
     shell: createLibraryShell(shell),
     fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn() },
+    localActions: { openFind: vi.fn(), openTags: vi.fn() },
   };
 }
 

@@ -4,6 +4,7 @@ import { sourceLabelFor } from "@hooks/ui/player";
 import { capitalize } from "@utils/string";
 import type { TFunction } from "i18next";
 
+import { originLabel } from "../../helpers";
 import type { FacetDef, FacetSearchState } from "../../types";
 
 export function playbackSourceFacetValues(values: LibraryFacetValue[], localLabel: string): LibraryFacetValue[] {
@@ -11,7 +12,7 @@ export function playbackSourceFacetValues(values: LibraryFacetValue[], localLabe
 }
 
 export function originFacetValues(values: LibraryFacetValue[]): LibraryFacetValue[] {
-  return values.map((value) => ({ ...value, label: capitalize(value.value) }));
+  return values.map((value) => ({ ...value, label: originLabel(value.value) }));
 }
 
 export function facetDefsWithChoice(
@@ -48,7 +49,7 @@ export function facetValueLabel(
 ): string {
   if (def.staticValues) return statusFacetLabel(value, t);
   if (def.labelNs === "playbackSource") return sourceLabelFor(value, localLabel);
-  if (def.labelNs === "origin") return capitalize(value);
+  if (def.labelNs === "origin") return originLabel(value);
   return values.find((entry) => entry.value === value)?.label ?? value;
 }
 

@@ -49,6 +49,8 @@
       "filesDone_other": "{{count}} listos",
       "filesHeld_one": "{{count}} ya la tenías",
       "filesHeld_other": "{{count}} ya las tenías",
+      "filesReady_one": "{{count}} listo para añadir",
+      "filesReady_other": "{{count}} listos para añadir",
       "filesNeedYou_one": "{{count}} te necesita",
       "filesNeedYou_other": "{{count}} te necesitan",
       "filesFailed_one": "{{count}} falló",
@@ -62,7 +64,8 @@
       "done": "Listo",
       "failed": "Con error",
       "skipped": "Omitido",
-      "waiting": "Te necesita"
+      "waiting": "Te necesita",
+      "ready": "Listo para añadir"
     },
     "failureReason": {
       "notInLibrary": "No está en tu biblioteca",

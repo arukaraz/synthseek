@@ -14,6 +14,7 @@ import { LibraryViewLayout } from "./LibraryViewLayout/LibraryViewLayout";
 
 export function ArtistsViewMode({ controller, shell }: LibraryViewModeProps) {
   const openArtistByName = useResolveArtistAndOpen();
+  const { showArtistTracks } = controller;
   const { shuffleEntity } = useEntityPlayback();
   const chrome = shellCardChrome(shell);
   const asRows = shellListsRows(shell);
@@ -41,10 +42,10 @@ export function ArtistsViewMode({ controller, shell }: LibraryViewModeProps) {
         chrome={chrome}
         variant={asRows ? "row" : "card"}
         onPlay={chrome === "bare" && !asRows ? undefined : () => shuffleEntity({ kind: "artist", artist: item.artist })}
-        onOpen={() => openArtistByName(item.artist)}
+        onOpen={() => (item.onlyLocal ? showArtistTracks(item.artist) : openArtistByName(item.artist))}
       />
     ),
-    [openArtistByName, isArtistsView, shuffleEntity, chrome, asRows]
+    [openArtistByName, showArtistTracks, isArtistsView, shuffleEntity, chrome, asRows]
   );
 
   return (

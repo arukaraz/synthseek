@@ -35,6 +35,7 @@ export const createLibraryController = (overrides: Partial<LibraryUrlController>
   setOrphan: vi.fn(),
   setFacetSearch: vi.fn(),
   clearFilters: vi.fn(),
+  showArtistTracks: vi.fn(),
   ...overrides,
 });
 

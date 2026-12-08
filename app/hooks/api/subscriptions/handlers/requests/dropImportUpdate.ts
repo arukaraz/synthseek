@@ -1,5 +1,5 @@
 import { DropImportFileStatus, type DropImportUpdatePayload } from "@api/__generated__/types";
-import { isDropImportBatchInFlight } from "@utils/status-helpers";
+import { isDropImportBatchSettled } from "@utils/status-helpers";
 import type { QueryClient } from "@tanstack/react-query";
 import type { trpc } from "@utils/trpc";
 
@@ -29,7 +29,7 @@ function writeBatch(event: DropImportUpdatePayload, utils: Utils): void {
 export function handleDropImportUpdate(event: DropImportUpdatePayload, utils: Utils, queryClient: QueryClient): void {
   writeBatch(event, utils);
 
-  const batchSettled = !isDropImportBatchInFlight(event.batch.status);
+  const batchSettled = isDropImportBatchSettled(event.batch.status);
   const fileSettled = event.file !== undefined && SETTLED_FILE_STATUSES.has(event.file.status);
 
   if (batchSettled) {

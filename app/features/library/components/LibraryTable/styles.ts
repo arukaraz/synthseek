@@ -3,6 +3,7 @@ import { cva } from "class-variance-authority";
 export const primaryCellRow = cva("flex items-center gap-3");
 export const primaryCellText = cva("min-w-0");
 export const primaryCellTitle = cva("text-fg truncate text-sm font-medium");
+export const primaryCellOrigin = cva("mt-0.5 flex");
 
 export const metaRow = cva("flex min-w-0 items-center gap-1.5 text-sm");
 export const metaArtist = cva("text-fg/70 truncate");

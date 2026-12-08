@@ -1,6 +1,6 @@
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 
-import type { LibraryFileActions } from "../../../types";
+import type { LibraryFileActions, LibraryLocalActions } from "../../../types";
 
 export interface TrackPrimaryCellProps {
   item: LibraryTrackItem;
@@ -12,6 +12,7 @@ export interface TrackActionsCellProps {
   onEnqueue: (trackIds: string[]) => Promise<boolean>;
   onSearchBetterQuality: (trackIds: string[]) => void;
   fileActions: LibraryFileActions;
+  localActions: LibraryLocalActions;
 }
 
 export interface TrackLibraryPathCellProps {

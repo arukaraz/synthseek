@@ -361,6 +361,8 @@
     "upgradeSkipUpgradesDisabled_other": "{{count}} con mejoras desactivadas",
     "upgradeSkipUpgradeError_one": "{{count}} no se pudo encolar",
     "upgradeSkipUpgradeError_other": "{{count}} no se pudieron encolar",
+    "upgradeSkipNotInCatalog_one": "{{count}} no está en el catálogo",
+    "upgradeSkipNotInCatalog_other": "{{count}} no están en el catálogo",
     "bulkTracksTooManyTitle": "Demasiadas canciones seleccionadas",
     "bulkTracksTooManyDescription": "Las acciones en lote admiten hasta {{max}} canciones a la vez. No se envió nada.",
     "tracksRequestFailed": "No se pudieron solicitar las canciones",
@@ -413,16 +415,23 @@
     },
     "visibilityFailed": "No se pudo cambiar quién ve la playlist"
   },
+  "localTrack": {
+    "linkFailed": "No se pudo emparejar la canción",
+    "joinFailed": "No se pudieron juntar las canciones",
+    "tagsFailed": "No se pudieron guardar las etiquetas",
+    "coverFailed": "No se pudo usar esa imagen como portada"
+  },
   "dropImport": {
-    "fileMatched": "Archivo emparejado y en cola para importar",
-    "fileStillDiffers": "Suena a otra canción. Revisa su fila para usarla igual.",
-    "fileNeedsChoice": "Ya hay una copia en tu biblioteca. Elige una en su fila.",
     "matchFailed": "No se pudo emparejar el archivo",
-    "fileDiscarded": "Archivo descartado",
-    "discardFailed": "No se pudo descartar el archivo",
-    "collisionKeptExisting": "Se conservó la copia de tu biblioteca",
-    "collisionUsedMine": "Importando tu archivo en lugar de la copia",
+    "tagsFailed": "No se pudieron guardar las etiquetas",
+    "coverFailed": "No se pudo usar esa imagen como portada",
+    "discardFailed": "No se pudo dejar fuera el archivo",
+    "restoreFailed": "No se pudo devolver el archivo",
     "collisionFailed": "No se pudo aplicar tu elección",
+    "twinFailed": "No se pudo cambiar a esa copia",
+    "albumFailed": "No se pudo cambiar el álbum",
+    "addFailed": "No se pudieron añadir tus canciones",
+    "undoFailed": "No se pudo deshacer el último paso",
     "uploadComplete_one": "Subida completada, {{count}} archivo recibido",
     "uploadComplete_other": "Subida completada, {{count}} archivos recibidos",
     "uploadError": {
@@ -432,6 +441,7 @@
       "malformedUpload": "No se pudo leer la subida",
       "unexpectedField": "La subida contenía datos inesperados",
       "noAcceptedFiles": "No se encontraron archivos de audio compatibles",
+      "batchNotFound": "Esta subida ya no está abierta. Empieza una nueva.",
       "uploadFailed": "La subida falló. Inténtalo de nuevo."
     }
   },

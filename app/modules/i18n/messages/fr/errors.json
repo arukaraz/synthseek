@@ -7,6 +7,10 @@
     "title": "Rôle administrateur requis",
     "description": "Vous avez besoin d'un rôle administrateur pour cela."
   },
+  "TRUSTED_ROLE_REQUIRED": {
+    "title": "Rôle de confiance requis",
+    "description": "Seul un administrateur ou un membre de confiance peut faire cela."
+  },
   "INVALID_CREDENTIALS": {
     "title": "Identifiants invalides",
     "description": "Vérifiez votre nom d'utilisateur et votre mot de passe, puis réessayez."
@@ -332,20 +336,20 @@
     "description": "Elle est peut-être privée ou supprimée, ou c'est l'une des playlists de Spotify, que Spotify ne partage plus avec les applications connectées. Si vous pouvez l'ouvrir dans Spotify, copiez ses morceaux dans une playlist à vous et importez cette copie depuis votre liste."
   },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
-    "title": "Lot de téléversement introuvable",
-    "description": "Le lot n'existe plus. Actualisez et réessayez."
+    "title": "Téléversement introuvable",
+    "description": "Ce téléversement n'existe plus. Commencez-en un nouveau."
   },
   "DROP_IMPORT_FILE_NOT_FOUND": {
     "title": "Fichier introuvable",
-    "description": "Le fichier n'existe plus dans ce lot."
+    "description": "Le fichier n'est plus dans ce téléversement."
   },
   "DROP_IMPORT_FILE_NOT_MATCHABLE": {
-    "title": "Fichier impossible à associer",
-    "description": "Seuls les fichiers en attente de correspondance peuvent être associés à un titre."
+    "title": "Fichier impossible à modifier pour l'instant",
+    "description": "Cette étape ne s'applique pas au fichier dans son état actuel. Actualisez la liste."
   },
   "DROP_IMPORT_FILE_NOT_AWAITING_CHOICE": {
     "title": "Le fichier n'attend pas de choix",
-    "description": "Le choix a déjà été fait. Actualisez le lot."
+    "description": "Le choix a déjà été fait. Actualisez la liste."
   },
   "DROP_IMPORT_CHOICE_UNREADABLE": {
     "title": "Ce choix est illisible",
@@ -356,8 +360,64 @@
     "description": "Rien n'a été modifié. Réessayez dans un instant."
   },
   "DROP_IMPORT_FILE_IN_FLIGHT": {
-    "title": "Fichier en cours d'import",
-    "description": "Attendez la fin de l'import, puis réessayez."
+    "title": "Fichier occupé",
+    "description": "Il a changé ou est en cours d'ajout. Patientez un instant, puis réessayez."
+  },
+  "DROP_IMPORT_ALBUM_NOT_FOUND": {
+    "title": "Album introuvable",
+    "description": "Ces fichiers ne sont plus regroupés sous cet album. Actualisez la liste."
+  },
+  "LOCAL_TRACK_ALREADY_MATCHED": {
+    "title": "Déjà associé",
+    "description": "Ce morceau est déjà associé au catalogue. Actualisez la liste."
+  },
+  "LOCAL_TRACK_SONG_IN_LIBRARY": {
+    "title": "Vous avez déjà ce morceau",
+    "description": "Votre bibliothèque a déjà ce morceau du catalogue. Choisissez-le à nouveau pour réunir les deux."
+  },
+  "LOCAL_TRACK_SONG_NOT_IN_LIBRARY": {
+    "title": "Morceau absent de votre bibliothèque",
+    "description": "Le morceau à réunir n'est plus là. Choisissez-le à nouveau pour l'associer."
+  },
+  "LOCAL_TRACK_JOIN_BUSY": {
+    "title": "Encore en téléchargement",
+    "description": "Le morceau que vous avez déjà est encore en téléchargement. Réunissez-les quand il sera terminé."
+  },
+  "LOCAL_TRACK_TAGS_NOT_EDITABLE": {
+    "title": "Tags non modifiables",
+    "description": "Seul un morceau ajouté depuis un fichier audio avec ses propres tags peut être modifié."
+  },
+  "LOCAL_TRACK_TAGS_INCOMPLETE": {
+    "title": "Titre et artiste requis",
+    "description": "Un morceau a besoin d'un titre et d'un artiste."
+  },
+  "LOCAL_TRACK_FILE_MISSING": {
+    "title": "Fichier introuvable",
+    "description": "Le fichier de ce morceau n'est pas dans le dossier de la bibliothèque."
+  },
+  "LOCAL_TRACK_FILE_SHARED": {
+    "title": "Fichier partagé",
+    "description": "Ce fichier a un autre lien sur le disque, ses tags ne sont donc pas modifiés."
+  },
+  "LOCAL_TRACK_TAG_WRITE_FAILED": {
+    "title": "Tags non enregistrés",
+    "description": "Les tags n'ont pas pu être écrits dans le fichier."
+  },
+  "DROP_IMPORT_FILE_NOT_LEFT_OUT": {
+    "title": "Le fichier n'était pas écarté",
+    "description": "Seul un fichier écarté peut être remis. Actualisez la liste."
+  },
+  "DROP_IMPORT_FILE_GONE": {
+    "title": "Le téléversement n'existe plus",
+    "description": "Le téléversement de ce fichier a déjà été supprimé. Téléversez-le à nouveau pour l'ajouter."
+  },
+  "DROP_IMPORT_NOTHING_TO_UNDO": {
+    "title": "Rien à annuler",
+    "description": "Il ne reste aucune étape précédente dans ce téléversement."
+  },
+  "DROP_IMPORT_FILE_ALREADY_ADDED": {
+    "title": "Le fichier est déjà dans votre bibliothèque",
+    "description": "Un fichier déjà ajouté ne peut pas être écarté."
   },
   "RECYCLE_BIN_BUSY": {
     "title": "La corbeille est occupée",

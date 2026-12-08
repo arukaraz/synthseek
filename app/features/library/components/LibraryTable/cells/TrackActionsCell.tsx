@@ -2,6 +2,7 @@
 
 import { playerActions, useQueuePresence } from "@hooks/ui/player";
 import { useAuthContext } from "@modules/providers/AuthProvider";
+import { canCustomizeRequestsFE } from "@utils/authorization";
 import { CircleMinus, CirclePlus, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -9,23 +10,32 @@ import { trackFileTarget } from "../../../helpers";
 import type { LibraryMenuAction } from "../../../types";
 import { LibraryActionMenu } from "../../LibraryActionMenu";
 import { fileMenuActions } from "../../LibraryFileFlow";
+import { localMenuActions } from "../../LocalTrackFlow";
 import { actionsCell, rowKebab } from "../styles";
-import { canSearchBetterQuality, trackQueueAction } from "./helpers";
+import { canSearchBetterQuality, needsCatalogMatchFirst, trackQueueAction } from "./helpers";
 import type { TrackActionsCellProps } from "./types";
 
-export function TrackActionsCell({ item, onEnqueue, onSearchBetterQuality, fileActions }: TrackActionsCellProps) {
+export function TrackActionsCell({
+  item,
+  onEnqueue,
+  onSearchBetterQuality,
+  fileActions,
+  localActions,
+}: TrackActionsCellProps) {
   const { t } = useTranslation("library");
-  const { isAdmin } = useAuthContext();
+  const { isAdmin, currentUser } = useAuthContext();
   const presenceOf = useQueuePresence();
   const queueAction = trackQueueAction(item.playable, presenceOf(item.id));
 
   const actions: LibraryMenuAction[] = [
+    ...localMenuActions(item, localActions, canCustomizeRequestsFE(currentUser)),
     {
       key: "upgrade",
       icon: Sparkles,
       label: t("page.actions.searchBetterQuality"),
       onSelect: () => onSearchBetterQuality([item.id]),
       disabled: !canSearchBetterQuality(item),
+      hint: needsCatalogMatchFirst(item) ? t("page.actions.findInCatalogFirst") : undefined,
     },
     ...(queueAction === "add"
       ? [

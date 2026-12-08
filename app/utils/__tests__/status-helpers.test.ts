@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   isCancellableStatus,
   isDropImportBatchInFlight,
+  isDropImportBatchSettled,
   isProcessingStatus,
   isReimportableFailure,
   isRequestedStatus,
@@ -184,15 +185,25 @@ describe("isDropImportBatchInFlight", () => {
     expect(isDropImportBatchInFlight(DropImportBatchStatus.enum.processing)).toBe(true);
   });
 
+  it("returns false while the batch waits for the person to press Add", () => {
+    expect(isDropImportBatchInFlight(DropImportBatchStatus.enum.review)).toBe(false);
+    expect(isDropImportBatchSettled(DropImportBatchStatus.enum.review)).toBe(false);
+  });
+
   it("returns false for every terminal status, partial included", () => {
     expect(isDropImportBatchInFlight(DropImportBatchStatus.enum.completed)).toBe(false);
     expect(isDropImportBatchInFlight(DropImportBatchStatus.enum.partial)).toBe(false);
     expect(isDropImportBatchInFlight(DropImportBatchStatus.enum.failed)).toBe(false);
   });
 
-  it("splits the whole batch-status enum into exactly the two known partitions", () => {
+  it("splits the whole batch-status enum into working, waiting for Add, and settled", () => {
     const inFlight = DropImportBatchStatus.options.filter(isDropImportBatchInFlight);
-    const settled = DropImportBatchStatus.options.filter((status) => !isDropImportBatchInFlight(status));
+    const settled = DropImportBatchStatus.options.filter(isDropImportBatchSettled);
+    const waiting = DropImportBatchStatus.options.filter(
+      (status) => !isDropImportBatchInFlight(status) && !isDropImportBatchSettled(status)
+    );
+
+    expect(waiting).toEqual([DropImportBatchStatus.enum.review]);
 
     expect(new Set(inFlight)).toEqual(
       new Set([DropImportBatchStatus.enum.queued, DropImportBatchStatus.enum.processing])

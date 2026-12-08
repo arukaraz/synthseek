@@ -6,6 +6,7 @@ import type {
   LibraryArtistsInput,
   LibraryPlaylistItem,
   LibraryPlaylistsInput,
+  LibraryTrackItem,
   LibraryTracksInput,
 } from "@hooks/api/queries/library/types";
 import type { Selection } from "@hooks/ui/useSelection";
@@ -166,6 +167,20 @@ export interface LibraryFileActions {
   openDelete: (target: LibraryFileTarget) => void;
 }
 
+export interface OriginChipProps {
+  source: string;
+}
+
+export interface LibraryLocalRequest {
+  kind: "find" | "tags";
+  item: LibraryTrackItem;
+}
+
+export interface LibraryLocalActions {
+  openFind: (item: LibraryTrackItem) => void;
+  openTags: (item: LibraryTrackItem) => void;
+}
+
 export interface LibraryMenuAction {
   key: string;
   icon: LucideIcon;
@@ -211,4 +226,5 @@ export interface AlbumsViewModeProps extends LibraryViewModeProps {
 export interface TracksViewModeProps extends LibraryViewModeProps {
   selection: LibrarySelection;
   fileActions: LibraryFileActions;
+  localActions: LibraryLocalActions;
 }

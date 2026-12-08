@@ -14,9 +14,11 @@ import {
   foundEntries,
   generateJobId,
   importCounts,
+  isFound,
+  isKept,
   matchConfidence,
-  matchedSelection,
   readFileAsText,
+  startingSelection,
   trackEntries,
   trackKey,
 } from "../helpers";
@@ -29,6 +31,7 @@ function coverage(overrides: Partial<TrackCoverage> = {}): TrackCoverage {
     image: null,
     durationMs: 301_000,
     matched: true,
+    kept: false,
     method: "isrc",
     alreadyInLibrary: false,
     ...overrides,
@@ -255,7 +258,45 @@ describe("the selection", () => {
   it("starts with every matched song chosen and none of the missing ones", () => {
     const mixed = preview([collection([coverage(), coverage({ matched: false })]), collection([coverage()])]);
 
-    expect([...matchedSelection(mixed)]).toEqual([trackKey(0, 0), trackKey(1, 0)]);
+    expect([...startingSelection(mixed)]).toEqual([trackKey(0, 0), trackKey(1, 0)]);
+  });
+
+  it("starts with a song the playlist keeps without the catalog chosen too", () => {
+    const mixed = preview([
+      collection([coverage({ matched: false, kept: true }), coverage({ matched: false, kept: false })]),
+    ]);
+
+    expect([...startingSelection(mixed)]).toEqual([trackKey(0, 0)]);
+  });
+
+  it("counts a kept song as a download while it stays chosen, and as nothing once it is left out", () => {
+    const entries = entriesOf([
+      coverage({ title: "kept", matched: false, kept: true }),
+      coverage({ title: "kept and held", matched: false, kept: true, alreadyInLibrary: true }),
+      coverage({ title: "lost", matched: false, kept: false }),
+    ]);
+
+    expect(importCounts(entries, new Set([trackKey(0, 0), trackKey(0, 1)]))).toEqual({
+      downloads: 1,
+      held: 1,
+      notFound: 1,
+    });
+    expect(importCounts(entries, new Set())).toEqual({ downloads: 0, held: 0, notFound: 1 });
+  });
+
+  it("tells a kept song from a found one and from one that stays out", () => {
+    const [kept, lost, found] = entriesOf([
+      coverage({ matched: false, kept: true }),
+      coverage({ matched: false, kept: false }),
+      coverage(),
+    ]);
+    const [picked] = entriesOf(
+      [coverage({ matched: false, kept: true })],
+      new Map([[trackKey(0, 0), { collection: 0, track: 0, song: PICKED }]])
+    );
+
+    expect([kept, lost, found, picked].map(isKept)).toEqual([true, false, false, false]);
+    expect([kept, lost, found, picked].map(isFound)).toEqual([false, false, true, true]);
   });
 
   it("sends a pick only while its song stays chosen", () => {

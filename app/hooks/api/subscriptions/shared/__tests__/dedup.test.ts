@@ -74,6 +74,8 @@ describe("isDuplicate DropImportUpdate", () => {
         pending_files: 0,
         failed_files: 0,
         discarded_files: 0,
+        ready_files: 0,
+        can_undo: false,
         created_at: new Date(1_000),
         updated_at: new Date(2_000),
       },

@@ -1,6 +1,14 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-export const modalContent = cva("sm:h-auto sm:max-h-[90vh] sm:max-w-xl");
+export const modalContent = cva("sm:max-h-[90vh]", {
+  variants: {
+    wide: {
+      true: "sm:h-[min(90vh,55rem)] sm:max-w-5xl",
+      false: "sm:h-auto sm:max-w-xl",
+    },
+  },
+  defaultVariants: { wide: false },
+});
 
 export const modalHeader = cva("flex shrink-0 flex-col gap-5 px-4 pt-4 sm:px-6");
 
@@ -38,6 +46,7 @@ export const progressWrap = cva("flex flex-col gap-2 py-2");
 export const progressLabel = cva("text-fg/60 text-center text-xs tabular-nums");
 
 export const progressNotice = cva("text-fg/50 text-center text-xs text-pretty");
+
 export const sectionHeader = cva("text-fg/50 text-11 font-medium tracking-wide uppercase");
 
 export const errorText = cva("text-destructive-vivid text-xs");
@@ -90,16 +99,6 @@ export const segmentDot = cva("size-2 shrink-0 rounded-full");
 
 export type StatusChipTone = NonNullable<VariantProps<typeof statusChip>["tone"]>;
 
-export const progressHead = cva("flex items-baseline justify-between gap-3 text-13");
-
-export const progressTitle = cva("text-fg font-medium");
-
-export const progressTitleGroup = cva("flex items-center gap-1.5");
-
-export const progressCount = cva("text-fg/60 shrink-0 tabular-nums");
-
-export const needsBox = cva("border-warning-vivid/30 bg-warning-vivid/5 flex flex-col gap-1 rounded-xl border p-3");
-
 export const checkTabs = cva("shrink-0");
 
 export const checkToolbar = cva("flex shrink-0 items-center gap-2");
@@ -108,44 +107,13 @@ export const checkSearch = cva("min-w-0 flex-1");
 
 export const tabEmpty = cva("text-fg/50 px-1 py-3 text-13");
 
-export const needsRow = cva("flex flex-col", {
-  variants: { divided: { true: "border-warning-vivid/20 border-t", false: "" } },
-  defaultVariants: { divided: false },
-});
-
-export const needsRowLine = cva("flex min-w-0 items-center gap-2 px-1 py-2");
-
-export const rowFileName = cva("text-fg min-w-0 flex-1 truncate text-sm");
-
-export const useAnyway = cva("self-start");
-
-export const detailsPanel = cva("flex min-w-0 flex-col gap-2 px-1 pb-3");
-
 export const detailsHint = cva("text-fg/70 text-xs");
 
 export const pickerHint = cva("text-fg/60 px-1 pb-2 text-xs");
 
-export const needsPicker = cva("mx-1 mb-2");
-
-export const fileInfo = cva("flex min-w-[10rem] flex-1 basis-40 flex-col");
-
 export const fileName = cva("text-fg truncate text-sm");
 
 export const fileMeta = cva("text-fg/50 truncate text-xs");
-
-export const fileError = cva("text-destructive-vivid truncate text-xs");
-
-export const rowActions = cva("flex shrink-0 items-center gap-2");
-
-export const copyGroup = cva("flex flex-wrap gap-2");
-
-export const copyOption = cva(
-  "border-fg/15 bg-surface/40 hover:border-primary-400 text-12 inline-flex h-7.5 items-center gap-1.5 rounded-md border px-2.5 font-medium whitespace-nowrap disabled:opacity-50"
-);
-
-export const copyDot = cva("border-fg/35 size-3 shrink-0 rounded-full border-[1.5px]");
-
-export const copyQuality = cva("text-fg/50 text-11 font-medium");
 
 export const fileList = cva("flex flex-col gap-0.5");
 

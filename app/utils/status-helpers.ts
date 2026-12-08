@@ -27,16 +27,22 @@ export function isRequestedStatus(status: RequestStatus | null): boolean {
   return status !== null && !isRetryableStatus(status);
 }
 
-const DROP_IMPORT_BATCH_SETTLED: Record<DropImportBatchStatus, boolean> = {
-  [DropImportBatchStatus.enum.queued]: false,
-  [DropImportBatchStatus.enum.processing]: false,
-  [DropImportBatchStatus.enum.completed]: true,
-  [DropImportBatchStatus.enum.partial]: true,
-  [DropImportBatchStatus.enum.failed]: true,
+const DROP_IMPORT_BATCH_STANDING: Record<DropImportBatchStatus, "working" | "review" | "settled"> = {
+  [DropImportBatchStatus.enum.queued]: "working",
+  [DropImportBatchStatus.enum.processing]: "working",
+  [DropImportBatchStatus.enum.review]: "review",
+  [DropImportBatchStatus.enum.completed]: "settled",
+  [DropImportBatchStatus.enum.partial]: "settled",
+  [DropImportBatchStatus.enum.failed]: "settled",
 };
 
 export function isDropImportBatchInFlight(status: DropImportBatchStatus): boolean {
-  return DROP_IMPORT_BATCH_SETTLED[status] !== true;
+  const standing = DROP_IMPORT_BATCH_STANDING[status];
+  return standing !== "review" && standing !== "settled";
+}
+
+export function isDropImportBatchSettled(status: DropImportBatchStatus): boolean {
+  return DROP_IMPORT_BATCH_STANDING[status] === "settled";
 }
 
 export function isReimportableFailure(

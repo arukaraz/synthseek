@@ -1,1 +1,5 @@
 export const DROP_IMPORT_POLL_INTERVAL = 5 * 1000;
+
+export const DROP_IMPORT_CANDIDATES_STALE_MS = 60 * 1000;
+
+export const DROP_IMPORT_ALBUM_STALE_MS = 30 * 1000;

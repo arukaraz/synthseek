@@ -29,6 +29,19 @@ describe("facetValueLabel", () => {
     expect(facetValueLabel(facet("origin"), "deezer", [], tStatus, "This device")).toBe("Deezer");
   });
 
+  it("names the two origins of a song the catalog does not know from the copy", async () => {
+    expect(facetValueLabel(facet("origin"), "audio file", [], tStatus, "This device")).toBe("Audio file");
+    expect(facetValueLabel(facet("origin"), "playlist file", [], tStatus, "This device")).toBe("Playlist file");
+
+    await i18n.changeLanguage("es");
+    try {
+      expect(facetValueLabel(facet("origin"), "audio file", [], tStatus, "This device")).toBe("Archivo de audio");
+      expect(facetValueLabel(facet("origin"), "deezer", [], tStatus, "This device")).toBe("Deezer");
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
+
   it("uses the label the server sent for any other facet, or the raw value when it sent none", () => {
     const values = [{ value: "g1", label: "Synthpop", count: 2 }];
 

@@ -97,7 +97,19 @@ You can upgrade one track, a selection from your library in one action, or whate
 
 ## Bring in music you already have
 
-Drag your own files into Synthseek, including zip archives. Each track is identified, tagged, and filed into your library the same way a download would be. If a file matches something you had already requested, that request is closed out for you. A file that cannot be identified, or whose sound or tags point to a different song than its match, waits for you to pick the song or confirm the match. Sometimes the same recording already stands where it would go, filed for another catalog entry. The file then waits for you to choose between them. When the upload is done you can put the songs it added into a playlist you have or a new one.
+Drag your own files into Synthseek, including zip archives. Synthseek reads each file and shows what it found: the song it matched, what the match rests on, and where the file would go. None of your files is added to your library until you press **Add**.
+
+Some files need an answer first:
+
+- A file Synthseek cannot identify, or whose sound or tags point to a different song than its match. Pick the song.
+- A file whose place already holds the same recording, filed for another catalog entry. Choose which copy to keep.
+- The same song uploaded twice. The better copy is kept. When their lengths differ, you choose which one to add.
+
+You can leave a file out, put it back, and undo your last step.
+
+A trusted member or an administrator can keep a file the catalog does not have, with the tags and the cover they give it. It shows in the library as an audio file, and can be matched to a catalog song later from its row there. A trusted member or an administrator can also edit its tags there, and the new tags are written into the file.
+
+A file that matched a catalog song is tagged and filed the same way a download would be. If it matches something you had already requested, that request is closed out for you. When the upload is done you can put the songs it added into a playlist you have or a new one.
 
 Uploads are streamed rather than buffered, so large archives work. Archive contents are validated before extraction.
 
@@ -142,7 +154,7 @@ Full playlist management inside your library.
 
 ### Playlist import and export
 
-- Import from **JSPF**, **XSPF**, and **CSV**, either an Exportify export or a YouTube Music library song list with the columns `Song Title`, `Album Title` and its artist columns. Song length is not read from the latter. The flow is a dry run first, showing you exactly what matched and what did not, then a commit of the selection you approve. A song that did not match can be searched for in the catalog and added by hand.
+- Import from **JSPF**, **XSPF**, and **CSV**, either an Exportify export or a YouTube Music library song list with the columns `Song Title`, `Album Title` and its artist columns. Song length is not read from the latter. The flow is a dry run first, showing you exactly what matched and what did not, then a commit of the selection you approve. A song that did not match can be searched for in the catalog and added by hand. A playlist's song the catalog does not have can be added as the file lists it, when the file gives its title and artist.
 - Export to **JSPF**, round-trippable back into Synthseek, or to **M3U**, listing each file by its path on the server.
 - Add the tracks of an **M3U** file to a playlist you already have. It shows what matched before anything is added.
 - Duplicate tracks within an imported playlist are collapsed, with a count of how many were skipped.

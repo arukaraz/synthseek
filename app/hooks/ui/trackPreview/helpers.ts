@@ -1,3 +1,4 @@
+import { streamUrlFor } from "../player/helpers";
 import { TRACK_PREVIEW } from "./constants";
 import type { PreviewClip, PreviewClock, PreviewSnapshot, PreviewStatus } from "./types";
 
@@ -21,6 +22,16 @@ export function fileAuditionClip(fileId: string, title: string, durationSeconds:
     key: `${TRACK_PREVIEW.FILE_KEY_PREFIX}${fileId}`,
     subject: "file",
     src: libraryCopyAudioSrc(fileId),
+    title,
+    fallbackSeconds: durationSeconds,
+  };
+}
+
+export function libraryTrackClip(trackId: string, title: string, durationSeconds: number | null): PreviewClip {
+  return {
+    key: `${TRACK_PREVIEW.TRACK_KEY_PREFIX}${trackId}`,
+    subject: "file",
+    src: streamUrlFor(trackId, null, 0, null),
     title,
     fallbackSeconds: durationSeconds,
   };

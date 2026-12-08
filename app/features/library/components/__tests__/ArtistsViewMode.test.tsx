@@ -33,9 +33,21 @@ vi.mock("@features/content-detail", () => ({
 
 vi.mock("sonner", () => ({ toast: { error: toastErrorMock } }));
 
+const artists = vi.hoisted(() => ({ onlyLocal: false }));
+const showArtistTracksMock = vi.hoisted(() => vi.fn());
+
 vi.mock("@hooks/api", () => ({
   useLibraryArtists: () => ({
-    items: [{ artist: "Daft Punk", trackCount: 42, albumCount: 6, albumArt: null, genre: "electronic" }],
+    items: [
+      {
+        artist: "Daft Punk",
+        trackCount: 42,
+        albumCount: 6,
+        albumArt: null,
+        genre: "electronic",
+        onlyLocal: artists.onlyLocal,
+      },
+    ],
     total: 1,
     facets: {},
     isLoading: false,
@@ -73,6 +85,7 @@ function makeProps(): LibraryViewModeProps {
     direction: undefined,
     filters: {},
     facetSearch: {},
+    showArtistTracks: showArtistTracksMock,
   };
   return {
     controller: controller as unknown as LibraryViewModeProps["controller"],
@@ -85,6 +98,8 @@ describe("ArtistsViewMode", () => {
     fetchMock.mockReset();
     openForResultMock.mockReset();
     toastErrorMock.mockReset();
+    showArtistTracksMock.mockReset();
+    artists.onlyLocal = false;
   });
 
   afterEach(() => {
@@ -109,6 +124,19 @@ describe("ArtistsViewMode", () => {
     await waitFor(() => expect(openForResultMock).toHaveBeenCalledTimes(1));
     expect(fetchMock).toHaveBeenCalledWith({ name: "Daft Punk" });
     expect(artistRequestItemMock).toHaveBeenCalledWith({ id: "dz-1", name: "Daft Punk", cover: null });
+    expect(toastErrorMock).not.toHaveBeenCalled();
+    expect(showArtistTracksMock).not.toHaveBeenCalled();
+  });
+
+  it("shows the tracks of an artist the catalog does not know instead of looking the artist up", async () => {
+    artists.onlyLocal = true;
+    const { user } = renderWithProviders(<ArtistsViewMode {...makeProps()} />);
+
+    await user.click(screen.getByRole("button", { name: /Open details for/i }));
+
+    expect(showArtistTracksMock).toHaveBeenCalledWith("Daft Punk");
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(openForResultMock).not.toHaveBeenCalled();
     expect(toastErrorMock).not.toHaveBeenCalled();
   });
 

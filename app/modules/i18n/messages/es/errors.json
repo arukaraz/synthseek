@@ -7,6 +7,10 @@
     "title": "Se requiere rol de administrador",
     "description": "Necesitas un rol de administrador para hacer eso."
   },
+  "TRUSTED_ROLE_REQUIRED": {
+    "title": "Se requiere rol de confianza",
+    "description": "Solo un administrador o un miembro de confianza puede hacer eso."
+  },
   "INVALID_CREDENTIALS": {
     "title": "Credenciales inválidas",
     "description": "Revisa tu usuario y contraseña e inténtalo de nuevo."
@@ -332,32 +336,88 @@
     "description": "Puede ser privada o estar eliminada, o ser una de las listas propias de Spotify, que Spotify ya no comparte con las apps conectadas. Si puedes abrirla en Spotify, copia sus canciones a una lista tuya e importa esa copia desde tu biblioteca."
   },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
-    "title": "Lote de subida no encontrado",
-    "description": "El lote ya no existe. Actualiza e inténtalo de nuevo."
+    "title": "Subida no encontrada",
+    "description": "Esta subida ya no existe. Empieza una nueva."
   },
   "DROP_IMPORT_FILE_NOT_FOUND": {
     "title": "Archivo no encontrado",
-    "description": "El archivo ya no existe en este lote."
+    "description": "El archivo ya no está en esta subida."
   },
   "DROP_IMPORT_FILE_NOT_MATCHABLE": {
-    "title": "El archivo no se puede emparejar",
-    "description": "Solo los archivos en espera de coincidencia pueden asignarse a una canción."
+    "title": "El archivo no se puede cambiar ahora",
+    "description": "Ese paso no se aplica al archivo tal como está. Actualiza la lista."
   },
   "DROP_IMPORT_FILE_NOT_AWAITING_CHOICE": {
     "title": "El archivo no espera una elección",
-    "description": "Ya se eligió. Actualiza el lote."
+    "description": "Ya se eligió. Actualiza la lista."
   },
   "DROP_IMPORT_CHOICE_UNREADABLE": {
     "title": "No se puede leer esta elección",
-    "description": "Descarta el archivo y vuelve a subirlo."
+    "description": "Deja fuera el archivo y vuelve a subirlo."
   },
   "DROP_IMPORT_COPY_NOT_COMPARED": {
     "title": "No se pudieron comparar los dos archivos",
     "description": "No se cambió nada. Vuelve a intentarlo en un momento."
   },
   "DROP_IMPORT_FILE_IN_FLIGHT": {
-    "title": "El archivo se está importando",
-    "description": "Espera a que termine la importación y vuelve a intentarlo."
+    "title": "El archivo está ocupado",
+    "description": "Cambió o se está añadiendo. Espera un momento y vuelve a intentarlo."
+  },
+  "DROP_IMPORT_ALBUM_NOT_FOUND": {
+    "title": "Álbum no encontrado",
+    "description": "Estos archivos ya no están agrupados como ese álbum. Actualiza la lista."
+  },
+  "LOCAL_TRACK_ALREADY_MATCHED": {
+    "title": "Ya está emparejada",
+    "description": "Esta canción ya está emparejada con el catálogo. Actualiza la lista."
+  },
+  "LOCAL_TRACK_SONG_IN_LIBRARY": {
+    "title": "Ya tienes esta canción",
+    "description": "Tu biblioteca ya tiene esa canción del catálogo. Elígela de nuevo para juntar las dos."
+  },
+  "LOCAL_TRACK_SONG_NOT_IN_LIBRARY": {
+    "title": "La canción ya no está en tu biblioteca",
+    "description": "La canción con la que ibas a juntarla ya no está. Elígela de nuevo para emparejarla."
+  },
+  "LOCAL_TRACK_JOIN_BUSY": {
+    "title": "Aún se está descargando",
+    "description": "La canción que ya tienes aún se está descargando. Júntalas cuando termine."
+  },
+  "LOCAL_TRACK_TAGS_NOT_EDITABLE": {
+    "title": "No se pueden editar las etiquetas",
+    "description": "Solo se puede editar una canción añadida desde un archivo de audio con sus propias etiquetas."
+  },
+  "LOCAL_TRACK_TAGS_INCOMPLETE": {
+    "title": "Faltan el título o el artista",
+    "description": "Una canción necesita un título y un artista."
+  },
+  "LOCAL_TRACK_FILE_MISSING": {
+    "title": "Archivo no encontrado",
+    "description": "El archivo de esta canción no está en la carpeta de la biblioteca."
+  },
+  "LOCAL_TRACK_FILE_SHARED": {
+    "title": "El archivo está compartido",
+    "description": "Este archivo tiene otro enlace en el disco, así que sus etiquetas no se tocan."
+  },
+  "LOCAL_TRACK_TAG_WRITE_FAILED": {
+    "title": "Etiquetas no guardadas",
+    "description": "No se pudieron escribir las etiquetas en el archivo."
+  },
+  "DROP_IMPORT_FILE_NOT_LEFT_OUT": {
+    "title": "El archivo no estaba fuera",
+    "description": "Solo se puede devolver un archivo que dejaste fuera. Actualiza la lista."
+  },
+  "DROP_IMPORT_FILE_GONE": {
+    "title": "La subida ya no está",
+    "description": "La subida de este archivo ya se limpió. Súbelo de nuevo para añadirlo."
+  },
+  "DROP_IMPORT_NOTHING_TO_UNDO": {
+    "title": "Nada que deshacer",
+    "description": "No queda ningún paso anterior en esta subida."
+  },
+  "DROP_IMPORT_FILE_ALREADY_ADDED": {
+    "title": "El archivo ya está en tu biblioteca",
+    "description": "Un archivo que ya se añadió no se puede dejar fuera."
   },
   "RECYCLE_BIN_BUSY": {
     "title": "La papelera está ocupada",

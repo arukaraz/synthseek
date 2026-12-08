@@ -17,7 +17,7 @@ import {
 } from "../styles";
 import type { NotFoundRowProps } from "../types";
 
-export function NotFoundRow({ entry, onPick }: NotFoundRowProps) {
+export function NotFoundRow({ entry, keep, onPick }: NotFoundRowProps) {
   const { t } = useTranslation("library");
   const [searching, setSearching] = useState(false);
   const { track } = entry;
@@ -25,6 +25,15 @@ export function NotFoundRow({ entry, onPick }: NotFoundRowProps) {
   return (
     <li className={notFoundRow()}>
       <div className={notFoundLine()}>
+        {keep === null ? null : (
+          <input
+            type="checkbox"
+            className="accent-primary-500 size-4 shrink-0 cursor-pointer"
+            checked={keep.selected}
+            onChange={keep.onToggle}
+            aria-label={t("jspfImport.track.selectAria", { title: track.title })}
+          />
+        )}
         <div className={missingThumb()} aria-hidden="true" />
         <div className={trackInfo()}>
           <span className={missingTitle()}>{track.title}</span>

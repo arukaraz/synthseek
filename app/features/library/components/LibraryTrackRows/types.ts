@@ -1,13 +1,14 @@
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 
 import type { LibrarySelection } from "../../hooks/useLibrarySelection";
-import type { LibraryFileActions } from "../../types";
+import type { LibraryFileActions, LibraryLocalActions } from "../../types";
 
 interface TrackRowActions {
   onPlay: (trackId: string) => void;
   onEnqueue: (trackIds: string[]) => Promise<boolean>;
   onSearchBetterQuality: (trackIds: string[]) => void;
   fileActions: LibraryFileActions;
+  localActions: LibraryLocalActions;
 }
 
 export interface LibraryTrackRowsProps extends TrackRowActions {

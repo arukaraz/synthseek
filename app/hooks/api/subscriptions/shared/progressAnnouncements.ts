@@ -98,6 +98,10 @@ export function announceDropImport(event: DropImportUpdatePayload, viewerId: str
     begin(key, i18n.t("components:a11yMode.progress.importStarted"));
     return;
   }
+  if (status === DropImportBatchStatus.enum.review) {
+    settle(key, i18n.t("components:a11yMode.progress.importReview"));
+    return;
+  }
   if (status === DropImportBatchStatus.enum.failed) {
     settle(key, i18n.t("components:a11yMode.progress.importFailed"));
     return;

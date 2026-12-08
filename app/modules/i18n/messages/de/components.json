@@ -19,7 +19,8 @@
       "downloadFailed": "Download fehlgeschlagen",
       "importStarted": "Import gestartet",
       "importFinished": "Import beendet, {{imported}} importiert, {{failed}} fehlgeschlagen",
-      "importFailed": "Import fehlgeschlagen"
+      "importFailed": "Import fehlgeschlagen",
+      "importReview": "Deine Dateien sind bereit zur Prüfung"
     },
     "plex": {
       "copy": "Anmeldelink kopieren",

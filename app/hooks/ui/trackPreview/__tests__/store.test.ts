@@ -42,7 +42,7 @@ vi.mock("@hooks/ui/player", () => ({
 
 import { FakeAudio } from "@test/mocks/audio.mock";
 
-import { catalogPreviewClip, fileAuditionClip } from "../helpers";
+import { catalogPreviewClip, fileAuditionClip, libraryTrackClip } from "../helpers";
 import { getSnapshot, previewClock, resetTrackPreview, seekPreview, stopPreview, togglePreview } from "../store";
 
 const ONE = catalogPreviewClip("3135556", "One More Time");
@@ -90,6 +90,16 @@ describe("the preview clips", () => {
       key: "file:f 1",
       src: "/api/v1/library-copies/f%201/audio",
       fallbackSeconds: 242,
+    });
+  });
+
+  it("point a library track at its own stream, as recorded and from the start", () => {
+    expect(libraryTrackClip("t/1", "Mine", 187)).toEqual({
+      key: "track:t/1",
+      subject: "file",
+      src: "/api/v1/library/tracks/t%2F1/stream",
+      title: "Mine",
+      fallbackSeconds: 187,
     });
   });
 });

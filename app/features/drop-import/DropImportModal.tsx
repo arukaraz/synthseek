@@ -12,13 +12,12 @@ import { closeButton } from "@components/ui/styles";
 import { useDropImportBatch, useDropImportUpload } from "@hooks/api";
 import type { DropImportRejectedEntry, DropImportUploadOutcome } from "@hooks/api";
 
-import { CheckFooter } from "./components/CheckFooter";
-import { CheckStep } from "./components/CheckStep";
 import { DoneStep } from "./components/DoneStep";
 import { RejectedFilesList } from "./components/RejectedFilesList";
+import { ReviewStep } from "./components/ReviewStep";
 import { UploadPanel } from "./components/UploadPanel";
-import { DROP_IMPORT_STEPS, STEP_DESCRIPTION_KEYS, STEP_LABEL_KEYS } from "./constants";
-import { deriveStep, keepsDockOnClose } from "./helpers";
+import { DROP_IMPORT_STEPS, STEP_LABEL_KEYS } from "./constants";
+import { deriveStep, descriptionKeyOf, keepsDockOnClose } from "./helpers";
 import { useMinimizedDropImport } from "./hooks/useMinimizedDropImport";
 import { usePlaylistHandoff } from "./hooks/usePlaylistHandoff";
 import { errorText, modalBody, modalContent, modalHeader, modalHeading } from "./styles";
@@ -108,8 +107,7 @@ export function DropImportModal({ open, onOpenChange, initialBatchId = null }: D
   const step = deriveStep(batch.data, chosenStep);
   const loading = batchId !== null && batch.data === undefined;
   const minimizable = batchId !== null && !isUploading;
-  const descriptionKey = STEP_DESCRIPTION_KEYS[step];
-  const undescribed = descriptionKey === null ? { "aria-describedby": undefined } : {};
+  const reviewing = step === "check" && batch.data !== undefined;
 
   return (
     <>
@@ -120,11 +118,11 @@ export function DropImportModal({ open, onOpenChange, initialBatchId = null }: D
           else close();
         }}
       >
-        <DialogContent animation="panel" className={modalContent()} {...undescribed}>
+        <DialogContent animation="panel" className={modalContent({ wide: reviewing })}>
           <div className={modalHeader()}>
             <div className={modalHeading({ minimizable })}>
               <DialogTitle>{t("dropImport.modal.title")}</DialogTitle>
-              {descriptionKey === null ? null : <DialogDescription>{t(descriptionKey)}</DialogDescription>}
+              <DialogDescription>{t(descriptionKeyOf(step, batch.data))}</DialogDescription>
             </div>
             <Stepper
               steps={DROP_IMPORT_STEPS.map((key) => t(STEP_LABEL_KEYS[key]))}
@@ -148,7 +146,7 @@ export function DropImportModal({ open, onOpenChange, initialBatchId = null }: D
           {loading ? (
             <div className={modalBody()}>
               {batch.isError ? (
-                <span className={errorText()}>{t("dropImport.check.loadError")}</span>
+                <span className={errorText()}>{t("dropImport.modal.loadError")}</span>
               ) : (
                 <div className="flex justify-center py-8">
                   <Spinner size="md" />
@@ -161,17 +159,20 @@ export function DropImportModal({ open, onOpenChange, initialBatchId = null }: D
               <RejectedFilesList entries={rejected} />
             </div>
           ) : step === "check" ? (
-            <>
-              <div className={modalBody()}>
-                <CheckStep batch={batch.data} rejected={rejected} />
-              </div>
-              <CheckFooter batch={batch.data} onClose={close} onForward={() => setChosenStep("done")} />
-            </>
+            <ReviewStep
+              key={batch.data.id}
+              batch={batch.data}
+              rejected={rejected}
+              uploader={uploader}
+              onRejected={setRejected}
+              onAdd={() => setChosenStep(null)}
+              onForward={() => setChosenStep(null)}
+              onClose={close}
+            />
           ) : (
             <DoneStep
               batch={batch.data}
               handoff={handoff}
-              onBackToCheck={() => setChosenStep(null)}
               onBack={() => setChosenStep("check")}
               onClose={close}
               onRestart={restart}

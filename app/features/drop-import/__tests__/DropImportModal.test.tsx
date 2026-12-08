@@ -12,11 +12,13 @@ const spies = vi.hoisted(() => ({
   isUploading: false,
 }));
 
-vi.mock("@modules/providers/AuthProvider", () => ({
-  useAuthContext: () => ({ currentUser: { id: "user-a" } }),
-}));
+vi.mock(
+  "@modules/providers/AuthProvider",
+  async () => (await import("../components/ReviewStep/__tests__/apiHooks")).authProvider
+);
 
-vi.mock("@hooks/api", () => ({
+vi.mock("@hooks/api", async () => ({
+  ...(await import("../components/ReviewStep/__tests__/apiHooks")).apiHooks,
   useDropImportBatch: (batchId: string | null) => {
     spies.batchIds.push(batchId);
     return batchId === null ? { data: undefined, isError: false } : spies.batch;
@@ -27,10 +29,6 @@ vi.mock("@hooks/api", () => ({
     isUploading: spies.isUploading,
     progress: null,
   }),
-  useDiscardDropImportFile: () => ({ mutate: vi.fn(), isPending: false }),
-  useMatchDropImportFile: () => ({ mutate: vi.fn(), isPending: false }),
-  useResolveDropImportCollision: () => ({ mutate: vi.fn(), isPending: false }),
-  useSearchContent: () => ({ data: undefined, isLoading: false, isError: false }),
 }));
 
 vi.mock("@hooks/api/queries/library/useEditablePlaylists", () => ({
@@ -53,21 +51,66 @@ vi.mock("@features/content-detail", () => ({
   playlistLibraryTarget: vi.fn(),
 }));
 
+import { resetApiHooks, steps } from "../components/ReviewStep/__tests__/apiHooks";
 import { MINIMIZED_BATCH_STORAGE_KEY } from "../constants";
 import { DropImportModal } from "../DropImportModal";
-import { makeBatch, makeFile } from "./fixtures";
+import { makeBatch, makeFile, makeMatch } from "./fixtures";
 
 function currentStep(): string | null {
   return document.querySelector("[aria-current=step]")?.textContent ?? null;
 }
 
+function readyFile(id: string) {
+  return makeFile({ id, original_name: `${id}.mp3`, status: "ready", match: makeMatch(), identified_by: "both" });
+}
+
+function waitingFile(id: string) {
+  return makeFile({ id, original_name: `${id}.mp3`, status: "pending_match" });
+}
+
+function addedFile(id: string, requestId: string) {
+  return makeFile({ id, original_name: `${id}.mp3`, track_request_id: requestId });
+}
+
+function reviewBatch() {
+  return makeBatch({
+    status: "review",
+    total_files: 2,
+    pending_files: 1,
+    ready_files: 1,
+    files: [readyFile("a"), waitingFile("b")],
+  });
+}
+
+function partialBatch() {
+  return makeBatch({
+    status: "partial",
+    total_files: 2,
+    imported_files: 1,
+    pending_files: 1,
+    files: [addedFile("a", "t1"), waitingFile("b")],
+  });
+}
+
+function show(batch: DropImportBatchWithFiles, onOpenChange = vi.fn()) {
+  spies.batch.data = batch;
+  const view = render(<DropImportModal open onOpenChange={onOpenChange} initialBatchId="batch-1" />);
+  return {
+    onOpenChange,
+    update: (next: DropImportBatchWithFiles) => {
+      spies.batch.data = next;
+      view.rerender(<DropImportModal open onOpenChange={onOpenChange} initialBatchId="batch-1" />);
+    },
+  };
+}
+
 describe("DropImportModal", () => {
   beforeEach(() => {
+    resetApiHooks();
     spies.batchIds = [];
     spies.batch.data = undefined;
     spies.batch.isError = false;
     spies.isUploading = false;
-    spies.cancel.mockClear();
     window.localStorage.clear();
   });
 
@@ -76,72 +119,148 @@ describe("DropImportModal", () => {
 
     expect(currentStep()).toBe("Upload");
     expect(screen.getByRole("button", { name: "Upload audio files" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+      "Add music files from your computer. A .zip works too."
+    );
     expect(spies.batchIds.every((id) => id === null)).toBe(true);
   });
 
-  it("opens a linked batch on Check while a file waits, and moves to Done on Skip for now", async () => {
-    spies.batch.data = makeBatch({
-      status: "partial",
-      total_files: 2,
-      imported_files: 1,
-      pending_files: 1,
-      files: [makeFile({ track_request_id: "t1" }), makeFile({ id: "b", status: "pending_match" })],
-    });
+  it("says a linked upload could not be loaded", () => {
+    spies.batch.isError = true;
     render(<DropImportModal open onOpenChange={vi.fn()} initialBatchId="batch-1" />);
 
     expect(spies.batchIds).toContain("batch-1");
-    expect(currentStep()).toBe("Check");
-    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-describedby");
-    await userEvent.click(screen.getByRole("button", { name: "Skip for now" }));
-
-    expect(currentStep()).toBe("Done");
-    expect(screen.getByRole("dialog")).toHaveAccessibleDescription("All done.");
-    await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
-    expect(currentStep()).toBe("Check");
+    expect(screen.getByText("This upload could not be loaded.")).toBeInTheDocument();
   });
 
-  it("goes back from Done to look at Check when nothing waits, and forward again with Continue", async () => {
-    spies.batch.data = makeBatch({
-      status: "completed",
-      total_files: 1,
-      imported_files: 1,
-      files: [makeFile({ track_request_id: "t1" })],
-    });
-    render(<DropImportModal open onOpenChange={vi.fn()} initialBatchId="batch-1" />);
+  it("holds an upload on Check until Add is pressed, then lands on Done when it is added", async () => {
+    const view = show(reviewBatch());
+
+    expect(currentStep()).toBe("Check");
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+      "Check what we found. Nothing is added until you press Add."
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Add 1 song" }));
+    expect(steps.confirm).toHaveBeenCalledWith({ batchId: "batch-1" });
+
+    view.update(
+      makeBatch({
+        status: "processing",
+        total_files: 2,
+        pending_files: 1,
+        files: [{ ...readyFile("a"), status: "importing" }, waitingFile("b")],
+      })
+    );
+    expect(currentStep()).toBe("Check");
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription("Adding your songs.");
+
+    view.update(partialBatch());
+    expect(currentStep()).toBe("Done");
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription("All done.");
+  });
+
+  it("describes an upload whose files are still being read", () => {
+    show(
+      makeBatch({
+        status: "processing",
+        total_files: 1,
+        files: [makeFile({ id: "a", original_name: "a.mp3", status: "received" })],
+      })
+    );
+
+    expect(currentStep()).toBe("Check");
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+      "Reading your files. What needs you shows up as each one is read."
+    );
+  });
+
+  it("opens a finished upload on Done, goes to Check from the waiting chip and forward with Continue", async () => {
+    show(partialBatch());
+
+    expect(currentStep()).toBe("Done");
+    await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
+
+    expect(currentStep()).toBe("Check");
+    expect(screen.queryByRole("button", { name: /^Add \d+ song/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+    expect(currentStep()).toBe("Done");
+  });
+
+  it("goes back from Done to look at Check when nothing waits", async () => {
+    show(makeBatch({ status: "completed", total_files: 1, imported_files: 1, files: [addedFile("a", "t1")] }));
     expect(currentStep()).toBe("Done");
 
     await userEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(currentStep()).toBe("Check");
-    expect(screen.queryByText("Everything else is done.")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Skip for now" })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(currentStep()).toBe("Check");
+    expect(screen.getByRole("button", { name: "Continue" })).toBeInTheDocument();
+  });
+
+  it("lands on Done after a later Add even when Check was opened by hand before", async () => {
+    const view = show(partialBatch());
+    await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
+
+    view.update(
+      makeBatch({
+        status: "review",
+        total_files: 2,
+        imported_files: 1,
+        ready_files: 1,
+        files: [addedFile("a", "t1"), readyFile("b")],
+      })
+    );
+    expect(currentStep()).toBe("Check");
+    await userEvent.click(screen.getByRole("button", { name: "Add 1 song" }));
+
+    view.update(
+      makeBatch({
+        status: "completed",
+        total_files: 2,
+        imported_files: 2,
+        files: [addedFile("a", "t1"), addedFile("b", "t2")],
+      })
+    );
+
     expect(currentStep()).toBe("Done");
+  });
+
+  it("stays on Check when a finished upload opened by hand goes back to review", async () => {
+    const view = show(partialBatch());
+    await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
+
+    view.update(
+      makeBatch({
+        status: "review",
+        total_files: 2,
+        imported_files: 1,
+        ready_files: 1,
+        files: [addedFile("a", "t1"), readyFile("b")],
+      })
+    );
+    view.update(partialBatch());
+
+    expect(currentStep()).toBe("Check");
   });
 
   it("keeps the chosen playlist across a trip back to Check and offers only the song that landed later", async () => {
     spies.addMutate.mockImplementation((_input, options: { onSuccess: () => void }) => options.onSuccess());
-    const first = makeFile({ track_request_id: "t1" });
-    spies.batch.data = makeBatch({
-      status: "partial",
-      total_files: 2,
-      imported_files: 1,
-      pending_files: 1,
-      files: [first, makeFile({ id: "b", original_name: "02 B.mp3", status: "pending_match" })],
-    });
-    const { rerender } = render(<DropImportModal open onOpenChange={vi.fn()} initialBatchId="batch-1" />);
-    await userEvent.click(screen.getByRole("button", { name: "Skip for now" }));
+    const view = show(partialBatch());
     await userEvent.click(screen.getByRole("radio", { name: /Corridos/ }));
     await userEvent.click(screen.getByRole("button", { name: "Add to Corridos" }));
     await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
     expect(currentStep()).toBe("Check");
 
-    spies.batch.data = makeBatch({
-      total_files: 2,
-      imported_files: 2,
-      files: [first, makeFile({ id: "b", original_name: "02 B.mp3", track_request_id: "t2" })],
-    });
-    rerender(<DropImportModal open onOpenChange={vi.fn()} initialBatchId="batch-1" />);
+    view.update(
+      makeBatch({
+        status: "completed",
+        total_files: 2,
+        imported_files: 2,
+        files: [addedFile("a", "t1"), addedFile("b", "t2")],
+      })
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     expect(currentStep()).toBe("Done");
     expect(screen.getByRole("radio", { name: /Corridos/ })).toHaveAttribute("aria-checked", "true");
@@ -149,25 +268,32 @@ describe("DropImportModal", () => {
     expect(spies.addMutate).toHaveBeenLastCalledWith({ playlistId: "pl-1", trackIds: ["t2"] }, expect.anything());
   });
 
-  it("closes from Check without a skip while the batch still runs, leaving the batch in the dock", async () => {
-    const onOpenChange = vi.fn();
-    spies.batch.data = makeBatch({ status: "processing", total_files: 1, files: [makeFile({ status: "importing" })] });
-    render(<DropImportModal open onOpenChange={onOpenChange} initialBatchId="batch-1" />);
+  it("leaves an upload that waits for Add in the dock when it is closed", async () => {
+    const view = show(reviewBatch());
 
-    expect(screen.queryByRole("button", { name: "Skip for now" })).not.toBeInTheDocument();
     await userEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    expect(view.onOpenChange).toHaveBeenCalledWith(false);
+    expect(window.localStorage.getItem(MINIMIZED_BATCH_STORAGE_KEY)).toBe("user-a/batch-1");
+  });
+
+  it("leaves a finished upload with files still waiting in the dock when it is closed", async () => {
+    const view = show(partialBatch());
+
+    await userEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
+
+    expect(view.onOpenChange).toHaveBeenCalledWith(false);
     expect(window.localStorage.getItem(MINIMIZED_BATCH_STORAGE_KEY)).toBe("user-a/batch-1");
   });
 
   it("minimizes a batch into the dock from the header button", async () => {
-    const onOpenChange = vi.fn();
-    spies.batch.data = makeBatch({ status: "processing", total_files: 1, files: [makeFile({ status: "importing" })] });
-    render(<DropImportModal open onOpenChange={onOpenChange} initialBatchId="batch-1" />);
+    const view = show(
+      makeBatch({ status: "processing", total_files: 1, files: [{ ...readyFile("a"), status: "importing" }] })
+    );
 
     await userEvent.click(screen.getByRole("button", { name: "Minimize" }));
 
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(view.onOpenChange).toHaveBeenCalledWith(false);
     expect(window.localStorage.getItem(MINIMIZED_BATCH_STORAGE_KEY)).toBe("user-a/batch-1");
   });
 
@@ -179,17 +305,11 @@ describe("DropImportModal", () => {
 
   it("forgets the minimized batch when a finished batch is closed", async () => {
     window.localStorage.setItem(MINIMIZED_BATCH_STORAGE_KEY, "user-a/batch-1");
-    const onOpenChange = vi.fn();
-    spies.batch.data = makeBatch({
-      total_files: 1,
-      imported_files: 1,
-      files: [makeFile({ track_request_id: "t1" })],
-    });
-    render(<DropImportModal open onOpenChange={onOpenChange} initialBatchId="batch-1" />);
+    const view = show(makeBatch({ total_files: 1, imported_files: 1, files: [addedFile("a", "t1")] }));
 
     await userEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
 
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(view.onOpenChange).toHaveBeenCalledWith(false);
     expect(window.localStorage.getItem(MINIMIZED_BATCH_STORAGE_KEY)).toBe("");
   });
 

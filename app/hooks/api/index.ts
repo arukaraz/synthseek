@@ -36,6 +36,13 @@ export { useTrackLyrics } from "./queries/library/useTrackLyrics";
 export { useLibraryCounts } from "./queries/library/useLibraryCounts";
 export { usePlayableTracksFetcher } from "./queries/library/usePlayableTracksFetcher";
 export { useHasPlayableTracks } from "./queries/library/useHasPlayableTracks";
+export { useLocalLinkPreview, useLocalTrackCandidates, useLocalTrackTags } from "./queries/library/useLocalTrack";
+export {
+  useEditLocalTags,
+  useJoinLocalTrack,
+  useLinkLocalTrack,
+  useLocalCoverUpload,
+} from "./mutations/library/useLocalTrack";
 export {
   useActivePlayback,
   useFavoriteTracks,
@@ -95,9 +102,26 @@ export { useHoldRequestListRefresh } from "./subscriptions/useHoldRequestListRef
 export { useHoldRequestListRows } from "./subscriptions/useHoldRequestListRows";
 
 export { useDropImportBatch } from "./queries/import/useDropImportBatch";
-export { useMatchDropImportFile } from "./mutations/import/useMatchDropImportFile";
-export { useDiscardDropImportFile } from "./mutations/import/useDiscardDropImportFile";
-export { useResolveDropImportCollision } from "./mutations/import/useResolveDropImportCollision";
+export { useDropImportSongCandidates } from "./queries/import/useDropImportSongCandidates";
+export { useDropImportAlbumGroup } from "./queries/import/useDropImportAlbumGroup";
+export {
+  useAssignDropImportAlbumTrack,
+  useConfirmDropImportBatch,
+  useDiscardDropImportFile,
+  useDiscardDropImportFiles,
+  useDissolveDropImportAlbumGroup,
+  useKeepDropImportOwnTags,
+  useKeepDropImportTwin,
+  useLeaveDropImportAlbumGroup,
+  useMatchDropImportFile,
+  useResolveDropImportCollision,
+  useRestoreDropImportFile,
+  useSaveDropImportOwnTags,
+  useSetDropImportAlbumEdition,
+  useSwapDropImportTwin,
+  useUndoDropImport,
+} from "./mutations/import/useDropImportSteps";
+export { useDropImportCoverUpload } from "./mutations/import/useDropImportCoverUpload";
 export { useDropImportUpload } from "./mutations/import/useDropImportUpload";
 export type {
   DropImportRejectedEntry,

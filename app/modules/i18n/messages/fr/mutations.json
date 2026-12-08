@@ -361,6 +361,8 @@
     "upgradeSkipUpgradesDisabled_other": "{{count}} avec mises à niveau désactivées",
     "upgradeSkipUpgradeError_one": "{{count}} n'a pas pu être mise en file",
     "upgradeSkipUpgradeError_other": "{{count}} n'ont pas pu être mises en file",
+    "upgradeSkipNotInCatalog_one": "{{count}} absente du catalogue",
+    "upgradeSkipNotInCatalog_other": "{{count}} absentes du catalogue",
     "bulkTracksTooManyTitle": "Trop de pistes sélectionnées",
     "bulkTracksTooManyDescription": "Les actions groupées traitent jusqu'à {{max}} pistes à la fois. Rien n'a été envoyé.",
     "tracksRequestFailed": "Impossible de demander les pistes",
@@ -413,16 +415,23 @@
     },
     "visibilityFailed": "Impossible de modifier la visibilité de la playlist"
   },
+  "localTrack": {
+    "linkFailed": "Impossible d'associer le morceau",
+    "joinFailed": "Impossible de réunir les morceaux",
+    "tagsFailed": "Impossible d'enregistrer les tags",
+    "coverFailed": "Impossible d'utiliser cette image comme pochette"
+  },
   "dropImport": {
-    "fileMatched": "Fichier associé et mis en file pour l'import",
-    "fileStillDiffers": "Il ressemble à un autre morceau. Voyez sa ligne pour l'utiliser quand même.",
-    "fileNeedsChoice": "Une copie est déjà dans votre bibliothèque. Choisissez-en une dans sa ligne.",
     "matchFailed": "Impossible d'associer le fichier",
-    "fileDiscarded": "Fichier écarté",
+    "tagsFailed": "Impossible d'enregistrer les tags",
+    "coverFailed": "Impossible d'utiliser cette image comme pochette",
     "discardFailed": "Impossible d'écarter le fichier",
-    "collisionKeptExisting": "La copie de votre bibliothèque est conservée",
-    "collisionUsedMine": "Votre fichier est importé à la place de la copie",
+    "restoreFailed": "Impossible de remettre le fichier",
     "collisionFailed": "Impossible d'appliquer votre choix",
+    "twinFailed": "Impossible de passer à cette copie",
+    "albumFailed": "Impossible de modifier l'album",
+    "addFailed": "Impossible d'ajouter vos morceaux",
+    "undoFailed": "Impossible d'annuler la dernière étape",
     "uploadComplete_one": "Téléversement terminé, {{count}} fichier reçu",
     "uploadComplete_other": "Téléversement terminé, {{count}} fichiers reçus",
     "uploadError": {
@@ -432,6 +441,7 @@
       "malformedUpload": "Le téléversement n'a pas pu être lu",
       "unexpectedField": "Le téléversement contenait des données inattendues",
       "noAcceptedFiles": "Aucun fichier audio pris en charge n'a été trouvé",
+      "batchNotFound": "Ce téléversement n'est plus ouvert. Commencez-en un nouveau.",
       "uploadFailed": "Le téléversement a échoué. Réessayez."
     }
   },

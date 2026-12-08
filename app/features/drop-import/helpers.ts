@@ -5,29 +5,28 @@ import type { DropImportUploadProgress } from "@hooks/api";
 import type { PreviewClip } from "@hooks/ui/trackPreview";
 import { extractAppCode } from "@modules/errors";
 import { formatBytes } from "@utils/formatters";
-import { foldText } from "@utils/search";
-import { isDropImportBatchInFlight } from "@utils/status-helpers";
+import { isDropImportBatchInFlight, isDropImportBatchSettled } from "@utils/status-helpers";
 
 import {
-  CONFLICT_HINT_KEYS,
-  FILE_STATUS_KEYS,
   MOSAIC_TILES,
-  NEEDS_HELP_STATUSES,
-  RESULT_SEGMENT_ORDER,
-  STAGED_AUDIO_PATH_PREFIX,
+  PHASE_DESCRIPTION_KEYS,
   STAGED_AUDIO_PATH_SUFFIX,
   STAGED_CLIP_KEY_PREFIX,
+  STAGED_FILE_PATH_PREFIX,
+  STANDING_OF_STATUS,
   STORED_BATCH_ID_MAX_LENGTH,
 } from "./constants";
 import type {
-  BatchSegment,
   ChosenStep,
   CollisionQuality,
   DropImportBatchWithFiles,
   DropImportFile,
-  DropImportIdentityConflict,
+  DropImportOwnTags,
   DropImportStep,
-  NeedsReason,
+  FileStanding,
+  NeedReason,
+  ReviewCounts,
+  ReviewPhase,
   UploadProgressView,
 } from "./types";
 
@@ -53,105 +52,61 @@ export function stripExtension(name: string): string {
   return dot > 0 ? name.slice(0, dot) : name;
 }
 
-function songParts(song: { artist: string | null; title: string | null }): string[] {
-  return [song.artist, song.title].filter((part): part is string => Boolean(part));
-}
-
-export function conflictSong(song: { artist: string | null; title: string | null }): string {
-  return songParts(song).join(" - ");
-}
-
-export function conflictHint(conflict: DropImportIdentityConflict): {
-  key: ParseKeys<"library">;
-  values: { matched: string; observed?: string };
-} {
-  const keys = CONFLICT_HINT_KEYS[conflict.kind];
-  const matched = conflictSong(conflict.matched);
-  const observed = songParts(conflict.observed);
-  return observed.length > 0
-    ? { key: keys.known, values: { matched, observed: observed.join(" - ") } }
-    : { key: keys.unknown, values: { matched } };
-}
-
-export function defaultMatchQuery(file: DropImportFile): string {
-  const conflict = file.identity_conflict;
-  const heard = conflict?.kind === "audio" ? songParts(conflict.observed) : [];
-  if (heard.length > 0) return heard.join(" ");
-  if (file.tag_artist && file.tag_title) return `${file.tag_artist} ${file.tag_title}`;
-  if (file.tag_title) return file.tag_title;
-  return stripExtension(file.original_name);
-}
-
-export function fileTitle(file: DropImportFile): string {
-  return file.tag_title ?? file.original_name;
+export function stagedFilePath(fileId: string, suffix: string): string {
+  return `${STAGED_FILE_PATH_PREFIX}${encodeURIComponent(fileId)}${suffix}`;
 }
 
 export function stagedFileClip(file: DropImportFile): PreviewClip {
   return {
     key: `${STAGED_CLIP_KEY_PREFIX}${file.id}`,
     subject: "file",
-    src: `${STAGED_AUDIO_PATH_PREFIX}${encodeURIComponent(file.id)}${STAGED_AUDIO_PATH_SUFFIX}`,
+    src: stagedFilePath(file.id, STAGED_AUDIO_PATH_SUFFIX),
     title: file.original_name,
     fallbackSeconds: file.duration_ms === null ? null : Math.round(file.duration_ms / 1000),
   };
 }
 
-export function needsHelp(file: DropImportFile): boolean {
-  return NEEDS_HELP_STATUSES.has(file.status);
+export function standingOf(file: DropImportFile): FileStanding {
+  return STANDING_OF_STATUS[file.status];
 }
 
-export function needsReason(file: DropImportFile): NeedsReason {
+export function ownTagsComplete(tags: Pick<DropImportOwnTags, "title" | "artist">): boolean {
+  return tags.title.trim() !== "" && tags.artist.trim() !== "";
+}
+
+export function needOf(file: DropImportFile, grouped: boolean): NeedReason | null {
   if (file.status === DropImportFileStatus.enum.awaiting_choice) return "copy";
-  return file.identity_conflict ? "conflict" : "unknown";
+  if (file.status !== DropImportFileStatus.enum.pending_match) return null;
+  if (file.own_tags !== null) return ownTagsComplete(file.own_tags) ? "retitle" : "title";
+  if (file.identity_conflict !== null) return file.identity_conflict.kind === "length" ? "length" : "conflict";
+  if (file.twin_of !== null && file.match !== null) return "twin";
+  if (grouped && file.group_album_id !== null && file.match === null) return "misfit";
+  return "nomatch";
 }
 
-export function matchesFileQuery(file: DropImportFile, foldedQuery: string): boolean {
-  if (foldedQuery === "") return true;
-  return [file.original_name, file.tag_title, file.tag_artist, file.tag_album].some(
-    (field) => field !== null && foldText(field).includes(foldedQuery)
-  );
+export function reviewCounts(files: readonly DropImportFile[]): ReviewCounts {
+  const of = (standing: FileStanding) => files.filter((file) => standingOf(file) === standing).length;
+  const counts = {
+    waiting: of("waiting"),
+    needs: of("needs"),
+    ready: of("ready"),
+    adding: of("adding"),
+    added: of("added"),
+    have: of("have"),
+    out: of("out"),
+    failed: of("failed"),
+  };
+  const identified = counts.ready + counts.adding + counts.added + counts.have + counts.out + counts.failed;
+  return { ...counts, identified, total: files.length };
 }
 
-export function sameResult(a: DropImportFileStatus, b: DropImportFileStatus): boolean {
-  return FILE_STATUS_KEYS[a] === FILE_STATUS_KEYS[b];
-}
-
-export function resultStatuses(): DropImportFileStatus[] {
-  return DropImportFileStatus.options.filter(
-    (status, index, all) => all.findIndex((other) => sameResult(other, status)) === index
-  );
-}
-
-export function batchSegments(batch: DropImportBatchWithFiles): BatchSegment[] {
-  return RESULT_SEGMENT_ORDER.map((status) => ({
-    status,
-    count: batch.files.filter((file) => sameResult(file.status, status)).length,
-  })).filter((segment) => segment.count > 0);
+export function reviewPhase(batch: DropImportBatchWithFiles): ReviewPhase {
+  if (!isDropImportBatchInFlight(batch.status)) return "review";
+  return batch.files.some((file) => standingOf(file) === "adding") ? "adding" : "reading";
 }
 
 export function segmentWidth(count: number, total: number): string {
   return `${total === 0 ? 0 : (count / total) * 100}%`;
-}
-
-export function tally<K>(keys: readonly K[]): Map<K, number> {
-  const counts = new Map<K, number>();
-  for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
-  return counts;
-}
-
-export function toggledId(ids: ReadonlySet<string>, id: string): ReadonlySet<string> {
-  const next = new Set(ids);
-  if (!next.delete(id)) next.add(id);
-  return next;
-}
-
-export function settledCount(batch: DropImportBatchWithFiles): number {
-  return batch.imported_files + batch.already_in_library_files + batch.failed_files + batch.discarded_files;
-}
-
-export function settledPercent(batch: DropImportBatchWithFiles): number {
-  if (batch.total_files === 0) return 0;
-  return Math.round((settledCount(batch) / batch.total_files) * 100);
 }
 
 export function isMissingBatchError(error: unknown): boolean {
@@ -174,7 +129,7 @@ export function minimizedBatchOf(raw: string, userId: string | null): string | n
 
 export function keepsDockOnClose(batch: DropImportBatchWithFiles | undefined): boolean {
   if (batch === undefined) return true;
-  return isDropImportBatchInFlight(batch.status) || batch.pending_files > 0;
+  return !isDropImportBatchSettled(batch.status) || batch.pending_files > 0;
 }
 
 export function uploadProgressView(progress: DropImportUploadProgress | null): UploadProgressView {
@@ -193,14 +148,21 @@ export function uploadProgressView(progress: DropImportUploadProgress | null): U
 
 export function deriveStep(batch: DropImportBatchWithFiles | undefined, chosen: ChosenStep): DropImportStep {
   if (batch === undefined) return "upload";
-  if (isDropImportBatchInFlight(batch.status)) return "check";
-  if (chosen !== null) return chosen;
-  return batch.pending_files > 0 ? "check" : "done";
+  if (!isDropImportBatchSettled(batch.status)) return "check";
+  return chosen ?? "done";
+}
+
+export function descriptionKeyOf(
+  step: DropImportStep,
+  batch: DropImportBatchWithFiles | undefined
+): ParseKeys<"library"> {
+  if (step === "check" && batch !== undefined) return PHASE_DESCRIPTION_KEYS[reviewPhase(batch)];
+  return step === "done" ? "dropImport.modal.description.done" : "dropImport.modal.description.upload";
 }
 
 export function nothingAdded(batch: DropImportBatchWithFiles): boolean {
   return (
-    !isDropImportBatchInFlight(batch.status) &&
+    isDropImportBatchSettled(batch.status) &&
     batch.pending_files === 0 &&
     batch.imported_files + batch.already_in_library_files === 0
   );
@@ -239,11 +201,19 @@ export function mosaicCovers(files: readonly DropImportFile[]): string[] {
   return [...new Set(covers)].slice(0, MOSAIC_TILES);
 }
 
+function albumNameOf(file: DropImportFile): string | null {
+  return file.match?.album ?? file.own_tags?.album ?? file.tag_album;
+}
+
 export function sharedAlbum(files: readonly DropImportFile[]): string | null {
   const albums = new Set(
-    files.filter((file) => file.status === DropImportFileStatus.enum.imported).map((file) => file.tag_album)
+    files.filter((file) => file.status === DropImportFileStatus.enum.imported).map((file) => albumNameOf(file) || null)
   );
   if (albums.size !== 1) return null;
   const [album] = albums;
   return album ?? null;
+}
+
+export function keptAsTheyAreCount(files: readonly DropImportFile[]): number {
+  return files.filter((file) => file.status === DropImportFileStatus.enum.imported && file.own_tags !== null).length;
 }

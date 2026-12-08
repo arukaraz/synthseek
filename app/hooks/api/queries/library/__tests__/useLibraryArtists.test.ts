@@ -33,6 +33,7 @@ function pageOf(input: LibraryArtistsInput): LibraryArtistsResult {
       albumCount: 1,
       albumArt: null,
       genre: null,
+      onlyLocal: false,
     })),
     total: TOTAL,
     facets: { genre: [{ value: "pop", label: "Pop", count: 3 }] },

@@ -2,7 +2,7 @@ import type { ColumnDef, RowAttrs } from "@components/ui/Table";
 import type { ReactNode } from "react";
 
 import type { LibrarySelection } from "../../hooks/useLibrarySelection";
-import type { LibraryFileActions } from "../../types";
+import type { LibraryFileActions, LibraryLocalActions } from "../../types";
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 
 export interface TrackColumnOptions {
@@ -10,6 +10,7 @@ export interface TrackColumnOptions {
   onEnqueue: (trackIds: string[]) => Promise<boolean>;
   onSearchBetterQuality: (trackIds: string[]) => void;
   fileActions: LibraryFileActions;
+  localActions: LibraryLocalActions;
   showLibraryPath: boolean;
 }
 

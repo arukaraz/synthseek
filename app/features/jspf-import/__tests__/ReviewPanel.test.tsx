@@ -30,6 +30,7 @@ function coverage(overrides: Partial<TrackCoverage> = {}): TrackCoverage {
     image: null,
     durationMs: 200_000,
     matched: true,
+    kept: false,
     method: "isrc",
     alreadyInLibrary: false,
     ...overrides,
@@ -77,6 +78,77 @@ describe("ReviewPanel", () => {
     expect(within(box).getByText("Interludio")).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Include Cerca del mar" })).toBeChecked();
     expect(screen.queryByRole("checkbox", { name: "Include Interludio" })).not.toBeInTheDocument();
+  });
+
+  describe("for a playlist that keeps the songs the catalog does not have", () => {
+    const KEEPING: ImportPreviewResult = {
+      collections: [
+        {
+          ...PREVIEW.collections[0],
+          tracks: [
+            coverage(),
+            coverage({ title: "Interludio", artist: "Marea Sur", matched: false, kept: true, method: "unmatched" }),
+            coverage({ title: "", artist: "Marea Sur", matched: false, kept: false, method: "unmatched" }),
+          ],
+        },
+      ],
+    };
+
+    it("boxes them as added the way the file lists them, each one chosen and able to be left out", async () => {
+      const onToggleTrack = vi.fn();
+      render(
+        <ReviewPanel
+          preview={KEEPING}
+          selected={new Set([trackKey(0, 0), trackKey(0, 1)])}
+          picks={new Map()}
+          onToggleTrack={onToggleTrack}
+          onPickTrack={vi.fn()}
+        />
+      );
+
+      const kept = screen.getByRole("region", {
+        name: "1 song is not in the catalog. It is added as the file lists it.",
+      });
+      expect(within(kept).getByText("Interludio")).toBeInTheDocument();
+      expect(within(kept).getByRole("checkbox", { name: "Include Interludio" })).toBeChecked();
+      expect(within(kept).getByRole("button", { name: "Find Interludio" })).toBeInTheDocument();
+      expect(screen.getByText("2 to download")).toBeInTheDocument();
+
+      await userEvent.click(within(kept).getByRole("checkbox", { name: "Include Interludio" }));
+
+      expect(onToggleTrack).toHaveBeenCalledWith(0, 1);
+    });
+
+    it("shows a kept song that was left out as not chosen, and stops counting it", () => {
+      render(
+        <ReviewPanel
+          preview={KEEPING}
+          selected={new Set([trackKey(0, 0)])}
+          picks={new Map()}
+          onToggleTrack={vi.fn()}
+          onPickTrack={vi.fn()}
+        />
+      );
+
+      expect(screen.getByRole("checkbox", { name: "Include Interludio" })).not.toBeChecked();
+      expect(screen.getByText("1 to download")).toBeInTheDocument();
+    });
+
+    it("still boxes a song it cannot keep as staying out, with nothing to choose", () => {
+      render(
+        <ReviewPanel
+          preview={KEEPING}
+          selected={new Set([trackKey(0, 0), trackKey(0, 1)])}
+          picks={new Map()}
+          onToggleTrack={vi.fn()}
+          onPickTrack={vi.fn()}
+        />
+      );
+
+      const out = screen.getByRole("region", { name: "1 song not found, it stays out" });
+      expect(within(out).queryByRole("checkbox")).not.toBeInTheDocument();
+      expect(within(out).queryByText("Interludio")).not.toBeInTheDocument();
+    });
   });
 
   it("finds a missing song in the catalog and hands the pick up", async () => {

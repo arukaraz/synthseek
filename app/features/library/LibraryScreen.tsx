@@ -13,12 +13,14 @@ import { ArtistsViewMode } from "./components/ArtistsViewMode";
 import { ImportBatchFromLink } from "./components/ImportBatchFromLink";
 import { LibraryFileFlow } from "./components/LibraryFileFlow";
 import { LibraryToolbar } from "./components/LibraryToolbar/LibraryToolbar";
+import { LocalTrackFlow } from "./components/LocalTrackFlow";
 import { PlaylistsViewMode } from "./components/PlaylistsViewMode";
 import { AddStationDialog, StationsViewMode } from "./components/StationsViewMode";
 import { TracksViewMode } from "./components/TracksViewMode";
 import { LIBRARY_DENSITY_STORAGE_KEY } from "./constants";
 import { countActiveFilters, isLibraryDensity, spendsSelection } from "./helpers";
 import { useLibraryFileRequest } from "./hooks/useLibraryFileRequest";
+import { useLibraryLocalRequest } from "./hooks/useLibraryLocalRequest";
 import { useLibrarySelection } from "./hooks/useLibrarySelection";
 import { useLibraryUrlState } from "./hooks/useLibraryUrlState";
 import { libraryBody, libraryScreen, libraryToolbarRow } from "./styles";
@@ -29,6 +31,7 @@ export function LibraryScreen() {
   const trackSelection = useLibrarySelection();
   const albumSelection = useSelection<LibraryAlbumItem>();
   const fileRequest = useLibraryFileRequest();
+  const localRequest = useLibraryLocalRequest();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [storedDensity, setDensity] = useLocalStorage(LIBRARY_DENSITY_STORAGE_KEY, "comfortable", isLibraryDensity);
   const density = isLibraryDensity(storedDensity) ? storedDensity : "comfortable";
@@ -86,7 +89,12 @@ export function LibraryScreen() {
 
       <div className={libraryBody()}>
         {controller.view === "tracks" ? (
-          <TracksViewMode {...viewProps} selection={trackSelection} fileActions={fileRequest.actions} />
+          <TracksViewMode
+            {...viewProps}
+            selection={trackSelection}
+            fileActions={fileRequest.actions}
+            localActions={localRequest.actions}
+          />
         ) : null}
         {controller.view === "albums" ? (
           <AlbumsViewMode {...viewProps} selection={albumSelection} fileActions={fileRequest.actions} />
@@ -106,6 +114,7 @@ export function LibraryScreen() {
           if (spendsSelection(request)) clearSelections();
         }}
       />
+      <LocalTrackFlow {...localRequest.flowProps} />
       <ImportBatchFromLink />
     </div>
   );

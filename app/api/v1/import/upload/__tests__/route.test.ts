@@ -60,6 +60,25 @@ describe("the upload proxy", () => {
     expect(await response.json()).toEqual({ batchId: "b1", totalFiles: 1, rejected: [] });
   });
 
+  it("carries the upload it adds to, so the files join that upload and do not start a new one", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ batchId: "b1", totalFiles: 3, rejected: [] }), {
+        status: 201,
+        headers: { "content-type": "application/json" },
+      })
+    );
+    const request = new NextRequest(
+      "https://synthseek.example/api/v1/import/upload?batchId=0b6f3f0e-7a55-4a0b-9d0a-2f1f0a9d7c11",
+      { method: "POST", body: "x", headers: { "content-type": "multipart/form-data; boundary=x" } }
+    );
+
+    await POST(request);
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      `${API_URL}/api/v1/import/upload?batchId=0b6f3f0e-7a55-4a0b-9d0a-2f1f0a9d7c11`
+    );
+  });
+
   it("passes the server's refusal through untouched", async () => {
     fetchMock.mockResolvedValueOnce(
       new Response(JSON.stringify({ error: "batchTooLarge" }), {

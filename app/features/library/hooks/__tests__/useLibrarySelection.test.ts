@@ -87,6 +87,17 @@ describe("useLibrarySelection", () => {
     expect(result.current.selectors.selectedUpgradableIds(items)).toEqual(["a"]);
   });
 
+  it("leaves a selected song the catalog does not know out of the upgradable ids", () => {
+    const items = [
+      makeTrack("a", RequestStatus.enum.complete),
+      { ...makeTrack("b", RequestStatus.enum.complete), local: true, source: "audio file" },
+    ];
+    const { result } = renderHook(() => useLibrarySelection());
+
+    act(() => result.current.setMany(["a", "b"], true));
+    expect(result.current.selectors.selectedUpgradableIds(items)).toEqual(["a"]);
+  });
+
   it("ignores complete rows that are not selected", () => {
     const items = [makeTrack("a", RequestStatus.enum.complete), makeTrack("b", RequestStatus.enum.complete)];
     const { result } = renderHook(() => useLibrarySelection());

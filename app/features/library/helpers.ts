@@ -13,6 +13,8 @@ import type {
 } from "@hooks/api/queries/library/types";
 import type { CheckboxPreview } from "@components/ui/Checkbox";
 import type { SelectionRange } from "@hooks/ui/useSelection";
+import i18n from "@locale";
+import { capitalize } from "@utils/string";
 import { isTextEntryTarget } from "@utils/text-entry";
 import type { KeyboardEvent } from "react";
 
@@ -20,6 +22,7 @@ import {
   EVERYONE_FILTER_KEY,
   FILTER_ON,
   GRID_ITEMS_SELECTOR,
+  LOCAL_ORIGIN_LABEL_KEYS,
   SHELF_COLLAPSE_AFTER_PX,
   SHELF_COLLAPSE_MIN_OVERFLOW_PX,
   VIEW_CONFIG,
@@ -47,6 +50,11 @@ import type {
 } from "./types";
 
 const FILTER_VALUE_SEPARATOR = ",";
+
+export function originLabel(value: string): string {
+  const key = LOCAL_ORIGIN_LABEL_KEYS[value];
+  return key === undefined ? capitalize(value) : i18n.t(`library:${key}`);
+}
 
 export function parseFilterValues(raw: string | undefined): string[] {
   if (!raw) return [];

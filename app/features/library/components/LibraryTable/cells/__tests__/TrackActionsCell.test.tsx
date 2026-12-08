@@ -4,11 +4,11 @@ import type { QueuePresence } from "@components/ui/QueueAddButton";
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 import { renderWithProviders, screen } from "@test/test-utils";
 
-const auth = vi.hoisted(() => ({ isAdmin: false }));
+const auth = vi.hoisted(() => ({ isAdmin: false, role: "member" }));
 const queue = vi.hoisted(() => ({ presence: "absent" as QueuePresence, remove: vi.fn() }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({
-  useAuthContext: () => ({ isAdmin: auth.isAdmin, currentUser: null, isLoading: false }),
+  useAuthContext: () => ({ isAdmin: auth.isAdmin, currentUser: { id: "u1", role: auth.role }, isLoading: false }),
 }));
 
 vi.mock("@hooks/ui/player", () => ({
@@ -26,6 +26,8 @@ function track(overrides?: Partial<LibraryTrackItem>): LibraryTrackItem {
     artist: "Daft Punk",
     status: "complete",
     source: "local",
+    local: false,
+    tagsEditable: false,
     format: "flac",
     request_type: "track",
     bitrate: 1411,
@@ -53,6 +55,7 @@ function track(overrides?: Partial<LibraryTrackItem>): LibraryTrackItem {
 const onEnqueue = vi.fn(async () => true);
 const onSearchBetterQuality = vi.fn();
 const fileActions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn() };
+const localActions = { openFind: vi.fn(), openTags: vi.fn() };
 
 function renderCell(item: LibraryTrackItem = track()) {
   return renderWithProviders(
@@ -61,6 +64,7 @@ function renderCell(item: LibraryTrackItem = track()) {
       onEnqueue={onEnqueue}
       onSearchBetterQuality={onSearchBetterQuality}
       fileActions={fileActions}
+      localActions={localActions}
     />
   );
 }
@@ -73,7 +77,67 @@ describe("TrackActionsCell", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     auth.isAdmin = false;
+    auth.role = "member";
     queue.presence = "absent";
+  });
+
+  it("offers nothing about the catalog for a song the catalog already knows", async () => {
+    auth.role = "trusted";
+    const { user } = renderCell(track({ tagsEditable: true }));
+    await openMenu(user);
+
+    expect(screen.queryByRole("menuitem", { name: /Find it in the catalog/i })).toBeNull();
+    expect(screen.queryByRole("menuitem", { name: /Edit tags/i })).toBeNull();
+    expect(screen.queryByText("Find it in the catalog first")).toBeNull();
+  });
+
+  it("lets a member find a local song in the catalog, without the tag editor", async () => {
+    const item = track({ local: true, tagsEditable: true, source: "audio file" });
+    const { user } = renderCell(item);
+    await openMenu(user);
+
+    expect(screen.queryByRole("menuitem", { name: /Edit tags/i })).toBeNull();
+    await user.click(screen.getByRole("menuitem", { name: "Find it in the catalog" }));
+
+    expect(localActions.openFind).toHaveBeenCalledWith(item);
+    expect(localActions.openTags).not.toHaveBeenCalled();
+  });
+
+  it("opens the tag editor for a trusted member on a song whose tags can be edited", async () => {
+    auth.role = "trusted";
+    const item = track({ local: true, tagsEditable: true, source: "audio file" });
+    const { user } = renderCell(item);
+    await openMenu(user);
+    await user.click(screen.getByRole("menuitem", { name: "Edit tags" }));
+
+    expect(localActions.openTags).toHaveBeenCalledWith(item);
+    expect(localActions.openFind).not.toHaveBeenCalled();
+  });
+
+  it("keeps the tag editor away from a local song whose tags cannot be edited", async () => {
+    auth.role = "admin";
+    const { user } = renderCell(track({ local: true, tagsEditable: false, source: "playlist file" }));
+    await openMenu(user);
+
+    expect(screen.getByRole("menuitem", { name: "Find it in the catalog" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: /Edit tags/i })).toBeNull();
+  });
+
+  it("turns the quality search off for a finished local song and says what to do first", async () => {
+    const { user } = renderCell(track({ local: true }));
+    await openMenu(user);
+
+    const upgrade = screen.getByRole("menuitem", { name: /Search better quality/i });
+    expect(upgrade).toHaveAttribute("aria-disabled", "true");
+    expect(upgrade).toHaveTextContent("Find it in the catalog first");
+  });
+
+  it("gives no reason while a local song is still in flight", async () => {
+    const { user } = renderCell(track({ local: true, status: "searching" }));
+    await openMenu(user);
+
+    expect(screen.getByRole("menuitem", { name: /Search better quality/i })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.queryByText("Find it in the catalog first")).toBeNull();
   });
 
   it("gives a member the quality and queue items, and nothing that touches files", async () => {
@@ -105,6 +169,7 @@ describe("TrackActionsCell", () => {
         onEnqueue={onEnqueue}
         onSearchBetterQuality={onSearchBetterQuality}
         fileActions={{ ...fileActions, canMove: false }}
+        localActions={localActions}
       />
     );
     await openMenu(user);
@@ -185,6 +250,7 @@ describe("TrackActionsCell", () => {
         onEnqueue={onEnqueue}
         onSearchBetterQuality={onSearchBetterQuality}
         fileActions={fileActions}
+        localActions={localActions}
       />
     );
     await openMenu(view.user);

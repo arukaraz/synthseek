@@ -49,6 +49,8 @@
       "filesDone_other": "{{count}} done",
       "filesHeld_one": "{{count}} you had",
       "filesHeld_other": "{{count}} you had",
+      "filesReady_one": "{{count}} ready to add",
+      "filesReady_other": "{{count}} ready to add",
       "filesNeedYou_one": "{{count}} needs you",
       "filesNeedYou_other": "{{count}} need you",
       "filesFailed_one": "{{count}} failed",
@@ -62,7 +64,8 @@
       "done": "Done",
       "failed": "Failed",
       "skipped": "Skipped",
-      "waiting": "Needs you"
+      "waiting": "Needs you",
+      "ready": "Ready to add"
     },
     "failureReason": {
       "notInLibrary": "Not in your library",

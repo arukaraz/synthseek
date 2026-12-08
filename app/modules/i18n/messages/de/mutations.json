@@ -361,6 +361,8 @@
     "upgradeSkipUpgradesDisabled_other": "{{count}} mit deaktivierten Upgrades",
     "upgradeSkipUpgradeError_one": "{{count}} konnte nicht eingereiht werden",
     "upgradeSkipUpgradeError_other": "{{count}} konnten nicht eingereiht werden",
+    "upgradeSkipNotInCatalog_one": "{{count}} nicht im Katalog",
+    "upgradeSkipNotInCatalog_other": "{{count}} nicht im Katalog",
     "bulkTracksTooManyTitle": "Zu viele Titel ausgewählt",
     "bulkTracksTooManyDescription": "Sammelaktionen verarbeiten bis zu {{max}} Titel auf einmal. Es wurde nichts gesendet.",
     "tracksRequestFailed": "Die Titel konnten nicht angefordert werden",
@@ -413,16 +415,23 @@
     },
     "visibilityFailed": "Die Sichtbarkeit der Playlist konnte nicht geändert werden"
   },
+  "localTrack": {
+    "linkFailed": "Der Song konnte nicht zugeordnet werden",
+    "joinFailed": "Die Songs konnten nicht zusammengeführt werden",
+    "tagsFailed": "Die Tags konnten nicht gespeichert werden",
+    "coverFailed": "Dieses Bild konnte nicht als Cover verwendet werden"
+  },
   "dropImport": {
-    "fileMatched": "Datei zugeordnet und zum Import eingereiht",
-    "fileStillDiffers": "Es klingt nach einem anderen Song. Sieh dir seine Zeile an, um ihn trotzdem zu verwenden.",
-    "fileNeedsChoice": "Eine Kopie ist schon in deiner Bibliothek. Wähle eine in ihrer Zeile.",
     "matchFailed": "Datei konnte nicht zugeordnet werden",
-    "fileDiscarded": "Datei verworfen",
-    "discardFailed": "Datei konnte nicht verworfen werden",
-    "collisionKeptExisting": "Die Kopie in deiner Bibliothek bleibt",
-    "collisionUsedMine": "Deine Datei wird statt der Kopie importiert",
+    "tagsFailed": "Die Tags konnten nicht gespeichert werden",
+    "coverFailed": "Dieses Bild konnte nicht als Cover verwendet werden",
+    "discardFailed": "Die Datei konnte nicht ausgelassen werden",
+    "restoreFailed": "Die Datei konnte nicht zurückgeholt werden",
     "collisionFailed": "Deine Wahl konnte nicht angewendet werden",
+    "twinFailed": "Der Wechsel zu dieser Kopie ist fehlgeschlagen",
+    "albumFailed": "Das Album konnte nicht geändert werden",
+    "addFailed": "Deine Songs konnten nicht hinzugefügt werden",
+    "undoFailed": "Der letzte Schritt konnte nicht rückgängig gemacht werden",
     "uploadComplete_one": "Upload abgeschlossen, {{count}} Datei empfangen",
     "uploadComplete_other": "Upload abgeschlossen, {{count}} Dateien empfangen",
     "uploadError": {
@@ -432,6 +441,7 @@
       "malformedUpload": "Der Upload konnte nicht gelesen werden",
       "unexpectedField": "Der Upload enthielt unerwartete Daten",
       "noAcceptedFiles": "Keine unterstützten Audiodateien gefunden",
+      "batchNotFound": "Dieser Upload ist nicht mehr offen. Starte einen neuen.",
       "uploadFailed": "Upload fehlgeschlagen. Versuche es erneut."
     }
   },

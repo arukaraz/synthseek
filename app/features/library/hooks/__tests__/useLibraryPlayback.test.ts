@@ -38,6 +38,8 @@ function item(id: string, sources: LibraryTrackItem["sources"] = EVERY_SOURCE): 
     artist: "Air",
     status: "complete" as const,
     source: "deezer",
+    local: false,
+    tagsEditable: false,
     format: "mp3" as const,
     request_type: "track" as const,
     bitrate: 320,

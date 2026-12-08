@@ -9,6 +9,8 @@ import type { ParseKeys } from "i18next";
 
 const UPLOAD_URL = "/api/v1/import/upload";
 
+const UPLOAD_BATCH_PARAM = "batchId";
+
 export const DropImportRejectedReason = z.enum([
   "unsupportedType",
   "zipSlip",
@@ -42,6 +44,7 @@ export const DropImportUploadErrorCode = z.enum([
   "malformedUpload",
   "unexpectedField",
   "noAcceptedFiles",
+  "batchNotFound",
   "uploadFailed",
 ]);
 export type DropImportUploadErrorCode = z.infer<typeof DropImportUploadErrorCode>;
@@ -53,6 +56,7 @@ const UPLOAD_ERROR_KEYS: Record<DropImportUploadErrorCode, ParseKeys<"mutations"
   malformedUpload: "dropImport.uploadError.malformedUpload",
   unexpectedField: "dropImport.uploadError.unexpectedField",
   noAcceptedFiles: "dropImport.uploadError.noAcceptedFiles",
+  batchNotFound: "dropImport.uploadError.batchNotFound",
   uploadFailed: "dropImport.uploadError.uploadFailed",
 };
 
@@ -93,8 +97,13 @@ export interface DropImportUploadProgress {
 
 export type DropImportUploadOutcome = DropImportUploadResult | { ok: false; code: "cancelled"; rejected: [] };
 
+function uploadUrl(batchId: string | null): string {
+  return batchId === null ? UPLOAD_URL : `${UPLOAD_URL}?${UPLOAD_BATCH_PARAM}=${encodeURIComponent(batchId)}`;
+}
+
 function sendUpload(
   files: File[],
+  batchId: string | null,
   onProgress: (progress: DropImportUploadProgress) => void,
   signal: AbortSignal
 ): Promise<DropImportUploadOutcome> {
@@ -103,7 +112,7 @@ function sendUpload(
     for (const file of files) form.append("files", file, file.name);
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", UPLOAD_URL);
+    xhr.open("POST", uploadUrl(batchId));
     xhr.withCredentials = true;
 
     xhr.upload.onprogress = (event) => {
@@ -123,13 +132,13 @@ export function useDropImportUpload() {
   const [progress, setProgress] = useState<DropImportUploadProgress | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
-  const upload = useCallback(async (files: File[]): Promise<DropImportUploadOutcome> => {
+  const upload = useCallback(async (files: File[], batchId: string | null = null): Promise<DropImportUploadOutcome> => {
     const controller = new AbortController();
     controllerRef.current = controller;
     setIsUploading(true);
     setProgress(null);
     try {
-      const result = await sendUpload(files, setProgress, controller.signal);
+      const result = await sendUpload(files, batchId, setProgress, controller.signal);
       if (result.ok) {
         toast.success(i18n.t("mutations:dropImport.uploadComplete", { count: result.totalFiles }));
       } else if (result.code !== "cancelled") {

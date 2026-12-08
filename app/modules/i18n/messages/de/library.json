@@ -231,6 +231,8 @@
       "held": "{{count}} schon deine",
       "notFound_one": "{{count}} Song nicht gefunden, bleibt draußen",
       "notFound_other": "{{count}} Songs nicht gefunden, bleiben draußen",
+      "kept_one": "{{count}} Song ist nicht im Katalog. Er wird so hinzugefügt, wie die Datei ihn aufführt.",
+      "kept_other": "{{count}} Songs sind nicht im Katalog. Sie werden so hinzugefügt, wie die Datei sie aufführt.",
       "findIt": "Finden",
       "findItAria": "{{title}} finden",
       "found": "Gefunden",
@@ -447,7 +449,9 @@
       "requestedFrom": "Von {{provider}} angefordert",
       "fromService": "Von {{service}}",
       "fromDiscovery": "Aus einem Entdecken-Mix",
-      "importedFromFile": "Aus einer Datei importiert"
+      "importedFromFile": "Aus einer Datei importiert",
+      "audioFile": "Audiodatei",
+      "playlistFile": "Playlist-Datei"
     },
     "facets": {
       "status": "Status",
@@ -526,7 +530,10 @@
       "removeFromQueue": "Aus der Warteschlange entfernen",
       "moveToPath": "In anderen Pfad verschieben…",
       "deleteFile": "Datei löschen",
-      "deleteFiles": "Dateien löschen"
+      "deleteFiles": "Dateien löschen",
+      "findInCatalog": "Im Katalog finden",
+      "findInCatalogFirst": "Finde ihn zuerst im Katalog",
+      "editTags": "Tags bearbeiten"
     }
   },
   "stations": {
@@ -777,8 +784,12 @@
       "title": "Dateien importieren",
       "description": {
         "upload": "Füge Musikdateien von deinem Computer hinzu. Eine .zip geht auch.",
+        "reading": "Deine Dateien werden gelesen. Was dich braucht, erscheint, sobald die jeweilige Datei gelesen ist.",
+        "review": "Prüfe, was wir gefunden haben. Nichts wird hinzugefügt, bevor du auf Hinzufügen drückst.",
+        "adding": "Deine Songs werden hinzugefügt.",
         "done": "Fertig."
       },
+      "loadError": "Dieser Upload konnte nicht geladen werden.",
       "steps": {
         "label": "Importschritte",
         "upload": "Hochladen",
@@ -813,88 +824,311 @@
         "extractionError": "Archiv konnte nicht entpackt werden"
       }
     },
-    "fileStatus": {
-      "received": "Wartet",
-      "importing": "Wird hinzugefügt",
-      "imported": "Hinzugefügt",
-      "already_in_library": "Hattest du schon",
-      "pending_match": "Braucht dich",
-      "discarded": "Entfernt",
-      "failed": "Nicht hinzugefügt"
-    },
-    "check": {
-      "loadError": "Dieser Upload konnte nicht geladen werden.",
-      "adding": "Deine Songs werden hinzugefügt",
-      "needs_one": "{{count}} Datei braucht deine Hilfe",
-      "needs_other": "{{count}} Dateien brauchen deine Hilfe",
-      "needsInfo": {
-        "trigger": "Warum Dateien deine Hilfe brauchen",
-        "title": "Diese Dateien wurden noch nicht hinzugefügt",
-        "unknown": "Wir konnten nicht erkennen, welcher Song es ist.",
-        "conflict": "Klang oder Tags verweisen auf einen anderen Song als den gefundenen.",
-        "copy": "Derselbe Song ist schon in deiner Bibliothek, also wählst du, welche Kopie bleibt.",
-        "action": "Nichts wird hinzugefügt, bevor du entscheidest: Wähle mit Finden den richtigen Song, wähle eine Kopie oder entferne die Datei. Jede wartet aus einem dieser Gründe:"
-      },
-      "count": "{{done}} von {{total}} fertig",
+    "strip": {
       "progressAria": "Importfortschritt",
       "legendAria": "Wo jede Datei steht",
-      "tabs": {
-        "aria": "Dateien dieses Uploads",
-        "identified": "Erkannt",
-        "needs": "Brauchen deine Hilfe",
-        "noneIdentified": "Noch keine Datei erkannt.",
-        "noneNeeds": "Keine Datei braucht deine Hilfe."
-      },
-      "filter": {
-        "search": "Nach Datei, Titel, Künstler oder Album suchen",
-        "reason": "Grund",
-        "result": "Ergebnis",
-        "all": "Alle",
-        "unknown": "Unbekannter Song",
-        "conflict": "Verweist auf einen anderen Song",
-        "copy": "Kopie wählen",
-        "noMatches": "Keine Datei passt."
-      },
-      "noteRunning": "Du kannst das schließen. Es läuft weiter und meldet sich, wenn es fertig ist.",
-      "close": "Schließen",
-      "skip": "Vorerst überspringen",
-      "continue": "Weiter"
+      "needs": "Braucht dich",
+      "total": "Dateien gesamt {{total}}"
     },
-    "match": {
-      "which": "Welcher Song ist das?",
-      "pickOne": "Wähle den Song zu dieser Datei",
+    "tabs": {
+      "aria": "Dateien dieses Uploads",
+      "identified": "Erkannt",
+      "needs": "Brauchen deine Hilfe",
+      "needsInfoTrigger": "Warum Dateien deine Hilfe brauchen",
+      "needsInfo": "Diese Dateien wurden noch nicht hinzugefügt. Nichts wird hinzugefügt, bevor du entscheidest: Wähle den richtigen Song, behalte die Datei, wie sie ist, wähle eine Kopie oder lass die Datei aus."
+    },
+    "toolbar": {
+      "search": "Nach Datei, Titel, Künstler oder Album suchen",
+      "reason": "Grund",
+      "result": "Ergebnis",
+      "all": "Alle"
+    },
+    "list": {
+      "aria": "Dateien",
+      "noMatches": "Keine Datei passt.",
+      "noneNeeds": "Keine Datei braucht deine Hilfe.",
+      "noneIdentified": "Noch keine Datei erkannt."
+    },
+    "need": {
+      "nomatch": "Unbekannter Song",
+      "title": "Braucht einen Titel",
+      "retitle": "Braucht einen neuen Titel",
+      "conflict": "Verweist auf einen anderen Song",
+      "length": "Länge passt nicht",
+      "twin": "Zweimal hochgeladen",
+      "copy": "Kopie wählen",
+      "misfit": "Passt nicht zu seinem Album"
+    },
+    "result": {
+      "ready": "Bereit zum Hinzufügen",
+      "added": "Hinzugefügt",
+      "have": "Hattest du schon",
+      "out": "Ausgelassen",
+      "failed": "Nicht hinzugefügt"
+    },
+    "by": {
+      "both": "Tags und Klang stimmen überein",
+      "tags": "Über die Tags zugeordnet",
+      "sound": "Über den Klang zugeordnet",
+      "user": "Von dir gewählt",
+      "own": "Audiodatei"
+    },
+    "signal": {
+      "picked": "Von dir gewählt",
+      "tagsAgree": "Tags stimmen überein",
+      "noTags": "Keine Tags in der Datei",
+      "soundAgrees": "Klang stimmt überein",
+      "soundUnknown": "Klang nicht erkannt"
+    },
+    "fit": {
+      "same": "gleicher Song",
+      "differentLength": "andere Länge",
+      "differentVersion": "andere Version"
+    },
+    "row": {
+      "waiting": "Wartet",
+      "adding": "Wird hinzugefügt",
+      "replaces": "Ersetzt deine Kopie",
+      "noTags": "Keine Tags",
+      "unreadable": "Nicht lesbar",
+      "secondCopy": "Zweite Kopie von {{title}}",
+      "leftOut": "Von dir ausgelassen",
+      "copies_one": "{{artist}} · {{count}} Datei",
+      "copies_other": "{{artist}} · {{count}} Dateien",
+      "copiesPlain_one": "{{count}} Datei",
+      "copiesPlain_other": "{{count}} Dateien",
+      "untitled": "Ohne Titel",
+      "unknownArtist": "Unbekannter Künstler",
+      "select": "{{name}} auswählen"
+    },
+    "detail": {
+      "reading": "Wir lesen die Tags jeder Datei und hören sie uns an. Was dich braucht, erscheint, sobald es gelesen ist.",
+      "pick": "Wähle links eine Datei, um zu sehen, was wir gefunden haben und was gespeichert wird.",
+      "readingFile": "Ihre Tags werden gelesen und sie wird angehört.",
+      "adding": "Deine Songs werden hinzugefügt. Was dich noch braucht, bleibt hier.",
+      "back": "Zurück zur Liste"
+    },
+    "action": {
       "findIt": "Finden",
-      "useAnyway": "Trotzdem verwenden",
-      "useAnywayAria": "Trotzdem als {{song}} hinzufügen",
-      "discardAria": "{{name}} entfernen"
+      "notThisSong": "Nicht dieser Song",
+      "leaveOut": "Auslassen"
+    },
+    "itIs": "Es ist",
+    "goesTo": "Kommt nach {{path}}",
+    "quality": {
+      "unknown": "unbekannt"
+    },
+    "compare": {
+      "quality": "Qualität",
+      "length": "Länge",
+      "size": "Größe"
+    },
+    "song": {
+      "seconds": "{{value}} s"
+    },
+    "ready": {
+      "matchedTo": "Zugeordnet zu"
+    },
+    "saved": {
+      "heading_one": "Was gespeichert wird · {{count}} Tag ändert sich",
+      "heading_other": "Was gespeichert wird · {{count}} Tags ändern sich",
+      "inFile": "In deiner Datei",
+      "willBeSaved": "Wird gespeichert",
+      "notInTags": "nicht in ihren Tags"
+    },
+    "tags": {
+      "heading": "Ihre Tags",
+      "title": "Titel",
+      "artist": "Künstler",
+      "albumArtist": "Albumkünstler",
+      "album": "Album",
+      "track": "Track",
+      "trackNumber": "Tracknummer",
+      "discNumber": "Discnummer",
+      "year": "Jahr",
+      "genre": "Genre",
+      "isrc": "ISRC",
+      "cover": "Cover"
+    },
+    "cover": {
+      "file": "Das aus der Datei",
+      "catalog": "Aus dem Katalog",
+      "image": "Dein Bild",
+      "choose": "Bild auswählen",
+      "chooseAnother": "Anderes Bild auswählen",
+      "none": "Kein Cover"
+    },
+    "find": {
+      "placeholder": "Suche nach dem Song oder füge seinen Link ein",
+      "label": "Suche nach dem Song oder füge seinen Link ein",
+      "close": "Schließen",
+      "error": "Die Suche hat nicht funktioniert. Versuche es erneut.",
+      "empty": "Keine Ergebnisse.",
+      "fromLink": "Aus deinem Link",
+      "pick": "Dieser",
+      "pickSong": "Wähle den Song zu dieser Datei"
+    },
+    "own": {
+      "title": "Nicht im Katalog?",
+      "infoTrigger": "Was passiert, wenn du ihre Tags speicherst",
+      "info": "Fülle ihre Tags aus und speichere sie. Sie wird mit diesen Tags hinzugefügt, erscheint unter Audiodatei in deiner Bibliothek und kann später zugeordnet werden.",
+      "save": "Tags speichern",
+      "fillFromName": "Aus dem Dateinamen ausfüllen",
+      "needsTitleArtist": "Sie braucht einen Titel und einen Künstler.",
+      "memberNote": "Nicht im Katalog? Nur ein Admin oder ein vertrautes Mitglied kann einen Song mit eigenen Tags hinzufügen."
+    },
+    "local": {
+      "title": "Mit eigenen Tags hinzugefügt",
+      "body": "Sie erscheint unter <b>Audiodatei</b> in deiner Bibliothek. Du kannst ihre Tags hier ändern und sie später jederzeit im Katalog finden.",
+      "incomplete": "Sie braucht einen Titel und einen Künstler, bevor sie hinzugefügt werden kann",
+      "takenTitle": "Sie braucht einen neuen Titel",
+      "takenBody": "Ein anderer Song in deiner Bibliothek belegt schon den Platz, den diese Tags ihr geben. Ändere Titel, Künstler oder Album, damit beide bleiben können.",
+      "uncheckedBody": "Mit diesen Tags konnte sie nicht in deiner Bibliothek abgelegt werden. Ändere Titel, Künstler oder Album.",
+      "backToFileTags": "Zurück zu den Tags der Datei"
+    },
+    "nomatch": {
+      "looked": "Wir haben diesen Song über seine Tags und seinen Klang gesucht und konnten nicht erkennen, welcher Song es ist.",
+      "noTags": "Diese Datei hat keine Tags, und ihren Klang erkennen wir nicht."
     },
     "conflict": {
       "audio": "Klingt nach {{observed}}, nicht nach {{matched}}",
       "audioUnknown": "Klingt nicht nach {{matched}}",
       "tags": "Die Tags sagen {{observed}}, erkannt wurde aber {{matched}}",
-      "tagsUnknown": "Die Tags passen nicht zu {{matched}}"
-    },
-    "collision": {
-      "which": "Diesen Song hast du schon. Welche Kopie behältst du?",
-      "unreadable": "Diesen Song hast du schon, und diese Datei war nicht lesbar.",
-      "groupAria": "Welche Kopie behalten",
-      "keepOld": "Alte behalten",
-      "useNew": "Neue verwenden",
-      "unknownQuality": "unbekannt"
-    },
-    "details": {
+      "tagsUnknown": "Die Tags passen nicht zu {{matched}}",
       "weFound": "Gefunden",
       "itsSound": "Ihr Klang",
       "itsTags": "Ihre Tags",
+      "pickHint": "Klingt wie diese. Spiel deine Datei ab, spiel jeden davon ab und wähle den Song, oder Finden."
+    },
+    "length": {
+      "hint": "Wir haben {{title}} von {{artist}} gefunden, aber deine Datei dauert {{fileLength}} und dieser Song {{songLength}}. Wahrscheinlich ist es eine andere Version.",
+      "hintPlain": "Wir haben {{title}} von {{artist}} gefunden, aber deine Datei ist nicht gleich lang. Wahrscheinlich ist es eine andere Version.",
+      "pick": "Wähle die Version dieser Datei"
+    },
+    "twin": {
+      "noticeTitle": "Du hast diesen Song zweimal hochgeladen",
+      "noticeBody": "Diese Kopie ist die bessere ({{quality}}), daher wird <b>{{name}}</b> ausgelassen.",
+      "useOther": "Die andere verwenden",
+      "bothAre": "Beide Dateien sind",
+      "allAre": "Diese Dateien sind",
+      "hintTwo": "Du hast diesen Song zweimal hochgeladen, und die beiden Dateien sind nicht gleich lang, also wählst du, welche hinzugefügt wird. Die andere wird ausgelassen.",
+      "hintMany": "Du hast diesen Song mehr als einmal hochgeladen, und die Dateien sind nicht gleich lang, also wählst du, welche hinzugefügt wird. Die anderen werden ausgelassen.",
+      "first": "Erste Datei",
+      "second": "Zweite Datei",
+      "fileNumber": "Datei {{number}}",
+      "copyLine": "{{label}} · {{name}}",
+      "thisOneAria": "Diese, {{name}}",
+      "leaveBoth": "Beide auslassen",
+      "leaveAll": "Alle auslassen"
+    },
+    "copy": {
+      "which": "Diesen Song hast du schon. Welche Kopie behältst du?",
+      "unreadable": "Diesen Song hast du schon, und diese Datei war nicht lesbar.",
       "inLibrary": "In deiner Bibliothek",
       "thisFile": "Diese Datei",
-      "artist": "Künstler",
-      "title": "Titel",
-      "album": "Album",
-      "length": "Länge",
-      "quality": "Qualität",
-      "missing": "nicht in ihren Tags",
-      "unknown": "unbekannt"
+      "groupAria": "Welche Kopie behalten",
+      "keepOld": "Alte behalten",
+      "useNew": "Neue verwenden",
+      "choiceAria": "{{choice}}, {{quality}}",
+      "replacesTitle": "Sie ersetzt deine vorhandene Kopie",
+      "replacesBody": "Deine ist {{quality}}. Deine Playlists behalten den Song."
+    },
+    "have": {
+      "body": "Das ist dieselbe Aufnahme, die schon in deiner Bibliothek ist, also gibt es nichts hinzuzufügen."
+    },
+    "failed": {
+      "body": "Diese Datei konnte nicht gelesen werden. Sie ist vielleicht abgeschnitten oder beschädigt. Lade sie erneut vom Original hoch."
+    },
+    "out": {
+      "copyTitle": "Ausgelassen: eine zweite Kopie von {{title}}",
+      "copyAdding": "Hinzugefügt wird <b>{{name}}</b> ({{quality}}).",
+      "copyKept": "Behalten haben wir <b>{{name}}</b> ({{quality}}).",
+      "useThis": "Stattdessen diese verwenden",
+      "youTitle": "Du hast diese Datei ausgelassen",
+      "youBody": "Sie wird nicht hinzugefügt.",
+      "putBack": "Zurückholen"
+    },
+    "added": {
+      "title": "Zu deiner Bibliothek hinzugefügt",
+      "own": "Sie erscheint unter <b>Audiodatei</b>."
+    },
+    "album": {
+      "chip": "Album",
+      "complete": "Vollständiges Album",
+      "row": "{{artist}} · {{fits}} von {{total}} Songs",
+      "rowPlain_one": "{{artist}} · {{count}} Song",
+      "rowPlain_other": "{{artist}} · {{count}} Songs",
+      "songs_one": "{{count}} Song",
+      "songs_other": "{{count}} Songs",
+      "haveFile": "{{fits}} von {{total}} Songs haben eine Datei",
+      "haveFileComplete": "{{fits}} von {{total}} Songs haben eine Datei, vollständig",
+      "loadError": "Dieses Album konnte nicht geladen werden.",
+      "whichVersion": "Welche Version des Albums",
+      "editionFit": "{{matched}} von {{total}} passen",
+      "misfit": "Sie dauert {{length}} und passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
+      "misfitPlain": "Sie passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
+      "ownSong": "Als eigenen Song behandeln",
+      "yourFiles": "Deine Dateien und ihr Song auf dem Album",
+      "songFor": "Song für {{name}}",
+      "leaveForLater": "Für später lassen",
+      "trackOption": "{{number}} · {{title}} ({{length}})",
+      "notOnAlbum": "nicht auf diesem Album",
+      "notAnAlbum": "Das ist kein Album"
+    },
+    "bulk": {
+      "title_one": "{{count}} Datei ausgewählt",
+      "title_other": "{{count}} Dateien ausgewählt",
+      "body": "Mit den Schaltflächen unten machst du dasselbe mit allen auf einmal.",
+      "afterKeeping": "Wenn du sie behalten hast, wie sie sind, kannst du Künstler, Album, Jahr und Genre für alle in einem Schritt setzen."
+    },
+    "multi": {
+      "title_one": "{{count}} Datei behalten, wie sie ist",
+      "title_other": "{{count}} Dateien behalten, wie sie sind",
+      "body": "Was du hier eingibst, gilt für alle. Sie erscheinen unter <b>Audiodatei</b> in deiner Bibliothek.",
+      "different": "In jeder Datei anders",
+      "number": "Von 1 bis {{last}} nummerieren",
+      "eachFile": "Jede Datei",
+      "trackNumberOf": "Tracknummer von {{name}}",
+      "titleOf": "Titel von {{name}}"
+    },
+    "footer": {
+      "keepsGoing": "Du kannst das schließen. Es läuft weiter und meldet sich, wenn es fertig ist.",
+      "close": "Schließen",
+      "continue": "Weiter",
+      "addFiles": "Dateien hinzufügen",
+      "uploading": "Deine Dateien werden hochgeladen...",
+      "undo": "Rückgängig",
+      "add_one": "{{count}} Song hinzufügen",
+      "add_other": "{{count}} Songs hinzufügen",
+      "selected_one": "{{count}} ausgewählt",
+      "selected_other": "{{count}} ausgewählt",
+      "keep": "Behalten, wie sie sind",
+      "clear": "Auswahl aufheben"
+    },
+    "note": {
+      "matched": "Zugeordnet zu {{title}}",
+      "tagsSaved": "Tags von {{name}} gespeichert",
+      "tagsSavedMany_one": "Tags von {{count}} Datei gespeichert",
+      "tagsSavedMany_other": "Tags von {{count}} Dateien gespeichert",
+      "filledFromName": "Aus dem Dateinamen ausgefüllt",
+      "tagsReset": "Zurück zu den Tags der Datei",
+      "keptMany_one": "{{count}} Datei behalten, wie sie ist",
+      "keptMany_other": "{{count}} Dateien behalten, wie sie sind",
+      "leftOut": "{{name}} ausgelassen",
+      "leftOutMany_one": "{{count}} Datei ausgelassen",
+      "leftOutMany_other": "{{count}} Dateien ausgelassen",
+      "putBack": "{{name}} zurückgeholt",
+      "using": "{{name}} wird verwendet",
+      "adding": "{{name}} wird hinzugefügt",
+      "replacesCopy": "Sie ersetzt die Kopie, die du hattest",
+      "keptCopy": "Die Kopie, die du hattest, bleibt",
+      "editionChanged": "Albumversion geändert",
+      "leftAlbum": "Aus dem Album genommen",
+      "albumDissolved": "Sie sind kein Album mehr",
+      "numbered": "Nummeriert",
+      "undone": "Rückgängig gemacht",
+      "filesAdded_one": "{{count}} Datei zu diesem Upload hinzugefügt",
+      "filesAdded_other": "{{count}} Dateien zu diesem Upload hinzugefügt"
     },
     "done": {
       "title_one": "{{count}} Song zu deiner Bibliothek hinzugefügt",
@@ -905,7 +1139,11 @@
       "stillNeeds_one": "{{count}} Datei braucht noch deine Hilfe",
       "stillNeeds_other": "{{count}} Dateien brauchen noch deine Hilfe",
       "failedTitle": "Keine davon konnte hinzugefügt werden",
-      "failedBody": "Sie waren nicht lesbar oder nicht erkennbar, oder du hast sie entfernt.",
+      "matched_one": "{{count}} dem Katalog zugeordnet",
+      "matched_other": "{{count}} dem Katalog zugeordnet",
+      "matchedAndKept_one": "{{matched}} dem Katalog zugeordnet · {{count}} behalten, wie sie ist, unter Audiodatei",
+      "matchedAndKept_other": "{{matched}} dem Katalog zugeordnet · {{count}} behalten, wie sie sind, unter Audiodatei",
+      "failedBody": "Sie waren nicht lesbar oder nicht erkennbar, oder du hast sie ausgelassen.",
       "tryOther": "Andere Dateien versuchen",
       "done": "Fertig"
     },
@@ -924,6 +1162,49 @@
       "created_one": "„{{name}}“ mit {{count}} Song erstellt.",
       "created_other": "„{{name}}“ mit {{count}} Songs erstellt.",
       "open": "Playlist öffnen"
+    }
+  },
+  "localTrack": {
+    "find": {
+      "title": "Im Katalog finden",
+      "description": "Wähle den Song zu dieser Datei. Höre dir beide an, um sicherzugehen.",
+      "yourSong": "Dein Song",
+      "inLibrary": "in deiner Bibliothek",
+      "noneHint": "Keiner davon? Schließe das hier. Er bleibt, wie er ist, und du kannst jederzeit wieder suchen.",
+      "back": "Zurück"
+    },
+    "link": {
+      "description": "Das ändert sich, wenn du speicherst.",
+      "becomes": "Er wird zu",
+      "now": "Jetzt",
+      "after": "Danach",
+      "empty": "leer",
+      "keepsHint": "Er bleibt in deinen Playlists und behält seine Wiedergaben und Favoriten.",
+      "save": "Speichern",
+      "matched": "Zugeordnet zu {{title}}"
+    },
+    "join": {
+      "title": "Diesen Song hast du schon",
+      "body": "Beim Zusammenführen bleibt ein Song in deiner Bibliothek. Er behält die Playlists, Wiedergaben und Favoriten von beiden.",
+      "have": "Den du hast",
+      "format": "Format",
+      "quality": "Qualität",
+      "length": "Länge",
+      "lossless": "Verlustfrei",
+      "bitrate": "{{kbps}} kbps",
+      "noFile": "Noch keine Datei",
+      "askTitle": "Frag einen Admin oder ein vertrautes Mitglied",
+      "askBody": "Zwei Songs zusammenzuführen ist ihre Sache. Deiner bleibt, wie er ist.",
+      "busyTitle": "Den du hast, lädt noch herunter",
+      "busyBody": "Führe sie zusammen, wenn er fertig ist. Deiner bleibt, wie er ist.",
+      "joinThem": "Zusammenführen",
+      "joined": "Zusammengeführt mit {{title}}"
+    },
+    "tags": {
+      "title": "Tags bearbeiten",
+      "needs": "Er braucht einen Titel und einen Künstler.",
+      "save": "Tags speichern",
+      "saved": "Tags gespeichert"
     }
   }
 }

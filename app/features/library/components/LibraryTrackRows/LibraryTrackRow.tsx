@@ -15,10 +15,12 @@ import { joinMeta, onOwnClick, shieldOwnClick } from "../LibraryCard/helpers";
 import { RowPrimaryButton } from "../LibraryCard/RowPrimaryButton";
 import { LibraryDurationCell } from "../LibraryTable/cells/LibraryDurationCell";
 import { TrackActionsCell } from "../LibraryTable/cells/TrackActionsCell";
+import { OriginChip } from "../OriginChip";
 import {
   trackRow,
   trackRowArt,
   trackRowCheck,
+  trackRowOrigin,
   trackRowPlay,
   trackRowStatus,
   trackRowSubtitle,
@@ -36,6 +38,7 @@ export function LibraryTrackRow({
   onEnqueue,
   onSearchBetterQuality,
   fileActions,
+  localActions,
   onHold,
 }: LibraryTrackRowProps) {
   const { t } = useTranslation("library");
@@ -87,6 +90,11 @@ export function LibraryTrackRow({
         </p>
         <p className={trackRowSubtitle()}>{subtitle}</p>
         {item.status === "complete" ? null : <TrackStatusIndicator status={item.status} className={trackRowStatus()} />}
+        {item.local ? (
+          <p className={trackRowOrigin()}>
+            <OriginChip source={item.source} />
+          </p>
+        ) : null}
       </div>
       <LibraryDurationCell durationMs={item.duration_ms} />
       {selecting ? null : (
@@ -96,6 +104,7 @@ export function LibraryTrackRow({
             onEnqueue={onEnqueue}
             onSearchBetterQuality={onSearchBetterQuality}
             fileActions={fileActions}
+            localActions={localActions}
           />
         </div>
       )}

@@ -76,6 +76,7 @@ export interface ReviewPanelProps {
 
 export interface NotFoundRowProps {
   entry: TrackEntry;
+  keep: { selected: boolean; onToggle: () => void } | null;
   onPick: (song: MusicTrack) => void;
 }
 

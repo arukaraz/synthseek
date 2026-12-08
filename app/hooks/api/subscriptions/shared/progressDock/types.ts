@@ -1,6 +1,6 @@
 import type { CodedError } from "@modules/errors";
 
-export type DockItemState = "pending" | "importing" | "done" | "failed" | "skipped" | "waiting";
+export type DockItemState = "pending" | "importing" | "done" | "failed" | "skipped" | "waiting" | "ready";
 
 export type DockJobKind =
   | "playlist-sync"

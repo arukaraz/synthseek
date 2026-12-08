@@ -54,6 +54,30 @@ describe("drop-import dock job", () => {
     ]);
   });
 
+  it("shows a file that waits for Add as ready and one being added as importing", () => {
+    putDropImportDockJob(
+      batch({
+        status: "review",
+        files: [
+          { id: "f1", original_name: "01 One.mp3", status: "ready" },
+          { id: "f2", original_name: "02 Two.mp3", status: "confirmed" },
+          { id: "f3", original_name: "03 Three.mp3", status: "identified" },
+        ],
+      })
+    );
+
+    const job = getDockJob(dropImportDockJobId("b1"));
+    expect(job?.items.map((item) => item.state)).toEqual(["ready", "importing", "pending"]);
+  });
+
+  it("stops spinning once the upload waits for the person to press Add", () => {
+    putDropImportDockJob(batch({ status: "review" }));
+    expect(getDockJob(dropImportDockJobId("b1"))?.status).toBe("partial");
+
+    putDropImportDockJob(batch({ status: "queued" }));
+    expect(getDockJob(dropImportDockJobId("b1"))?.status).toBe("running");
+  });
+
   it("settles with the batch: partial while files wait, complete once none do", () => {
     putDropImportDockJob(batch({ status: "partial" }));
     expect(getDockJob(dropImportDockJobId("b1"))?.status).toBe("partial");

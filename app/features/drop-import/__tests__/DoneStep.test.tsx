@@ -32,7 +32,7 @@ vi.mock("@features/content-detail", () => ({
 import { DoneStep } from "../components/DoneStep";
 import { usePlaylistHandoff } from "../hooks/usePlaylistHandoff";
 import type { DoneStepProps } from "../types";
-import { makeBatch, makeFile } from "./fixtures";
+import { makeBatch, makeFile, makeOwnTags } from "./fixtures";
 
 function HandoffDone(props: Omit<DoneStepProps, "handoff">) {
   const handoff = usePlaylistHandoff();
@@ -66,7 +66,7 @@ function finishedBatch(overrides: Parameters<typeof makeBatch>[0] = {}) {
 }
 
 function renderDone(batch = finishedBatch()) {
-  const props = { onBackToCheck: vi.fn(), onBack: vi.fn(), onClose: vi.fn(), onRestart: vi.fn() };
+  const props = { onBack: vi.fn(), onClose: vi.fn(), onRestart: vi.fn() };
   render(<HandoffDone batch={batch} {...props} />);
   return props;
 }
@@ -133,9 +133,7 @@ describe("DoneStep", () => {
   it("offers the add again, preselected, for songs that land after the first add", async () => {
     spies.addMutate.mockImplementation((_input, options: { onSuccess: () => void }) => options.onSuccess());
     const batch = finishedBatch();
-    const { rerender } = render(
-      <HandoffDone batch={batch} onBackToCheck={vi.fn()} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />
-    );
+    const { rerender } = render(<HandoffDone batch={batch} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />);
     await userEvent.click(screen.getByRole("radio", { name: /Corridos/ }));
     await userEvent.click(screen.getByRole("button", { name: "Add to Corridos" }));
     expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
@@ -144,9 +142,7 @@ describe("DoneStep", () => {
       imported_files: 3,
       files: [...batch.files, makeFile({ id: "d", original_name: "04 D.mp3", track_request_id: "t4" })],
     });
-    rerender(
-      <HandoffDone batch={later} onBackToCheck={vi.fn()} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />
-    );
+    rerender(<HandoffDone batch={later} onBack={vi.fn()} onClose={vi.fn()} onRestart={vi.fn()} />);
 
     expect(screen.getByRole("radio", { name: /Corridos/ })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(screen.getByRole("button", { name: "Add to Corridos" }));
@@ -166,13 +162,39 @@ describe("DoneStep", () => {
     );
 
     expect(screen.getByText("You already had all 2 songs")).toBeInTheDocument();
+    expect(screen.queryByText(/matched to the catalog/)).not.toBeInTheDocument();
   });
 
-  it("sends the user back to Check from the waiting chip", async () => {
+  it("says how many songs were matched to the catalog", () => {
+    renderDone();
+
+    expect(screen.getByText("2 matched to the catalog")).toBeInTheDocument();
+  });
+
+  it("tells apart the songs kept with their own tags", () => {
+    renderDone(
+      finishedBatch({
+        imported_files: 3,
+        files: [
+          makeFile({ id: "a", track_request_id: "t1" }),
+          makeFile({ id: "b", track_request_id: "t2", own_tags: makeOwnTags({ title: "A", artist: "Me" }) }),
+          makeFile({ id: "c", track_request_id: "t3", own_tags: makeOwnTags({ title: "B", artist: "Me" }) }),
+          makeFile({ id: "d", status: "discarded", own_tags: makeOwnTags({ title: "C", artist: "Me" }) }),
+        ],
+      })
+    );
+
+    expect(screen.getByText("1 matched to the catalog · 2 kept as they are, under Audio file")).toBeInTheDocument();
+  });
+
+  it("sends the user back to Check from the waiting chip and from Back", async () => {
     const props = renderDone(finishedBatch({ status: "partial", pending_files: 1 }));
 
     await userEvent.click(screen.getByRole("button", { name: "1 file still needs your help" }));
-    expect(props.onBackToCheck).toHaveBeenCalled();
+    expect(props.onBack).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(props.onBack).toHaveBeenCalledTimes(2);
   });
 
   it("says nothing could be added and offers other files when every file failed", async () => {

@@ -19,7 +19,8 @@
       "downloadFailed": "La descarga ha fallado",
       "importStarted": "Importación iniciada",
       "importFinished": "Importación terminada, {{imported}} importadas, {{failed}} con error",
-      "importFailed": "La importación ha fallado"
+      "importFailed": "La importación ha fallado",
+      "importReview": "Tus archivos están listos para revisar"
     },
     "plex": {
       "copy": "Copiar el enlace de inicio de sesión",

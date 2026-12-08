@@ -4,6 +4,7 @@ export interface DockCounts {
   done: number;
   skipped: number;
   waiting: number;
+  ready: number;
   failed: number;
   total: number;
 }

@@ -36,7 +36,15 @@ function createAlbum(id: string, name: string): LibraryAlbumItem {
 }
 
 function createArtist(): LibraryArtistItem {
-  return { id: "artist-1", artist: "Daft Punk", trackCount: 42, albumCount: 6, albumArt: null, genre: "electronic" };
+  return {
+    id: "artist-1",
+    artist: "Daft Punk",
+    trackCount: 42,
+    albumCount: 6,
+    albumArt: null,
+    genre: "electronic",
+    onlyLocal: false,
+  };
 }
 
 function selection(overrides: Partial<CardSelection> = {}): CardSelection {

@@ -11,7 +11,14 @@ import type { ModalAction } from "@components/ui/ModalActionBar";
 import { useEditablePlaylists } from "@hooks/api/queries/library/useEditablePlaylists";
 import { formatDate } from "@utils/formatters";
 
-import { heldTrackIds, mosaicCovers, nothingAdded, playlistTrackIds, sharedAlbum } from "../helpers";
+import {
+  heldTrackIds,
+  keptAsTheyAreCount,
+  mosaicCovers,
+  nothingAdded,
+  playlistTrackIds,
+  sharedAlbum,
+} from "../helpers";
 import {
   doneHeader,
   doneHeading,
@@ -29,10 +36,11 @@ import { CoverMosaic } from "./CoverMosaic";
 import { PlacedNotice } from "./PlacedNotice";
 import { PlaylistPicker } from "./PlaylistPicker";
 
-export function DoneStep({ batch, handoff, onBackToCheck, onBack, onClose, onRestart }: DoneStepProps) {
+export function DoneStep({ batch, handoff, onBack, onClose, onRestart }: DoneStepProps) {
   const { t } = useTranslation("library");
   const { openForTarget } = useContentRequestFlow();
   const failed = nothingAdded(batch);
+  const kept = keptAsTheyAreCount(batch.files);
   const name =
     handoff.newName ??
     sharedAlbum(batch.files) ??
@@ -91,11 +99,21 @@ export function DoneStep({ batch, handoff, onBackToCheck, onBack, onClose, onRes
                     ? t("dropImport.done.allHeld", { count: batch.already_in_library_files })
                     : t("dropImport.done.title", { count: batch.imported_files })}
                 </span>
+                {batch.imported_files > 0 ? (
+                  <span className={noticeDetail()}>
+                    {kept === 0
+                      ? t("dropImport.done.matched", { count: batch.imported_files })
+                      : t("dropImport.done.matchedAndKept", {
+                          matched: batch.imported_files - kept,
+                          count: kept,
+                        })}
+                  </span>
+                ) : null}
               </div>
             </div>
 
             {batch.pending_files > 0 ? (
-              <button type="button" className={waitingChip()} onClick={onBackToCheck}>
+              <button type="button" className={waitingChip()} onClick={onBack}>
                 {t("dropImport.done.stillNeeds", { count: batch.pending_files })}
               </button>
             ) : null}

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import { render, screen } from "@test/test-utils";
 import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
@@ -51,5 +51,17 @@ describe("TrackPrimaryCell", () => {
     const { container } = render(<TrackPrimaryCell item={createTrack({ albumArt: null })} />);
 
     expect(container.querySelector("img")).not.toBeInTheDocument();
+  });
+
+  it("says where a song the catalog does not know came from", () => {
+    render(<TrackPrimaryCell item={createTrack({ local: true, source: "playlist file" })} onPlay={vi.fn()} />);
+
+    expect(screen.getByText("Playlist file")).toBeInTheDocument();
+  });
+
+  it("shows no origin under a catalog song", () => {
+    render(<TrackPrimaryCell item={createTrack({ local: false })} onPlay={vi.fn()} />);
+
+    expect(screen.queryByText("Deezer")).not.toBeInTheDocument();
   });
 });

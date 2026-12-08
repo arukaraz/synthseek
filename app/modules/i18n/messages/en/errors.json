@@ -7,6 +7,10 @@
     "title": "Admin role required",
     "description": "You need an admin role to do that."
   },
+  "TRUSTED_ROLE_REQUIRED": {
+    "title": "Trusted role required",
+    "description": "Only an admin or a trusted member can do that."
+  },
   "INVALID_CREDENTIALS": {
     "title": "Invalid credentials",
     "description": "Check your username and password and try again."
@@ -332,32 +336,88 @@
     "description": "It may be private or deleted, or one of Spotify's own playlists, which Spotify no longer shares with connected apps. If you can open it in Spotify, copy its songs to a playlist of your own and import that copy from your list."
   },
   "DROP_IMPORT_BATCH_NOT_FOUND": {
-    "title": "Upload batch not found",
-    "description": "The batch no longer exists. Refresh and try again."
+    "title": "Upload not found",
+    "description": "This upload no longer exists. Start a new one."
   },
   "DROP_IMPORT_FILE_NOT_FOUND": {
     "title": "File not found",
-    "description": "The file no longer exists in this batch."
+    "description": "The file is no longer in this upload."
   },
   "DROP_IMPORT_FILE_NOT_MATCHABLE": {
-    "title": "File cannot be matched",
-    "description": "Only files waiting for a match can be assigned a track."
+    "title": "File cannot be changed now",
+    "description": "That step does not apply to the file as it stands. Refresh the list."
   },
   "DROP_IMPORT_FILE_NOT_AWAITING_CHOICE": {
     "title": "File is not waiting for a choice",
-    "description": "Its choice was already made. Refresh the batch."
+    "description": "Its choice was already made. Refresh the list."
   },
   "DROP_IMPORT_CHOICE_UNREADABLE": {
     "title": "This choice cannot be read",
-    "description": "Discard the file and upload it again."
+    "description": "Leave the file out and upload it again."
   },
   "DROP_IMPORT_COPY_NOT_COMPARED": {
     "title": "The two files could not be compared",
     "description": "Nothing was changed. Try again in a moment."
   },
   "DROP_IMPORT_FILE_IN_FLIGHT": {
-    "title": "File is importing",
-    "description": "Wait for the import to finish, then retry."
+    "title": "File is busy",
+    "description": "It changed or is being added. Wait a moment, then try again."
+  },
+  "DROP_IMPORT_ALBUM_NOT_FOUND": {
+    "title": "Album not found",
+    "description": "These files are no longer grouped as that album. Refresh the list."
+  },
+  "LOCAL_TRACK_ALREADY_MATCHED": {
+    "title": "Already matched",
+    "description": "This song is already matched to the catalog. Refresh the list."
+  },
+  "LOCAL_TRACK_SONG_IN_LIBRARY": {
+    "title": "You already have this song",
+    "description": "Your library has that catalog song. Pick it again to join the two."
+  },
+  "LOCAL_TRACK_SONG_NOT_IN_LIBRARY": {
+    "title": "Song no longer in your library",
+    "description": "The song to join with is gone. Pick it again to match instead."
+  },
+  "LOCAL_TRACK_JOIN_BUSY": {
+    "title": "Still downloading",
+    "description": "The song you already have is still being downloaded. Join them when it finishes."
+  },
+  "LOCAL_TRACK_TAGS_NOT_EDITABLE": {
+    "title": "Tags cannot be edited",
+    "description": "Only a song added from an audio file with its own tags can be edited."
+  },
+  "LOCAL_TRACK_TAGS_INCOMPLETE": {
+    "title": "Title and artist needed",
+    "description": "A song needs a title and an artist."
+  },
+  "LOCAL_TRACK_FILE_MISSING": {
+    "title": "File not found",
+    "description": "The file of this song is not in the library folder."
+  },
+  "LOCAL_TRACK_FILE_SHARED": {
+    "title": "File is shared",
+    "description": "This file has another link on disk, so its tags are left alone."
+  },
+  "LOCAL_TRACK_TAG_WRITE_FAILED": {
+    "title": "Tags not saved",
+    "description": "The tags could not be written to the file."
+  },
+  "DROP_IMPORT_FILE_NOT_LEFT_OUT": {
+    "title": "File was not left out",
+    "description": "Only a file you left out can be put back. Refresh the list."
+  },
+  "DROP_IMPORT_FILE_GONE": {
+    "title": "The upload is gone",
+    "description": "This file's upload was already cleared. Upload it again to add it."
+  },
+  "DROP_IMPORT_NOTHING_TO_UNDO": {
+    "title": "Nothing to undo",
+    "description": "There is no earlier step left in this upload."
+  },
+  "DROP_IMPORT_FILE_ALREADY_ADDED": {
+    "title": "File is already in your library",
+    "description": "A file that was already added cannot be left out."
   },
   "RECYCLE_BIN_BUSY": {
     "title": "Recycle bin is busy",

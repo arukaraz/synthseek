@@ -1,8 +1,6 @@
 import type { inferRouterOutputs } from "@trpc/server";
-import type { ParseKeys } from "i18next";
 
-import type { AppRouter, DropImportFileStatus } from "@api/__generated__/types";
-import type { FilterSortFilterOption } from "@components/ui/FilterSortDropdown";
+import type { AppRouter } from "@api/__generated__/types";
 import type { DropImportRejectedEntry, DropImportUploadOutcome, DropImportUploadProgress } from "@hooks/api";
 import type { LibraryPlaylistItem } from "@hooks/api/queries/library/types";
 
@@ -13,11 +11,37 @@ export type DropImportFile = DropImportBatchWithFiles["files"][number];
 export type DropImportCollision = NonNullable<DropImportFile["collision"]>;
 export type CollisionQuality = NonNullable<DropImportCollision["existing"]>;
 export type DropImportIdentityConflict = NonNullable<DropImportFile["identity_conflict"]>;
-export type ConflictHintKeys = Record<"known" | "unknown", ParseKeys<"library">>;
+export type DropImportMatch = NonNullable<DropImportFile["match"]>;
+export type DropImportOwnTags = NonNullable<DropImportFile["own_tags"]>;
+export type DropImportFileFacts = NonNullable<DropImportFile["facts"]>;
+export type DropImportDestination = NonNullable<DropImportFile["destination"]>;
 
 export type DropImportStep = "upload" | "check" | "done";
 
 export type ChosenStep = Exclude<DropImportStep, "upload"> | null;
+
+export type ReviewPhase = "reading" | "review" | "adding";
+
+export type FileStanding = "waiting" | "needs" | "ready" | "adding" | "added" | "have" | "out" | "failed";
+
+export type NeedReason = "nomatch" | "title" | "retitle" | "conflict" | "length" | "twin" | "copy" | "misfit";
+
+export type ResultKind = "ready" | "added" | "have" | "out" | "failed";
+
+export type LeftOutReason = "copy" | "you";
+
+export interface ReviewCounts {
+  waiting: number;
+  needs: number;
+  ready: number;
+  adding: number;
+  added: number;
+  have: number;
+  out: number;
+  failed: number;
+  identified: number;
+  total: number;
+}
 
 export type PlaylistTarget = { kind: "existing"; id: string; name: string } | { kind: "new" };
 
@@ -51,7 +75,7 @@ export interface DropImportModalProps {
 }
 
 export interface DropImportUploader {
-  upload: (files: File[]) => Promise<DropImportUploadOutcome>;
+  upload: (files: File[], batchId?: string | null) => Promise<DropImportUploadOutcome>;
   isUploading: boolean;
   progress: DropImportUploadProgress | null;
 }
@@ -73,99 +97,9 @@ export interface RejectedFilesListProps {
   entries: DropImportRejectedEntry[];
 }
 
-export interface CheckStepProps {
-  batch: DropImportBatchWithFiles;
-  rejected: DropImportRejectedEntry[];
-}
-
-export interface CheckFooterProps {
-  batch: DropImportBatchWithFiles;
-  onClose: () => void;
-  onForward: () => void;
-}
-
-export interface NeedsHelpRowProps {
-  file: DropImportFile;
-  divided: boolean;
-  expanded: boolean;
-  onToggle: () => void;
-  searching: boolean;
-  onSearchingChange: (searching: boolean) => void;
-  picking: boolean;
-  onPick: (externalId: string) => void;
-}
-
-export type CheckTab = "identified" | "needs";
-
-export interface BatchSegment {
-  status: DropImportFileStatus;
-  count: number;
-}
-
-export interface BatchProgressProps {
-  batch: DropImportBatchWithFiles;
-}
-
-export type NeedsReason = "unknown" | "conflict" | "copy";
-
-export type NeedsFilter = "all" | NeedsReason;
-
-export type IdentifiedFilter = "all" | DropImportFileStatus;
-
-export interface CheckToolbarProps<F extends string> {
-  query: string;
-  onQueryChange: (query: string) => void;
-  filter: F;
-  onFilterChange: (filter: F) => void;
-  filterLabel: string;
-  options: ReadonlyArray<FilterSortFilterOption<F>>;
-}
-
-export interface FileDetailsProps {
-  id: string;
-  file: DropImportFile;
-  hint: string;
-}
-
-export interface UseAnywayButtonProps {
-  fileId: string;
-  conflict: DropImportIdentityConflict;
-}
-
-export interface ConflictTableProps {
-  conflict: DropImportIdentityConflict;
-  caption: string;
-}
-
-export interface TagTableProps {
-  file: DropImportFile;
-  caption: string;
-}
-
-export interface CopyTableProps {
-  collision: DropImportCollision;
-  caption: string;
-}
-
-export interface CopyChoiceProps {
-  file: DropImportFile;
-  collision: DropImportCollision;
-}
-
-export interface CopyOption {
-  choice: "existing" | "mine";
-  label: string;
-  quality: string;
-}
-
-export interface FileStatusRowProps {
-  file: DropImportFile;
-}
-
 export interface DoneStepProps {
   batch: DropImportBatchWithFiles;
   handoff: PlaylistHandoff;
-  onBackToCheck: () => void;
   onBack: () => void;
   onClose: () => void;
   onRestart: () => void;

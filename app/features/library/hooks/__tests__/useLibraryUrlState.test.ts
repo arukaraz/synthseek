@@ -177,6 +177,27 @@ describe("useLibraryUrlState", () => {
     expect(lastReplacedParams().get("libraryPath")).toBeNull();
   });
 
+  it("shows an artist's tracks alone: the track view, that artist, and nothing left of the earlier query", () => {
+    currentSearch = "tab=artists&q=sol&sort=name&dir=desc&genre=rock&status=failed&fs_genre=ro";
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
+
+    act(() => result.current.showArtistTracks("Sol Baena"));
+    rerender();
+
+    const params = lastReplacedParams();
+    expect(params.get("tab")).toBeNull();
+    expect(result.current.view).toBe("tracks");
+    expect(result.current.filters.artist).toEqual(["Sol Baena"]);
+    expect(params.get("artist")).toBe("Sol Baena");
+    expect(params.get("q")).toBeNull();
+    expect(params.get("sort")).toBeNull();
+    expect(params.get("dir")).toBeNull();
+    expect(params.get("genre")).toBeNull();
+    expect(params.get("status")).toBeNull();
+    expect(params.get("fs_genre")).toBeNull();
+    expect(replaceMock).toHaveBeenCalledTimes(1);
+  });
+
   it("opens the live radio view from the address and reads its country and tag filters", () => {
     currentSearch = "tab=stations&country=DE,US&tag=jazz";
     const { result } = renderHook(() => useLibraryUrlState());

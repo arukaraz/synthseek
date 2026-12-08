@@ -18,6 +18,7 @@ export function LibraryTrackRows({
   onEnqueue,
   onSearchBetterQuality,
   fileActions,
+  localActions,
   onHold,
 }: LibraryTrackRowsProps) {
   const { t } = useTranslation("library");
@@ -35,6 +36,7 @@ export function LibraryTrackRows({
             onEnqueue={onEnqueue}
             onSearchBetterQuality={onSearchBetterQuality}
             fileActions={fileActions}
+            localActions={localActions}
             onHold={onHold ? () => onHold(item.id) : undefined}
           />
         </ListPositionContext.Provider>

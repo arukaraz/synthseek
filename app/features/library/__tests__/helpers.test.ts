@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { KeyboardEvent } from "react";
 
 import type { LibraryAlbumItem, LibraryFilesStatus, LibraryTrackItem } from "@hooks/api/queries/library/types";
+import i18n from "@modules/i18n";
 
 import { VIEW_CONFIG } from "../constants";
 import {
@@ -18,6 +19,7 @@ import {
   resolveEffectiveDirection,
   rangePreviewTone,
   nextShelfCollapsed,
+  originLabel,
   selectedAlbumsFileTarget,
   selectedTracksFileTarget,
   serializeFilterValues,
@@ -40,6 +42,25 @@ describe("nextShelfCollapsed", () => {
     expect(nextShelfCollapsed(true, 1, 0)).toBe(true);
     expect(nextShelfCollapsed(true, 0, 2000)).toBe(false);
     expect(nextShelfCollapsed(true, -8, 2000)).toBe(false);
+  });
+});
+
+describe("originLabel", () => {
+  it("names the two origins of a song the catalog does not know, and capitalizes any other", () => {
+    expect(originLabel("audio file")).toBe("Audio file");
+    expect(originLabel("playlist file")).toBe("Playlist file");
+    expect(originLabel("deezer")).toBe("Deezer");
+  });
+
+  it("reads the two local origins in the language in use and leaves a provider's name alone", async () => {
+    await i18n.changeLanguage("es");
+    try {
+      expect(originLabel("audio file")).toBe("Archivo de audio");
+      expect(originLabel("playlist file")).toBe("Archivo de playlist");
+      expect(originLabel("deezer")).toBe("Deezer");
+    } finally {
+      await i18n.changeLanguage("en");
+    }
   });
 });
 
@@ -346,6 +367,8 @@ function track(overrides: Partial<LibraryTrackItem>): LibraryTrackItem {
     artist: "Daft Punk",
     status: "complete",
     source: "local",
+    local: false,
+    tagsEditable: false,
     format: "flac",
     request_type: "track",
     bitrate: 1411,

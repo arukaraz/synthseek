@@ -22,9 +22,10 @@ interface FakeResponse {
   body?: string;
 }
 
-const fake: { response: FakeResponse; sentForms: FormData[] } = {
+const fake: { response: FakeResponse; sentForms: FormData[]; urls: string[] } = {
   response: { kind: "load", status: 201, body: "{}" },
   sentForms: [],
+  urls: [],
 };
 
 class FakeXMLHttpRequest {
@@ -35,7 +36,9 @@ class FakeXMLHttpRequest {
   onload: (() => void) | null = null;
   onerror: (() => void) | null = null;
 
-  open(): void {}
+  open(_method: string, url: string): void {
+    fake.urls.push(url);
+  }
 
   send(form: FormData): void {
     fake.sentForms.push(form);
@@ -56,6 +59,7 @@ describe("useDropImportUpload", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     fake.sentForms = [];
+    fake.urls = [];
     fake.response = { kind: "load", status: 201, body: "{}" };
     vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
   });
@@ -111,6 +115,32 @@ describe("useDropImportUpload", () => {
 
     expect(outcome.ok).toBe(false);
     expect(outcome.rejected).toEqual([{ name: "notes.txt", reason: "unsupportedType" }]);
+  });
+
+  it("starts a new upload at the bare address", async () => {
+    const { result } = renderHook(() => useDropImportUpload());
+
+    await act(() => result.current.upload([new File(["a"], "a.mp3")]));
+
+    expect(fake.urls).toEqual(["/api/v1/import/upload"]);
+  });
+
+  it("names the upload it adds files to, escaped", async () => {
+    const { result } = renderHook(() => useDropImportUpload());
+
+    await act(() => result.current.upload([new File(["a"], "a.mp3")], "batch 1&x"));
+
+    expect(fake.urls).toEqual(["/api/v1/import/upload?batchId=batch%201%26x"]);
+  });
+
+  it("says the upload is gone when its batch no longer exists", async () => {
+    fake.response = { kind: "load", status: 404, body: JSON.stringify({ error: "batchNotFound" }) };
+    const { result } = renderHook(() => useDropImportUpload());
+
+    const outcome = await act(() => result.current.upload([new File(["a"], "a.mp3")], "batch-1"));
+
+    expect(outcome).toEqual({ ok: false, code: "batchNotFound", rejected: [] });
+    expect(String(spies.toastError.mock.calls[0][0])).toContain("batchNotFound");
   });
 
   it("normalizes an unknown server code to uploadFailed", async () => {

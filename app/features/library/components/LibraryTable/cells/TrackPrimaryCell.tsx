@@ -6,7 +6,15 @@ import { Music, Play } from "lucide-react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
-import { primaryCellArtwork, primaryCellPlay, primaryCellRow, primaryCellText, primaryCellTitle } from "../styles";
+import { OriginChip } from "../../OriginChip";
+import {
+  primaryCellArtwork,
+  primaryCellOrigin,
+  primaryCellPlay,
+  primaryCellRow,
+  primaryCellText,
+  primaryCellTitle,
+} from "../styles";
 import type { TrackPrimaryCellProps } from "./types";
 
 export function TrackPrimaryCell({ item, onPlay }: TrackPrimaryCellProps) {
@@ -36,6 +44,11 @@ export function TrackPrimaryCell({ item, onPlay }: TrackPrimaryCellProps) {
       </div>
       <div className={primaryCellText()}>
         <p className={primaryCellTitle()}>{item.title}</p>
+        {item.local ? (
+          <p className={primaryCellOrigin()}>
+            <OriginChip source={item.source} />
+          </p>
+        ) : null}
       </div>
     </div>
   );

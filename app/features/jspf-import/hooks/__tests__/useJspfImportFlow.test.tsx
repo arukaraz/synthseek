@@ -65,6 +65,7 @@ function coverage(overrides: Partial<TrackCoverage> = {}): TrackCoverage {
     image: null,
     durationMs: 301_000,
     matched: true,
+    kept: false,
     method: "isrc",
     alreadyInLibrary: false,
     ...overrides,

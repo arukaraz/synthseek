@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { foundEntries, importCounts, isFound, trackEntries, trackKey } from "../helpers";
+import { foundEntries, importCounts, isFound, isKept, trackEntries, trackKey } from "../helpers";
 import {
   boxTitle,
   countChip,
@@ -25,7 +25,8 @@ export function ReviewPanel({ preview, selected, picks, onToggleTrack, onPickTra
   const [search, setSearch] = useState("");
   const entries = trackEntries(preview, picks);
   const counts = importCounts(entries, selected);
-  const missing = entries.filter((entry) => !isFound(entry));
+  const kept = entries.filter(isKept);
+  const missing = entries.filter((entry) => !isFound(entry) && !isKept(entry));
   const found = foundEntries(entries, search);
   const title =
     preview.collections.length === 1
@@ -44,6 +45,27 @@ export function ReviewPanel({ preview, selected, picks, onToggleTrack, onPickTra
         </div>
       </div>
 
+      {kept.length > 0 ? (
+        <section aria-labelledby="jspf-kept" className={notFoundBox()}>
+          <span id="jspf-kept" className={boxTitle()}>
+            {t("jspfImport.review.kept", { count: kept.length })}
+          </span>
+          <ul className="flex flex-col gap-0.5">
+            {kept.map((entry) => {
+              const key = trackKey(entry.collection, entry.index);
+              return (
+                <NotFoundRow
+                  key={key}
+                  entry={entry}
+                  keep={{ selected: selected.has(key), onToggle: () => onToggleTrack(entry.collection, entry.index) }}
+                  onPick={(song) => onPickTrack(entry.collection, entry.index, song)}
+                />
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       {missing.length > 0 ? (
         <section aria-labelledby="jspf-not-found" className={notFoundBox()}>
           <span id="jspf-not-found" className={boxTitle()}>
@@ -54,6 +76,7 @@ export function ReviewPanel({ preview, selected, picks, onToggleTrack, onPickTra
               <NotFoundRow
                 key={trackKey(entry.collection, entry.index)}
                 entry={entry}
+                keep={null}
                 onPick={(song) => onPickTrack(entry.collection, entry.index, song)}
               />
             ))}

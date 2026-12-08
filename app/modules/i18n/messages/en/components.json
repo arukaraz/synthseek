@@ -19,7 +19,8 @@
       "downloadFailed": "Download failed",
       "importStarted": "Import started",
       "importFinished": "Import finished, {{imported}} imported, {{failed}} failed",
-      "importFailed": "Import failed"
+      "importFailed": "Import failed",
+      "importReview": "Your files are ready to check"
     },
     "plex": {
       "copy": "Copy sign-in link",

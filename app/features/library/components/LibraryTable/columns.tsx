@@ -64,6 +64,7 @@ export function buildTrackColumns(options: TrackColumnOptions): ColumnDef<Librar
           onEnqueue={options.onEnqueue}
           onSearchBetterQuality={options.onSearchBetterQuality}
           fileActions={options.fileActions}
+          localActions={options.localActions}
         />
       ),
       className: "w-[4%]",

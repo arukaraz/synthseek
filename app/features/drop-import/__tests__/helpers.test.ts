@@ -1,70 +1,183 @@
 import { describe, expect, it } from "vitest";
 
-import { foldText } from "@utils/search";
-
 import {
   addedTrackIds,
   collisionQualityLabel,
-  conflictHint,
-  defaultMatchQuery,
   deriveStep,
+  descriptionKeyOf,
   heldTrackIds,
-  matchesFileQuery,
+  keepsDockOnClose,
+  keptAsTheyAreCount,
   mosaicCovers,
-  needsReason,
+  needOf,
   nothingAdded,
+  ownTagsComplete,
   playlistTrackIds,
-  resultStatuses,
-  settledPercent,
+  qualityText,
+  reviewCounts,
+  reviewPhase,
+  segmentWidth,
   sharedAlbum,
   stagedFileClip,
+  stagedFilePath,
+  standingOf,
   stripExtension,
 } from "../helpers";
-import { makeBatch, makeFile } from "./fixtures";
+import { makeBatch, makeFile, makeMatch, makeOwnTags } from "./fixtures";
 
-describe("needsReason", () => {
-  it("names a copy to choose, a file whose sound or tags point elsewhere, and an unknown song", () => {
-    expect(needsReason(makeFile({ status: "awaiting_choice" }))).toBe("copy");
-    const conflicted = makeFile({
-      status: "pending_match",
-      identity_conflict: {
-        kind: "tags",
-        matched: { externalId: "deezer:1", artist: "A", title: "B" },
-        observed: { artist: null, title: null },
-      },
+const conflict = (kind: "audio" | "tags" | "length") => ({
+  kind,
+  matched: { externalId: "cat:1", artist: "A", title: "B" },
+  observed: { artist: null, title: null },
+});
+
+describe("standingOf", () => {
+  it("reads where a file stands from its status", () => {
+    expect(standingOf(makeFile({ status: "received" }))).toBe("waiting");
+    expect(standingOf(makeFile({ status: "identified" }))).toBe("waiting");
+    expect(standingOf(makeFile({ status: "ready" }))).toBe("ready");
+    expect(standingOf(makeFile({ status: "confirmed" }))).toBe("adding");
+    expect(standingOf(makeFile({ status: "importing" }))).toBe("adding");
+    expect(standingOf(makeFile({ status: "imported" }))).toBe("added");
+    expect(standingOf(makeFile({ status: "already_in_library" }))).toBe("have");
+    expect(standingOf(makeFile({ status: "pending_match" }))).toBe("needs");
+    expect(standingOf(makeFile({ status: "awaiting_choice" }))).toBe("needs");
+    expect(standingOf(makeFile({ status: "discarded" }))).toBe("out");
+    expect(standingOf(makeFile({ status: "failed" }))).toBe("failed");
+  });
+});
+
+describe("needOf", () => {
+  it("asks nothing of a file that does not wait", () => {
+    expect(needOf(makeFile({ status: "ready", match: makeMatch() }), true)).toBeNull();
+    expect(needOf(makeFile({ status: "imported", twin_of: "x", match: makeMatch() }), true)).toBeNull();
+  });
+
+  it("names a copy to choose before anything else the file carries", () => {
+    expect(needOf(makeFile({ status: "awaiting_choice", identity_conflict: conflict("audio") }), true)).toBe("copy");
+  });
+
+  it("asks for a title while the file's own tags lack one, and for a new one once they are complete", () => {
+    const waiting = { status: "pending_match" as const };
+    expect(needOf(makeFile({ ...waiting, own_tags: makeOwnTags({ title: "Song" }) }), true)).toBe("title");
+    expect(needOf(makeFile({ ...waiting, own_tags: makeOwnTags({ artist: "Band" }) }), true)).toBe("title");
+    expect(needOf(makeFile({ ...waiting, own_tags: makeOwnTags({ title: "Song", artist: "Band" }) }), true)).toBe(
+      "retitle"
+    );
+  });
+
+  it("tells a length that does not fit from a sound or tags that point elsewhere", () => {
+    expect(needOf(makeFile({ status: "pending_match", identity_conflict: conflict("length") }), true)).toBe("length");
+    expect(needOf(makeFile({ status: "pending_match", identity_conflict: conflict("audio") }), true)).toBe("conflict");
+    expect(needOf(makeFile({ status: "pending_match", identity_conflict: conflict("tags") }), true)).toBe("conflict");
+  });
+
+  it("reads a waiting file that kept its match and points at another copy as uploaded twice", () => {
+    expect(needOf(makeFile({ status: "pending_match", twin_of: "other", match: makeMatch() }), true)).toBe("twin");
+    expect(needOf(makeFile({ status: "pending_match", twin_of: "other" }), true)).toBe("nomatch");
+  });
+
+  it("reads a grouped file with no song as not fitting its album only for someone who sees albums", () => {
+    const stray = makeFile({ status: "pending_match", group_album_id: "album-1" });
+    expect(needOf(stray, true)).toBe("misfit");
+    expect(needOf(stray, false)).toBe("nomatch");
+    expect(needOf(makeFile({ status: "pending_match" }), true)).toBe("nomatch");
+  });
+});
+
+describe("ownTagsComplete", () => {
+  it("needs both a title and an artist, blanks not counted", () => {
+    expect(ownTagsComplete({ title: "Song", artist: "Band" })).toBe(true);
+    expect(ownTagsComplete({ title: "  ", artist: "Band" })).toBe(false);
+    expect(ownTagsComplete({ title: "Song", artist: "" })).toBe(false);
+  });
+});
+
+describe("reviewCounts and reviewPhase", () => {
+  const files = [
+    makeFile({ id: "1", status: "received" }),
+    makeFile({ id: "2", status: "ready" }),
+    makeFile({ id: "3", status: "confirmed" }),
+    makeFile({ id: "4", status: "imported" }),
+    makeFile({ id: "5", status: "already_in_library" }),
+    makeFile({ id: "6", status: "pending_match" }),
+    makeFile({ id: "7", status: "discarded" }),
+    makeFile({ id: "8", status: "failed" }),
+  ];
+
+  it("counts every file once, and as identified all but the waiting ones and the ones that need the person", () => {
+    expect(reviewCounts(files)).toEqual({
+      waiting: 1,
+      needs: 1,
+      ready: 1,
+      adding: 1,
+      added: 1,
+      have: 1,
+      out: 1,
+      failed: 1,
+      identified: 6,
+      total: 8,
     });
-    expect(needsReason(conflicted)).toBe("conflict");
-    expect(needsReason(makeFile({ status: "pending_match" }))).toBe("unknown");
+  });
+
+  it("reads a running batch as adding once a file is being added, and as reading before that", () => {
+    expect(reviewPhase(makeBatch({ status: "processing", files }))).toBe("adding");
+    expect(reviewPhase(makeBatch({ status: "processing", files: [makeFile({ status: "received" })] }))).toBe("reading");
+    expect(reviewPhase(makeBatch({ status: "queued" }))).toBe("reading");
+  });
+
+  it("reads a batch that waits for the person or has ended as review", () => {
+    expect(reviewPhase(makeBatch({ status: "review", files }))).toBe("review");
+    expect(reviewPhase(makeBatch({ status: "partial" }))).toBe("review");
   });
 });
 
-describe("matchesFileQuery", () => {
-  const file = makeFile({ original_name: "x.mp3", tag_title: "Canción", tag_artist: null, tag_album: "Álbum" });
+describe("deriveStep and descriptionKeyOf", () => {
+  it("starts on upload with no batch", () => {
+    expect(deriveStep(undefined, null)).toBe("upload");
+    expect(deriveStep(undefined, "check")).toBe("upload");
+  });
 
-  it("matches a folded query against the file name or any tag, and everything when empty", () => {
-    expect(matchesFileQuery(file, "")).toBe(true);
-    expect(matchesFileQuery(file, foldText("X.mp3"))).toBe(true);
-    expect(matchesFileQuery(file, "cancion")).toBe(true);
-    expect(matchesFileQuery(file, "album")).toBe(true);
-    expect(matchesFileQuery(file, "other")).toBe(false);
+  it("stays on check while the batch runs or waits for Add, whatever was chosen", () => {
+    expect(deriveStep(makeBatch({ status: "processing" }), "done")).toBe("check");
+    expect(deriveStep(makeBatch({ status: "queued" }), null)).toBe("check");
+    expect(deriveStep(makeBatch({ status: "review" }), "done")).toBe("check");
+  });
+
+  it("shows an ended batch as done, files still waiting or not, until the person goes back", () => {
+    expect(deriveStep(makeBatch({ status: "partial", pending_files: 1 }), null)).toBe("done");
+    expect(deriveStep(makeBatch({ status: "completed" }), null)).toBe("done");
+    expect(deriveStep(makeBatch({ status: "failed" }), null)).toBe("done");
+    expect(deriveStep(makeBatch({ status: "partial", pending_files: 1 }), "check")).toBe("check");
+  });
+
+  it("describes the check step by what the batch is doing", () => {
+    const reading = makeBatch({ status: "processing", files: [makeFile({ status: "received" })] });
+    const adding = makeBatch({ status: "processing", files: [makeFile({ status: "importing" })] });
+    expect(descriptionKeyOf("check", reading)).toBe("dropImport.modal.description.reading");
+    expect(descriptionKeyOf("check", adding)).toBe("dropImport.modal.description.adding");
+    expect(descriptionKeyOf("check", makeBatch({ status: "review" }))).toBe("dropImport.modal.description.review");
+    expect(descriptionKeyOf("done", makeBatch())).toBe("dropImport.modal.description.done");
+    expect(descriptionKeyOf("upload", undefined)).toBe("dropImport.modal.description.upload");
+    expect(descriptionKeyOf("check", undefined)).toBe("dropImport.modal.description.upload");
   });
 });
 
-describe("resultStatuses", () => {
-  it("keeps one status per label the user sees", () => {
-    expect(resultStatuses()).toEqual([
-      "received",
-      "identified",
-      "imported",
-      "already_in_library",
-      "pending_match",
-      "discarded",
-      "failed",
-    ]);
+describe("keepsDockOnClose", () => {
+  it("keeps a batch in the dock while it loads, runs, waits for Add or has files that wait", () => {
+    expect(keepsDockOnClose(undefined)).toBe(true);
+    expect(keepsDockOnClose(makeBatch({ status: "processing" }))).toBe(true);
+    expect(keepsDockOnClose(makeBatch({ status: "review" }))).toBe(true);
+    expect(keepsDockOnClose(makeBatch({ status: "partial", pending_files: 1 }))).toBe(true);
+  });
+
+  it("lets an ended batch with nothing waiting go", () => {
+    expect(keepsDockOnClose(makeBatch({ status: "completed" }))).toBe(false);
+    expect(keepsDockOnClose(makeBatch({ status: "partial", failed_files: 1 }))).toBe(false);
   });
 });
 
-describe("stagedFileClip", () => {
+describe("staged file paths", () => {
   it("plays the staged file through its own audio route, keyed apart from other clips and named as uploaded", () => {
     expect(stagedFileClip(makeFile({ id: "f/1", tag_title: "Ya no", duration_ms: 201_400 }))).toEqual({
       key: "staged:f/1",
@@ -78,9 +191,13 @@ describe("stagedFileClip", () => {
   it("leaves the length to the audio when the tags carry none", () => {
     expect(stagedFileClip(makeFile({ id: "f2" }))).toMatchObject({ fallbackSeconds: null });
   });
+
+  it("builds any route of a staged file from its escaped id", () => {
+    expect(stagedFilePath("a b", "/cover")).toBe("/api/v1/import/files/a%20b/cover");
+  });
 });
 
-describe("collisionQualityLabel", () => {
+describe("quality labels", () => {
   const base = { format: "flac", lossless: true, bitrateKbps: 900, sampleRate: 44100, bitsPerSample: 16 };
 
   it("names a lossless file by bit depth and sample rate", () => {
@@ -94,103 +211,35 @@ describe("collisionQualityLabel", () => {
 
   it("falls back to the format when the numbers are unknown", () => {
     expect(collisionQualityLabel({ ...base, bitsPerSample: null })).toBe("FLAC");
+    expect(collisionQualityLabel({ ...base, lossless: false, bitrateKbps: null })).toBe("FLAC");
+  });
+
+  it("says unknown in the caller's word when no quality was read", () => {
+    expect(qualityText(null, "unknown")).toBe("unknown");
+    expect(qualityText(base, "unknown")).toBe("FLAC 16/44.1");
   });
 });
 
-describe("stripExtension and defaultMatchQuery", () => {
+describe("stripExtension and segmentWidth", () => {
   it("drops the last extension and keeps dotless names intact", () => {
     expect(stripExtension("my.song.flac")).toBe("my.song");
     expect(stripExtension(".hidden")).toBe(".hidden");
+    expect(stripExtension("plain")).toBe("plain");
   });
 
-  it("prefers artist plus title, then title, then the bare filename", () => {
-    expect(defaultMatchQuery(makeFile({ tag_artist: "An Artist", tag_title: "A Song" }))).toBe("An Artist A Song");
-    expect(defaultMatchQuery(makeFile({ tag_title: "A Song" }))).toBe("A Song");
-    expect(defaultMatchQuery(makeFile({ original_name: "mystery.flac" }))).toBe("mystery");
-  });
-
-  it("searches for the song the audio sounds like before the file's own tags", () => {
-    const heard = makeFile({
-      tag_artist: "Tagged Artist",
-      tag_title: "Tagged Song",
-      identity_conflict: {
-        kind: "audio",
-        matched: { externalId: "cat_1", artist: "Tagged Artist", title: "Tagged Song" },
-        observed: { artist: "Heard Artist", title: "Heard Song" },
-      },
-    });
-    const tagged = makeFile({
-      tag_artist: "Tagged Artist",
-      tag_title: "Tagged Song",
-      identity_conflict: {
-        kind: "tags",
-        matched: { externalId: "cat_2", artist: "Matched Artist", title: "Matched Song" },
-        observed: { artist: "Tagged Artist", title: "Tagged Song" },
-      },
-    });
-
-    expect(defaultMatchQuery(heard)).toBe("Heard Artist Heard Song");
-    expect(defaultMatchQuery(tagged)).toBe("Tagged Artist Tagged Song");
+  it("gives each segment its share of the bar, and nothing of an empty batch", () => {
+    expect(segmentWidth(1, 4)).toBe("25%");
+    expect(segmentWidth(3, 0)).toBe("0%");
   });
 });
 
-describe("conflictHint", () => {
-  const matched = { externalId: "cat_1", artist: "Radiohead", title: "Airbag" };
-
-  it("names both songs when the check saw one", () => {
-    expect(conflictHint({ kind: "audio", matched, observed: { artist: "Portishead", title: "Roads" } })).toEqual({
-      key: "dropImport.conflict.audio",
-      values: { matched: "Radiohead - Airbag", observed: "Portishead - Roads" },
-    });
-    expect(conflictHint({ kind: "tags", matched, observed: { artist: null, title: "Lucky" } })).toEqual({
-      key: "dropImport.conflict.tags",
-      values: { matched: "Radiohead - Airbag", observed: "Lucky" },
-    });
-  });
-
-  it("names only the match when the check saw nothing it could name", () => {
-    expect(conflictHint({ kind: "tags", matched, observed: { artist: null, title: null } }).key).toBe(
-      "dropImport.conflict.tagsUnknown"
-    );
-    expect(conflictHint({ kind: "audio", matched, observed: { artist: null, title: null } }).key).toBe(
-      "dropImport.conflict.audioUnknown"
-    );
-  });
-});
-
-describe("deriveStep", () => {
-  it("starts on upload with no batch", () => {
-    expect(deriveStep(undefined, null)).toBe("upload");
-  });
-
-  it("stays on check while the batch runs, even when the user moved on", () => {
-    expect(deriveStep(makeBatch({ status: "processing" }), "done")).toBe("check");
-  });
-
-  it("waits on check for a pending file until the user moves on", () => {
-    const batch = makeBatch({ status: "partial", pending_files: 1 });
-    expect(deriveStep(batch, null)).toBe("check");
-    expect(deriveStep(batch, "done")).toBe("done");
-  });
-
-  it("goes to done once nothing waits, and back to check when the user asks", () => {
-    const batch = makeBatch({ status: "completed", imported_files: 2 });
-    expect(deriveStep(batch, null)).toBe("done");
-    expect(deriveStep(batch, "check")).toBe("check");
-  });
-});
-
-describe("settledPercent and nothingAdded", () => {
-  it("counts a pending file as not yet done", () => {
-    expect(settledPercent(makeBatch({ total_files: 4, imported_files: 2, pending_files: 2 }))).toBe(50);
-    expect(settledPercent(makeBatch())).toBe(0);
-  });
-
+describe("nothingAdded", () => {
   it("calls a finished batch with no song added a failure, and a waiting one not", () => {
     expect(nothingAdded(makeBatch({ failed_files: 2 }))).toBe(true);
     expect(nothingAdded(makeBatch({ already_in_library_files: 1 }))).toBe(false);
     expect(nothingAdded(makeBatch({ failed_files: 1, pending_files: 1 }))).toBe(false);
     expect(nothingAdded(makeBatch({ status: "processing" }))).toBe(false);
+    expect(nothingAdded(makeBatch({ status: "review" }))).toBe(false);
   });
 });
 
@@ -218,7 +267,7 @@ describe("playlist track ids", () => {
   });
 });
 
-describe("mosaicCovers and sharedAlbum", () => {
+describe("mosaicCovers, sharedAlbum and keptAsTheyAreCount", () => {
   it("takes distinct covers, added songs first, at most four", () => {
     const files = [
       makeFile({ id: "1", status: "already_in_library", cover_url: "held" }),
@@ -231,9 +280,25 @@ describe("mosaicCovers and sharedAlbum", () => {
     expect(mosaicCovers(files)).toEqual(["a", "b", "c", "d"]);
   });
 
-  it("names the album only when every added song shares it", () => {
+  it("names the album only when every added song shares it, the matched album before the file's own", () => {
     expect(sharedAlbum([makeFile({ tag_album: "X" }), makeFile({ id: "2", tag_album: "X" })])).toBe("X");
     expect(sharedAlbum([makeFile({ tag_album: "X" }), makeFile({ id: "2", tag_album: "Y" })])).toBeNull();
     expect(sharedAlbum([makeFile({ tag_album: null })])).toBeNull();
+    expect(
+      sharedAlbum([
+        makeFile({ tag_album: "Tagged", match: makeMatch({ album: "Catalog" }) }),
+        makeFile({ id: "2", tag_album: "Other", own_tags: makeOwnTags({ album: "Catalog" }) }),
+      ])
+    ).toBe("Catalog");
+  });
+
+  it("counts the added files that kept their own tags", () => {
+    expect(
+      keptAsTheyAreCount([
+        makeFile({ id: "1", own_tags: makeOwnTags({ title: "A", artist: "B" }) }),
+        makeFile({ id: "2", match: makeMatch() }),
+        makeFile({ id: "3", status: "ready", own_tags: makeOwnTags({ title: "A", artist: "B" }) }),
+      ])
+    ).toBe(1);
   });
 });

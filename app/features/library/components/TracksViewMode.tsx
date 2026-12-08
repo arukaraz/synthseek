@@ -11,7 +11,7 @@ import type { TracksViewModeProps } from "../types";
 import { LibraryTrackRows } from "./LibraryTrackRows";
 import { LibraryViewLayout } from "./LibraryViewLayout/LibraryViewLayout";
 
-export function TracksViewMode({ controller, shell, selection, fileActions }: TracksViewModeProps) {
+export function TracksViewMode({ controller, shell, selection, fileActions, localActions }: TracksViewModeProps) {
   const { searchBetterQuality } = useLibraryTrackActions();
 
   const input = useMemo(
@@ -38,9 +38,10 @@ export function TracksViewMode({ controller, shell, selection, fileActions }: Tr
         onEnqueue: enqueue,
         onSearchBetterQuality: searchBetterQuality,
         fileActions,
+        localActions,
         showLibraryPath,
       }),
-    [play, enqueue, searchBetterQuality, fileActions, showLibraryPath]
+    [play, enqueue, searchBetterQuality, fileActions, localActions, showLibraryPath]
   );
 
   return (
@@ -84,6 +85,7 @@ export function TracksViewMode({ controller, shell, selection, fileActions }: Tr
             onEnqueue={enqueue}
             onSearchBetterQuality={searchBetterQuality}
             fileActions={fileActions}
+            localActions={localActions}
           />
         ) : undefined,
       }}

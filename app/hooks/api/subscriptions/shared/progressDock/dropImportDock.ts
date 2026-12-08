@@ -7,6 +7,8 @@ import type { DockItemState, DockJobStatus } from "./types";
 const FILE_ITEM_STATE: Record<DropImportFileStatus, DockItemState> = {
   received: "pending",
   identified: "pending",
+  ready: "ready",
+  confirmed: "importing",
   importing: "importing",
   imported: "done",
   already_in_library: "skipped",
@@ -19,6 +21,7 @@ const FILE_ITEM_STATE: Record<DropImportFileStatus, DockItemState> = {
 const BATCH_JOB_STATUS: Record<DropImportBatchStatus, DockJobStatus> = {
   queued: "running",
   processing: "running",
+  review: "partial",
   completed: "complete",
   partial: "partial",
   failed: "failed",

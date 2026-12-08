@@ -15,6 +15,10 @@ export function trackQueueAction(playable: boolean, presence: QueuePresence): "a
   }
 }
 
-export function canSearchBetterQuality(item: LibraryTrackItem): boolean {
-  return item.status === RequestStatus.enum.complete;
+export function canSearchBetterQuality(item: Pick<LibraryTrackItem, "status" | "local">): boolean {
+  return item.status === RequestStatus.enum.complete && !item.local;
+}
+
+export function needsCatalogMatchFirst(item: Pick<LibraryTrackItem, "status" | "local">): boolean {
+  return item.status === RequestStatus.enum.complete && item.local;
 }

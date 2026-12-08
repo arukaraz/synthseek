@@ -81,6 +81,10 @@ export function isFound(entry: TrackEntry): boolean {
   return entry.track.matched || entry.picked !== null;
 }
 
+export function isKept(entry: TrackEntry): boolean {
+  return !isFound(entry) && entry.track.kept;
+}
+
 function statusRank(entry: TrackEntry): number {
   if (entry.picked !== null || matchConfidence(entry.track.method) === "approx") return 0;
   if (entry.track.alreadyInLibrary) return 2;
@@ -100,7 +104,7 @@ export function importCounts(entries: readonly TrackEntry[], selected: ReadonlyS
   let held = 0;
   let notFound = 0;
   for (const entry of entries) {
-    if (!isFound(entry)) {
+    if (!isFound(entry) && !entry.track.kept) {
       notFound++;
       continue;
     }
@@ -128,11 +132,11 @@ export function buildPicks(
     .map(([, pick]) => ({ collection: pick.collection, track: pick.track, externalId: pick.song.id }));
 }
 
-export function matchedSelection(preview: ImportPreviewResult): Set<string> {
+export function startingSelection(preview: ImportPreviewResult): Set<string> {
   const next = new Set<string>();
   preview.collections.forEach((collection, collectionIndex) =>
     collection.tracks.forEach((track, trackIndex) => {
-      if (track.matched) next.add(trackKey(collectionIndex, trackIndex));
+      if (track.matched || track.kept) next.add(trackKey(collectionIndex, trackIndex));
     })
   );
   return next;

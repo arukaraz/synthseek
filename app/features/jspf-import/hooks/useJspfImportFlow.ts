@@ -9,7 +9,7 @@ import {
   buildSelectionArray,
   generateJobId,
   importCounts,
-  matchedSelection,
+  startingSelection,
   trackEntries,
   trackKey,
 } from "../helpers";
@@ -33,7 +33,7 @@ export function useJspfImportFlow(): ImportFlow {
   const commit = useImportCommit();
 
   useEffect(() => {
-    if (preview.data) setSelected(matchedSelection(preview.data));
+    if (preview.data) setSelected(startingSelection(preview.data));
   }, [preview.data]);
 
   const loadPayload = useCallback(

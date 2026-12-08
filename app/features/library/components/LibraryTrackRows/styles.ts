@@ -25,3 +25,5 @@ export const trackRowTitle = cva("text-fg truncate text-14 font-semibold");
 export const trackRowSubtitle = cva("text-fg/60 truncate text-12");
 
 export const trackRowStatus = cva("text-11");
+
+export const trackRowOrigin = cva("flex");

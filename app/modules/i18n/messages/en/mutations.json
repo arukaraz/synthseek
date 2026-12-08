@@ -361,6 +361,8 @@
     "upgradeSkipUpgradesDisabled_other": "{{count}} with upgrades disabled",
     "upgradeSkipUpgradeError_one": "{{count}} failed to queue",
     "upgradeSkipUpgradeError_other": "{{count}} failed to queue",
+    "upgradeSkipNotInCatalog_one": "{{count}} not in the catalog",
+    "upgradeSkipNotInCatalog_other": "{{count}} not in the catalog",
     "bulkTracksTooManyTitle": "Too many tracks selected",
     "bulkTracksTooManyDescription": "Bulk track actions run up to {{max}} tracks at a time. Nothing was submitted.",
     "tracksRequestFailed": "Could not request the tracks",
@@ -413,16 +415,23 @@
     },
     "visibilityFailed": "Failed to change who sees the playlist"
   },
+  "localTrack": {
+    "linkFailed": "Could not match the song",
+    "joinFailed": "Could not join the songs",
+    "tagsFailed": "Could not save the tags",
+    "coverFailed": "Could not use that image as the cover"
+  },
   "dropImport": {
-    "fileMatched": "File matched and queued for import",
-    "fileStillDiffers": "It sounds like another song. Check its row to use it anyway.",
-    "fileNeedsChoice": "A copy is already in your library. Choose one in its row.",
     "matchFailed": "Could not match the file",
-    "fileDiscarded": "File discarded",
-    "discardFailed": "Could not discard the file",
-    "collisionKeptExisting": "Kept the copy already in your library",
-    "collisionUsedMine": "Importing your file in place of the copy",
+    "tagsFailed": "Could not save the tags",
+    "coverFailed": "Could not use that image as the cover",
+    "discardFailed": "Could not leave the file out",
+    "restoreFailed": "Could not put the file back",
     "collisionFailed": "Could not apply your choice",
+    "twinFailed": "Could not switch to that copy",
+    "albumFailed": "Could not change the album",
+    "addFailed": "Could not add your songs",
+    "undoFailed": "Could not undo the last step",
     "uploadComplete_one": "Upload complete, {{count}} file received",
     "uploadComplete_other": "Upload complete, {{count}} files received",
     "uploadError": {
@@ -432,6 +441,7 @@
       "malformedUpload": "The upload could not be read",
       "unexpectedField": "The upload contained unexpected data",
       "noAcceptedFiles": "No supported audio files were found",
+      "batchNotFound": "This upload is no longer open. Start a new one.",
       "uploadFailed": "Upload failed. Try again."
     }
   },

@@ -49,6 +49,8 @@ function batch(status: DropImportBatchStatus, userId = "u1"): DropImportUpdatePa
       pending_files: 0,
       failed_files: 1,
       discarded_files: 0,
+      ready_files: 0,
+      can_undo: false,
       created_at: new Date(0),
       updated_at: new Date(0),
     },
@@ -144,5 +146,20 @@ describe("imports", () => {
 
     expect(spoken.calls).toHaveLength(2);
     expect(spoken.calls[1]).toContain("importFinished");
+  });
+
+  it("says the files are ready to check when reading ends, then announces the adding as its own run", () => {
+    announceDropImport(batch(DropImportBatchStatus.enum.processing), "u1");
+    announceDropImport(batch(DropImportBatchStatus.enum.review), "u1");
+    announceDropImport(batch(DropImportBatchStatus.enum.review), "u1");
+    announceDropImport(batch(DropImportBatchStatus.enum.processing), "u1");
+    announceDropImport(batch(DropImportBatchStatus.enum.completed), "u1");
+
+    expect(spoken.calls).toEqual([
+      "components:a11yMode.progress.importStarted",
+      "components:a11yMode.progress.importReview",
+      "components:a11yMode.progress.importStarted",
+      expect.stringContaining("importFinished"),
+    ]);
   });
 });

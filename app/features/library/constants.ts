@@ -26,6 +26,13 @@ export const GRID_JUMP_MAX_FRAMES = 60;
 
 export const LIBRARY_FACET_TOP_N = 8;
 
+export const LOCAL_ORIGIN_LABEL_KEYS: Readonly<
+  Partial<Record<string, "page.origin.audioFile" | "page.origin.playlistFile">>
+> = {
+  "audio file": "page.origin.audioFile",
+  "playlist file": "page.origin.playlistFile",
+};
+
 export const LIBRARY_STATUS_FACET_VALUES = RequestStatus.options;
 
 const STATUS_FACET_DEF = {

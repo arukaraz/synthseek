@@ -14,6 +14,8 @@ function track(libraryPath: LibraryTrackPageItem["libraryPath"], plays = 0): Lib
     artist: "Daft Punk",
     status: "complete",
     source: "local",
+    local: false,
+    tagsEditable: false,
     format: "flac",
     request_type: "track",
     bitrate: 1411,
@@ -50,6 +52,7 @@ function columnsWith(showLibraryPath: boolean) {
     onEnqueue: vi.fn(async () => true),
     onSearchBetterQuality: vi.fn(),
     fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn() },
+    localActions: { openFind: vi.fn(), openTags: vi.fn() },
     showLibraryPath,
   });
 }

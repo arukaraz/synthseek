@@ -142,6 +142,7 @@ const ITEM_STATE_KEYS: Record<DockItemState, AppShellKey> = {
   failed: "progressDock.itemState.failed",
   skipped: "progressDock.itemState.skipped",
   waiting: "progressDock.itemState.waiting",
+  ready: "progressDock.itemState.ready",
 };
 
 export function itemStateKey(state: DockItemState): AppShellKey {
@@ -294,10 +295,12 @@ export function buildSubtitle(counts: DockCounts, isTerminal: boolean, t: TFunct
 
 export function buildFilesSubtitle(counts: DockCounts, isTerminal: boolean, t: TFunction<"appShell">): DockSubtitle {
   if (!isTerminal) {
-    const checked = counts.done + counts.skipped + counts.waiting + counts.failed;
+    const checked = counts.done + counts.skipped + counts.waiting + counts.ready + counts.failed;
     return plainSubtitle(t("progressDock.subtitle.filesChecked", { done: checked, total: counts.total }));
   }
-  const parts = [t("progressDock.subtitle.filesDone", { count: counts.done })];
+  const parts: string[] = [];
+  if (counts.ready > 0) parts.push(t("progressDock.subtitle.filesReady", { count: counts.ready }));
+  if (counts.done > 0 || counts.ready === 0) parts.push(t("progressDock.subtitle.filesDone", { count: counts.done }));
   if (counts.skipped > 0) parts.push(t("progressDock.subtitle.filesHeld", { count: counts.skipped }));
   if (counts.waiting > 0) parts.push(t("progressDock.subtitle.filesNeedYou", { count: counts.waiting }));
   if (counts.failed > 0) parts.push(t("progressDock.subtitle.filesFailed", { count: counts.failed }));
@@ -342,7 +345,7 @@ function summarizeDockJob(job: DockJob, counts: DockCounts, t: TFunction<"appShe
 
 export function deriveDockCardModel(job: DockJob, t: TFunction<"appShell">): DockCardModel {
   const counts = countDockItems(job.items);
-  const resolved = counts.done + counts.skipped + counts.waiting + counts.failed;
+  const resolved = counts.done + counts.skipped + counts.waiting + counts.ready + counts.failed;
   const ratio = clampRatio(resolved, counts.total);
   const percent = Math.round(ratio * 100);
   const title = t(titleKey(job.kind, job.status), {

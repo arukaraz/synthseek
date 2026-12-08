@@ -62,6 +62,7 @@ const UPGRADE_SKIP_REASON_KEYS: Record<UpgradeSkipReason, ParseKeys<"mutations">
   notComplete: "requests.upgradeSkipNotComplete",
   upgradesDisabled: "requests.upgradeSkipUpgradesDisabled",
   upgradeError: "requests.upgradeSkipUpgradeError",
+  notInCatalog: "requests.upgradeSkipNotInCatalog",
 };
 
 const RECLAIM_KIND_KEYS: Record<

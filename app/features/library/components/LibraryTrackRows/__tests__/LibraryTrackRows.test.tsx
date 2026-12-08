@@ -23,6 +23,8 @@ function createTrack(id: string, title: string, playable = true): LibraryTrackIt
     artist: "Daft Punk",
     status: "complete",
     source: "deezer",
+    local: false,
+    tagsEditable: false,
     format: "flac",
     request_type: "track",
     bitrate: 1411,
@@ -67,6 +69,7 @@ function Harness({ total, selecting = false, onPlay = vi.fn(), items = ITEMS }: 
       onEnqueue={vi.fn(async () => true)}
       onSearchBetterQuality={vi.fn()}
       fileActions={{ canMove: true, openMove: vi.fn(), openDelete: vi.fn() }}
+      localActions={{ openFind: vi.fn(), openTags: vi.fn() }}
     />
   );
 }
@@ -152,6 +155,16 @@ describe("LibraryTrackRows structure", () => {
     await user.click(toggle);
 
     expect(toggle).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("LibraryTrackRows origin", () => {
+  it("says where a song the catalog does not know came from, and nothing on a catalog song", () => {
+    const local = { ...createTrack("t7", "Tren de Medianoche"), local: true, source: "audio file" };
+    renderWithProviders(<Harness items={[local, createTrack("t8", "Aerodynamic")]} />);
+
+    expect(within(rowOf("Tren de Medianoche")).getByText("Audio file")).toBeInTheDocument();
+    expect(within(rowOf("Aerodynamic")).queryByText("Deezer")).not.toBeInTheDocument();
   });
 });
 

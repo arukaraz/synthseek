@@ -11,6 +11,7 @@ const ARTIST: LibraryArtistItem = {
   albumCount: 6,
   albumArt: null,
   genre: "electronic",
+  onlyLocal: false,
 };
 
 describe("artistSubtitle", () => {
