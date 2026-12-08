@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, Loader2, Music, RotateCw } from "lucide-react";
+import { Ban, FileMusic, Loader2, Music, RotateCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
@@ -20,7 +20,7 @@ import {
 import type { FileRowProps } from "../types";
 import { ActionMenu } from "./ActionMenu";
 
-export function FileRow({ file, tab, busy, onMatchSong, onRetry, onIgnore }: FileRowProps) {
+export function FileRow({ file, tab, busy, onMatchSong, onRetry, onIgnore, onKeepOwn }: FileRowProps) {
   const { t } = useTranslation("settings");
 
   return (
@@ -63,6 +63,13 @@ export function FileRow({ file, tab, busy, onMatchSong, onRetry, onIgnore }: Fil
                   label: t("libraryScan.review.actions.retry"),
                   help: t("libraryScan.review.actions.retryHelp"),
                   onSelect: onRetry,
+                },
+                {
+                  key: "keepOwn",
+                  icon: FileMusic,
+                  label: t("libraryScan.review.actions.keepOwn"),
+                  help: t("libraryScan.review.actions.keepOwnHelp", { count: 1 }),
+                  onSelect: onKeepOwn,
                 },
                 {
                   key: "ignore",

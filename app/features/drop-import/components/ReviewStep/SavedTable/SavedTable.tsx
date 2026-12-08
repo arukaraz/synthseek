@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next";
 
 import { CompareRow, compareMuted, CompareTable, DiffText, wordDiff } from "@components/CompareTable";
 
-import { sectionHeader } from "../../styles";
-import { SAVED_ROW_LABEL_KEYS } from "./constants";
+import { sectionHeader } from "../../../styles";
+import { SAVED_ROW_LABEL_KEYS } from "../constants";
+import type { SavedTableProps } from "../types";
 import { changedRows, savedRows } from "./helpers";
-import type { SavedTableProps } from "./types";
 
 export function SavedTable({ file, match }: SavedTableProps) {
   const { t } = useTranslation("library");

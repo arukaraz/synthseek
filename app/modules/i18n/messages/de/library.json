@@ -1003,7 +1003,8 @@
     "length": {
       "hint": "Wir haben {{title}} von {{artist}} gefunden, aber deine Datei dauert {{fileLength}} und dieser Song {{songLength}}. Wahrscheinlich ist es eine andere Version.",
       "hintPlain": "Wir haben {{title}} von {{artist}} gefunden, aber deine Datei ist nicht gleich lang. Wahrscheinlich ist es eine andere Version.",
-      "pick": "Wähle die Version dieser Datei"
+      "pick": "Wähle die Version dieser Datei",
+      "openAlbum": "Zurück zu {{album}}"
     },
     "twin": {
       "noticeTitle": "Du hast diesen Song zweimal hochgeladen",
@@ -1068,6 +1069,7 @@
       "misfit": "Sie dauert {{length}} und passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
       "misfitPlain": "Sie passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
       "ownSong": "Als eigenen Song behandeln",
+      "checkVersion": "Version prüfen",
       "yourFiles": "Deine Dateien und ihr Song auf dem Album",
       "songFor": "Song für {{name}}",
       "leaveForLater": "Für später lassen",
@@ -1167,7 +1169,7 @@
   "localTrack": {
     "find": {
       "title": "Im Katalog finden",
-      "description": "Wähle den Song zu dieser Datei. Höre dir beide an, um sicherzugehen.",
+      "description": "Wähle den Song im Katalog, der deiner ist. Höre dir beide an, um sicherzugehen.",
       "yourSong": "Dein Song",
       "inLibrary": "in deiner Bibliothek",
       "noneHint": "Keiner davon? Schließe das hier. Er bleibt, wie er ist, und du kannst jederzeit wieder suchen.",
@@ -1180,12 +1182,14 @@
       "after": "Danach",
       "empty": "leer",
       "keepsHint": "Er bleibt in deinen Playlists und behält seine Wiedergaben und Favoriten.",
+      "lengthTitle": "Version prüfen",
+      "lengthBody": "Die Länge dieses Songs passt nicht zu deiner Datei. Speichere nur, wenn es die Version ist, die du hast.",
       "save": "Speichern",
       "matched": "Zugeordnet zu {{title}}"
     },
     "join": {
       "title": "Diesen Song hast du schon",
-      "body": "Beim Zusammenführen bleibt ein Song in deiner Bibliothek. Er behält die Playlists, Wiedergaben und Favoriten von beiden.",
+      "body": "Beim Zusammenführen bleibt ein Song in deiner Bibliothek. Er behält die Playlists, Wiedergaben und Favoriten von beiden. Keine Datei wird gelöscht: Haben beide eine, bleibt die nicht gespielte als zusätzliche Kopie.",
       "have": "Den du hast",
       "format": "Format",
       "quality": "Qualität",

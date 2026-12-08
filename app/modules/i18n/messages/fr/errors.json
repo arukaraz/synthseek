@@ -171,6 +171,10 @@
     "title": "Rien à annuler",
     "description": "Cette piste n'est plus en cours."
   },
+  "TRACK_NOT_RETRYABLE": {
+    "title": "Rien à relancer",
+    "description": "Cette piste n’a rien à relancer."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Collection introuvable",
     "description": "Cette collection est introuvable."

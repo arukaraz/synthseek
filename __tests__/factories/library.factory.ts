@@ -9,6 +9,7 @@ export const createLibraryShell = (overrides: Partial<LibraryViewShell> = {}): L
   filtersOpen: false,
   onFiltersOpenChange: vi.fn(),
   onViewChange: vi.fn(),
+  onShowArtistTracks: vi.fn(),
   density: "comfortable",
   onDensityChange: vi.fn(),
   phone: false,

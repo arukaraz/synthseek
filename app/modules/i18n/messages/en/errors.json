@@ -171,6 +171,10 @@
     "title": "Nothing to cancel",
     "description": "This track is no longer in progress."
   },
+  "TRACK_NOT_RETRYABLE": {
+    "title": "Nothing to retry",
+    "description": "This track has nothing to try again."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Collection not found",
     "description": "That collection could not be found."

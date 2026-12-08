@@ -15,7 +15,7 @@ import { leftOutCopyOf } from "./helpers";
 import { LeaveOutButton } from "./LeaveOutButton";
 import { MatchedSong } from "./MatchedSong";
 import { PickingDetail } from "./PickingDetail";
-import { SavedTable } from "./SavedTable";
+import { SavedTable } from "./SavedTable/SavedTable";
 import { SignalChips } from "./SignalChips";
 import { actions, noticeAction } from "./styles";
 import type { FileDeskProps } from "./types";

@@ -4,14 +4,14 @@ import { useTranslation } from "react-i18next";
 
 import { CompareRow, CompareTable } from "@components/CompareTable";
 
-import { detailsHint, sectionHeader } from "../../styles";
-import { TWIN_ROW_LABEL_KEYS } from "./constants";
+import { detailsHint, sectionHeader } from "../../../styles";
+import { TWIN_ROW_LABEL_KEYS } from "../constants";
+import { LeaveOutButton } from "../LeaveOutButton";
+import { MatchedSong } from "../MatchedSong";
+import { actions } from "../styles";
+import { TwinCopy } from "../TwinCopy";
+import type { TwinDetailProps } from "../types";
 import { twinCompareRows } from "./helpers";
-import { LeaveOutButton } from "./LeaveOutButton";
-import { MatchedSong } from "./MatchedSong";
-import { actions } from "./styles";
-import { TwinCopy } from "./TwinCopy";
-import type { TwinDetailProps } from "./types";
 
 export function TwinDetail({ file, desk, fellows }: TwinDetailProps) {
   const { t } = useTranslation("library");

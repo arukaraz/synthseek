@@ -85,11 +85,10 @@ function makeProps(): LibraryViewModeProps {
     direction: undefined,
     filters: {},
     facetSearch: {},
-    showArtistTracks: showArtistTracksMock,
   };
   return {
     controller: controller as unknown as LibraryViewModeProps["controller"],
-    shell: createLibraryShell(),
+    shell: createLibraryShell({ onShowArtistTracks: showArtistTracksMock }),
   };
 }
 

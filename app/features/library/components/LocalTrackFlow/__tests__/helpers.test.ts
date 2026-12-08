@@ -7,7 +7,7 @@ import type {
   LocalSongFacts,
 } from "@hooks/api/queries/library/types";
 
-import { copyRows, defaultLocalQuery, factRows, joinChoiceOf, localMenuActions } from "../helpers";
+import { copyRows, defaultLocalQuery, factRows, isLengthMismatch, joinChoiceOf, localMenuActions } from "../helpers";
 
 function track(overrides?: Partial<LibraryTrackItem>): LibraryTrackItem {
   return {
@@ -110,6 +110,18 @@ describe("localMenuActions", () => {
 
     expect(actions.openFind).toHaveBeenCalledWith(item);
     expect(actions.openTags).toHaveBeenCalledWith(item);
+  });
+});
+
+describe("isLengthMismatch", () => {
+  it("warns before a link to a song whose length or version is not the file's", () => {
+    expect(isLengthMismatch("different_length")).toBe(true);
+    expect(isLengthMismatch("different_version")).toBe(true);
+  });
+
+  it("stays quiet for the same song and for a file whose length is not known", () => {
+    expect(isLengthMismatch("same")).toBe(false);
+    expect(isLengthMismatch(null)).toBe(false);
   });
 });
 

@@ -5,12 +5,13 @@ import { useTranslation } from "react-i18next";
 import { pickerThumb, trackArtist, trackInfo, trackTitle } from "@components/CatalogTrackPicker/styles";
 import { Checkbox } from "@components/ui/Checkbox";
 
-import { statusChip } from "../../styles";
-import { CoverThumb } from "./CoverThumb";
-import { isCheckable, rowChipOf, rowCoverOf, rowSubtitleText, rowTextOf } from "./helpers";
-import { RowShell } from "./RowShell";
-import { checkSlot } from "./styles";
-import type { FileRowProps } from "./types";
+import { statusChip } from "../../../styles";
+import { CoverThumb } from "../CoverThumb";
+import { isCheckable } from "../helpers";
+import { RowShell } from "../RowShell";
+import { checkSlot } from "../styles";
+import type { FileRowProps } from "../types";
+import { rowChipOf, rowCoverOf, rowSubtitleText, rowTextOf } from "./helpers";
 
 export function FileRow({ entry, desk, selected, onStep }: FileRowProps) {
   const { t } = useTranslation("library");

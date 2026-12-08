@@ -765,6 +765,37 @@ describe("the files of one album", () => {
     expect(screen.getByText("Taken out of the album")).toBeInTheDocument();
   });
 
+  it("keeps a file whose length stopped fitting inside its album, and goes back and forth between the two", async () => {
+    const user = userEvent.setup();
+    queries.albumGroup = { data: albumGroup(2), isError: false };
+    const long = readyFile({
+      id: "l",
+      original_name: "long.mp3",
+      status: "pending_match",
+      duration_ms: 200_000,
+      group_album_id: "alb-1",
+      identity_conflict: {
+        kind: "length",
+        matched: { externalId: "cat:1", artist: "Radiohead", title: "Airbag" },
+        observed: { artist: null, title: null },
+      },
+    });
+    renderReview(reviewOf(...albumFiles(), long));
+
+    await user.click(screen.getByRole("button", { name: "Back to OK Computer" }));
+
+    expect(screen.getByRole("combobox", { name: "Song for long.mp3" })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "We found Airbag by Radiohead, but your file lasts 3:20 and that song lasts 4:44. It is probably another version."
+      )
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Check its version" }));
+
+    expect(screen.getByRole("button", { name: "Back to OK Computer" })).toBeInTheDocument();
+  });
+
   it("breaks the album up", async () => {
     const user = userEvent.setup();
     queries.albumGroup = { data: albumGroup(1), isError: false };

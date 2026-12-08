@@ -2961,6 +2961,9 @@
         "ignore": "Ignore",
         "ignoreHelp_one": "Stop searching for it. The file stays on your disk, out of your library.",
         "ignoreHelp_other": "Stop searching for them. The files stay on your disk, out of your library.",
+        "keepOwn": "Keep as its own song",
+        "keepOwnHelp_one": "Add it to your library with the tags it has, without a catalog song. It needs a title and an artist.",
+        "keepOwnHelp_other": "Add each to your library with the tags it has, without a catalog song. Each needs a title and an artist.",
         "stopIgnoring": "Stop ignoring"
       },
       "toast": {
@@ -2975,6 +2978,10 @@
         "secondCopy_other": "{{count}} files are second copies of songs you already had.",
         "skipped_one": "{{count}} file could not be added.",
         "skipped_other": "{{count}} files could not be added.",
+        "keptOwn_one": "{{count}} file added as its own song.",
+        "keptOwn_other": "{{count}} files added as their own songs.",
+        "untagged_one": "{{count}} file has no title or artist in its tags, so it stays here. Match it to a song instead.",
+        "untagged_other": "{{count}} files have no title or artist in their tags, so they stay here. Match them to songs instead.",
         "linkKept_one": "{{count}} link kept.",
         "linkKept_other": "{{count}} links kept.",
         "linkRejected_one": "{{count}} file unlinked. Its song can be searched again.",

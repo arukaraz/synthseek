@@ -21,7 +21,7 @@ import { doneTitle, sectionHeader } from "../../styles";
 import { AlbumEditionRow } from "./AlbumEditionRow";
 import { AlbumMappingRow } from "./AlbumMappingRow";
 import { CoverThumb } from "./CoverThumb";
-import { albumFolderOf, catalogCover } from "./helpers";
+import { albumFolderOf, catalogCover, lengthHint } from "./helpers";
 import { actions, albumCover, albumHead, finderBusy, mappingTable, noticeAction } from "./styles";
 import type { AlbumDetailProps } from "./types";
 
@@ -116,9 +116,20 @@ export function AlbumDetail({ album, desk }: AlbumDetailProps) {
         </Notice>
       ))}
 
+      {album.doubts.map((file) => (
+        <Notice key={file.id} variant="warning" icon={TriangleAlert} title={file.original_name}>
+          <span>{lengthHint(file, t)}</span>
+          <div className={noticeAction()}>
+            <Button variant="secondary" size="sm" disabled={desk.busy} onClick={() => desk.select(file.id)}>
+              {t("dropImport.album.checkVersion")}
+            </Button>
+          </div>
+        </Notice>
+      ))}
+
       <div className={sectionHeader()}>{t("dropImport.album.yourFiles")}</div>
       <div className={cn(sharedMappingTable(), mappingTable())}>
-        {[...album.members, ...album.misfits].map((file) => (
+        {[...album.members, ...album.doubts, ...album.misfits].map((file) => (
           <AlbumMappingRow key={file.id} file={file} desk={desk} tracks={data.tracks} />
         ))}
       </div>

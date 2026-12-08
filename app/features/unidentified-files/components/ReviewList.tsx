@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, CheckCircle2, EyeOff, ListFilter, RotateCw, Search } from "lucide-react";
+import { Ban, CheckCircle2, EyeOff, FileMusic, ListFilter, RotateCw, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -16,6 +16,7 @@ import { SegmentTabs } from "@components/ui/SegmentTabs";
 import { Spinner } from "@components/ui/Spinner";
 import {
   useIgnoreUnidentified,
+  useKeepUnidentifiedAsLocal,
   useKeepVersionLinks,
   useRejectVersionLinks,
   useRetryUnidentified,
@@ -64,8 +65,14 @@ export function ReviewList({ enabled, active, onMatchAlbum, onMatchSong }: Revie
   const stopIgnoring = useStopIgnoringUnidentified();
   const keepLinks = useKeepVersionLinks();
   const rejectLinks = useRejectVersionLinks();
+  const keepOwn = useKeepUnidentifiedAsLocal();
   const busy =
-    retry.isPending || ignore.isPending || stopIgnoring.isPending || keepLinks.isPending || rejectLinks.isPending;
+    retry.isPending ||
+    ignore.isPending ||
+    stopIgnoring.isPending ||
+    keepLinks.isPending ||
+    rejectLinks.isPending ||
+    keepOwn.isPending;
 
   const groups = list.data?.groups ?? [];
   const doubts = list.data?.doubts ?? [];
@@ -192,6 +199,15 @@ export function ReviewList({ enabled, active, onMatchAlbum, onMatchSong }: Revie
                 },
               },
               {
+                icon: FileMusic,
+                label: t("libraryScan.review.actions.keepOwn"),
+                disabled: busy,
+                onClick: () => {
+                  keepOwn.mutate({ fileIds: selectedFileIds });
+                  selection.clear();
+                },
+              },
+              {
                 icon: Ban,
                 label: t("libraryScan.review.actions.ignore"),
                 disabled: busy,
@@ -252,6 +268,7 @@ export function ReviewList({ enabled, active, onMatchAlbum, onMatchSong }: Revie
                     onMatchSong={(file) => onMatchSong(group, file)}
                     onRetry={(fileIds) => retry.mutate({ kind: "files", fileIds })}
                     onIgnore={(fileIds) => ignore.mutate({ fileIds })}
+                    onKeepOwn={(fileIds) => keepOwn.mutate({ fileIds })}
                     onStopIgnoring={(fileIds) => stopIgnoring.mutate({ fileIds, searchAgain: true })}
                   />
                 ))}

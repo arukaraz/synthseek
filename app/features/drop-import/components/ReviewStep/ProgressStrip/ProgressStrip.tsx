@@ -2,12 +2,12 @@
 
 import { useTranslation } from "react-i18next";
 
-import { segmentWidth } from "../../helpers";
-import { segmentDot, segmentFill, segmentLegend, segmentLegendItem, segmentTrack, toneFill } from "../../styles";
-import { RejectedFilesList } from "../RejectedFilesList";
+import { segmentWidth } from "../../../helpers";
+import { segmentDot, segmentFill, segmentLegend, segmentLegendItem, segmentTrack, toneFill } from "../../../styles";
+import { RejectedFilesList } from "../../RejectedFilesList";
+import { legendTotal, strip, stripProgress } from "../styles";
+import type { ProgressStripProps } from "../types";
 import { stripPercent, stripSegments } from "./helpers";
-import { legendTotal, strip, stripProgress } from "./styles";
-import type { ProgressStripProps } from "./types";
 
 export function ProgressStrip({ counts, phase, rejected, hiddenOnPhone }: ProgressStripProps) {
   const { t } = useTranslation("library");

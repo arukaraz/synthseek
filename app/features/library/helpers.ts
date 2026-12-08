@@ -50,6 +50,17 @@ import type {
 } from "./types";
 
 const FILTER_VALUE_SEPARATOR = ",";
+const ESCAPE_MARK = "%";
+const ESCAPED_MARK = "%25";
+const ESCAPED_SEPARATOR = "%2C";
+
+function escapedFilterValue(value: string): string {
+  return value.replaceAll(ESCAPE_MARK, ESCAPED_MARK).replaceAll(FILTER_VALUE_SEPARATOR, ESCAPED_SEPARATOR);
+}
+
+function unescapedFilterValue(value: string): string {
+  return value.replaceAll(ESCAPED_SEPARATOR, FILTER_VALUE_SEPARATOR).replaceAll(ESCAPED_MARK, ESCAPE_MARK);
+}
 
 export function originLabel(value: string): string {
   const key = LOCAL_ORIGIN_LABEL_KEYS[value];
@@ -60,13 +71,13 @@ export function parseFilterValues(raw: string | undefined): string[] {
   if (!raw) return [];
   return raw
     .split(FILTER_VALUE_SEPARATOR)
-    .map((value) => value.trim())
+    .map((value) => unescapedFilterValue(value).trim())
     .filter((value) => value.length > 0);
 }
 
 export function serializeFilterValues(values: string[]): string | null {
   if (values.length === 0) return null;
-  return values.join(FILTER_VALUE_SEPARATOR);
+  return values.map(escapedFilterValue).join(FILTER_VALUE_SEPARATOR);
 }
 
 export function toggleFilterValue(current: string[], value: string): string[] {

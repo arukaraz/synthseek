@@ -5,20 +5,11 @@ import type { FilterSortFilterOption } from "@components/ui/FilterSortDropdown";
 import { formatBytes, formatTrackDuration } from "@utils/formatters";
 import { foldText } from "@utils/search";
 
-import {
-  collisionQualityLabel,
-  needOf,
-  qualityText,
-  reviewCounts,
-  stagedFilePath,
-  standingOf,
-  stripExtension,
-} from "../../helpers";
+import { collisionQualityLabel, needOf, reviewCounts, stagedFilePath, standingOf, stripExtension } from "../../helpers";
 import type {
   DropImportDestination,
   DropImportFile,
   DropImportIdentityConflict,
-  DropImportMatch,
   DropImportOwnTags,
   LeftOutReason,
   NeedReason,
@@ -31,7 +22,6 @@ import {
   CHECKABLE_NEEDS,
   COVER_VERSION_PARAM,
   EMBEDDED_COVER_PATH_SUFFIX,
-  IDENTIFIED_BY_KEYS,
   MAX_NAME_TRACK_DIGITS,
   MULTI_KEY,
   NAME_PART_SEPARATOR,
@@ -40,7 +30,6 @@ import {
   NEED_ORDER,
   RESULT_LABEL_KEYS,
   RESULT_ORDER,
-  RESULT_TONES,
   ROW_SELECTOR,
   SAME_LENGTH_TOLERANCE_SECONDS,
   STAGED_COVER_PATH_SUFFIX,
@@ -56,19 +45,12 @@ import type {
   NeedFilter,
   OwnNumberField,
   OwnTagField,
-  ProgressSegment,
   ResultFilter,
-  RowChip,
-  RowSubtitle,
-  RowText,
-  TwinCompareRow,
   ReviewEntry,
   ReviewModel,
   ReviewShown,
   ReviewTab,
   ReviewViewState,
-  SavedRow,
-  SharedTagField,
 } from "./types";
 
 export function albumKey(albumId: string): string {
@@ -118,8 +100,9 @@ function albumGroupsOf(files: readonly DropImportFile[]): AlbumGroupView[] {
   return ids.flatMap((id) => {
     const members = files.filter((file) => file.group_album_id === id && isAlbumMember(file));
     const misfits = files.filter((file) => file.group_album_id === id && needOf(file, true) === "misfit");
-    const lead = members[0]?.match ?? null;
-    if (members.length === 0 && misfits.length === 0) return [];
+    const doubts = files.filter((file) => file.group_album_id === id && needOf(file, true) === "length");
+    const lead = members[0]?.match ?? doubts[0]?.match ?? null;
+    if (members.length === 0 && misfits.length === 0 && doubts.length === 0) return [];
     return [
       {
         id,
@@ -129,6 +112,7 @@ function albumGroupsOf(files: readonly DropImportFile[]): AlbumGroupView[] {
         cover: lead?.coverUrl ?? null,
         members,
         misfits,
+        doubts,
         state: members.length > 0 && members.every((file) => standingOf(file) === "added") ? "added" : "ready",
       },
     ];
@@ -297,75 +281,13 @@ export function steppedEntry(entries: readonly ReviewEntry[], rowKey: string, di
   return index === -1 ? null : (entries[index + direction] ?? null);
 }
 
-function songOf(file: DropImportFile): { title: string; artist: string; album: string } | null {
+export function songOf(file: DropImportFile): { title: string; artist: string; album: string } | null {
   if (file.own_tags !== null) return file.own_tags;
   return file.match;
 }
 
 export function songTitleOf(file: DropImportFile): string {
   return songOf(file)?.title || file.tag_title || stripExtension(file.original_name);
-}
-
-export function changedTags(files: readonly NamedFile[]): NamedFile[] {
-  return files.filter(({ file, tags }) => file.own_tags === null || !sameOwnTags(tags, file.own_tags));
-}
-
-export function rowTextOf(entry: FileEntry): RowText {
-  const { file, standing, need } = entry;
-  const song = songOf(file);
-  if (standing === "waiting") return { title: file.original_name, subtitle: { kind: "quality" } };
-  if (standing === "failed") return { title: file.original_name, subtitle: { kind: "unreadable" } };
-  if (standing === "out") {
-    return {
-      title: file.original_name,
-      subtitle: entry.leftOut === "copy" ? { kind: "secondCopy", title: songTitleOf(file) } : { kind: "leftOut" },
-    };
-  }
-  if (file.own_tags !== null || need === null) {
-    return {
-      title: song === null ? file.original_name : song.title === "" ? null : song.title,
-      subtitle: {
-        kind: "song",
-        artist: song === null || song.artist === "" ? null : song.artist,
-        album: song?.album ?? "",
-      },
-    };
-  }
-  const title = file.tag_title ?? file.original_name;
-  if (need === "twin") {
-    return {
-      title,
-      subtitle: { kind: "copies", artist: file.tag_artist ?? song?.artist ?? "", count: entry.fellows.length },
-    };
-  }
-  if (need === "misfit") return { title, subtitle: { kind: "text", text: file.original_name } };
-  if (file.tag_artist) return { title, subtitle: { kind: "text", text: file.tag_artist } };
-  return { title, subtitle: need === "nomatch" ? { kind: "noTags" } : { kind: "text", text: "" } };
-}
-
-export function rowSubtitleText(file: DropImportFile, subtitle: RowSubtitle, t: TFunction<"library">): string {
-  switch (subtitle.kind) {
-    case "text":
-      return subtitle.text;
-    case "song":
-      return [subtitle.artist ?? t("dropImport.row.unknownArtist"), subtitle.album]
-        .filter((part) => part.length > 0)
-        .join(" · ");
-    case "quality":
-      return qualityText(file.facts?.quality ?? null, "");
-    case "unreadable":
-      return t("dropImport.row.unreadable");
-    case "leftOut":
-      return t("dropImport.row.leftOut");
-    case "noTags":
-      return t("dropImport.row.noTags");
-    case "secondCopy":
-      return t("dropImport.row.secondCopy", { title: subtitle.title });
-    case "copies":
-      return subtitle.artist === ""
-        ? t("dropImport.row.copiesPlain", { count: subtitle.count })
-        : t("dropImport.row.copies", { artist: subtitle.artist, count: subtitle.count });
-  }
 }
 
 export function needFilterOptions(
@@ -411,44 +333,28 @@ export function isRowSelected(entry: ReviewEntry, selection: string | null, chec
   return entry.kind === "file" && entry.fellows.some((file) => file.id === selection);
 }
 
-export function rowCoverOf(entry: FileEntry): CoverSource {
-  const { file, standing, need } = entry;
-  if (standing === "waiting" || standing === "failed") return { kind: "none" };
-  if (file.own_tags !== null) return ownCoverOf(file, file.own_tags);
-  if (need !== null && need !== "twin" && need !== "copy") return { kind: "none" };
-  return catalogCover(file.match?.coverUrl ?? null);
-}
-
-export function rowChipOf(entry: FileEntry, phase: ReviewPhase): RowChip {
-  const { file, standing, need } = entry;
-  if (need !== null) return { tone: "warning", key: NEED_LABEL_KEYS[need] };
-  switch (standing) {
-    case "waiting":
-      return { tone: "neutral", key: "dropImport.row.waiting" };
-    case "added":
-    case "have":
-    case "out":
-    case "failed":
-      return { tone: RESULT_TONES[standing], key: RESULT_LABEL_KEYS[standing] };
-    case "adding":
-      return { tone: "active", key: "dropImport.row.adding" };
-    case "needs":
-    case "ready":
-      if (phase === "adding") return { tone: "active", key: "dropImport.row.adding" };
-      if (file.collision_choice === "mine") return { tone: "active", key: "dropImport.row.replaces" };
-      return {
-        tone: "active",
-        key: file.identified_by === null ? RESULT_LABEL_KEYS.ready : IDENTIFIED_BY_KEYS[file.identified_by],
-      };
-  }
-}
-
 export function conflictSongs(conflict: DropImportIdentityConflict): { matched: string; observed: string | null } {
   const observed = [conflict.observed.artist, conflict.observed.title].filter((part): part is string => Boolean(part));
   return {
     matched: `${conflict.matched.artist} - ${conflict.matched.title}`,
     observed: observed.length > 0 ? observed.join(" - ") : null,
   };
+}
+
+export function albumHolding(model: ReviewModel, file: DropImportFile): AlbumGroupView | null {
+  return model.albums.find((album) => album.doubts.includes(file)) ?? null;
+}
+
+export function lengthHint(file: DropImportFile, t: TFunction<"library">): string {
+  const conflict = file.identity_conflict;
+  if (conflict === null) return "";
+  const song = { title: conflict.matched.title, artist: conflict.matched.artist };
+  if (file.match === null || file.duration_ms === null) return t("dropImport.length.hintPlain", song);
+  return t("dropImport.length.hint", {
+    ...song,
+    fileLength: formatTrackDuration(file.duration_ms),
+    songLength: formatTrackDuration(file.match.durationMs),
+  });
 }
 
 export function withinSameLength(fileSeconds: number | null, songSeconds: number): boolean {
@@ -458,47 +364,6 @@ export function withinSameLength(fileSeconds: number | null, songSeconds: number
 export function albumFolderOf(album: AlbumGroupView): string | null {
   const destination = album.members.find((file) => file.destination !== null)?.destination ?? null;
   return destination === null ? null : destinationParts(destination).slice(0, -1).join(" / ");
-}
-
-export function twinCompareRows(first: DropImportFile, second: DropImportFile, unknownLabel: string): TwinCompareRow[] {
-  const length = (file: DropImportFile): string =>
-    file.duration_ms === null || file.duration_ms <= 0 ? unknownLabel : formatTrackDuration(file.duration_ms);
-  const size = (file: DropImportFile): string => {
-    const bytes = file.facts?.sizeBytes ?? null;
-    return bytes === null ? unknownLabel : formatBytes(bytes);
-  };
-  return [
-    {
-      key: "quality",
-      first: qualityText(first.facts?.quality ?? null, unknownLabel),
-      second: qualityText(second.facts?.quality ?? null, unknownLabel),
-    },
-    { key: "length", first: length(first), second: length(second) },
-    { key: "size", first: size(first), second: size(second) },
-  ];
-}
-
-export function stripSegments(counts: ReviewCounts, phase: ReviewPhase): ProgressSegment[] {
-  const segments: ProgressSegment[] = [
-    { key: "added", tone: RESULT_TONES.added, labelKey: RESULT_LABEL_KEYS.added, count: counts.added },
-    {
-      key: "ready",
-      tone: RESULT_TONES.ready,
-      labelKey: phase === "adding" ? "dropImport.row.adding" : RESULT_LABEL_KEYS.ready,
-      count: counts.ready + counts.adding,
-    },
-    { key: "have", tone: RESULT_TONES.have, labelKey: RESULT_LABEL_KEYS.have, count: counts.have },
-    { key: "needs", tone: "warning", labelKey: "dropImport.strip.needs", count: counts.needs },
-    { key: "out", tone: RESULT_TONES.out, labelKey: RESULT_LABEL_KEYS.out, count: counts.out },
-    { key: "failed", tone: RESULT_TONES.failed, labelKey: RESULT_LABEL_KEYS.failed, count: counts.failed },
-    { key: "waiting", tone: "neutral", labelKey: "dropImport.row.waiting", count: counts.waiting },
-  ];
-  return segments.filter((segment) => segment.count > 0);
-}
-
-export function stripPercent(counts: ReviewCounts, phase: ReviewPhase): number {
-  const done = phase === "adding" ? counts.added : counts.identified;
-  return counts.total === 0 ? 0 : Math.round((done / counts.total) * 100);
 }
 
 export function numberedTags(files: readonly NamedFile[]): NamedFile[] {
@@ -551,7 +416,7 @@ export function numberFromInput(raw: string): number | null {
   return digits === "" ? null : Number(digits);
 }
 
-function withNumberField(tags: DropImportOwnTags, field: OwnNumberField, raw: string): DropImportOwnTags {
+export function withNumberField(tags: DropImportOwnTags, field: OwnNumberField, raw: string): DropImportOwnTags {
   return { ...tags, [field]: numberFromInput(raw) };
 }
 
@@ -618,35 +483,6 @@ export function filledFromName(tags: DropImportOwnTags, fileName: string): DropI
   };
 }
 
-export function savedRows(
-  file: DropImportFile,
-  match: DropImportMatch,
-  coverLabels: { inFile: string; fromCatalog: string }
-): SavedRow[] {
-  const tags = file.facts?.tags ?? null;
-  const text = (value: string | number | null | undefined): string =>
-    value === null || value === undefined ? "" : String(value);
-  const row = (key: SavedRow["key"], inFile: string, catalog: string): SavedRow => ({
-    key,
-    inFile,
-    saved: catalog === "" ? inFile : catalog,
-  });
-  const cover = tags?.hasCover === true ? coverLabels.inFile : "";
-  return [
-    row("title", text(tags?.title), match.title),
-    row("artist", text(tags?.artist), match.artist),
-    row("album", text(tags?.album), match.album),
-    row("track", text(tags?.trackNumber), text(match.trackNumber)),
-    row("year", text(tags?.year), text(match.year)),
-    row("genre", text(tags?.genre), text(match.genre)),
-    row("cover", cover, cover !== "" || match.coverUrl === null ? "" : coverLabels.fromCatalog),
-  ];
-}
-
-export function changedRows(rows: readonly SavedRow[]): number {
-  return rows.filter((row) => row.inFile !== row.saved).length;
-}
-
 export function fileMetaParts(file: DropImportFile): string[] {
   const quality = file.facts?.quality ?? null;
   const size = file.facts?.sizeBytes ?? null;
@@ -674,17 +510,6 @@ export function defaultSongQuery(file: DropImportFile): string {
 export function observedSongQuery(file: DropImportFile): string {
   const observed = file.identity_conflict?.observed ?? null;
   return [observed?.artist, observed?.title].filter((part): part is string => Boolean(part)).join(" ");
-}
-
-export function sharedTagOf(files: readonly DropImportOwnTags[], field: SharedTagField): string | null {
-  const [first] = files;
-  if (first === undefined) return null;
-  const value = first[field];
-  return files.every((tags) => tags[field] === value) ? (value === null ? "" : String(value)) : null;
-}
-
-export function withSharedTag(tags: DropImportOwnTags, field: SharedTagField, raw: string): DropImportOwnTags {
-  return field === "year" ? withNumberField(tags, "year", raw) : { ...tags, [field]: raw };
 }
 
 export function albumTrackOf(file: DropImportFile, tracks: readonly AlbumGroupTrack[]): AlbumGroupTrack | null {

@@ -171,6 +171,10 @@
     "title": "Nada que cancelar",
     "description": "Esta canción ya no está en curso."
   },
+  "TRACK_NOT_RETRYABLE": {
+    "title": "Nada que reintentar",
+    "description": "Esta canción no tiene nada que reintentar."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Colección no encontrada",
     "description": "No se pudo encontrar esa colección."

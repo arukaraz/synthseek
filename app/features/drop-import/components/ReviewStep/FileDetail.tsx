@@ -12,7 +12,7 @@ import { LocalDetail } from "./LocalDetail";
 import { NoMatchDetail } from "./NoMatchDetail";
 import { ReadingDetail } from "./ReadingDetail";
 import { ReadyDetail } from "./ReadyDetail";
-import { TwinDetail } from "./TwinDetail";
+import { TwinDetail } from "./TwinDetail/TwinDetail";
 import type { FileDetailProps } from "./types";
 
 export function FileDetail({ entry, desk }: FileDetailProps) {

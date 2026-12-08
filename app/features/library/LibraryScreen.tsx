@@ -51,10 +51,19 @@ export function LibraryScreen() {
     setSelectMode(on);
   };
 
-  const handleViewChange = (view: LibraryView) => {
+  const leaveView = () => {
     clearSelections();
     setSelectMode(false);
+  };
+
+  const handleViewChange = (view: LibraryView) => {
+    leaveView();
     controller.setTab(view);
+  };
+
+  const handleShowArtistTracks = (artist: string) => {
+    leaveView();
+    controller.showArtistTracks(artist);
   };
 
   const activeFilterCount = countActiveFilters(controller.filters);
@@ -62,6 +71,7 @@ export function LibraryScreen() {
     filtersOpen,
     onFiltersOpenChange: setFiltersOpen,
     onViewChange: handleViewChange,
+    onShowArtistTracks: handleShowArtistTracks,
     density,
     onDensityChange: setDensity,
     phone,

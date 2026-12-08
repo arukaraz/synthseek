@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { tabEmpty } from "../../styles";
 import { AlbumRow } from "./AlbumRow";
-import { FileRow } from "./FileRow";
+import { FileRow } from "./FileRow/FileRow";
 import { isRowSelected, rowElement, steppedEntry } from "./helpers";
 import { listScroll } from "./styles";
 import type { DeskProps } from "./types";

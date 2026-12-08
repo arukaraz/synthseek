@@ -83,6 +83,18 @@ describe("serializeFilterValues", () => {
   it("joins values with a comma", () => {
     expect(serializeFilterValues(["a", "b"])).toBe("a,b");
   });
+
+  it("brings back a value with a comma in it as one value", () => {
+    const artists = ["Earth, Wind & Fire", "Crosby, Stills, Nash & Young", "Toby Love"];
+
+    expect(parseFilterValues(serializeFilterValues(artists) ?? undefined)).toEqual(artists);
+  });
+
+  it("brings back a value whose own text looks like an escaped comma", () => {
+    const artists = ["100%", "a%2Cb", "50%25 off"];
+
+    expect(parseFilterValues(serializeFilterValues(artists) ?? undefined)).toEqual(artists);
+  });
 });
 
 describe("toggleFilterValue", () => {

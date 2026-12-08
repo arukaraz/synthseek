@@ -10,7 +10,7 @@ import { sectionHeader } from "../../styles";
 import { SHARED_TAG_FIELDS } from "./constants";
 import { numberedTags } from "./helpers";
 import { MultiFileRow } from "./MultiFileRow";
-import { SharedTagInput } from "./SharedTagInput";
+import { SharedTagInput } from "./SharedTagInput/SharedTagInput";
 import { actions, eachFileList, formGrid } from "./styles";
 import type { DeskProps } from "./types";
 

@@ -67,6 +67,7 @@ export interface AlbumGroupView {
   cover: string | null;
   members: DropImportFile[];
   misfits: DropImportFile[];
+  doubts: DropImportFile[];
   state: "ready" | "added";
 }
 

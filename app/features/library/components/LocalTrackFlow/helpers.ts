@@ -13,6 +13,10 @@ import type { LibraryLocalActions, LibraryMenuAction } from "../../types";
 import { CLOSE_PARENTHESIS, OPEN_PARENTHESIS } from "./constants";
 import type { CopyLabels, CopyRow, FactLabels, FactRow, JoinChoice } from "./types";
 
+export function isLengthMismatch(fit: LocalLinkPreview["song"]["fit"]): boolean {
+  return fit !== null && fit !== "same";
+}
+
 export function localMenuActions(
   item: LibraryTrackItem,
   actions: LibraryLocalActions,

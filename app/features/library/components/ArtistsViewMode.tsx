@@ -14,7 +14,7 @@ import { LibraryViewLayout } from "./LibraryViewLayout/LibraryViewLayout";
 
 export function ArtistsViewMode({ controller, shell }: LibraryViewModeProps) {
   const openArtistByName = useResolveArtistAndOpen();
-  const { showArtistTracks } = controller;
+  const showArtistTracks = shell.onShowArtistTracks;
   const { shuffleEntity } = useEntityPlayback();
   const chrome = shellCardChrome(shell);
   const asRows = shellListsRows(shell);

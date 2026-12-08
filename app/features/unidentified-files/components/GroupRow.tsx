@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, ChevronDown, ChevronUp, Disc3, Folder, Loader2, Music, RotateCw, Undo2 } from "lucide-react";
+import { Ban, ChevronDown, ChevronUp, Disc3, FileMusic, Folder, Loader2, Music, RotateCw, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -40,6 +40,7 @@ export function GroupRow({
   onMatchSong,
   onRetry,
   onIgnore,
+  onKeepOwn,
   onStopIgnoring,
 }: GroupRowProps) {
   const { t } = useTranslation("settings");
@@ -157,6 +158,13 @@ export function GroupRow({
                   onSelect: () => onRetry(groupFileIds(group)),
                 },
                 {
+                  key: "keepOwn",
+                  icon: FileMusic,
+                  label: t("libraryScan.review.actions.keepOwn"),
+                  help: t("libraryScan.review.actions.keepOwnHelp", { count: group.fileCount }),
+                  onSelect: () => onKeepOwn(groupFileIds(group)),
+                },
+                {
                   key: "ignore",
                   icon: Ban,
                   label: multi
@@ -188,6 +196,7 @@ export function GroupRow({
               onMatchSong={() => onMatchSong(file)}
               onRetry={() => onRetry([file.id])}
               onIgnore={() => onIgnore([file.id])}
+              onKeepOwn={() => onKeepOwn([file.id])}
             />
           ))}
           {group.fileCount > FILES_PREVIEW_COUNT ? (

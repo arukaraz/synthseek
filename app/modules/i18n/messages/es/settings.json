@@ -2964,6 +2964,9 @@
         "ignore": "Ignorar",
         "ignoreHelp_one": "Deja de buscarlo. El archivo sigue en tu disco, fuera de tu biblioteca.",
         "ignoreHelp_other": "Deja de buscarlos. Los archivos siguen en tu disco, fuera de tu biblioteca.",
+        "keepOwn": "Guardar como canción aparte",
+        "keepOwnHelp_one": "Lo añade a tu biblioteca con las etiquetas que tiene, sin una canción del catálogo. Necesita título y artista.",
+        "keepOwnHelp_other": "Añade cada uno a tu biblioteca con las etiquetas que tiene, sin una canción del catálogo. Cada uno necesita título y artista.",
         "stopIgnoring": "Dejar de ignorar"
       },
       "toast": {
@@ -2978,6 +2981,10 @@
         "secondCopy_other": "{{count}} archivos son segundas copias de canciones que ya tenías.",
         "skipped_one": "No se pudo añadir {{count}} archivo.",
         "skipped_other": "No se pudieron añadir {{count}} archivos.",
+        "keptOwn_one": "{{count}} archivo añadido como canción aparte.",
+        "keptOwn_other": "{{count}} archivos añadidos como canciones aparte.",
+        "untagged_one": "{{count}} archivo no tiene título o artista en sus etiquetas, así que se queda aquí. Emparéjalo con una canción.",
+        "untagged_other": "{{count}} archivos no tienen título o artista en sus etiquetas, así que se quedan aquí. Emparéjalos con canciones.",
         "linkKept_one": "{{count}} vínculo mantenido.",
         "linkKept_other": "{{count}} vínculos mantenidos.",
         "linkRejected_one": "{{count}} archivo desligado. Su canción se puede buscar de nuevo.",

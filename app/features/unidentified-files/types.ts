@@ -69,6 +69,7 @@ export interface GroupRowProps {
   onMatchSong: (file: UnidentifiedFile) => void;
   onRetry: (fileIds: string[]) => void;
   onIgnore: (fileIds: string[]) => void;
+  onKeepOwn: (fileIds: string[]) => void;
   onStopIgnoring: (fileIds: string[]) => void;
 }
 
@@ -79,6 +80,7 @@ export interface FileRowProps {
   onMatchSong: () => void;
   onRetry: () => void;
   onIgnore: () => void;
+  onKeepOwn: () => void;
 }
 
 export interface DoubtRowProps {

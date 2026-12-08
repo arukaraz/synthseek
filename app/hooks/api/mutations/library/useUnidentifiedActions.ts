@@ -5,6 +5,8 @@ import i18n from "@locale";
 import { errorToast } from "@modules/errors";
 import { trpc } from "@utils/trpc";
 
+import { invalidateLibraryViewsNow } from "../../subscriptions/shared/libraryInvalidation";
+
 type TrpcUtils = ReturnType<typeof trpc.useUtils>;
 
 function refreshReview(utils: TrpcUtils): void {
@@ -75,6 +77,26 @@ export function useAssignUnidentified() {
       }
       if (result.ignored > 0) {
         toast.success(i18n.t("settings:libraryScan.review.toast.ignored", { count: result.ignored }));
+      }
+      if (result.skipped > 0) {
+        toast.warning(i18n.t("settings:libraryScan.review.toast.skipped", { count: result.skipped }));
+      }
+    },
+    onError: (error) => errorToast(error),
+  });
+}
+
+export function useKeepUnidentifiedAsLocal() {
+  const utils = trpc.useUtils();
+  return trpc.library.scan.unidentified.keepAsLocal.useMutation({
+    onSuccess: (result) => {
+      refreshReview(utils);
+      if (result.kept > 0) {
+        invalidateLibraryViewsNow(utils);
+        toast.success(i18n.t("settings:libraryScan.review.toast.keptOwn", { count: result.kept }));
+      }
+      if (result.untagged > 0) {
+        toast.warning(i18n.t("settings:libraryScan.review.toast.untagged", { count: result.untagged }));
       }
       if (result.skipped > 0) {
         toast.warning(i18n.t("settings:libraryScan.review.toast.skipped", { count: result.skipped }));

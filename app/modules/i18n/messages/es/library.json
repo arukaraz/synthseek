@@ -1003,7 +1003,8 @@
     "length": {
       "hint": "Encontramos {{title}} de {{artist}}, pero tu archivo dura {{fileLength}} y esa canción dura {{songLength}}. Probablemente sea otra versión.",
       "hintPlain": "Encontramos {{title}} de {{artist}}, pero tu archivo no tiene la misma duración. Probablemente sea otra versión.",
-      "pick": "Elige la versión que es este archivo"
+      "pick": "Elige la versión que es este archivo",
+      "openAlbum": "Volver a {{album}}"
     },
     "twin": {
       "noticeTitle": "Subiste esta canción dos veces",
@@ -1065,9 +1066,10 @@
       "loadError": "No se pudo cargar este álbum.",
       "whichVersion": "Qué versión del álbum",
       "editionFit": "{{matched}} de {{total}} coinciden",
-      "misfit": "Dura {{length}} y no encaja con ninguna canción de este álbum. Elige su canción abajo o trátala como una canción aparte.",
-      "misfitPlain": "No encaja con ninguna canción de este álbum. Elige su canción abajo o trátala como una canción aparte.",
-      "ownSong": "Tratarla como una canción aparte",
+      "misfit": "Dura {{length}} y no encaja con ninguna canción de este álbum. Elige su canción abajo o trátalo como una canción aparte.",
+      "misfitPlain": "No encaja con ninguna canción de este álbum. Elige su canción abajo o trátalo como una canción aparte.",
+      "ownSong": "Tratarlo como una canción aparte",
+      "checkVersion": "Revisar su versión",
       "yourFiles": "Tus archivos y su canción en el álbum",
       "songFor": "Canción para {{name}}",
       "leaveForLater": "Dejar para más tarde",
@@ -1167,7 +1169,7 @@
   "localTrack": {
     "find": {
       "title": "Buscarla en el catálogo",
-      "description": "Elige la canción que es este archivo. Escucha las dos para estar seguro.",
+      "description": "Elige la canción del catálogo que es la tuya. Escucha las dos para estar seguro.",
       "yourSong": "Tu canción",
       "inLibrary": "en tu biblioteca",
       "noneHint": "¿Ninguna es? Cierra esto. Se queda como está y puedes volver a buscar cuando quieras.",
@@ -1180,12 +1182,14 @@
       "after": "Después",
       "empty": "vacío",
       "keepsHint": "Sigue en tus playlists y conserva sus reproducciones y favoritos.",
+      "lengthTitle": "Revisa la versión",
+      "lengthBody": "La duración de esta canción no es la de tu archivo. Guarda solo si es la versión que tienes.",
       "save": "Guardar",
       "matched": "Emparejada con {{title}}"
     },
     "join": {
       "title": "Ya tienes esta canción",
-      "body": "Al juntarlas queda una sola canción en tu biblioteca. Conserva las playlists, reproducciones y favoritos de las dos.",
+      "body": "Al juntarlas queda una sola canción en tu biblioteca. Conserva las playlists, reproducciones y favoritos de las dos. No se borra ningún archivo: si las dos tienen uno, el que no suena queda como copia extra.",
       "have": "La que tienes",
       "format": "Formato",
       "quality": "Calidad",

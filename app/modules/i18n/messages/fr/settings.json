@@ -2961,6 +2961,9 @@
         "ignore": "Ignorer",
         "ignoreHelp_one": "Arrêter de le chercher. Le fichier reste sur votre disque, hors de votre bibliothèque.",
         "ignoreHelp_other": "Arrêter de les chercher. Les fichiers restent sur votre disque, hors de votre bibliothèque.",
+        "keepOwn": "Garder comme morceau à part",
+        "keepOwnHelp_one": "L’ajoute à votre bibliothèque avec ses propres tags, sans morceau du catalogue. Il lui faut un titre et un artiste.",
+        "keepOwnHelp_other": "Ajoute chacun à votre bibliothèque avec ses propres tags, sans morceau du catalogue. Il faut à chacun un titre et un artiste.",
         "stopIgnoring": "Ne plus ignorer"
       },
       "toast": {
@@ -2975,6 +2978,10 @@
         "secondCopy_other": "{{count}} fichiers sont des deuxièmes copies de titres que vous aviez déjà.",
         "skipped_one": "{{count}} fichier n’a pas pu être ajouté.",
         "skipped_other": "{{count}} fichiers n’ont pas pu être ajoutés.",
+        "keptOwn_one": "{{count}} fichier ajouté comme morceau à part.",
+        "keptOwn_other": "{{count}} fichiers ajoutés comme morceaux à part.",
+        "untagged_one": "{{count}} fichier n’a ni titre ni artiste dans ses tags, il reste donc ici. Associez-le plutôt à un morceau.",
+        "untagged_other": "{{count}} fichiers n’ont ni titre ni artiste dans leurs tags, ils restent donc ici. Associez-les plutôt à des morceaux.",
         "linkKept_one": "{{count}} lien gardé.",
         "linkKept_other": "{{count}} liens gardés.",
         "linkRejected_one": "{{count}} fichier délié. Son morceau peut être recherché à nouveau.",

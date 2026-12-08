@@ -171,6 +171,10 @@
     "title": "Nichts abzubrechen",
     "description": "Dieser Titel ist nicht mehr in Arbeit."
   },
+  "TRACK_NOT_RETRYABLE": {
+    "title": "Nichts zu wiederholen",
+    "description": "Für diesen Titel gibt es nichts zu wiederholen."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Sammlung nicht gefunden",
     "description": "Diese Sammlung konnte nicht gefunden werden."

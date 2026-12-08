@@ -21,6 +21,7 @@ const state = vi.hoisted(() => ({
   stopIgnoring: vi.fn(),
   keepLinks: vi.fn(),
   rejectLinks: vi.fn(),
+  keepOwn: vi.fn(),
   lastInput: null as unknown,
 }));
 
@@ -39,6 +40,7 @@ vi.mock("@hooks/api/mutations/library/useUnidentifiedActions", () => ({
   useStopIgnoringUnidentified: () => ({ mutate: state.stopIgnoring, isPending: false }),
   useKeepVersionLinks: () => ({ mutate: state.keepLinks, isPending: false }),
   useRejectVersionLinks: () => ({ mutate: state.rejectLinks, isPending: false }),
+  useKeepUnidentifiedAsLocal: () => ({ mutate: state.keepOwn, isPending: false }),
 }));
 
 vi.mock("@components/ui/Dialog", () => ({
@@ -207,6 +209,17 @@ describe("ReviewList", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ignore" }));
 
     expect(state.ignore).toHaveBeenCalledWith({ fileIds: ["a", "b"] });
+  });
+
+  it("keeps every file of the selected groups as songs of their own", () => {
+    listQuery = listOf([group()]);
+
+    render(<ReviewList enabled active onMatchAlbum={vi.fn()} onMatchSong={vi.fn()} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: /Select The Beatles/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep as its own song" }));
+
+    expect(state.keepOwn).toHaveBeenCalledWith({ fileIds: ["a", "b"] });
+    expect(state.ignore).not.toHaveBeenCalled();
   });
 
   it("searches every waiting file again from one button", () => {

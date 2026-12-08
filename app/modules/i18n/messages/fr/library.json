@@ -1003,7 +1003,8 @@
     "length": {
       "hint": "Nous avons trouvé {{title}} de {{artist}}, mais votre fichier dure {{fileLength}} et ce morceau dure {{songLength}}. C'est probablement une autre version.",
       "hintPlain": "Nous avons trouvé {{title}} de {{artist}}, mais votre fichier n'a pas la même durée. C'est probablement une autre version.",
-      "pick": "Choisissez la version de ce fichier"
+      "pick": "Choisissez la version de ce fichier",
+      "openAlbum": "Revenir à {{album}}"
     },
     "twin": {
       "noticeTitle": "Vous avez envoyé ce morceau deux fois",
@@ -1022,8 +1023,8 @@
       "leaveAll": "Les écarter tous"
     },
     "copy": {
-      "which": "Vous avez déjà ce titre. Quelle copie gardez-vous ?",
-      "unreadable": "Vous avez déjà ce titre, et ce fichier n'a pas pu être lu.",
+      "which": "Vous avez déjà ce morceau. Quelle copie gardez-vous ?",
+      "unreadable": "Vous avez déjà ce morceau, et ce fichier n'a pas pu être lu.",
       "inLibrary": "Dans votre bibliothèque",
       "thisFile": "Ce fichier",
       "groupAria": "Copie à garder",
@@ -1068,6 +1069,7 @@
       "misfit": "Il dure {{length}} et ne correspond à aucun morceau de cet album. Choisissez son morceau ci-dessous, ou traitez-le comme un morceau à part.",
       "misfitPlain": "Il ne correspond à aucun morceau de cet album. Choisissez son morceau ci-dessous, ou traitez-le comme un morceau à part.",
       "ownSong": "Le traiter comme un morceau à part",
+      "checkVersion": "Vérifier sa version",
       "yourFiles": "Vos fichiers et leur morceau sur l'album",
       "songFor": "Morceau pour {{name}}",
       "leaveForLater": "Laisser pour plus tard",
@@ -1131,10 +1133,10 @@
       "filesAdded_other": "{{count}} fichiers ajoutés à cet envoi"
     },
     "done": {
-      "title_one": "{{count}} titre ajouté à votre bibliothèque",
-      "title_other": "{{count}} titres ajoutés à votre bibliothèque",
-      "allHeld_one": "Vous aviez déjà ce titre",
-      "allHeld_other": "Vous aviez déjà ces {{count}} titres",
+      "title_one": "{{count}} morceau ajouté à votre bibliothèque",
+      "title_other": "{{count}} morceaux ajoutés à votre bibliothèque",
+      "allHeld_one": "Vous aviez déjà ce morceau",
+      "allHeld_other": "Vous aviez déjà ces {{count}} morceaux",
       "back": "Retour",
       "stillNeeds_one": "{{count}} fichier a encore besoin de vous",
       "stillNeeds_other": "{{count}} fichiers ont encore besoin de vous",
@@ -1152,22 +1154,22 @@
       "new": "Nouvelle playlist",
       "name": "Nom",
       "defaultName": "Importés le {{date}}",
-      "includeHeld_one": "Ajouter aussi le {{count}} titre que vous aviez déjà",
-      "includeHeld_other": "Ajouter aussi les {{count}} titres que vous aviez déjà",
+      "includeHeld_one": "Ajouter aussi le {{count}} morceau que vous aviez déjà",
+      "includeHeld_other": "Ajouter aussi les {{count}} morceaux que vous aviez déjà",
       "add": "Ajouter à une playlist",
       "addTo": "Ajouter à {{name}}",
       "create": "Créer la playlist",
-      "added_one": "{{count}} titre ajouté à {{name}}.",
-      "added_other": "{{count}} titres ajoutés à {{name}}.",
-      "created_one": "« {{name}} » créée avec {{count}} titre.",
-      "created_other": "« {{name}} » créée avec {{count}} titres.",
+      "added_one": "{{count}} morceau ajouté à {{name}}.",
+      "added_other": "{{count}} morceaux ajoutés à {{name}}.",
+      "created_one": "« {{name}} » créée avec {{count}} morceau.",
+      "created_other": "« {{name}} » créée avec {{count}} morceaux.",
       "open": "Ouvrir la playlist"
     }
   },
   "localTrack": {
     "find": {
       "title": "Le trouver dans le catalogue",
-      "description": "Choisissez le morceau de ce fichier. Écoutez les deux pour être sûr.",
+      "description": "Choisissez le morceau du catalogue qui est le vôtre. Écoutez les deux pour être sûr.",
       "yourSong": "Votre morceau",
       "inLibrary": "dans votre bibliothèque",
       "noneHint": "Aucun ne convient ? Fermez. Il reste tel quel, et vous pouvez chercher à nouveau à tout moment.",
@@ -1180,12 +1182,14 @@
       "after": "Après",
       "empty": "vide",
       "keepsHint": "Il reste dans vos playlists et garde ses écoutes et ses favoris.",
+      "lengthTitle": "Vérifiez la version",
+      "lengthBody": "La durée de ce morceau n'est pas celle de votre fichier. N'enregistrez que si c'est la version que vous avez.",
       "save": "Enregistrer",
       "matched": "Associé à {{title}}"
     },
     "join": {
       "title": "Vous avez déjà ce morceau",
-      "body": "Les réunir laisse un seul morceau dans votre bibliothèque. Il garde les playlists, les écoutes et les favoris des deux.",
+      "body": "Les réunir laisse un seul morceau dans votre bibliothèque. Il garde les playlists, les écoutes et les favoris des deux. Aucun fichier n'est supprimé : si les deux en ont un, celui qui ne joue pas reste comme copie supplémentaire.",
       "have": "Celui que vous avez",
       "format": "Format",
       "quality": "Qualité",

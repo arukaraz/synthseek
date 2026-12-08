@@ -1003,7 +1003,8 @@
     "length": {
       "hint": "We found {{title}} by {{artist}}, but your file lasts {{fileLength}} and that song lasts {{songLength}}. It is probably another version.",
       "hintPlain": "We found {{title}} by {{artist}}, but your file is not the same length. It is probably another version.",
-      "pick": "Pick the version this file is"
+      "pick": "Pick the version this file is",
+      "openAlbum": "Back to {{album}}"
     },
     "twin": {
       "noticeTitle": "You uploaded this song twice",
@@ -1068,6 +1069,7 @@
       "misfit": "It lasts {{length}} and does not fit a song on this album. Pick its song below, or treat it as its own song.",
       "misfitPlain": "It does not fit a song on this album. Pick its song below, or treat it as its own song.",
       "ownSong": "Treat it as its own song",
+      "checkVersion": "Check its version",
       "yourFiles": "Your files and their song on the album",
       "songFor": "Song for {{name}}",
       "leaveForLater": "Leave for later",
@@ -1167,7 +1169,7 @@
   "localTrack": {
     "find": {
       "title": "Find it in the catalog",
-      "description": "Pick the song this file is. Play both to be sure.",
+      "description": "Pick the catalog song that is yours. Play both to be sure.",
       "yourSong": "Your song",
       "inLibrary": "in your library",
       "noneHint": "None of these? Close this. It stays as it is, and you can look again any time.",
@@ -1180,12 +1182,14 @@
       "after": "After",
       "empty": "empty",
       "keepsHint": "It stays in your playlists and keeps its plays and favorites.",
+      "lengthTitle": "Check the version",
+      "lengthBody": "This song's length is not your file's. Save only if it is the version you have.",
       "save": "Save",
       "matched": "Matched to {{title}}"
     },
     "join": {
       "title": "You already have this song",
-      "body": "Joining them leaves one song in your library. It keeps the playlists, plays and favorites of both.",
+      "body": "Joining them leaves one song in your library. It keeps the playlists, plays and favorites of both. No file is deleted: when both have one, the one that does not play stays as an extra copy.",
       "have": "The one you have",
       "format": "Format",
       "quality": "Quality",

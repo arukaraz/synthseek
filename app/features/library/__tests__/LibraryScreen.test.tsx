@@ -48,7 +48,13 @@ vi.mock("../components/LibraryToolbar/LibraryToolbar", () => ({
 
 vi.mock("../components/TracksViewMode", () => ({ TracksViewMode: () => <div>tracks-view</div> }));
 vi.mock("../components/AlbumsViewMode", () => ({ AlbumsViewMode: () => <div>albums-view</div> }));
-vi.mock("../components/ArtistsViewMode", () => ({ ArtistsViewMode: () => <div>artists-view</div> }));
+vi.mock("../components/ArtistsViewMode", () => ({
+  ArtistsViewMode: ({ shell }: { shell: { onShowArtistTracks: (artist: string) => void } }) => (
+    <button type="button" onClick={() => shell.onShowArtistTracks("Daft Punk")}>
+      artists-view
+    </button>
+  ),
+}));
 vi.mock("../components/PlaylistsViewMode", () => ({ PlaylistsViewMode: () => <div>playlists-view</div> }));
 vi.mock("../components/ImportBatchFromLink", () => ({ ImportBatchFromLink: () => null }));
 
@@ -166,6 +172,18 @@ describe("LibraryScreen", () => {
     expect(selectionClearMock).toHaveBeenCalledTimes(1);
     expect(albumSelectionClearMock).toHaveBeenCalledTimes(1);
     expect(setTabMock).toHaveBeenCalledWith("albums");
+  });
+
+  it("leaves the artists view the same way a tab change does when an artist's songs open", async () => {
+    const showArtistTracks = vi.fn();
+    controllerMock.current = { ...makeController("artists"), showArtistTracks };
+    const { user } = renderWithProviders(<LibraryScreen />);
+
+    await user.click(screen.getByRole("button", { name: "artists-view" }));
+
+    expect(selectionClearMock).toHaveBeenCalledTimes(1);
+    expect(albumSelectionClearMock).toHaveBeenCalledTimes(1);
+    expect(showArtistTracks).toHaveBeenCalledWith("Daft Punk");
   });
 
   it("clears the album selection once a move of the selected albums has started", async () => {

@@ -9,7 +9,7 @@ import { DetailPane } from "./DetailPane";
 import { needFilterOptions, resultFilterOptions } from "./helpers";
 import { useReviewSteps } from "./hooks/useReviewSteps";
 import { useReviewView } from "./hooks/useReviewView";
-import { ProgressStrip } from "./ProgressStrip";
+import { ProgressStrip } from "./ProgressStrip/ProgressStrip";
 import { ReviewFooter } from "./ReviewFooter";
 import { ReviewList } from "./ReviewList";
 import { ReviewTabs } from "./ReviewTabs";

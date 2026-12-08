@@ -2961,6 +2961,9 @@
         "ignore": "Ignorieren",
         "ignoreHelp_one": "Nicht mehr danach suchen. Die Datei bleibt auf deiner Festplatte, außerhalb deiner Bibliothek.",
         "ignoreHelp_other": "Nicht mehr danach suchen. Die Dateien bleiben auf deiner Festplatte, außerhalb deiner Bibliothek.",
+        "keepOwn": "Als eigenen Song behalten",
+        "keepOwnHelp_one": "Fügt sie mit ihren eigenen Tags deiner Bibliothek hinzu, ohne Katalogtitel. Sie braucht Titel und Interpret.",
+        "keepOwnHelp_other": "Fügt jede mit ihren eigenen Tags deiner Bibliothek hinzu, ohne Katalogtitel. Jede braucht Titel und Interpret.",
         "stopIgnoring": "Nicht mehr ignorieren"
       },
       "toast": {
@@ -2975,6 +2978,10 @@
         "secondCopy_other": "{{count}} Dateien sind zweite Kopien von Titeln, die du schon hattest.",
         "skipped_one": "{{count}} Datei konnte nicht hinzugefügt werden.",
         "skipped_other": "{{count}} Dateien konnten nicht hinzugefügt werden.",
+        "keptOwn_one": "{{count}} Datei als eigener Song hinzugefügt.",
+        "keptOwn_other": "{{count}} Dateien als eigene Songs hinzugefügt.",
+        "untagged_one": "{{count}} Datei hat keinen Titel oder Interpreten in ihren Tags und bleibt deshalb hier. Ordne sie stattdessen einem Titel zu.",
+        "untagged_other": "{{count}} Dateien haben keinen Titel oder Interpreten in ihren Tags und bleiben deshalb hier. Ordne sie stattdessen Titeln zu.",
         "linkKept_one": "{{count}} Verknüpfung behalten.",
         "linkKept_other": "{{count}} Verknüpfungen behalten.",
         "linkRejected_one": "{{count}} Datei gelöst. Ihr Song kann erneut gesucht werden.",
