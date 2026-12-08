@@ -167,6 +167,10 @@
     "title": "Track not found",
     "description": "That track could not be found."
   },
+  "TRACK_NOT_CANCELLABLE": {
+    "title": "Nothing to cancel",
+    "description": "This track is no longer in progress."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Collection not found",
     "description": "That collection could not be found."

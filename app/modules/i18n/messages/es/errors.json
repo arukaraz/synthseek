@@ -167,6 +167,10 @@
     "title": "Canción no encontrada",
     "description": "No se pudo encontrar esa canción."
   },
+  "TRACK_NOT_CANCELLABLE": {
+    "title": "Nada que cancelar",
+    "description": "Esta canción ya no está en curso."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Colección no encontrada",
     "description": "No se pudo encontrar esa colección."

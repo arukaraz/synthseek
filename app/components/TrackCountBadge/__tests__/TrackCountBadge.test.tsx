@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithProviders, screen } from "@test/test-utils";
 
-import { statusDotTone } from "../helpers";
+import { statusDotTone, trackCountText } from "../helpers";
 import { StatusDot } from "../StatusDot";
 import { TrackCountBadge } from "../TrackCountBadge";
 
@@ -12,6 +12,24 @@ describe("TrackCountBadge", () => {
 
     expect(container.querySelector('[data-cy="track-count-badge"]')).toHaveTextContent("7/10");
     expect(container.querySelector("[data-status-dot]")).toHaveAttribute("data-status-dot", "complete");
+  });
+
+  it("shows only the tracks that are here when nobody knows how many the album has", () => {
+    const { container } = renderWithProviders(<TrackCountBadge status="complete" have={1} total={0} />);
+
+    expect(container.querySelector('[data-cy="track-count-badge"]')).toHaveTextContent(/^1$/);
+  });
+});
+
+describe("trackCountText", () => {
+  it.each([
+    [7, 10, "7/10"],
+    [0, 10, "0/10"],
+    [10, 10, "10/10"],
+    [1, 0, "1"],
+    [0, 0, "0"],
+  ])("writes %i of %i as %s", (have, total, text) => {
+    expect(trackCountText(have, total)).toBe(text);
   });
 });
 

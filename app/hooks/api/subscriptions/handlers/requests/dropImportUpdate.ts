@@ -5,6 +5,7 @@ import type { trpc } from "@utils/trpc";
 
 import { invalidateLibraryViews, invalidateLibraryViewsNow } from "../../shared/libraryInvalidation";
 import { invalidateRequestList, invalidateRequestListNow } from "../../shared/requestListInvalidation";
+import { throttledInvalidation } from "../../shared/throttledInvalidation";
 
 type Utils = ReturnType<typeof trpc.useUtils>;
 
@@ -26,8 +27,13 @@ function writeBatch(event: DropImportUpdatePayload, utils: Utils): void {
   });
 }
 
+const batchRows = throttledInvalidation((utils) => {
+  void utils.import.getBatch.invalidate();
+});
+
 export function handleDropImportUpdate(event: DropImportUpdatePayload, utils: Utils, queryClient: QueryClient): void {
   writeBatch(event, utils);
+  if (event.file === undefined) batchRows.run(utils);
 
   const batchSettled = isDropImportBatchSettled(event.batch.status);
   const fileSettled = event.file !== undefined && SETTLED_FILE_STATUSES.has(event.file.status);

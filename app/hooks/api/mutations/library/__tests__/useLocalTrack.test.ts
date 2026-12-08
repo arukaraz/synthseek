@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 interface MutationOptions {
   onError?: (error: unknown) => void;
-  onSettled?: () => void;
+  onSettled?: (result: unknown, error: unknown) => void;
 }
 
 const spies = vi.hoisted(() => {
@@ -61,19 +61,42 @@ afterEach(() => {
 });
 
 describe.each([
+  ["link", useLinkLocalTrack],
+  ["join", useJoinLocalTrack],
+] as const)("the %s mutation, which ends the song as a local one", (name, useHook) => {
+  it("reads the library again once it worked, and asks nothing more about the local song that is gone", () => {
+    renderHook(() => useHook());
+    optionsOf(name).onSettled?.({ trackId: "trk-1" }, null);
+
+    expect(spies.invalidateViews).toHaveBeenCalledWith(utils);
+    expect(spies.invalidateLocal.mock.calls).toEqual([[undefined, { refetchType: "none" }]]);
+  });
+
+  it("reads the library and the local song again once it was refused, since the song is still there", () => {
+    renderHook(() => useHook());
+    optionsOf(name).onSettled?.(undefined, { data: { appCode: "LOCAL_TRACK_JOIN_BUSY" } });
+
+    expect(spies.invalidateViews).toHaveBeenCalledWith(utils);
+    expect(spies.invalidateLocal.mock.calls).toEqual([[]]);
+  });
+});
+
+describe("the editTags mutation, which leaves the song a local one", () => {
+  it("reads the library and the local song again once it settles, whatever the outcome", () => {
+    renderHook(() => useEditLocalTags());
+    optionsOf("editTags").onSettled?.(undefined, null);
+
+    expect(spies.invalidateViews).toHaveBeenCalledWith(utils);
+    expect(spies.invalidateLocal.mock.calls).toEqual([[]]);
+    expect(spies.errorToast).not.toHaveBeenCalled();
+  });
+});
+
+describe.each([
   ["link", useLinkLocalTrack, "localTrack.linkFailed"],
   ["join", useJoinLocalTrack, "localTrack.joinFailed"],
   ["editTags", useEditLocalTags, "localTrack.tagsFailed"],
 ] as const)("the %s mutation", (name, useHook, fallback) => {
-  it("reads the library and the local song again once it settles, whatever the outcome", () => {
-    renderHook(() => useHook());
-    optionsOf(name).onSettled?.();
-
-    expect(spies.invalidateViews).toHaveBeenCalledWith(utils);
-    expect(spies.invalidateLocal).toHaveBeenCalledTimes(1);
-    expect(spies.errorToast).not.toHaveBeenCalled();
-  });
-
   it("toasts a refusal with its own fallback", () => {
     renderHook(() => useHook());
     const refusal = { data: { appCode: "LOCAL_TRACK_JOIN_BUSY" } };

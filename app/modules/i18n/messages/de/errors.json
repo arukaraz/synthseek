@@ -167,6 +167,10 @@
     "title": "Titel nicht gefunden",
     "description": "Dieser Titel konnte nicht gefunden werden."
   },
+  "TRACK_NOT_CANCELLABLE": {
+    "title": "Nichts abzubrechen",
+    "description": "Dieser Titel ist nicht mehr in Arbeit."
+  },
   "COLLECTION_NOT_FOUND": {
     "title": "Sammlung nicht gefunden",
     "description": "Diese Sammlung konnte nicht gefunden werden."

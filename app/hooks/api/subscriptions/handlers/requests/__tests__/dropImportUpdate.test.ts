@@ -174,6 +174,26 @@ describe("handleDropImportUpdate", () => {
     expect(cache.batches.get("batch-1")).toEqual({ ...makeBatch(), files: [makeFile(), fresh] });
   });
 
+  it("reads the rows again when the event names no file, since a row the server changed on its own travels in no event", () => {
+    cache.batches.set("batch-1", { ...makeBatch(), files: [makeFile()] } satisfies BatchWithFiles);
+
+    handleDropImportUpdate(makeEvent({ status: "review", discarded_files: 1 }), utils(), queryClient);
+
+    expect(spies.invalidateGetBatch).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the rows once at the start of a run of events that name no file and once more at its end", () => {
+    for (let index = 0; index < 40; index++) {
+      handleDropImportUpdate(makeEvent({ total_files: index }), utils(), queryClient);
+    }
+
+    expect(spies.invalidateGetBatch).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(1000);
+
+    expect(spies.invalidateGetBatch).toHaveBeenCalledTimes(2);
+  });
+
   it("leaves a cache nobody has loaded empty, so the first read still comes from the server", () => {
     handleDropImportUpdate(makeEvent({}, makeFile({ status: "importing" })), utils(), queryClient);
 

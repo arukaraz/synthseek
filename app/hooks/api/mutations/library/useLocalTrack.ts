@@ -17,11 +17,16 @@ function refreshLibrary(utils: TrpcUtils): void {
   void utils.library.local.invalidate();
 }
 
+function leaveLocalSongBehind(utils: TrpcUtils): void {
+  invalidateLibraryViewsNow(utils);
+  void utils.library.local.invalidate(undefined, { refetchType: "none" });
+}
+
 export function useLinkLocalTrack() {
   const utils = trpc.useUtils();
   return trpc.library.local.link.useMutation({
     onError: (error) => errorToast(error, "localTrack.linkFailed"),
-    onSettled: () => refreshLibrary(utils),
+    onSettled: (_linked, error) => (error === null ? leaveLocalSongBehind(utils) : refreshLibrary(utils)),
   });
 }
 
@@ -29,7 +34,7 @@ export function useJoinLocalTrack() {
   const utils = trpc.useUtils();
   return trpc.library.local.join.useMutation({
     onError: (error) => errorToast(error, "localTrack.joinFailed"),
-    onSettled: () => refreshLibrary(utils),
+    onSettled: (_joined, error) => (error === null ? leaveLocalSongBehind(utils) : refreshLibrary(utils)),
   });
 }
 
