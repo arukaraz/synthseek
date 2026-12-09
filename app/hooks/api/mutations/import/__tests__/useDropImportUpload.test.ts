@@ -266,6 +266,32 @@ describe("useDropImportUpload", () => {
     expect(String(spies.toastError.mock.calls[0][0])).toContain("uploadFailed");
   });
 
+  it("says how many files a refused later part left out, counting the parts after it", async () => {
+    fake.queued = [
+      { kind: "load", status: 400, body: JSON.stringify({ error: "noAcceptedFiles", rejected: [] }) },
+      created("batch-1", 1),
+      { kind: "load", status: 413, body: JSON.stringify({ error: "tooManyFiles" }) },
+    ];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    await act(() =>
+      result.current.upload([
+        sizedFile("notes.txt", UPLOAD_PART_MAX_BYTES),
+        sizedFile("a.mp3", UPLOAD_PART_MAX_BYTES),
+        sizedFile("b.mp3", UPLOAD_PART_MAX_BYTES),
+        sizedFile("c.mp3", 10),
+        sizedFile("d.mp3", 10),
+      ])
+    );
+
+    expect(fake.urls).toHaveLength(3);
+    expect(spies.toastError).toHaveBeenCalledTimes(1);
+    expect(String(spies.toastError.mock.calls[0][0])).toContain("tooManyFiles");
+    expect(spies.toastError.mock.calls[0][1]).toEqual({
+      description: `mutations:dropImport.partNotSent:${JSON.stringify({ count: 3 })}`,
+    });
+  });
+
   it("goes on past a part that held no accepted file and keeps what it refused", async () => {
     fake.queued = [
       {

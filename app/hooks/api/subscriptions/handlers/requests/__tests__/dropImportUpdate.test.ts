@@ -131,12 +131,17 @@ function makeFile(overrides: Partial<DropImportFileRow> = {}): DropImportFileRow
   };
 }
 
-function makeEvent(batch: Partial<DropImportBatchRow> = {}, file?: DropImportFileRow): DropImportUpdatePayload {
+function makeEvent(
+  batch: Partial<DropImportBatchRow> = {},
+  file?: DropImportFileRow,
+  libraryChanged = false
+): DropImportUpdatePayload {
   return {
     eventType: SubscriptionEventType.DropImportUpdate,
     batchId: "batch-1",
     batch: makeBatch(batch),
     ...(file ? { file } : {}),
+    libraryChanged,
   };
 }
 
@@ -200,20 +205,30 @@ describe("handleDropImportUpdate", () => {
     expect(cache.batches.get("batch-1")).toBeUndefined();
   });
 
-  it.each(["imported", "already_in_library"] as const)(
-    "refreshes requests and the library when a file lands %s",
-    (status) => {
-      handleDropImportUpdate(makeEvent({}, makeFile({ status })), utils(), queryClient);
+  it("refreshes requests and the library whenever the server says the library changed, whatever the file's status", () => {
+    handleDropImportUpdate(makeEvent({}, makeFile({ status: "ready" }), true), utils(), queryClient);
 
-      expect(spies.invalidateAll).toHaveBeenCalledTimes(1);
-      expect(spies.invalidateTracks).toHaveBeenCalledTimes(1);
-      expect(spies.invalidateCounts).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateAll).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateTracks).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateCounts).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the library alone for a file read into review that the library already held unchanged", () => {
+    for (let index = 0; index < 40; index++) {
+      const held = makeFile({ id: `f${index}`, status: "already_in_library" });
+      handleDropImportUpdate(makeEvent({ status: "processing" }, held), utils(), queryClient);
+      vi.advanceTimersByTime(1000);
     }
-  );
+
+    expect(spies.invalidateAll).not.toHaveBeenCalled();
+    expect(spies.invalidateTracks).not.toHaveBeenCalled();
+    expect(spies.invalidateCounts).not.toHaveBeenCalled();
+  });
 
   it("refreshes the library once at the start of a run of landed files and once more at its end", () => {
     for (let index = 0; index < 40; index++) {
-      handleDropImportUpdate(makeEvent({}, makeFile({ id: `f${index}`, status: "imported" })), utils(), queryClient);
+      const landed = makeFile({ id: `f${index}`, status: "imported" });
+      handleDropImportUpdate(makeEvent({}, landed, true), utils(), queryClient);
     }
 
     expect(spies.invalidateTracks).toHaveBeenCalledTimes(1);
@@ -224,7 +239,7 @@ describe("handleDropImportUpdate", () => {
   });
 
   it("refreshes requests and the library at once when the batch settles, even inside a run", () => {
-    handleDropImportUpdate(makeEvent({}, makeFile({ status: "imported" })), utils(), queryClient);
+    handleDropImportUpdate(makeEvent({}, makeFile({ status: "imported" }), true), utils(), queryClient);
     handleDropImportUpdate(makeEvent({ status: "completed", imported_files: 3 }), utils(), queryClient);
 
     expect(spies.invalidateAll).toHaveBeenCalledTimes(2);

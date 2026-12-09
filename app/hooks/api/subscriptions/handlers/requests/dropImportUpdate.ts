@@ -1,4 +1,4 @@
-import { DropImportFileStatus, type DropImportUpdatePayload } from "@api/__generated__/types";
+import type { DropImportUpdatePayload } from "@api/__generated__/types";
 import { isDropImportBatchSettled } from "@utils/status-helpers";
 import type { QueryClient } from "@tanstack/react-query";
 import type { trpc } from "@utils/trpc";
@@ -8,11 +8,6 @@ import { invalidateRequestList, invalidateRequestListNow } from "../../shared/re
 import { throttledInvalidation } from "../../shared/throttledInvalidation";
 
 type Utils = ReturnType<typeof trpc.useUtils>;
-
-const SETTLED_FILE_STATUSES = new Set<DropImportFileStatus>([
-  DropImportFileStatus.enum.imported,
-  DropImportFileStatus.enum.already_in_library,
-]);
 
 function withRow<T extends { id: string }>(rows: T[], row: T): T[] {
   if (!rows.some((existing) => existing.id === row.id)) return [...rows, row];
@@ -35,16 +30,13 @@ export function handleDropImportUpdate(event: DropImportUpdatePayload, utils: Ut
   writeBatch(event, utils);
   if (event.file === undefined) batchRows.run(utils);
 
-  const batchSettled = isDropImportBatchSettled(event.batch.status);
-  const fileSettled = event.file !== undefined && SETTLED_FILE_STATUSES.has(event.file.status);
-
-  if (batchSettled) {
+  if (isDropImportBatchSettled(event.batch.status)) {
     invalidateRequestListNow({ utils, queryClient });
     invalidateLibraryViewsNow(utils);
     return;
   }
 
-  if (fileSettled) {
+  if (event.libraryChanged) {
     invalidateRequestList({ utils, queryClient });
     invalidateLibraryViews(utils);
   }

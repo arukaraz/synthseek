@@ -101,6 +101,10 @@ export function DropImportModal({ open, onOpenChange, initialBatchId = null }: D
   const stopUpload = () => {
     setConfirmStop(false);
     cancel();
+    if (batchId !== null) {
+      minimize();
+      return;
+    }
     onOpenChange(false);
   };
 

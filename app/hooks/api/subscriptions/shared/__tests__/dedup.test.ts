@@ -64,6 +64,7 @@ describe("isDuplicate DropImportUpdate", () => {
     const event: SubscriptionEvent = {
       eventType: SubscriptionEventType.DropImportUpdate,
       batchId: "batch-1",
+      libraryChanged: false,
       batch: {
         id: "batch-1",
         user_id: "u1",

@@ -434,6 +434,8 @@
     "undoFailed": "No se pudo deshacer el último paso",
     "uploadComplete_one": "Subida completada, {{count}} archivo recibido",
     "uploadComplete_other": "Subida completada, {{count}} archivos recibidos",
+    "partNotSent_one": "{{count}} archivo no se envió. Los archivos que llegaron están en la subida.",
+    "partNotSent_other": "{{count}} archivos no se enviaron. Los archivos que llegaron están en la subida.",
     "uploadError": {
       "unsupportedMediaType": "La subida debe enviarse como archivos",
       "tooManyFiles": "Demasiados archivos en un solo lote",

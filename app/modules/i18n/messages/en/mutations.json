@@ -434,6 +434,8 @@
     "undoFailed": "Could not undo the last step",
     "uploadComplete_one": "Upload complete, {{count}} file received",
     "uploadComplete_other": "Upload complete, {{count}} files received",
+    "partNotSent_one": "{{count}} file was not sent. The files that arrived are in the upload.",
+    "partNotSent_other": "{{count}} files were not sent. The files that arrived are in the upload.",
     "uploadError": {
       "unsupportedMediaType": "The upload must be sent as files",
       "tooManyFiles": "Too many files in one batch",

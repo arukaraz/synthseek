@@ -156,7 +156,7 @@ type StoppedBy = DropImportUploadErrorCode | "cancelled";
 
 interface PartedUpload {
   outcome: DropImportUploadOutcome;
-  stoppedBy: StoppedBy | null;
+  stopped: { by: StoppedBy; unsentFiles: number } | null;
 }
 
 async function sendInParts(
@@ -170,6 +170,7 @@ async function sendInParts(
   let openBatchId = batchId;
   let stored: { batchId: string; totalFiles: number } | null = null;
   let doneBytes = 0;
+  let doneFiles = 0;
 
   for (const part of uploadParts(files)) {
     const result: DropImportUploadOutcome = signal.aborted
@@ -189,17 +190,24 @@ async function sendInParts(
     if (result.ok) {
       stored = { batchId: result.batchId, totalFiles: result.totalFiles };
       openBatchId = result.batchId;
+      doneFiles += part.length;
       continue;
     }
-    if (result.code === DropImportUploadErrorCode.enum.noAcceptedFiles) continue;
-    if (stored === null) return { outcome: { ...result, rejected }, stoppedBy: null };
-    return { outcome: { ok: true, ...stored, rejected }, stoppedBy: result.code };
+    if (result.code === DropImportUploadErrorCode.enum.noAcceptedFiles) {
+      doneFiles += part.length;
+      continue;
+    }
+    if (stored === null) return { outcome: { ...result, rejected }, stopped: null };
+    return {
+      outcome: { ok: true, ...stored, rejected },
+      stopped: { by: result.code, unsentFiles: files.length - doneFiles },
+    };
   }
 
   if (stored === null) {
-    return { outcome: { ok: false, code: DropImportUploadErrorCode.enum.noAcceptedFiles, rejected }, stoppedBy: null };
+    return { outcome: { ok: false, code: DropImportUploadErrorCode.enum.noAcceptedFiles, rejected }, stopped: null };
   }
-  return { outcome: { ok: true, ...stored, rejected }, stoppedBy: null };
+  return { outcome: { ok: true, ...stored, rejected }, stopped: null };
 }
 
 export function useDropImportUpload() {
@@ -213,10 +221,12 @@ export function useDropImportUpload() {
     setIsUploading(true);
     setProgress(null);
     try {
-      const { outcome, stoppedBy } = await sendInParts(files, batchId, setProgress, controller.signal);
-      if (stoppedBy !== null && stoppedBy !== "cancelled") {
-        toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[stoppedBy]}`));
-      } else if (outcome.ok && stoppedBy === null) {
+      const { outcome, stopped } = await sendInParts(files, batchId, setProgress, controller.signal);
+      if (stopped !== null && stopped.by !== "cancelled") {
+        toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[stopped.by]}`), {
+          description: i18n.t("mutations:dropImport.partNotSent", { count: stopped.unsentFiles }),
+        });
+      } else if (outcome.ok && stopped === null) {
         toast.success(i18n.t("mutations:dropImport.uploadComplete", { count: outcome.totalFiles }));
       } else if (!outcome.ok && outcome.code !== "cancelled") {
         toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[outcome.code]}`));

@@ -39,6 +39,7 @@ function batch(status: DropImportBatchStatus, userId = "u1"): DropImportUpdatePa
   return {
     eventType: SubscriptionEventType.DropImportUpdate,
     batchId: "b1",
+    libraryChanged: false,
     batch: {
       id: "b1",
       user_id: userId,

@@ -332,6 +332,19 @@ describe("DropImportModal", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
+  it("puts the batch in the dock when files added to it stop uploading, so what arrived stays in reach", async () => {
+    window.localStorage.setItem(MINIMIZED_BATCH_STORAGE_KEY, "user-a/batch-older");
+    spies.isUploading = true;
+    const view = show(reviewBatch());
+
+    await userEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
+    await userEvent.click(screen.getByRole("button", { name: "Stop upload" }));
+
+    expect(spies.cancel).toHaveBeenCalledTimes(1);
+    expect(view.onOpenChange).toHaveBeenCalledWith(false);
+    expect(window.localStorage.getItem(MINIMIZED_BATCH_STORAGE_KEY)).toBe("user-a/batch-1");
+  });
+
   it("makes the browser confirm leaving the page only while files upload", () => {
     spies.isUploading = true;
     const { rerender } = render(<DropImportModal open onOpenChange={vi.fn()} />);

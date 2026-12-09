@@ -434,6 +434,8 @@
     "undoFailed": "Der letzte Schritt konnte nicht rückgängig gemacht werden",
     "uploadComplete_one": "Upload abgeschlossen, {{count}} Datei empfangen",
     "uploadComplete_other": "Upload abgeschlossen, {{count}} Dateien empfangen",
+    "partNotSent_one": "{{count}} Datei wurde nicht gesendet. Die angekommenen Dateien sind im Upload.",
+    "partNotSent_other": "{{count}} Dateien wurden nicht gesendet. Die angekommenen Dateien sind im Upload.",
     "uploadError": {
       "unsupportedMediaType": "Der Upload muss als Dateien gesendet werden",
       "tooManyFiles": "Zu viele Dateien in einem Stapel",

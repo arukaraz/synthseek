@@ -434,6 +434,8 @@
     "undoFailed": "Impossible d'annuler la dernière étape",
     "uploadComplete_one": "Téléversement terminé, {{count}} fichier reçu",
     "uploadComplete_other": "Téléversement terminé, {{count}} fichiers reçus",
+    "partNotSent_one": "{{count}} fichier n'a pas été envoyé. Les fichiers arrivés sont dans le téléversement.",
+    "partNotSent_other": "{{count}} fichiers n'ont pas été envoyés. Les fichiers arrivés sont dans le téléversement.",
     "uploadError": {
       "unsupportedMediaType": "Le téléversement doit être envoyé sous forme de fichiers",
       "tooManyFiles": "Trop de fichiers dans un même lot",
