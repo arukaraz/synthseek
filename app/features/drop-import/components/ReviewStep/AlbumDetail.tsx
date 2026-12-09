@@ -120,7 +120,7 @@ export function AlbumDetail({ album, desk }: AlbumDetailProps) {
         <Notice key={file.id} variant="warning" icon={TriangleAlert} title={file.original_name}>
           <span>{lengthHint(file, t)}</span>
           <div className={noticeAction()}>
-            <Button variant="secondary" size="sm" disabled={desk.busy} onClick={() => desk.select(file.id)}>
+            <Button variant="secondary" size="sm" disabled={desk.busy} onClick={() => desk.reveal(file.id)}>
               {t("dropImport.album.checkVersion")}
             </Button>
           </div>

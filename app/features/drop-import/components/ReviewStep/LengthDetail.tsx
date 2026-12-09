@@ -26,7 +26,7 @@ export function LengthDetail({ file, desk }: FileDeskProps) {
       <PickOrFill file={file} desk={desk} hint={t("dropImport.length.pick")} closable={false} />
       {album === null ? null : (
         <div className={actions()}>
-          <Button variant="ghost" size="sm" onClick={() => desk.select(album.key)}>
+          <Button variant="ghost" size="sm" onClick={() => desk.reveal(album.key)}>
             <Disc3 aria-hidden />
             {t("dropImport.length.openAlbum", { album: album.title })}
           </Button>

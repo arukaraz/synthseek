@@ -2980,6 +2980,8 @@
         "skipped_other": "{{count}} fichiers n’ont pas pu être ajoutés.",
         "keptOwn_one": "{{count}} fichier ajouté comme morceau à part.",
         "keptOwn_other": "{{count}} fichiers ajoutés comme morceaux à part.",
+        "keptWithoutAlbum_one": "{{count}} d'entre eux est dans votre bibliothèque, mais l'année, le genre ou la pochette de son album n'ont pas pu être enregistrés.",
+        "keptWithoutAlbum_other": "{{count}} d'entre eux sont dans votre bibliothèque, mais l'année, le genre ou la pochette de leurs albums n'ont pas pu être enregistrés.",
         "untagged_one": "{{count}} fichier n’a ni titre ni artiste dans ses tags, il reste donc ici. Associez-le plutôt à un morceau.",
         "untagged_other": "{{count}} fichiers n’ont ni titre ni artiste dans leurs tags, ils restent donc ici. Associez-les plutôt à des morceaux.",
         "linkKept_one": "{{count}} lien gardé.",

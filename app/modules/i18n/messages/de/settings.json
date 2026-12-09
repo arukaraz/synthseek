@@ -2980,6 +2980,8 @@
         "skipped_other": "{{count}} Dateien konnten nicht hinzugefügt werden.",
         "keptOwn_one": "{{count}} Datei als eigener Song hinzugefügt.",
         "keptOwn_other": "{{count}} Dateien als eigene Songs hinzugefügt.",
+        "keptWithoutAlbum_one": "{{count}} davon ist in deiner Bibliothek, aber Jahr, Genre oder Cover seines Albums konnten nicht gespeichert werden.",
+        "keptWithoutAlbum_other": "{{count}} davon sind in deiner Bibliothek, aber Jahr, Genre oder Cover ihrer Alben konnten nicht gespeichert werden.",
         "untagged_one": "{{count}} Datei hat keinen Titel oder Interpreten in ihren Tags und bleibt deshalb hier. Ordne sie stattdessen einem Titel zu.",
         "untagged_other": "{{count}} Dateien haben keinen Titel oder Interpreten in ihren Tags und bleiben deshalb hier. Ordne sie stattdessen Titeln zu.",
         "linkKept_one": "{{count}} Verknüpfung behalten.",

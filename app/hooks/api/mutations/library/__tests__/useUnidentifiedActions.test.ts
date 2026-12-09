@@ -32,6 +32,8 @@ vi.mock("sonner", () => ({
 
 vi.mock("@modules/errors", () => ({ errorToast: spies.errorToast }));
 
+vi.mock("../../../subscriptions/shared/libraryInvalidation", () => ({ invalidateLibraryViewsNow: vi.fn() }));
+
 function procedure(name: string) {
   return {
     useMutation: (options: MutationOptions) => {
@@ -59,6 +61,7 @@ vi.mock("@utils/trpc", () => ({
           ignore: procedure("ignore"),
           assign: procedure("assign"),
           keepLinks: procedure("keepLinks"),
+          keepAsLocal: procedure("keepAsLocal"),
           rejectLinks: procedure("rejectLinks"),
         },
       },
@@ -71,6 +74,7 @@ import { TOAST_ACTION_DURATION_MS } from "@components/ui/Toaster/constants";
 import {
   useAssignUnidentified,
   useIgnoreUnidentified,
+  useKeepUnidentifiedAsLocal,
   useKeepVersionLinks,
   useRejectVersionLinks,
 } from "../useUnidentifiedActions";
@@ -179,6 +183,31 @@ describe("keeping or rejecting a doubted link", () => {
     expect(spies.toastWarning).toHaveBeenCalledOnce();
     expect(spies.toastInfo).not.toHaveBeenCalled();
     expect(spies.invalidateList).not.toHaveBeenCalled();
+  });
+});
+
+describe("keeping files as their own songs", () => {
+  it("warns apart about the songs it kept whose album details or cover could not be saved", () => {
+    renderHook(() => useKeepUnidentifiedAsLocal());
+    spies.captured.keepAsLocal?.onSuccess?.(
+      { kept: 2, withoutAlbum: 1, untagged: 0, skipped: 0 },
+      { fileIds: ["a", "b"] }
+    );
+
+    expect(spies.toastSuccess).toHaveBeenCalledOnce();
+    expect(spies.toastWarning).toHaveBeenCalledOnce();
+    expect(spies.toastWarning.mock.calls[0]?.[0]).toMatch(/could not be saved/);
+  });
+
+  it("says nothing more when every kept song got its album details", () => {
+    renderHook(() => useKeepUnidentifiedAsLocal());
+    spies.captured.keepAsLocal?.onSuccess?.(
+      { kept: 2, withoutAlbum: 0, untagged: 0, skipped: 0 },
+      { fileIds: ["a", "b"] }
+    );
+
+    expect(spies.toastSuccess).toHaveBeenCalledOnce();
+    expect(spies.toastWarning).not.toHaveBeenCalled();
   });
 });
 

@@ -2983,6 +2983,8 @@
         "skipped_other": "No se pudieron añadir {{count}} archivos.",
         "keptOwn_one": "{{count}} archivo añadido como canción aparte.",
         "keptOwn_other": "{{count}} archivos añadidos como canciones aparte.",
+        "keptWithoutAlbum_one": "{{count}} de ellos está en tu biblioteca, pero no se pudo guardar el año, el género o la portada de su álbum.",
+        "keptWithoutAlbum_other": "{{count}} de ellos están en tu biblioteca, pero no se pudo guardar el año, el género o la portada de sus álbumes.",
         "untagged_one": "{{count}} archivo no tiene título o artista en sus etiquetas, así que se queda aquí. Emparéjalo con una canción.",
         "untagged_other": "{{count}} archivos no tienen título o artista en sus etiquetas, así que se quedan aquí. Emparéjalos con canciones.",
         "linkKept_one": "{{count}} vínculo mantenido.",

@@ -2980,6 +2980,8 @@
         "skipped_other": "{{count}} files could not be added.",
         "keptOwn_one": "{{count}} file added as its own song.",
         "keptOwn_other": "{{count}} files added as their own songs.",
+        "keptWithoutAlbum_one": "{{count}} of them is in your library, but its album's year, genre or cover could not be saved.",
+        "keptWithoutAlbum_other": "{{count}} of them are in your library, but their albums' year, genre or cover could not be saved.",
         "untagged_one": "{{count}} file has no title or artist in its tags, so it stays here. Match it to a song instead.",
         "untagged_other": "{{count}} files have no title or artist in their tags, so they stay here. Match them to songs instead.",
         "linkKept_one": "{{count}} link kept.",

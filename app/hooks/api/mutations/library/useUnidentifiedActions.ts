@@ -95,6 +95,9 @@ export function useKeepUnidentifiedAsLocal() {
         invalidateLibraryViewsNow(utils);
         toast.success(i18n.t("settings:libraryScan.review.toast.keptOwn", { count: result.kept }));
       }
+      if (result.withoutAlbum > 0) {
+        toast.warning(i18n.t("settings:libraryScan.review.toast.keptWithoutAlbum", { count: result.withoutAlbum }));
+      }
       if (result.untagged > 0) {
         toast.warning(i18n.t("settings:libraryScan.review.toast.untagged", { count: result.untagged }));
       }

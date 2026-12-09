@@ -74,6 +74,10 @@ export function useReviewView(batch: DropImportBatchWithFiles, trusted: boolean)
       setTabMode({ kind: "follow" });
       choose(key, false);
     },
+    reveal: (key: string) => {
+      setTabMode({ kind: "follow" });
+      choose(key, true);
+    },
     stay: () => {
       if (shown.tab === "needs") setTabMode({ kind: "auto" });
       setPinned(false);

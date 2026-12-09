@@ -782,7 +782,8 @@ describe("the files of one album", () => {
     });
     renderReview(reviewOf(...albumFiles(), long));
 
-    await user.click(screen.getByRole("button", { name: "Back to OK Computer" }));
+    await user.click(screen.getByRole("tab", { name: /Identified/ }));
+    await user.click(row(/OK Computer/));
 
     expect(screen.getByRole("combobox", { name: "Song for long.mp3" })).toBeInTheDocument();
     expect(
@@ -793,7 +794,15 @@ describe("the files of one album", () => {
 
     await user.click(screen.getByRole("button", { name: "Check its version" }));
 
-    expect(screen.getByRole("button", { name: "Back to OK Computer" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Need your help/ })).toHaveAttribute("aria-selected", "true");
+    expect(row(/long\.mp3/)).toHaveAttribute("aria-selected", "true");
+
+    await user.click(screen.getByRole("tab", { name: /Need your help/ }));
+    await user.click(row(/long\.mp3/));
+    await user.click(screen.getByRole("button", { name: "Back to OK Computer" }));
+
+    expect(screen.getByRole("tab", { name: /Identified/ })).toHaveAttribute("aria-selected", "true");
+    expect(row(/OK Computer/)).toHaveAttribute("aria-selected", "true");
   });
 
   it("breaks the album up", async () => {

@@ -153,6 +153,7 @@ export interface ReviewView extends ReviewShown {
   select: (key: string) => void;
   step: (key: string) => void;
   follow: (key: string) => void;
+  reveal: (key: string) => void;
   stay: () => void;
   toggleChecked: (fileId: string) => void;
   clearChecked: () => void;
