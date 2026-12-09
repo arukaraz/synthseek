@@ -109,7 +109,8 @@ function sendUpload(
   files: File[],
   batchId: string | null,
   onProgress: (progress: DropImportUploadProgress) => void,
-  signal: AbortSignal
+  signal: AbortSignal,
+  onBodySent: () => void
 ): Promise<DropImportUploadOutcome> {
   return new Promise((resolve) => {
     const form = new FormData();
@@ -122,6 +123,7 @@ function sendUpload(
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable && event.total > 0) onProgress({ sentBytes: event.loaded, totalBytes: event.total });
     };
+    xhr.upload.onload = onBodySent;
     xhr.onerror = () => resolve({ ok: false, code: DropImportUploadErrorCode.enum.uploadFailed, rejected: [] });
     xhr.onabort = () => resolve({ ok: false, code: "cancelled", rejected: [] });
     xhr.onload = () => resolve(parseUploadResponse(xhr.status, xhr.responseText));
@@ -163,7 +165,8 @@ async function sendInParts(
   files: File[],
   batchId: string | null,
   onProgress: (progress: DropImportUploadProgress) => void,
-  signal: AbortSignal
+  signal: AbortSignal,
+  onPartSent: () => void
 ): Promise<PartedUpload> {
   const totalBytes = byteSize(files);
   const rejected: DropImportRejectedEntry[] = [];
@@ -183,7 +186,8 @@ async function sendInParts(
               sentBytes: doneBytes + Math.round(byteSize(part) * Math.min(progress.sentBytes / progress.totalBytes, 1)),
               totalBytes,
             }),
-          signal
+          signal,
+          onPartSent
         );
     doneBytes += byteSize(part);
     rejected.push(...result.rejected);
@@ -214,14 +218,18 @@ export function useDropImportUpload() {
   const [isUploading, setIsUploading] = useState(false);
   const [progress, setProgress] = useState<DropImportUploadProgress | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
+  const partSentRef = useRef(false);
 
   const upload = useCallback(async (files: File[], batchId: string | null = null): Promise<DropImportUploadOutcome> => {
     const controller = new AbortController();
     controllerRef.current = controller;
+    partSentRef.current = false;
     setIsUploading(true);
     setProgress(null);
     try {
-      const { outcome, stopped } = await sendInParts(files, batchId, setProgress, controller.signal);
+      const { outcome, stopped } = await sendInParts(files, batchId, setProgress, controller.signal, () => {
+        partSentRef.current = true;
+      });
       if (stopped !== null && stopped.by !== "cancelled") {
         toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[stopped.by]}`), {
           description: i18n.t("mutations:dropImport.partNotSent", { count: stopped.unsentFiles }),
@@ -239,8 +247,9 @@ export function useDropImportUpload() {
     }
   }, []);
 
-  const cancel = useCallback(() => {
+  const cancel = useCallback((): boolean => {
     controllerRef.current?.abort();
+    return partSentRef.current;
   }, []);
 
   return { upload, cancel, isUploading, progress };

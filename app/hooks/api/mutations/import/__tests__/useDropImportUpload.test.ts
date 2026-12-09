@@ -30,6 +30,8 @@ const fake: {
   afterLoad: (() => void) | null;
   holdLoads: boolean;
   held: Array<() => void>;
+  holdBodies: boolean;
+  heldBodies: Array<() => void>;
 } = {
   response: { kind: "load", status: 201, body: "{}" },
   queued: [],
@@ -38,13 +40,18 @@ const fake: {
   afterLoad: null,
   holdLoads: false,
   held: [],
+  holdBodies: false,
+  heldBodies: [],
 };
 
 class FakeXMLHttpRequest {
   status = 0;
   responseText = "";
   withCredentials = false;
-  upload: { onprogress: ((event: ProgressEvent) => void) | null } = { onprogress: null };
+  upload: { onprogress: ((event: ProgressEvent) => void) | null; onload: (() => void) | null } = {
+    onprogress: null,
+    onload: null,
+  };
   onload: (() => void) | null = null;
   onerror: (() => void) | null = null;
   onabort: (() => void) | null = null;
@@ -70,8 +77,13 @@ class FakeXMLHttpRequest {
         this.onload?.();
         fake.afterLoad?.();
       };
-      if (fake.holdLoads) fake.held.push(load);
-      else load();
+      const sendBody = () => {
+        this.upload.onload?.();
+        if (fake.holdLoads) fake.held.push(load);
+        else load();
+      };
+      if (fake.holdBodies) fake.heldBodies.push(sendBody);
+      else sendBody();
     });
   }
 }
@@ -97,6 +109,8 @@ describe("useDropImportUpload", () => {
     fake.afterLoad = null;
     fake.holdLoads = false;
     fake.held = [];
+    fake.holdBodies = false;
+    fake.heldBodies = [];
     fake.response = { kind: "load", status: 201, body: "{}" };
     vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
   });
@@ -317,6 +331,54 @@ describe("useDropImportUpload", () => {
       totalFiles: 1,
       rejected: [{ name: "notes.txt", reason: "unsupportedType" }],
     });
+  });
+
+  it("tells the one who stops it that a part may be stored once its body was sent, before the answer comes back", async () => {
+    fake.queued = [created("batch-1", 1)];
+    fake.holdLoads = true;
+    const { result } = renderHook(() => useDropImportUpload());
+    let done: Promise<unknown> = Promise.resolve();
+
+    act(() => {
+      done = result.current.upload([sizedFile("a.mp3", 10)], "batch-1");
+    });
+    await waitFor(() => expect(fake.held).toHaveLength(1));
+    let answerPending = false;
+    act(() => {
+      answerPending = result.current.cancel();
+    });
+    await act(async () => {
+      fake.held.shift()?.();
+      await done;
+    });
+
+    expect(answerPending).toBe(true);
+  });
+
+  it("tells the one who stops it that nothing was sent when a new upload stops before its first body, after an earlier one sent", async () => {
+    fake.queued = [created("batch-1", 1), created("batch-1", 2)];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    await act(async () => {
+      await result.current.upload([sizedFile("a.mp3", 10)], "batch-1");
+    });
+
+    fake.holdBodies = true;
+    let done: Promise<unknown> = Promise.resolve();
+    act(() => {
+      done = result.current.upload([sizedFile("b.mp3", 10)], "batch-1");
+    });
+    await waitFor(() => expect(fake.heldBodies).toHaveLength(1));
+    let beforeBody = true;
+    act(() => {
+      beforeBody = result.current.cancel();
+    });
+    await act(async () => {
+      fake.heldBodies.shift()?.();
+      await done;
+    });
+
+    expect(beforeBody).toBe(false);
   });
 
   it("stops before the next part when cancelled and keeps what already arrived", async () => {
