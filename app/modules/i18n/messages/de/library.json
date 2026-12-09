@@ -800,7 +800,7 @@
     },
     "stopUpload": {
       "title": "Hochladen abbrechen?",
-      "message": "Was bereits gesendet wurde, wird verworfen, und es wird nichts importiert.",
+      "message": "Dateien, die bereits angekommen sind, bleiben in diesem Upload, damit du sie prüfen kannst. Nichts wird deiner Bibliothek hinzugefügt, bis du bestätigst.",
       "confirm": "Hochladen abbrechen",
       "cancel": "Weiter hochladen"
     },

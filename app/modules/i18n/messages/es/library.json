@@ -800,7 +800,7 @@
     },
     "stopUpload": {
       "title": "¿Detener la subida?",
-      "message": "Lo que ya se envió se descarta y no se importa nada.",
+      "message": "Los archivos que ya llegaron se quedan en esta subida para que los revises. Nada entra a tu biblioteca hasta que confirmes.",
       "confirm": "Detener subida",
       "cancel": "Seguir subiendo"
     },

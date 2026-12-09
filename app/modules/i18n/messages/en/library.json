@@ -800,7 +800,7 @@
     },
     "stopUpload": {
       "title": "Stop the upload?",
-      "message": "The files sent so far are dropped and nothing is imported.",
+      "message": "Files that already arrived stay in this upload for you to review. Nothing is added to your library until you confirm.",
       "confirm": "Stop upload",
       "cancel": "Keep uploading"
     },

@@ -111,7 +111,7 @@ A trusted member or an administrator can keep a file the catalog does not have, 
 
 A file that matched a catalog song is tagged and filed the same way a download would be. If it matches something you had already requested, that request is closed out for you. When the upload is done you can put the songs it added into a playlist you have or a new one.
 
-Uploads are streamed rather than buffered, so large archives work. Archive contents are validated before extraction.
+Uploads are streamed rather than buffered, so large archives work. Archive contents are validated before extraction. Many files are sent in parts of about 90 MiB each, so a reverse proxy has to allow requests of at least 100 MB. A single file larger than that goes in one request of its own.
 
 ## Your library
 

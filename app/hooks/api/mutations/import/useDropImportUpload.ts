@@ -11,6 +11,8 @@ const UPLOAD_URL = "/api/v1/import/upload";
 
 const UPLOAD_BATCH_PARAM = "batchId";
 
+export const UPLOAD_PART_MAX_BYTES = 90 * 1024 * 1024;
+
 export const DropImportRejectedReason = z.enum([
   "unsupportedType",
   "zipSlip",
@@ -95,7 +97,9 @@ export interface DropImportUploadProgress {
   totalBytes: number;
 }
 
-export type DropImportUploadOutcome = DropImportUploadResult | { ok: false; code: "cancelled"; rejected: [] };
+export type DropImportUploadOutcome =
+  | DropImportUploadResult
+  | { ok: false; code: "cancelled"; rejected: DropImportRejectedEntry[] };
 
 function uploadUrl(batchId: string | null): string {
   return batchId === null ? UPLOAD_URL : `${UPLOAD_URL}?${UPLOAD_BATCH_PARAM}=${encodeURIComponent(batchId)}`;
@@ -127,6 +131,77 @@ function sendUpload(
   });
 }
 
+function byteSize(files: File[]): number {
+  return files.reduce((sum, file) => sum + file.size, 0);
+}
+
+function uploadParts(files: File[]): File[][] {
+  const parts: File[][] = [];
+  let current: File[] = [];
+  let currentBytes = 0;
+  for (const file of files) {
+    if (current.length > 0 && currentBytes + file.size > UPLOAD_PART_MAX_BYTES) {
+      parts.push(current);
+      current = [];
+      currentBytes = 0;
+    }
+    current.push(file);
+    currentBytes += file.size;
+  }
+  if (current.length > 0) parts.push(current);
+  return parts;
+}
+
+type StoppedBy = DropImportUploadErrorCode | "cancelled";
+
+interface PartedUpload {
+  outcome: DropImportUploadOutcome;
+  stoppedBy: StoppedBy | null;
+}
+
+async function sendInParts(
+  files: File[],
+  batchId: string | null,
+  onProgress: (progress: DropImportUploadProgress) => void,
+  signal: AbortSignal
+): Promise<PartedUpload> {
+  const totalBytes = byteSize(files);
+  const rejected: DropImportRejectedEntry[] = [];
+  let openBatchId = batchId;
+  let stored: { batchId: string; totalFiles: number } | null = null;
+  let doneBytes = 0;
+
+  for (const part of uploadParts(files)) {
+    const result: DropImportUploadOutcome = signal.aborted
+      ? { ok: false, code: "cancelled", rejected: [] }
+      : await sendUpload(
+          part,
+          openBatchId,
+          (progress) =>
+            onProgress({
+              sentBytes: doneBytes + Math.round(byteSize(part) * Math.min(progress.sentBytes / progress.totalBytes, 1)),
+              totalBytes,
+            }),
+          signal
+        );
+    doneBytes += byteSize(part);
+    rejected.push(...result.rejected);
+    if (result.ok) {
+      stored = { batchId: result.batchId, totalFiles: result.totalFiles };
+      openBatchId = result.batchId;
+      continue;
+    }
+    if (result.code === DropImportUploadErrorCode.enum.noAcceptedFiles) continue;
+    if (stored === null) return { outcome: { ...result, rejected }, stoppedBy: null };
+    return { outcome: { ok: true, ...stored, rejected }, stoppedBy: result.code };
+  }
+
+  if (stored === null) {
+    return { outcome: { ok: false, code: DropImportUploadErrorCode.enum.noAcceptedFiles, rejected }, stoppedBy: null };
+  }
+  return { outcome: { ok: true, ...stored, rejected }, stoppedBy: null };
+}
+
 export function useDropImportUpload() {
   const [isUploading, setIsUploading] = useState(false);
   const [progress, setProgress] = useState<DropImportUploadProgress | null>(null);
@@ -138,13 +213,15 @@ export function useDropImportUpload() {
     setIsUploading(true);
     setProgress(null);
     try {
-      const result = await sendUpload(files, batchId, setProgress, controller.signal);
-      if (result.ok) {
-        toast.success(i18n.t("mutations:dropImport.uploadComplete", { count: result.totalFiles }));
-      } else if (result.code !== "cancelled") {
-        toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[result.code]}`));
+      const { outcome, stoppedBy } = await sendInParts(files, batchId, setProgress, controller.signal);
+      if (stoppedBy !== null && stoppedBy !== "cancelled") {
+        toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[stoppedBy]}`));
+      } else if (outcome.ok && stoppedBy === null) {
+        toast.success(i18n.t("mutations:dropImport.uploadComplete", { count: outcome.totalFiles }));
+      } else if (!outcome.ok && outcome.code !== "cancelled") {
+        toast.error(i18n.t(`mutations:${UPLOAD_ERROR_KEYS[outcome.code]}`));
       }
-      return result;
+      return outcome;
     } finally {
       controllerRef.current = null;
       setIsUploading(false);

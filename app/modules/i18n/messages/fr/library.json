@@ -800,7 +800,7 @@
     },
     "stopUpload": {
       "title": "Arrêter l'envoi ?",
-      "message": "Ce qui a déjà été envoyé est abandonné et rien n'est importé.",
+      "message": "Les fichiers déjà arrivés restent dans cet envoi pour que vous les vérifiiez. Rien n'est ajouté à votre bibliothèque avant votre confirmation.",
       "confirm": "Arrêter l'envoi",
       "cancel": "Continuer l'envoi"
     },

@@ -1,7 +1,7 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useDropImportUpload } from "../useDropImportUpload";
+import { UPLOAD_PART_MAX_BYTES, useDropImportUpload } from "../useDropImportUpload";
 
 const spies = vi.hoisted(() => ({
   toastSuccess: vi.fn(),
@@ -22,10 +22,22 @@ interface FakeResponse {
   body?: string;
 }
 
-const fake: { response: FakeResponse; sentForms: FormData[]; urls: string[] } = {
+const fake: {
+  response: FakeResponse;
+  queued: FakeResponse[];
+  sentForms: FormData[];
+  urls: string[];
+  afterLoad: (() => void) | null;
+  holdLoads: boolean;
+  held: Array<() => void>;
+} = {
   response: { kind: "load", status: 201, body: "{}" },
+  queued: [],
   sentForms: [],
   urls: [],
+  afterLoad: null,
+  holdLoads: false,
+  held: [],
 };
 
 class FakeXMLHttpRequest {
@@ -35,31 +47,56 @@ class FakeXMLHttpRequest {
   upload: { onprogress: ((event: ProgressEvent) => void) | null } = { onprogress: null };
   onload: (() => void) | null = null;
   onerror: (() => void) | null = null;
+  onabort: (() => void) | null = null;
 
   open(_method: string, url: string): void {
     fake.urls.push(url);
   }
 
+  abort(): void {}
+
   send(form: FormData): void {
     fake.sentForms.push(form);
+    const response = fake.queued.shift() ?? fake.response;
     queueMicrotask(() => {
-      if (fake.response.kind === "network-error") {
+      if (response.kind === "network-error") {
         this.onerror?.();
         return;
       }
-      this.status = fake.response.status ?? 0;
-      this.responseText = fake.response.body ?? "";
+      this.status = response.status ?? 0;
+      this.responseText = response.body ?? "";
       this.upload.onprogress?.(new ProgressEvent("progress", { lengthComputable: true, loaded: 5, total: 10 }));
-      this.onload?.();
+      const load = () => {
+        this.onload?.();
+        fake.afterLoad?.();
+      };
+      if (fake.holdLoads) fake.held.push(load);
+      else load();
     });
   }
 }
+
+function sizedFile(name: string, bytes: number): File {
+  const file = new File(["x"], name);
+  Object.defineProperty(file, "size", { value: bytes });
+  return file;
+}
+
+function created(batchId: string, totalFiles: number, rejected: unknown[] = []): FakeResponse {
+  return { kind: "load", status: 201, body: JSON.stringify({ batchId, totalFiles, rejected }) };
+}
+
+const HALF_PART = UPLOAD_PART_MAX_BYTES / 2;
 
 describe("useDropImportUpload", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     fake.sentForms = [];
     fake.urls = [];
+    fake.queued = [];
+    fake.afterLoad = null;
+    fake.holdLoads = false;
+    fake.held = [];
     fake.response = { kind: "load", status: 201, body: "{}" };
     vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
   });
@@ -160,5 +197,114 @@ describe("useDropImportUpload", () => {
 
     expect(outcome).toEqual({ ok: false, code: "uploadFailed", rejected: [] });
     expect(spies.toastError).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends files past the part size in parts that add to the batch the first one opened", async () => {
+    fake.queued = [created("batch-1", 2), created("batch-1", 3)];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    const outcome = await act(() =>
+      result.current.upload([sizedFile("a.mp3", HALF_PART), sizedFile("b.mp3", HALF_PART), sizedFile("c.mp3", 10)])
+    );
+
+    expect(fake.urls).toEqual(["/api/v1/import/upload", "/api/v1/import/upload?batchId=batch-1"]);
+    expect(fake.sentForms.map((form) => form.getAll("files").length)).toEqual([2, 1]);
+    expect(outcome).toEqual({ ok: true, batchId: "batch-1", totalFiles: 3, rejected: [] });
+    expect(spies.toastSuccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("adds every part to the batch it was given", async () => {
+    fake.queued = [created("batch-9", 4), created("batch-9", 5)];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    await act(() =>
+      result.current.upload([sizedFile("a.mp3", UPLOAD_PART_MAX_BYTES), sizedFile("b.mp3", 10)], "batch-9")
+    );
+
+    expect(fake.urls).toEqual(["/api/v1/import/upload?batchId=batch-9", "/api/v1/import/upload?batchId=batch-9"]);
+  });
+
+  it("reports the progress of all parts against the size of every file", async () => {
+    fake.queued = [created("batch-1", 1), created("batch-1", 2)];
+    fake.holdLoads = true;
+    const { result } = renderHook(() => useDropImportUpload());
+    const total = UPLOAD_PART_MAX_BYTES * 2;
+    let done: Promise<unknown> = Promise.resolve();
+
+    act(() => {
+      done = result.current.upload([
+        sizedFile("a.mp3", UPLOAD_PART_MAX_BYTES),
+        sizedFile("b.mp3", UPLOAD_PART_MAX_BYTES),
+      ]);
+    });
+    await waitFor(() => expect(result.current.progress).toEqual({ sentBytes: HALF_PART, totalBytes: total }));
+
+    act(() => fake.held.shift()?.());
+    await waitFor(() =>
+      expect(result.current.progress).toEqual({ sentBytes: UPLOAD_PART_MAX_BYTES + HALF_PART, totalBytes: total })
+    );
+
+    await act(async () => {
+      fake.held.shift()?.();
+      await done;
+    });
+  });
+
+  it("keeps the batch the first parts opened when a later part fails, and says it failed", async () => {
+    fake.queued = [
+      created("batch-1", 1),
+      { kind: "load", status: 500, body: JSON.stringify({ error: "uploadFailed" }) },
+    ];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    const outcome = await act(() =>
+      result.current.upload([sizedFile("a.mp3", UPLOAD_PART_MAX_BYTES), sizedFile("b.mp3", 10)])
+    );
+
+    expect(outcome).toEqual({ ok: true, batchId: "batch-1", totalFiles: 1, rejected: [] });
+    expect(spies.toastSuccess).not.toHaveBeenCalled();
+    expect(String(spies.toastError.mock.calls[0][0])).toContain("uploadFailed");
+  });
+
+  it("goes on past a part that held no accepted file and keeps what it refused", async () => {
+    fake.queued = [
+      {
+        kind: "load",
+        status: 400,
+        body: JSON.stringify({
+          error: "noAcceptedFiles",
+          rejected: [{ name: "notes.txt", reason: "unsupportedType" }],
+        }),
+      },
+      created("batch-2", 1),
+    ];
+    const { result } = renderHook(() => useDropImportUpload());
+
+    const outcome = await act(() =>
+      result.current.upload([sizedFile("notes.txt", UPLOAD_PART_MAX_BYTES), sizedFile("b.mp3", 10)])
+    );
+
+    expect(fake.urls).toEqual(["/api/v1/import/upload", "/api/v1/import/upload"]);
+    expect(outcome).toEqual({
+      ok: true,
+      batchId: "batch-2",
+      totalFiles: 1,
+      rejected: [{ name: "notes.txt", reason: "unsupportedType" }],
+    });
+  });
+
+  it("stops before the next part when cancelled and keeps what already arrived", async () => {
+    fake.queued = [created("batch-1", 1), created("batch-1", 2)];
+    const { result } = renderHook(() => useDropImportUpload());
+    fake.afterLoad = () => result.current.cancel();
+
+    const outcome = await act(() =>
+      result.current.upload([sizedFile("a.mp3", UPLOAD_PART_MAX_BYTES), sizedFile("b.mp3", 10)])
+    );
+
+    expect(fake.urls).toHaveLength(1);
+    expect(outcome).toEqual({ ok: true, batchId: "batch-1", totalFiles: 1, rejected: [] });
+    expect(spies.toastError).not.toHaveBeenCalled();
+    expect(spies.toastSuccess).not.toHaveBeenCalled();
   });
 });
