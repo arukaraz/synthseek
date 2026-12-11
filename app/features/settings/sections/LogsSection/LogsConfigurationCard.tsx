@@ -18,7 +18,7 @@ import { SettingsCard } from "../../components/SettingsCard";
 import { SettingsNumberInput } from "../../components/SettingsNumberInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
 import { cardDivider, fieldWarning } from "../../styles";
-import { LOG_ANCHORS, LOG_LIMIT_MAX_MB, LOG_LIMIT_MIN_MB, LOG_LIMIT_STEP_MB, LOG_LIMIT_UNIT } from "./constants";
+import { LOG_ANCHORS, LOG_LIMIT_STEP_MB, LOG_LIMIT_UNIT } from "./constants";
 import { formatLogLimit, logBytesToDrop } from "./helpers";
 import { LogLevelRow } from "./LogLevelRow";
 import { configBusy, configStatusLine, configValue } from "./styles";
@@ -40,7 +40,10 @@ export function LogsConfigurationCard() {
   const form = useSettingsForm(saved);
 
   const status = logStatus.data;
-  const bytesToDrop = status && form.draft ? logBytesToDrop(form.draft.limitMb, status.sizeBytes) : 0;
+  const bytesToDrop =
+    status && form.draft && savedMebibytes !== undefined
+      ? logBytesToDrop(form.draft.limitMb, savedMebibytes, status.sizeBytes, status.limit.trimToFraction)
+      : 0;
 
   const clearAction = status ? (
     status.sizeBytes > 0 ? (
@@ -115,8 +118,8 @@ export function LogsConfigurationCard() {
               <SettingsNumberInput
                 value={form.draft.limitMb}
                 onChange={(v) => form.setField("limitMb", v)}
-                min={LOG_LIMIT_MIN_MB}
-                max={LOG_LIMIT_MAX_MB}
+                min={status?.limit.minSizeMb}
+                max={status?.limit.maxSizeMb}
                 step={LOG_LIMIT_STEP_MB}
                 suffix={LOG_LIMIT_UNIT}
                 ariaLabel={t("logs.configuration.limit.ariaLabel")}

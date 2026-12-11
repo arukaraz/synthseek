@@ -177,7 +177,7 @@ describe("SettingsSidebar", () => {
 
     expect(screen.queryByText(groups.you)).not.toBeInTheDocument();
     expect(screen.queryByText(pages.account.title)).not.toBeInTheDocument();
-    expect(screen.getByText(i18n.t("settings:shell.search.summary", { count: 2, places: 1 }))).toBeInTheDocument();
+    expect(screen.getByText("2 results in 1 place")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /telegram/i }).length).toBeGreaterThan(0);
   });
 

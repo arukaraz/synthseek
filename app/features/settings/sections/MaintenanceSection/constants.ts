@@ -10,15 +10,9 @@ export const CONTAINER_DEFAULT_OWNER_ID = "1000";
 
 export const MS_PER_SECOND = 1000;
 
-export const BYTES_PER_MIB = 1024 * 1024;
-
 export const MIB_PER_GIB = 1024;
 
 export const COVERS_LIMIT_UNIT = "GB";
-
-export const COVERS_LIMIT_MIN_GB = 0.25;
-
-export const COVERS_LIMIT_MAX_GB = 1024;
 
 export const COVERS_LIMIT_STEP_GB = 0.25;
 

@@ -2110,8 +2110,11 @@
       "placeholder": "Chercher un réglage",
       "clear": "Effacer la recherche",
       "shortcut": "/",
-      "summary_one": "{{count}} résultat dans {{places}} endroit",
-      "summary_other": "{{count}} résultats dans {{places}} endroits",
+      "summary": "{{results}} dans {{places}}",
+      "summaryResults_one": "{{count}} résultat",
+      "summaryResults_other": "{{count}} résultats",
+      "summaryPlaces_one": "{{count}} endroit",
+      "summaryPlaces_other": "{{count}} endroits",
       "empty": "Aucun réglage ne correspond. Essayez clé, délai, quota ou Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
@@ -2143,7 +2146,7 @@
         "catalog": "cache catalogue métadonnées recherche albums artistes effacer",
         "leftovers": "cache disque restes fichiers temporaires téléchargements dossiers vides nettoyer",
         "emptyFolders": "cache disque téléchargements dossiers nettoyer temporaires",
-        "databaseCopies": "cache disque base de données sauvegarde copie mise à jour",
+        "databaseCopies": "cache disque base de données sauvegarde copie mise à jour conserver nombre combien",
         "oidc": "sso authentification unique openid oidc authentik authelia keycloak émetteur client secret retour redirection uri",
         "signInMode": "sso authentification unique fournisseur d'abord redirection automatique formulaire mot de passe local",
         "accountCreation": "sso authentification unique jellyfin nouveaux comptes inscription validation en attente",
@@ -3273,7 +3276,7 @@
         },
         "folders": {
           "label": "Dossiers vides",
-          "description": "Dossiers qu'un téléchargement terminé a laissés derrière lui sans rien dedans.",
+          "description": "Dossiers qu'un téléchargement terminé a laissés derrière lui sans rien dedans. Un dossier modifié depuis moins d'une heure n'est pas encore compté.",
           "value": "{{empty}} sur {{total}} dossiers",
           "none": "Aucun",
           "action": "Retirer les dossiers vides",
@@ -3293,10 +3296,16 @@
         },
         "copies": {
           "label": "Copies conservées avant les mises à jour",
-          "description_one": "Une copie de la base de données est enregistrée avant qu'une mise à jour ne la modifie. La plus récente est conservée.",
-          "description_other": "Une copie de la base de données est enregistrée avant qu'une mise à jour ne la modifie. Les {{count}} plus récentes sont conservées.",
+          "description": "Une copie de la base de données est enregistrée avant qu'une mise à jour ne la modifie.",
           "unit_one": "copie",
           "unit_other": "copies"
+        },
+        "keep": {
+          "label": "Copies à conserver",
+          "description": "Quand il y a plus de copies que ce nombre, les plus anciennes sont supprimées.",
+          "warning_one": "L'enregistrement supprime la copie la plus ancienne.",
+          "warning_other": "L'enregistrement supprime les {{count}} copies les plus anciennes.",
+          "ariaLabel": "Copies à conserver"
         }
       }
     },

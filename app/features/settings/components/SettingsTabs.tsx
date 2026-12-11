@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
+import { revealAcross } from "@utils/scroll-within";
 import {
   integrationTab,
   integrationTabAttention,
@@ -17,14 +19,22 @@ import type { SettingsTabsProps } from "./types";
 export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
   const { t } = useTranslation("settings");
   const pathname = usePathname();
+  const bar = useRef<HTMLElement>(null);
+  const activeTab = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (bar.current !== null && activeTab.current !== null) revealAcross(activeTab.current, bar.current);
+  }, [pathname]);
+
   return (
-    <nav aria-label={ariaLabel} className={integrationTabsBar()}>
+    <nav ref={bar} aria-label={ariaLabel} className={integrationTabsBar()}>
       {items.map((item) => {
         const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         const Icon = item.icon;
         return (
           <Link
             key={item.href}
+            ref={active ? activeTab : undefined}
             href={item.href}
             prefetch
             aria-current={active ? "page" : undefined}

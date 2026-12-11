@@ -139,6 +139,7 @@ export function createMockSettings(overrides: Partial<SettingsOutput> = {}): Set
       logLevel: "INFO",
       artworkCacheMaxSizeMb: 1024,
       logMaxSizeMb: 50,
+      databaseCopiesKept: 10,
     },
     users: { requireApprovalForMembers: false },
     connectApps: { subsonicEnabled: false, subsonicTranscodingEnabled: false },
@@ -252,6 +253,7 @@ export function createMockLogStatus(overrides: Partial<LogStatusOutput> = {}): L
     maxSizeBytes: 50 * 1024 * 1024,
     oldestLineAt: new Date(2026, 5, 6, 12),
     trimming: false,
+    limit: { minSizeMb: 10, maxSizeMb: 1024, trimToFraction: 0.8 },
     ...overrides,
   };
 }

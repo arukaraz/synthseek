@@ -99,6 +99,7 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
     ["Left in the downloads folder", "leftover", "disk.leftovers"],
     ["Empty folders", "empty folders", "disk.emptyFolders"],
     ["Copies kept before updates", "copies kept", "disk.databaseCopies"],
+    ["Copies kept before updates", "how many", "disk.databaseCopies"],
   ])("lands %s on its card in Maintenance, Disk when searching for %s", (label, query, anchor) => {
     const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, t, true);
     const found = results.find((result) => result.label === label);

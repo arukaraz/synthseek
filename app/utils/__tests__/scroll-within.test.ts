@@ -1,6 +1,41 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { centerWithin } from "../scroll-within";
+import { centerWithin, revealAcross } from "../scroll-within";
+
+function boxed(tag: string, left: number, width: number): HTMLElement {
+  const element = document.createElement(tag);
+  element.getBoundingClientRect = () => new DOMRect(left, 0, width, 40);
+  return element;
+}
+
+describe("revealAcross", () => {
+  it("scrolls forward by what the target hangs past the end", () => {
+    const scroller = boxed("nav", 0, 390);
+    scroller.scrollLeft = 10;
+
+    revealAcross(boxed("a", 340, 120), scroller);
+
+    expect(scroller.scrollLeft).toBe(80);
+  });
+
+  it("scrolls back by what the target hangs before the start", () => {
+    const scroller = boxed("nav", 20, 390);
+    scroller.scrollLeft = 200;
+
+    revealAcross(boxed("a", -40, 120), scroller);
+
+    expect(scroller.scrollLeft).toBe(140);
+  });
+
+  it("leaves the scroller alone when the target is already whole inside it", () => {
+    const scroller = boxed("nav", 0, 390);
+    scroller.scrollLeft = 55;
+
+    revealAcross(boxed("a", 100, 120), scroller);
+
+    expect(scroller.scrollLeft).toBe(55);
+  });
+});
 
 function sized(tag: string, box: { top: number; height?: number; clientHeight?: number }): HTMLElement {
   const element = document.createElement(tag);

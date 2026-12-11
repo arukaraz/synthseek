@@ -2113,8 +2113,11 @@
       "placeholder": "Buscar en los ajustes",
       "clear": "Borrar la búsqueda",
       "shortcut": "/",
-      "summary_one": "{{count}} resultado en {{places}} lugar",
-      "summary_other": "{{count}} resultados en {{places}} lugares",
+      "summary": "{{results}} en {{places}}",
+      "summaryResults_one": "{{count}} resultado",
+      "summaryResults_other": "{{count}} resultados",
+      "summaryPlaces_one": "{{count}} lugar",
+      "summaryPlaces_other": "{{count}} lugares",
       "empty": "Ningún ajuste coincide. Prueba con clave, tiempo, cuota o Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
@@ -2146,7 +2149,7 @@
         "catalog": "caché catálogo metadatos búsqueda álbumes artistas borrar",
         "leftovers": "caché disco restos archivos temporales descargas carpetas vacías limpiar",
         "emptyFolders": "caché disco descargas carpetas limpiar temporales",
-        "databaseCopies": "caché disco base de datos copia respaldo actualización",
+        "databaseCopies": "caché disco base de datos copia respaldo actualización conservar número cuántas",
         "oidc": "sso inicio de sesion unico openid oidc authentik authelia keycloak emisor cliente secreto retorno redireccion uri",
         "signInMode": "sso inicio de sesion unico proveedor primero redireccion automatica formulario contraseña local",
         "accountCreation": "sso inicio de sesion unico jellyfin cuentas nuevas alta registro aprobacion pendiente",
@@ -3276,7 +3279,7 @@
         },
         "folders": {
           "label": "Carpetas vacías",
-          "description": "Carpetas que una descarga terminada dejó atrás sin nada dentro.",
+          "description": "Carpetas que una descarga terminada dejó atrás sin nada dentro. Una carpeta que cambió en la última hora todavía no se cuenta.",
           "value": "{{empty}} de {{total}} carpetas",
           "none": "Ninguna",
           "action": "Quitar carpetas vacías",
@@ -3296,10 +3299,16 @@
         },
         "copies": {
           "label": "Copias guardadas antes de actualizar",
-          "description_one": "Se guarda una copia de la base de datos antes de que una actualización la cambie. Se conserva la más reciente.",
-          "description_other": "Se guarda una copia de la base de datos antes de que una actualización la cambie. Se conservan las {{count}} más recientes.",
+          "description": "Se guarda una copia de la base de datos antes de que una actualización la cambie.",
           "unit_one": "copia",
           "unit_other": "copias"
+        },
+        "keep": {
+          "label": "Copias a conservar",
+          "description": "Cuando hay más copias que este número, se borran las más antiguas.",
+          "warning_one": "Al guardar se borra la copia más antigua.",
+          "warning_other": "Al guardar se borran las {{count}} copias más antiguas.",
+          "ariaLabel": "Copias a conservar"
         }
       }
     },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  copiesToRemove,
   coversBytesToRemove,
   diskUseDetailParams,
   diskUseGroups,
@@ -66,17 +67,40 @@ describe("formatCoversLimit", () => {
 });
 
 describe("coversBytesToRemove", () => {
-  it("is what exceeds the draft when the draft is below both the saved limit and the size", () => {
-    expect(coversBytesToRemove(0.5, 1024, 800 * MIB)).toBe(288 * MIB);
+  it("is what the trim removes, down to the share of the new limit the server trims to, when the size passes the draft", () => {
+    expect(coversBytesToRemove(0.5, 1024, 800 * MIB, 0.9)).toBe(800 * MIB - Math.floor(512 * MIB * 0.9));
   });
 
-  it("is zero when the draft still holds everything", () => {
-    expect(coversBytesToRemove(0.75, 1024, 500 * MIB)).toBe(0);
+  it("announces more than the part above the draft, by the tenth of the new limit the trim also frees", () => {
+    const aboveTheDraft = 700 * MIB - 256 * MIB;
+
+    expect(coversBytesToRemove(0.25, 1024, 700 * MIB, 0.9) - aboveTheDraft).toBe(
+      256 * MIB - Math.floor(256 * MIB * 0.9)
+    );
+  });
+
+  it("is zero when the draft still holds everything, even above the share a trim goes down to", () => {
+    expect(coversBytesToRemove(0.75, 1024, 500 * MIB, 0.9)).toBe(0);
+    expect(coversBytesToRemove(0.5, 1024, 500 * MIB, 0.9)).toBe(0);
+    expect(coversBytesToRemove(0.5, 1024, 512 * MIB, 0.9)).toBe(0);
   });
 
   it("is zero when the draft does not lower the saved limit", () => {
-    expect(coversBytesToRemove(1, 1024, 2 * GIB)).toBe(0);
-    expect(coversBytesToRemove(2, 1024, 2 * GIB)).toBe(0);
+    expect(coversBytesToRemove(1, 1024, 2 * GIB, 0.9)).toBe(0);
+    expect(coversBytesToRemove(2, 1024, 2 * GIB, 0.9)).toBe(0);
+  });
+});
+
+describe("copiesToRemove", () => {
+  it("is how many copies on disk pass the number to keep", () => {
+    expect(copiesToRemove(4, 7)).toBe(3);
+    expect(copiesToRemove(1, 10)).toBe(9);
+  });
+
+  it("is zero when the number to keep holds every copy on disk", () => {
+    expect(copiesToRemove(4, 4)).toBe(0);
+    expect(copiesToRemove(10, 2)).toBe(0);
+    expect(copiesToRemove(5, 0)).toBe(0);
   });
 });
 

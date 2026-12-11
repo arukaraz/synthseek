@@ -5,9 +5,9 @@ import { libraryCopyAudioSrc } from "@hooks/ui/trackPreview";
 import { formatBytes, formatCalendarDate, formatTrackDuration } from "@utils/formatters";
 import { matchesTerms, searchTerms } from "@utils/search";
 
+import { BYTES_PER_MIB } from "../../constants";
 import type { SystemProblem } from "../../types";
 import {
-  BYTES_PER_MIB,
   CONTAINER_DEFAULT_OWNER_ID,
   COVERS_LIMIT_UNIT,
   DISK_ANCHORS,
@@ -161,10 +161,21 @@ export function formatCoversLimit(maxSizeBytes: number): string {
   return `${Number(gigabytes.toFixed(2))} ${COVERS_LIMIT_UNIT}`;
 }
 
-export function coversBytesToRemove(draftGigabytes: number, savedMebibytes: number, sizeBytes: number): number {
+export function coversBytesToRemove(
+  draftGigabytes: number,
+  savedMebibytes: number,
+  sizeBytes: number,
+  trimToFraction: number
+): number {
   const draftMebibytes = gigabytesToMebibytes(draftGigabytes);
   if (draftMebibytes >= savedMebibytes) return 0;
-  return Math.max(sizeBytes - draftMebibytes * BYTES_PER_MIB, 0);
+  const draftBytes = draftMebibytes * BYTES_PER_MIB;
+  if (sizeBytes <= draftBytes) return 0;
+  return sizeBytes - Math.floor(draftBytes * trimToFraction);
+}
+
+export function copiesToRemove(draftKeep: number, copyCount: number): number {
+  return Math.max(copyCount - draftKeep, 0);
 }
 
 export function diskUseDetailParams(detail: DiskUseDetail): { size: string } | { count: number } {

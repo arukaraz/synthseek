@@ -17,12 +17,31 @@ import { SECRET_SENTINEL, TYPED_SECRET } from "../constants";
 
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
+const measured = vi.hoisted(() => ({ suffixWidth: 0 }));
+
+vi.mock("@hooks/ui/useElementWidth", () => ({ useElementWidth: () => [vi.fn(), measured.suffixWidth] }));
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  measured.suffixWidth = 0;
 });
 
 describe("SettingsNumberInput", () => {
+  it("leaves the value clear of its unit, however wide the unit is", () => {
+    measured.suffixWidth = 44;
+    render(<SettingsNumberInput value={30} onChange={vi.fn()} suffix="days" ariaLabel="count" />);
+
+    expect(screen.getByLabelText("count").style.paddingRight).toBe("44px");
+  });
+
+  it("reserves no room when there is no unit", () => {
+    measured.suffixWidth = 44;
+    render(<SettingsNumberInput value={30} onChange={vi.fn()} ariaLabel="count" />);
+
+    expect(screen.getByLabelText("count").style.paddingRight).toBe("");
+  });
+
   it("asks for the numeric keyboard unless a decimal one is requested", () => {
     const { rerender } = render(<SettingsNumberInput value={1} onChange={vi.fn()} ariaLabel="count" />);
     expect(screen.getByLabelText("count")).toHaveAttribute("inputmode", "numeric");
@@ -362,5 +381,25 @@ describe("SettingsTabs", () => {
 
     expect(screen.getByRole("link", { name: /Waiting/ })).toHaveTextContent("4");
     expect(screen.getByRole("link", { name: /Clear/ })).not.toHaveTextContent("0");
+  });
+
+  it("brings the active tab into view when the strip is narrower than its tabs", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.tagName === "NAV") return new DOMRect(0, 0, 390, 44);
+      if (this.getAttribute("aria-current") === "page") return new DOMRect(340, 0, 120, 40);
+      return new DOMRect(0, 0, 0, 0);
+    });
+
+    render(
+      <SettingsTabs
+        ariaLabel="Sections"
+        items={[
+          { href: "/other", label: "Other", icon: Music },
+          { href: "/", label: "Home", icon: Music },
+        ]}
+      />
+    );
+
+    expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(70);
   });
 });

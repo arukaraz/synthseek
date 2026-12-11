@@ -71,6 +71,8 @@ export const fieldError = cva("text-destructive-vivid text-xs");
 
 export const fieldWarning = cva("text-warning-vivid text-xs");
 
+export const numberInputSuffix = cva("text-fg/40 pointer-events-none absolute right-0 pr-3 pl-1.5 text-xs");
+
 export const fieldRow = cva("flex flex-col", {
   variants: {
     spacing: {

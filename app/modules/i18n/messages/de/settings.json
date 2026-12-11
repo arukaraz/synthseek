@@ -2110,8 +2110,11 @@
       "placeholder": "Einstellungen suchen",
       "clear": "Suche löschen",
       "shortcut": "/",
-      "summary_one": "{{count}} Treffer an {{places}} Stelle",
-      "summary_other": "{{count}} Treffer an {{places}} Stellen",
+      "summary": "{{results}} an {{places}}",
+      "summaryResults_one": "{{count}} Treffer",
+      "summaryResults_other": "{{count}} Treffer",
+      "summaryPlaces_one": "{{count}} Stelle",
+      "summaryPlaces_other": "{{count}} Stellen",
       "empty": "Keine Einstellung passt. Versuch es mit Schlüssel, Zeitlimit, Kontingent oder Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
@@ -2143,7 +2146,7 @@
         "catalog": "cache katalog metadaten suche alben künstler löschen",
         "leftovers": "cache festplatte reste dateien temporär downloads ordner leer aufräumen",
         "emptyFolders": "cache festplatte downloads ordner aufräumen temporär",
-        "databaseCopies": "cache festplatte datenbank sicherung kopie update",
+        "databaseCopies": "cache festplatte datenbank sicherung kopie update behalten anzahl wie viele",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak aussteller client id geheimnis rückruf weiterleitung uri",
         "signInMode": "sso single sign-on anbieter zuerst weiterleitung automatisch passwortformular lokal",
         "accountCreation": "sso single sign-on jellyfin neue konten registrierung freigabe wartend",
@@ -3273,7 +3276,7 @@
         },
         "folders": {
           "label": "Leere Ordner",
-          "description": "Ordner, die ein fertiger Download ohne Inhalt zurückgelassen hat.",
+          "description": "Ordner, die ein fertiger Download ohne Inhalt zurückgelassen hat. Ein Ordner, der sich in der letzten Stunde geändert hat, wird noch nicht mitgezählt.",
           "value": "{{empty}} von {{total}} Ordnern",
           "none": "Keine",
           "action": "Leere Ordner entfernen",
@@ -3293,10 +3296,16 @@
         },
         "copies": {
           "label": "Vor Updates behaltene Kopien",
-          "description_one": "Vor einem Update, das die Datenbank ändert, wird eine Kopie gespeichert. Die neueste bleibt erhalten.",
-          "description_other": "Vor einem Update, das die Datenbank ändert, wird eine Kopie gespeichert. Die {{count}} neuesten bleiben erhalten.",
+          "description": "Vor einem Update, das die Datenbank ändert, wird eine Kopie gespeichert.",
           "unit_one": "Kopie",
           "unit_other": "Kopien"
+        },
+        "keep": {
+          "label": "Kopien, die erhalten bleiben",
+          "description": "Gibt es mehr Kopien als diese Zahl, werden die ältesten gelöscht.",
+          "warning_one": "Beim Speichern wird die älteste Kopie gelöscht.",
+          "warning_other": "Beim Speichern werden die {{count}} ältesten Kopien gelöscht.",
+          "ariaLabel": "Kopien, die erhalten bleiben"
         }
       }
     },

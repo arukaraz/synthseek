@@ -20,6 +20,7 @@ interface CoversStatus {
   fileCount: number;
   maxSizeBytes: number;
   trimming: boolean;
+  limit: { minSizeMb: number; maxSizeMb: number; trimToFraction: number };
 }
 
 const MIB = 1024 * 1024;
@@ -52,6 +53,7 @@ function covers(over: Partial<CoversStatus> = {}) {
     fileCount: 6721,
     maxSizeBytes: GIB,
     trimming: false,
+    limit: { minSizeMb: 256, maxSizeMb: 1024 * 1024, trimToFraction: 0.9 },
     ...over,
   });
 }
@@ -173,7 +175,15 @@ describe("CoversCard", () => {
 
     fireEvent.change(limitInput(), { target: { value: "0.5" } });
 
-    expect(screen.getByText("Saving removes about 288.0 MB of the covers shown longest ago.")).toBeInTheDocument();
+    expect(screen.getByText("Saving removes about 339.2 MB of the covers shown longest ago.")).toBeInTheDocument();
+  });
+
+  it("takes the bounds of the limit from the server", () => {
+    covers({ limit: { minSizeMb: 512, maxSizeMb: 4096, trimToFraction: 0.9 } });
+    render(<CoversCard />);
+
+    expect(limitInput()).toHaveAttribute("min", "0.5");
+    expect(limitInput()).toHaveAttribute("max", "4");
   });
 
   it("does not warn when the lower limit still holds every cover", () => {

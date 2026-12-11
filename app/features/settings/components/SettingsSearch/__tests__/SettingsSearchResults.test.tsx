@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import i18n from "@modules/i18n";
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
 import { SEARCH_RESULT_LIMIT } from "../constants";
@@ -20,7 +19,7 @@ function result(anchor: string, label: string, place: string): SettingsSearchRes
 describe("SettingsSearchResults", () => {
   it("summarises a single result in a single place", () => {
     render(<SettingsSearchResults query="key" results={[result("a", "API key", "Apps")]} onPick={vi.fn()} />);
-    expect(screen.getByText(i18n.t("settings:shell.search.summary", { count: 1, places: 1 }))).toBeInTheDocument();
+    expect(screen.getByText("1 result in 1 place")).toBeInTheDocument();
   });
 
   it("pluralises the summary and counts distinct places", () => {
@@ -30,10 +29,14 @@ describe("SettingsSearchResults", () => {
       result("c", "Token", "Apps"),
     ];
     render(<SettingsSearchResults query="key" results={results} onPick={vi.fn()} />);
-    const summary = i18n.t("settings:shell.search.summary", { count: 3, places: 2 });
-    expect(summary).not.toBe(i18n.t("settings:shell.search.summary", { count: 1, places: 1 }));
-    expect(screen.getByText(summary)).toBeInTheDocument();
+    expect(screen.getByText("3 results in 2 places")).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(3);
+  });
+
+  it("pluralises the places on their own count, not on the results'", () => {
+    const results = [result("a", "API key", "Apps"), result("b", "Token", "Apps"), result("c", "Secret", "Apps")];
+    render(<SettingsSearchResults query="key" results={results} onPick={vi.fn()} />);
+    expect(screen.getByText("3 results in 1 place")).toBeInTheDocument();
   });
 
   it("says nothing matched when there are no results", () => {
@@ -63,8 +66,6 @@ describe("SettingsSearchResults", () => {
     );
     render(<SettingsSearchResults query="entry" results={results} onPick={vi.fn()} />);
     expect(screen.getAllByRole("button")).toHaveLength(SEARCH_RESULT_LIMIT);
-    expect(
-      screen.getByText(i18n.t("settings:shell.search.summary", { count: SEARCH_RESULT_LIMIT + 1, places: 1 }))
-    ).toBeInTheDocument();
+    expect(screen.getByText(`${SEARCH_RESULT_LIMIT + 1} results in 1 place`)).toBeInTheDocument();
   });
 });

@@ -17,13 +17,7 @@ import { SaveBar } from "../../components/SaveBar";
 import { SettingsNumberInput } from "../../components/SettingsNumberInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
 import { cardDivider, cardSectionHeader, fieldWarning, settingsCard } from "../../styles";
-import {
-  COVERS_LIMIT_MAX_GB,
-  COVERS_LIMIT_MIN_GB,
-  COVERS_LIMIT_STEP_GB,
-  COVERS_LIMIT_UNIT,
-  DISK_ANCHORS,
-} from "./constants";
+import { COVERS_LIMIT_STEP_GB, COVERS_LIMIT_UNIT, DISK_ANCHORS } from "./constants";
 import { coversBytesToRemove, formatCoversLimit, gigabytesToMebibytes, mebibytesToGigabytes } from "./helpers";
 import { coversBusy, quarantineListHeader, quarantineValue, statusLoadError, statusLoading } from "./styles";
 import type { CoversLimitDraft } from "./types";
@@ -47,7 +41,7 @@ export function CoversCard() {
   const counting = status ? !status.ready : false;
   const bytesToRemove =
     status && status.ready && form.draft && savedMebibytes !== undefined
-      ? coversBytesToRemove(form.draft.limitGb, savedMebibytes, status.sizeBytes)
+      ? coversBytesToRemove(form.draft.limitGb, savedMebibytes, status.sizeBytes, status.limit.trimToFraction)
       : 0;
 
   return (
@@ -122,8 +116,8 @@ export function CoversCard() {
                   <SettingsNumberInput
                     value={form.draft.limitGb}
                     onChange={(v) => form.setField("limitGb", v)}
-                    min={COVERS_LIMIT_MIN_GB}
-                    max={COVERS_LIMIT_MAX_GB}
+                    min={mebibytesToGigabytes(status.limit.minSizeMb)}
+                    max={mebibytesToGigabytes(status.limit.maxSizeMb)}
                     step={COVERS_LIMIT_STEP_GB}
                     inputMode="decimal"
                     suffix={COVERS_LIMIT_UNIT}

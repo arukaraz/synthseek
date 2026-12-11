@@ -2,7 +2,7 @@ import { toast } from "sonner";
 
 import i18n from "@locale";
 import { errorToast } from "@modules/errors";
-import { formatBytes } from "@utils/formatters";
+import { formatBytes, formatCount } from "@utils/formatters";
 import { trpc } from "@utils/trpc";
 
 export function useDeleteLeftover() {
@@ -11,6 +11,7 @@ export function useDeleteLeftover() {
     onSuccess: ({ freedBytes }) => {
       utils.settings.disk.leftovers.invalidate();
       utils.settings.disk.usage.invalidate();
+      utils.settings.disk.emptyFolders.invalidate();
       toast.success(i18n.t("mutations:settings.leftoverDeleted", { size: formatBytes(freedBytes) }));
     },
     onError: (error) => errorToast(error, "settings.leftoverDeleteFailed"),
@@ -24,7 +25,12 @@ export function useRemoveEmptyFolders() {
       utils.settings.disk.emptyFolders.invalidate();
       utils.settings.disk.usage.invalidate();
       if (removedCount > 0) {
-        toast.success(i18n.t("mutations:settings.emptyFoldersRemoved", { count: removedCount }));
+        toast.success(
+          i18n.t("mutations:settings.emptyFoldersRemoved", {
+            count: removedCount,
+            formatted: formatCount(removedCount),
+          })
+        );
       } else {
         toast.info(i18n.t("mutations:settings.emptyFoldersNoneRemoved"));
       }

@@ -260,6 +260,8 @@ export const SETTINGS_HOME_BY_ROLE = {
 
 export const BUILD_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0";
 
+export const BYTES_PER_MIB = 1024 * 1024;
+
 export const MINUTE_MS = 60_000;
 export const HOUR_MS = 60 * MINUTE_MS;
 export const DAY_MS = 24 * HOUR_MS;

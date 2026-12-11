@@ -39,7 +39,14 @@ vi.mock("@hooks/api/queries/useDiskUsage", () => ({
   useEmptyFolders: () => createMockQuery({ emptyCount: 2, folderCount: 3 }),
   useLeftovers: () => createMockQuery(undefined),
   useDatabaseUsage: () =>
-    createMockQuery({ sizeBytes: 74 * MIB, copies: { count: 10, sizeBytes: 740 * MIB, keep: 10 } }),
+    createMockQuery({
+      sizeBytes: 74 * MIB,
+      copies: { count: 10, sizeBytes: 740 * MIB, keep: 10, keepBounds: { min: 1, max: 50 } },
+    }),
+}));
+
+vi.mock("@hooks/api/mutations/settings/useDatabaseCopies", () => ({
+  useUpdateDatabaseCopiesKept: () => createMockMutation(),
 }));
 
 import { DatabaseCard } from "../DatabaseCard";

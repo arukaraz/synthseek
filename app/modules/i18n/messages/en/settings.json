@@ -2110,8 +2110,11 @@
       "placeholder": "Search settings",
       "clear": "Clear search",
       "shortcut": "/",
-      "summary_one": "{{count}} result in {{places}} place",
-      "summary_other": "{{count}} results in {{places}} places",
+      "summary": "{{results}} in {{places}}",
+      "summaryResults_one": "{{count}} result",
+      "summaryResults_other": "{{count}} results",
+      "summaryPlaces_one": "{{count}} place",
+      "summaryPlaces_other": "{{count}} places",
       "empty": "No setting matches. Try key, timeout, quota or Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
@@ -2143,7 +2146,7 @@
         "catalog": "cache catalog metadata search albums artists clear",
         "leftovers": "cache disk leftover files temporary downloads folders empty clean",
         "emptyFolders": "cache disk downloads folders clean temporary",
-        "databaseCopies": "cache disk database backup snapshot update",
+        "databaseCopies": "cache disk database backup snapshot update keep number how many",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak issuer client id secret callback redirect uri",
         "signInMode": "sso single sign-on provider first redirect automatic password form local",
         "accountCreation": "sso single sign-on jellyfin new accounts sign up provisioning approval pending",
@@ -3273,7 +3276,7 @@
         },
         "folders": {
           "label": "Empty folders",
-          "description": "Folders a finished download left behind with nothing inside.",
+          "description": "Folders a finished download left behind with nothing inside. A folder changed in the last hour is not counted yet.",
           "value": "{{empty}} of {{total}} folders",
           "none": "None",
           "action": "Remove empty folders",
@@ -3293,10 +3296,16 @@
         },
         "copies": {
           "label": "Copies kept before updates",
-          "description_one": "A copy of the database is saved before an update changes it. The newest one is kept.",
-          "description_other": "A copy of the database is saved before an update changes it. The {{count}} newest are kept.",
+          "description": "A copy of the database is saved before an update changes it.",
           "unit_one": "copy",
           "unit_other": "copies"
+        },
+        "keep": {
+          "label": "Copies to keep",
+          "description": "When there are more copies than this, the oldest are deleted.",
+          "warning_one": "Saving deletes the oldest copy.",
+          "warning_other": "Saving deletes the {{count}} oldest copies.",
+          "ariaLabel": "Copies to keep"
         }
       }
     },

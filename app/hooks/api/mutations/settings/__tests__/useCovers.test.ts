@@ -79,6 +79,14 @@ describe("useClearCovers", () => {
     expect(spies.toastSuccess).toHaveBeenCalledWith("Covers cleared, 4 files removed");
   });
 
+  it("writes a count in the thousands with its separator, as the card beside it does", () => {
+    renderHook(() => useClearCovers());
+
+    spies.captured.clear?.onSuccess?.({ removedFiles: 3992, freedBytes: 10 });
+
+    expect(spies.toastSuccess).toHaveBeenCalledWith("Covers cleared, 3,992 files removed");
+  });
+
   it("uses the singular form for one removed file", () => {
     renderHook(() => useClearCovers());
 

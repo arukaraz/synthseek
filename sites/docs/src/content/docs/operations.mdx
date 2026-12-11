@@ -147,7 +147,7 @@ Where there is room, the container proves the migration on a copy before touchin
 5. Only if validation passes is the copy swapped into place.
 6. If anything fails during a copy-validated upgrade, your live database is untouched, the snapshot is kept, and the failed copy is kept for inspection.
 
-The last ten snapshots are retained. Every migration run is logged to `/data/logs/migrate.log`.
+The newest snapshots are kept. **Copies to keep**, under **Settings**, then **Maintenance**, then **Disk**, sets how many. Every migration run is logged to `/data/logs/migrate.log`.
 
 If there is not enough free space for a copy, or your database lives outside its default location, Synthseek migrates in place. It tells you so, and the snapshot is already taken.
 

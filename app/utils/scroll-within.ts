@@ -10,6 +10,13 @@ function documentTop(element: HTMLElement): number {
   return top;
 }
 
+export function revealAcross(target: HTMLElement, scroller: HTMLElement): void {
+  const targetBox = target.getBoundingClientRect();
+  const scrollerBox = scroller.getBoundingClientRect();
+  if (targetBox.right > scrollerBox.right) scroller.scrollLeft += targetBox.right - scrollerBox.right;
+  else if (targetBox.left < scrollerBox.left) scroller.scrollLeft -= scrollerBox.left - targetBox.left;
+}
+
 export function centerWithin(target: HTMLElement, scroller: HTMLElement): void {
   const slack = Math.max(0, (scroller.clientHeight - target.offsetHeight) / 2);
   scroller.scrollTo({

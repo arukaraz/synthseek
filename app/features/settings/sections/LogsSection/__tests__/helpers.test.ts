@@ -13,13 +13,22 @@ describe("formatLogLimit", () => {
 });
 
 describe("logBytesToDrop", () => {
-  it("is the part of the current size above the draft limit", () => {
-    expect(logBytesToDrop(30, 48 * MIB)).toBe(18 * MIB);
+  it("is what a lowered limit trims, down to the share of the new limit the server keeps", () => {
+    expect(logBytesToDrop(30, 50, 48 * MIB, 0.8)).toBe(24 * MIB);
   });
 
-  it("is zero when the draft limit holds the whole size", () => {
-    expect(logBytesToDrop(60, 48 * MIB)).toBe(0);
-    expect(logBytesToDrop(48, 48 * MIB)).toBe(0);
+  it("counts the lines a lowered limit drops while the size is still under it, since the trim keeps only that share", () => {
+    expect(logBytesToDrop(48, 50, 45 * MIB, 0.8)).toBe(45 * MIB - Math.floor(48 * MIB * 0.8));
+  });
+
+  it("is zero when the size fits the share a lowered limit keeps", () => {
+    expect(logBytesToDrop(40, 50, 32 * MIB, 0.8)).toBe(0);
+    expect(logBytesToDrop(40, 50, 10 * MIB, 0.8)).toBe(0);
+  });
+
+  it("is zero when the draft does not lower the saved limit", () => {
+    expect(logBytesToDrop(60, 50, 48 * MIB, 0.8)).toBe(0);
+    expect(logBytesToDrop(50, 50, 48 * MIB, 0.8)).toBe(0);
   });
 });
 

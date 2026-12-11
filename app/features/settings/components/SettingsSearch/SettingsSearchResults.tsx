@@ -15,7 +15,10 @@ export function SettingsSearchResults({ query, results, onPick }: SettingsSearch
     <>
       <p className={searchSummary()} aria-live="polite">
         {results.length > 0
-          ? t("shell.search.summary", { count: results.length, places: distinctPlaces(results) })
+          ? t("shell.search.summary", {
+              results: t("shell.search.summaryResults", { count: results.length }),
+              places: t("shell.search.summaryPlaces", { count: distinctPlaces(results) }),
+            })
           : t("shell.search.empty")}
       </p>
       {results.slice(0, SEARCH_RESULT_LIMIT).map((result) => (

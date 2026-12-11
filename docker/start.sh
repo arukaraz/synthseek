@@ -119,12 +119,6 @@ print_upgrade_failure() {
     echo "      The failed upgrade copy was kept at $UPGRADE_DB for inspection."
 }
 
-cleanup_old_snapshots() {
-    for OLD in $(ls -1t "$BACKUP_DIR"/pre-migration-*.db 2>/dev/null | tail -n +11); do
-        rm -f "$OLD" "$OLD-wal" "$OLD-shm"
-    done
-}
-
 echo "[1/7] Setting up user permissions..."
 groupmod -o -g "$PGID" nodejs 2>/dev/null || true
 usermod -o -u "$PUID" -g "$PGID" synthseek 2>/dev/null || true
@@ -208,7 +202,6 @@ if [ -f "db/schema.prisma" ]; then
         fi
         echo "      Done"
     fi
-    cleanup_old_snapshots
 else
     echo "      Skipped (schema not found)"
 fi

@@ -2,6 +2,7 @@ import { toast } from "sonner";
 
 import i18n from "@locale";
 import { errorToast } from "@modules/errors";
+import { formatCount } from "@utils/formatters";
 import { trpc } from "@utils/trpc";
 
 export function useClearCovers() {
@@ -10,7 +11,9 @@ export function useClearCovers() {
     onSuccess: ({ removedFiles }) => {
       utils.settings.disk.covers.invalidate();
       utils.settings.disk.usage.invalidate();
-      toast.success(i18n.t("mutations:settings.coversCleared", { count: removedFiles }));
+      toast.success(
+        i18n.t("mutations:settings.coversCleared", { count: removedFiles, formatted: formatCount(removedFiles) })
+      );
     },
     onError: (error) => errorToast(error, "settings.coversClearFailed"),
   });

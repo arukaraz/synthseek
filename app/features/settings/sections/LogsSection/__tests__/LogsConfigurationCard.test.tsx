@@ -171,7 +171,24 @@ describe("LogsConfigurationCard", () => {
 
     fireEvent.change(limitInput(), { target: { value: "30" } });
 
-    expect(screen.getByText("Saving drops about 18.0 MB of the oldest lines.")).toBeInTheDocument();
+    expect(screen.getByText("Saving drops about 24.0 MB of the oldest lines.")).toBeInTheDocument();
+  });
+
+  it("warns under a lower limit the size still fits, since the server drops down to four fifths of it", () => {
+    statusQuery = createMockUseLogStatus({ sizeBytes: 28 * MIB });
+    render(<LogsConfigurationCard />);
+
+    fireEvent.change(limitInput(), { target: { value: "30" } });
+
+    expect(screen.getByText("Saving drops about 4.0 MB of the oldest lines.")).toBeInTheDocument();
+  });
+
+  it("takes the bounds of the limit from the server", () => {
+    statusQuery = createMockUseLogStatus({ limit: { minSizeMb: 20, maxSizeMb: 512, trimToFraction: 0.8 } });
+    render(<LogsConfigurationCard />);
+
+    expect(limitInput()).toHaveAttribute("min", "20");
+    expect(limitInput()).toHaveAttribute("max", "512");
   });
 
   it("does not warn when the lower limit still holds every line", () => {

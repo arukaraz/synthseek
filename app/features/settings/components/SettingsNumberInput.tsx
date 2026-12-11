@@ -3,7 +3,9 @@
 import { useState } from "react";
 
 import { Input } from "@components/ui/Input";
+import { useElementWidth } from "@hooks/ui/useElementWidth";
 import { cn } from "@utils/cn";
+import { numberInputSuffix } from "../styles";
 import type { SettingsNumberInputProps, TypedNumber } from "./types";
 
 export function SettingsNumberInput({
@@ -20,6 +22,7 @@ export function SettingsNumberInput({
   ariaLabel,
 }: SettingsNumberInputProps) {
   const [typed, setTyped] = useState<TypedNumber | null>(null);
+  const [measureSuffix, suffixWidth] = useElementWidth<HTMLSpanElement>();
   const shown = typed !== null && Object.is(typed.value, value) ? typed.text : Number.isFinite(value) ? value : "";
   const clamp = (n: number): number => {
     let clamped = n;
@@ -57,8 +60,13 @@ export function SettingsNumberInput({
           if (clamped !== raw) onChange(clamped);
         }}
         className={cn("text-right tabular-nums", suffix ? "pr-8" : undefined)}
+        style={suffix && suffixWidth > 0 ? { paddingRight: suffixWidth } : undefined}
       />
-      {suffix ? <span className="text-fg/40 pointer-events-none absolute right-3 text-xs">{suffix}</span> : null}
+      {suffix ? (
+        <span ref={measureSuffix} className={numberInputSuffix()}>
+          {suffix}
+        </span>
+      ) : null}
     </div>
   );
 }

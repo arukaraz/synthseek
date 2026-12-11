@@ -142,6 +142,10 @@ export interface CoversLimitDraft {
   limitGb: number;
 }
 
+export interface DatabaseCopiesDraft {
+  keep: number;
+}
+
 export type DiskLeftovers = inferRouterOutputs<AppRouter>["settings"]["disk"]["leftovers"];
 
 export type DiskLeftoverFile = DiskLeftovers["files"][number];

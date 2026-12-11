@@ -13,7 +13,6 @@ const TRASH_ICON_OWNERS = new Set([
   "features/content-detail/components/PlaylistWorkshop/WorkshopTracks.tsx",
   "features/library/components/LibraryCard/PlaylistCardMenu.tsx",
   "features/library/components/LibraryFileFlow/helpers.ts",
-  "features/settings/constants.ts",
   "features/library/components/StationsViewMode/StationActionsCell.tsx",
   "features/requests/components/RequestDetail/RequestDetailHeroMenu.tsx",
   "features/requests/components/Toolbar/RequestsToolbarMenu.tsx",
@@ -29,11 +28,19 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("delete buttons", () => {
-  it("draw the trash icon only through DeleteButton, outside the menus, the selection-bar actions, the Recycle bin tab and the three button families that keep their own", () => {
+  it("draw the trash icon only through DeleteButton, outside the menus, the selection-bar actions and the three button families that keep their own", () => {
     const owners = sourceFiles(APP_ROOT)
       .filter((path) => readFileSync(path, "utf8").includes("Trash2"))
       .map((path) => relative(APP_ROOT, path));
 
     expect(owners.filter((path) => !TRASH_ICON_OWNERS.has(path))).toEqual([]);
+  });
+
+  it("lists no file that stopped drawing the trash icon", () => {
+    const stale = [...TRASH_ICON_OWNERS].filter(
+      (path) => !readFileSync(join(APP_ROOT, path), "utf8").includes("Trash2")
+    );
+
+    expect(stale).toEqual([]);
   });
 });

@@ -67,13 +67,14 @@ describe("useDeleteLeftover", () => {
     vi.clearAllMocks();
   });
 
-  it("refreshes the list and the disk use, then toasts the freed size", () => {
+  it("refreshes the list, the disk use and the folder count the delete can change, then toasts the freed size", () => {
     renderHook(() => useDeleteLeftover());
 
     spies.captured.remove?.onSuccess?.({ freedBytes: 5 * 1024 * 1024 });
 
     expect(spies.invalidateLeftovers).toHaveBeenCalledTimes(1);
     expect(spies.invalidateUsage).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateEmptyFolders).toHaveBeenCalledTimes(1);
     expect(spies.toastSuccess).toHaveBeenCalledWith("File deleted, 5.0 MB freed");
   });
 
@@ -111,6 +112,14 @@ describe("useRemoveEmptyFolders", () => {
     expect(spies.invalidateEmptyFolders).toHaveBeenCalledTimes(1);
     expect(spies.invalidateUsage).toHaveBeenCalledTimes(1);
     expect(spies.toastSuccess).toHaveBeenCalledWith("3 empty folders removed");
+  });
+
+  it("writes a count in the thousands with its separator", () => {
+    renderHook(() => useRemoveEmptyFolders());
+
+    spies.captured.folders?.onSuccess?.({ removedCount: 1183 });
+
+    expect(spies.toastSuccess).toHaveBeenCalledWith("1,183 empty folders removed");
   });
 
   it("uses the singular form for one removed folder", () => {
