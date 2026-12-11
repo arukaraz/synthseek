@@ -31,7 +31,10 @@ export function DatabaseCard() {
     [savedKeep]
   );
   const form = useSettingsForm(saved);
-  const goingCount = data && form.draft && form.isDirty ? copiesToRemove(form.draft.keep, data.copies.count) : 0;
+  const goingCount =
+    data && form.draft && form.isDirty
+      ? copiesToRemove(form.draft.keep, data.copies.count, data.copies.keepBounds.min)
+      : 0;
 
   return (
     <div className={settingsCard()} data-anchor-target={DISK_ANCHORS.database}>

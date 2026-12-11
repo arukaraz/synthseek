@@ -2146,7 +2146,7 @@
         "catalog": "cache katalog metadaten suche alben künstler löschen",
         "leftovers": "cache festplatte reste dateien temporär downloads ordner leer aufräumen",
         "emptyFolders": "cache festplatte downloads ordner aufräumen temporär",
-        "databaseCopies": "cache festplatte datenbank sicherung kopie update behalten anzahl wie viele",
+        "databaseCopies": "cache festplatte datenbank sicherung kopie update behalten anzahl wie viele kopien, die erhalten bleiben",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak aussteller client id geheimnis rückruf weiterleitung uri",
         "signInMode": "sso single sign-on anbieter zuerst weiterleitung automatisch passwortformular lokal",
         "accountCreation": "sso single sign-on jellyfin neue konten registrierung freigabe wartend",

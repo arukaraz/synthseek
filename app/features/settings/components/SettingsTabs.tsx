@@ -21,10 +21,11 @@ export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
   const pathname = usePathname();
   const bar = useRef<HTMLElement>(null);
   const activeTab = useRef<HTMLAnchorElement>(null);
+  const stripContents = items.map((item) => `${item.label}:${item.count ?? 0}:${String(item.attention)}`).join("|");
 
   useEffect(() => {
     if (bar.current !== null && activeTab.current !== null) revealAcross(activeTab.current, bar.current);
-  }, [pathname]);
+  }, [pathname, stripContents]);
 
   return (
     <nav ref={bar} aria-label={ariaLabel} className={integrationTabsBar()}>

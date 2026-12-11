@@ -402,4 +402,59 @@ describe("SettingsTabs", () => {
 
     expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(70);
   });
+
+  it("brings the active tab back into view when a count that arrives late pushes it past the edge", () => {
+    const activeBox = { left: 250 };
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.tagName === "NAV") return new DOMRect(0, 0, 390, 44);
+      if (this.getAttribute("aria-current") === "page") return new DOMRect(activeBox.left, 0, 120, 40);
+      return new DOMRect(0, 0, 0, 0);
+    });
+    const tabs = (waiting: number | undefined) => (
+      <SettingsTabs
+        ariaLabel="Sections"
+        items={[
+          { href: "/other", label: "Other", icon: Music, count: waiting },
+          { href: "/", label: "Home", icon: Music },
+        ]}
+      />
+    );
+
+    const { rerender } = render(tabs(undefined));
+    expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(0);
+
+    activeBox.left = 338;
+    rerender(tabs(75));
+
+    expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(68);
+  });
+
+  it.each([
+    ["an attention mark arrives", { attention: true }],
+    ["a label changes", { label: "Andere" }],
+  ])("brings the active tab back into view when %s and pushes it past the edge", (_what, later) => {
+    const activeBox = { left: 250 };
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      if (this.tagName === "NAV") return new DOMRect(0, 0, 390, 44);
+      if (this.getAttribute("aria-current") === "page") return new DOMRect(activeBox.left, 0, 120, 40);
+      return new DOMRect(0, 0, 0, 0);
+    });
+    const tabs = (first: { label?: string; attention?: boolean }) => (
+      <SettingsTabs
+        ariaLabel="Sections"
+        items={[
+          { href: "/other", label: "Other", icon: Music, attention: false, ...first },
+          { href: "/", label: "Home", icon: Music },
+        ]}
+      />
+    );
+
+    const { rerender } = render(tabs({}));
+    expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(0);
+
+    activeBox.left = 300;
+    rerender(tabs(later));
+
+    expect(screen.getByRole("navigation", { name: "Sections" }).scrollLeft).toBe(30);
+  });
 });

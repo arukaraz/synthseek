@@ -174,8 +174,8 @@ export function coversBytesToRemove(
   return sizeBytes - Math.floor(draftBytes * trimToFraction);
 }
 
-export function copiesToRemove(draftKeep: number, copyCount: number): number {
-  return Math.max(copyCount - draftKeep, 0);
+export function copiesToRemove(draftKeep: number, copyCount: number, fewestKept: number): number {
+  return Math.max(copyCount - Math.max(Math.floor(draftKeep), fewestKept), 0);
 }
 
 export function diskUseDetailParams(detail: DiskUseDetail): { size: string } | { count: number } {

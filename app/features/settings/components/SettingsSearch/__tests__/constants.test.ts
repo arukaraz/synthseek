@@ -49,6 +49,20 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
     expect(results.some((result) => result.entry.page === "about")).toBe(true);
   });
 
+  it.each(["en", "es", "fr", "de"])(
+    "finds the database copies in %s by the label of the control that sets how many are kept",
+    (locale) => {
+      const localized = i18n.getFixedT(locale, "settings");
+      const results = searchSettings(
+        localized("maintenance.disk.database.keep.label"),
+        SETTINGS_SEARCH_ENTRIES,
+        localized,
+        true
+      );
+      expect(results.some((result) => result.entry.anchor === "disk.databaseCopies")).toBe(true);
+    }
+  );
+
   it.each([
     ["en", "calendar"],
     ["es", "calendario"],

@@ -132,6 +132,15 @@ describe("DatabaseCard", () => {
     expect(screen.getByText("Saving deletes the oldest copy.")).toBeInTheDocument();
   });
 
+  it("warns by the fewest the server keeps while a number under it is typed", () => {
+    database({ keep: 10, count: 7, keepBounds: { min: 2, max: 50 } });
+    render(<DatabaseCard />);
+
+    fireEvent.change(keepInput(), { target: { value: "0" } });
+
+    expect(screen.getByText("Saving deletes the 5 oldest copies.")).toBeInTheDocument();
+  });
+
   it("does not warn when the lower number still holds every copy on disk", () => {
     database({ keep: 10, count: 3 });
     render(<DatabaseCard />);

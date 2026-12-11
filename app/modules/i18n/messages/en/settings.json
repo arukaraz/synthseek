@@ -2146,7 +2146,7 @@
         "catalog": "cache catalog metadata search albums artists clear",
         "leftovers": "cache disk leftover files temporary downloads folders empty clean",
         "emptyFolders": "cache disk downloads folders clean temporary",
-        "databaseCopies": "cache disk database backup snapshot update keep number how many",
+        "databaseCopies": "cache disk database backup snapshot update keep number how many copies to keep",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak issuer client id secret callback redirect uri",
         "signInMode": "sso single sign-on provider first redirect automatic password form local",
         "accountCreation": "sso single sign-on jellyfin new accounts sign up provisioning approval pending",

@@ -93,14 +93,23 @@ describe("coversBytesToRemove", () => {
 
 describe("copiesToRemove", () => {
   it("is how many copies on disk pass the number to keep", () => {
-    expect(copiesToRemove(4, 7)).toBe(3);
-    expect(copiesToRemove(1, 10)).toBe(9);
+    expect(copiesToRemove(4, 7, 1)).toBe(3);
+    expect(copiesToRemove(1, 10, 1)).toBe(9);
   });
 
   it("is zero when the number to keep holds every copy on disk", () => {
-    expect(copiesToRemove(4, 4)).toBe(0);
-    expect(copiesToRemove(10, 2)).toBe(0);
-    expect(copiesToRemove(5, 0)).toBe(0);
+    expect(copiesToRemove(4, 4, 1)).toBe(0);
+    expect(copiesToRemove(10, 2, 1)).toBe(0);
+    expect(copiesToRemove(5, 0, 1)).toBe(0);
+  });
+
+  it("counts a number under the fewest the server keeps as that fewest, since saving never goes below it", () => {
+    expect(copiesToRemove(0, 9, 1)).toBe(8);
+    expect(copiesToRemove(-3, 9, 2)).toBe(7);
+  });
+
+  it("counts whole copies while a fraction is typed", () => {
+    expect(copiesToRemove(2.5, 9, 1)).toBe(7);
   });
 });
 
