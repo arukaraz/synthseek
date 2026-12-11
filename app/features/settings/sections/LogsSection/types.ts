@@ -11,6 +11,10 @@ export type LogLevelName = NonNullable<LogEntry["level"]>;
 
 export type LogLevelSetting = RouterInputs["settings"]["updateSystemLogLevel"]["level"];
 
+export interface LogLimitDraft {
+  limitMb: number;
+}
+
 export interface LogLineRowProps {
   entry: LogEntry;
 }

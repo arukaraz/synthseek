@@ -32,6 +32,9 @@ const EVERY_KIND: SystemProblem[] = [
   { kind: "acoustid_user_key_missing", requiredFrom: new Date("2027-01-01T00:00:00Z") },
   { kind: "acoustid_user_key_refused", code: 21 },
   { kind: "config_value_ignored", name: "ADMIN_MIGRATION_PASSWORD" },
+  { kind: "data_low_space", freeBytes: 4.2 * 1024 ** 3 },
+  { kind: "downloads_low_space", freeBytes: 3 * 1024 ** 3 },
+  { kind: "library_low_space", label: "Main", freeBytes: 2.5 * 1024 ** 3 },
 ];
 
 function renderWith(result: { data?: { checkedAt: Date | null; problems: SystemProblem[] }; isError?: boolean }) {
@@ -149,6 +152,31 @@ describe("SystemStatusSection", () => {
       screen.getByText(copyOf("config_value_ignored", "effect", { name: "ADMIN_MIGRATION_PASSWORD" }))
     ).toBeInTheDocument();
     expect(screen.getByText(copyOf("config_value_ignored", "fix"))).toBeInTheDocument();
+  });
+
+  it("renders the data, downloads and library low space rows with the free room formatted", () => {
+    renderWith({ data: { checkedAt: CHECKED_AT, problems: EVERY_KIND } });
+
+    expect(screen.getByText(copyOf("data_low_space", "effect", { free: "4.2 GB" }))).toHaveTextContent(
+      "4.2 GB free on the disk that holds it"
+    );
+    expect(screen.getByText(copyOf("data_low_space", "fix"))).toBeInTheDocument();
+    expect(screen.getByText(copyOf("downloads_low_space", "effect", { free: "3.0 GB" }))).toBeInTheDocument();
+    expect(screen.getByText(copyOf("downloads_low_space", "fix"))).toBeInTheDocument();
+    expect(
+      screen.getByText(copyOf("library_low_space", "effect", { free: "2.5 GB", label: "Main" }))
+    ).toHaveTextContent("2.5 GB free on the disk that holds Main");
+    expect(screen.getByText(copyOf("library_low_space", "fix"))).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The data folder is low on space" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The downloads folder is low on space" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A library path is low on space" })).toBeInTheDocument();
+  });
+
+  it("carries no button to the Disk tab on a low space row", () => {
+    renderWith({ data: { checkedAt: CHECKED_AT, problems: [{ kind: "data_low_space", freeBytes: 1024 ** 3 }] } });
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("leaves no placeholder unfilled in any row", () => {

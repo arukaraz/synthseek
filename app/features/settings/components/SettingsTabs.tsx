@@ -3,11 +3,19 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
-import { integrationTab, integrationTabCount, integrationTabUnderline, integrationTabsBar } from "../styles";
+import {
+  integrationTab,
+  integrationTabAttention,
+  integrationTabCount,
+  integrationTabUnderline,
+  integrationTabsBar,
+} from "../styles";
 import type { SettingsTabsProps } from "./types";
 
 export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
+  const { t } = useTranslation("settings");
   const pathname = usePathname();
   return (
     <nav aria-label={ariaLabel} className={integrationTabsBar()}>
@@ -26,6 +34,9 @@ export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
             <span>{item.label}</span>
             {item.count !== undefined && item.count > 0 ? (
               <span className={integrationTabCount()}>{item.count}</span>
+            ) : null}
+            {item.attention ? (
+              <span role="img" aria-label={t("shell.tabs.attention")} className={integrationTabAttention()} />
             ) : null}
             {active ? <motion.span layoutId="settings-tab-underline" className={integrationTabUnderline()} /> : null}
           </Link>

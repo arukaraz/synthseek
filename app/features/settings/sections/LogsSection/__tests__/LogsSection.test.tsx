@@ -5,7 +5,7 @@ import i18n from "@modules/i18n";
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
 import { createMockMutation, createMockQuery } from "@test/mocks/trpc.mock";
-import { createMockLogEntry, createMockSettings } from "@test/mocks/feature-hooks.mock";
+import { createMockLogEntry, createMockSettings, createMockUseLogStatus } from "@test/mocks/feature-hooks.mock";
 
 vi.mock("@hooks/api/queries/useSettings", () => ({
   useSettings: () => createMockQuery(createMockSettings()),
@@ -13,6 +13,15 @@ vi.mock("@hooks/api/queries/useSettings", () => ({
 
 vi.mock("@hooks/api/mutations/settings/useUpdateLogLevel", () => ({
   useUpdateLogLevel: () => createMockMutation(),
+}));
+
+vi.mock("@hooks/api/mutations/settings/useLogConfiguration", () => ({
+  useClearLogs: () => createMockMutation(),
+  useUpdateLogMaxSize: () => createMockMutation(),
+}));
+
+vi.mock("@hooks/api/queries/useLogStatus", () => ({
+  useLogStatus: () => createMockUseLogStatus(),
 }));
 
 vi.mock("@hooks/api/queries/useLogTail", () => ({
@@ -40,12 +49,21 @@ afterEach(() => {
 });
 
 describe("LogsSection", () => {
-  it("composes the three log cards", () => {
+  it("composes the viewer, the export and the configuration cards in that order", () => {
     render(<LogsSection />);
 
-    expect(screen.getByText(enSettings.logs.level.title)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: enSettings.logs.viewer.title })).toBeInTheDocument();
-    expect(screen.getByText(enSettings.logs.export.title)).toBeInTheDocument();
+    const titles = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
+    expect(titles).toEqual([
+      enSettings.logs.viewer.title,
+      enSettings.logs.export.title,
+      enSettings.logs.configuration.title,
+    ]);
+  });
+
+  it("no longer renders a separate Level card", () => {
+    render(<LogsSection />);
+
+    expect(screen.queryByRole("heading", { level: 2, name: "Level" })).not.toBeInTheDocument();
   });
 
   it("leaves the page header to the System layout that hosts it as a tab", () => {

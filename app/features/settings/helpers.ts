@@ -5,6 +5,7 @@ import type { PlaybackServerKey } from "@utils/playback-servers";
 import type { ChainStatus } from "./components/OrderedChain";
 import { DAY_MS, HOUR_MS, MINUTE_MS, SETTINGS_HOME_BY_ROLE, SETTINGS_PAGES, SETTINGS_ROOT } from "./constants";
 import type {
+  DiskLowSpaceProblem,
   DownloadSourcesAvailability,
   DownloadSourcesConfig,
   LidarrHealth,
@@ -127,9 +128,16 @@ export function problemKey(problem: SystemProblem): string {
   return JSON.stringify(problem);
 }
 
+export function isDiskLowSpaceProblem(problem: SystemProblem): problem is DiskLowSpaceProblem {
+  return problem.kind === "data_low_space" || problem.kind === "downloads_low_space";
+}
+
 export function isUpcomingProblem(problem: SystemProblem): boolean {
   switch (problem.kind) {
     case "acoustid_user_key_soon":
+    case "data_low_space":
+    case "downloads_low_space":
+    case "library_low_space":
       return true;
     case "downloads_unwritable":
     case "library_inaccessible":

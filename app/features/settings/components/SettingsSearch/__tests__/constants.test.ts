@@ -83,6 +83,58 @@ describe("SETTINGS_SEARCH_ENTRIES", () => {
     expect(found).toContain("/settings/customization/board");
   });
 
+  it.each([
+    ["Disk", "disk"],
+    ["Recycle bin", "recycle"],
+    ["Retention period", "retention"],
+  ])("lands %s on Maintenance, Disk when searching for %s", (label, query) => {
+    const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, t, true);
+    const found = results.find((result) => result.label === label);
+    expect(found?.entry.href).toBe("/settings/maintenance/disk");
+    expect(found?.place).toBe("Maintenance › Disk");
+  });
+
+  it.each([
+    ["Catalog data", "catalog", "disk.catalog"],
+    ["Left in the downloads folder", "leftover", "disk.leftovers"],
+    ["Empty folders", "empty folders", "disk.emptyFolders"],
+    ["Copies kept before updates", "copies kept", "disk.databaseCopies"],
+  ])("lands %s on its card in Maintenance, Disk when searching for %s", (label, query, anchor) => {
+    const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, t, true);
+    const found = results.find((result) => result.label === label);
+    expect(found?.entry.href).toBe("/settings/maintenance/disk");
+    expect(found?.entry.anchor).toBe(anchor);
+    expect(found?.place).toBe("Maintenance › Disk");
+  });
+
+  it.each([
+    ["Logs", "logs", "log-viewer"],
+    ["Export all logs", "export all", "log-export"],
+    ["Logging level", "verbosity", "log-level"],
+    ["Keep logs up to", "rotation", "log-limit"],
+  ])("lands %s on its card in System, Logs when searching for %s", (label, query, anchor) => {
+    const results = searchSettings(query, SETTINGS_SEARCH_ENTRIES, t, true);
+    const found = results.find((result) => result.label === label);
+    expect(found?.entry.href).toBe("/settings/system/logs");
+    expect(found?.entry.anchor).toBe(anchor);
+    expect(found?.place).toBe("System › Logs");
+  });
+
+  it("leaves no search entry on the retired Level card", () => {
+    const keys = SETTINGS_SEARCH_ENTRIES.map((entry) => entry.labelKey);
+    expect(keys).not.toContain("logs.level.title");
+  });
+
+  it("points the empty recycle bin action at the Disk tab", () => {
+    const action = SETTINGS_PALETTE_ACTIONS.find((candidate) => candidate.id === "emptyRecycleBin");
+    expect(action?.href).toBe("/settings/maintenance/disk");
+  });
+
+  it("leaves no search entry on the retired recycle bin address", () => {
+    const hrefs = [...SETTINGS_SEARCH_ENTRIES, ...SETTINGS_PALETTE_ACTIONS].map((entry) => entry.href);
+    expect(hrefs.filter((href) => href.includes("recycle-bin"))).toEqual([]);
+  });
+
   it("never repeats the same label at the same destination", () => {
     const destinations = SETTINGS_SEARCH_ENTRIES.map(
       (entry) => `${entry.href}#${entry.anchor ?? ""}:${entry.labelKey}`

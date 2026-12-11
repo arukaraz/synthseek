@@ -10,10 +10,12 @@ interface MutationOptions {
 }
 
 const spies = vi.hoisted(() => {
-  const captured: { empty?: MutationOptions; update?: MutationOptions } = {};
+  const captured: { empty?: MutationOptions; update?: MutationOptions; restore?: MutationOptions } = {};
   return {
     captured,
     invalidateStatus: vi.fn(),
+    invalidateList: vi.fn(),
+    invalidateUsage: vi.fn(),
     invalidateSettings: vi.fn(),
     toastSuccess: vi.fn(),
     toastError: vi.fn(),
@@ -36,7 +38,11 @@ vi.mock("@utils/trpc", () => ({
     useUtils: () => ({
       settings: {
         get: { invalidate: spies.invalidateSettings },
-        recycleBin: { status: { invalidate: spies.invalidateStatus } },
+        recycleBin: {
+          status: { invalidate: spies.invalidateStatus },
+          list: { invalidate: spies.invalidateList },
+        },
+        disk: { usage: { invalidate: spies.invalidateUsage } },
       },
     }),
     settings: {
@@ -53,12 +59,18 @@ vi.mock("@utils/trpc", () => ({
             return { mutate: vi.fn(), isPending: false };
           },
         },
+        restore: {
+          useMutation: (options: MutationOptions) => {
+            spies.captured.restore = options;
+            return { mutate: vi.fn(), isPending: false };
+          },
+        },
       },
     },
   },
 }));
 
-import { useEmptyRecycleBin, useUpdateLibraryRecycleBin } from "../useRecycleBin";
+import { useEmptyRecycleBin, useRestoreRecycledFile, useUpdateLibraryRecycleBin } from "../useRecycleBin";
 
 describe("useUpdateLibraryRecycleBin", () => {
   beforeEach(() => {
@@ -96,6 +108,7 @@ describe("useEmptyRecycleBin", () => {
     spies.captured.empty?.onSuccess?.({ ok: true, removedFiles: 3 });
 
     expect(spies.invalidateStatus).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateUsage).toHaveBeenCalledTimes(1);
     expect(spies.toastSuccess).toHaveBeenCalledWith("Recycle bin emptied, 3 files removed");
   });
 
@@ -124,5 +137,23 @@ describe("useEmptyRecycleBin", () => {
     spies.captured.empty?.onError?.(new Error("boom"));
 
     expect(spies.toastError).toHaveBeenCalledWith(enMutations.settings.recycleBinEmptyFailed);
+  });
+});
+
+describe("useRestoreRecycledFile", () => {
+  beforeEach(() => {
+    spies.captured.restore = undefined;
+    vi.clearAllMocks();
+  });
+
+  it("refreshes the list, the status and the disk use, then toasts the restored path", () => {
+    renderHook(() => useRestoreRecycledFile());
+
+    spies.captured.restore?.onSuccess?.({ relativePath: "A/b.flac" });
+
+    expect(spies.invalidateList).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateStatus).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateUsage).toHaveBeenCalledTimes(1);
+    expect(spies.toastSuccess).toHaveBeenCalledWith("Restored A/b.flac");
   });
 });

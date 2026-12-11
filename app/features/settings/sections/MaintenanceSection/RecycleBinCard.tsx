@@ -14,13 +14,13 @@ import { EngineRow } from "../../components/EngineRow";
 import { SaveBar } from "../../components/SaveBar";
 import { SettingsNumberInput } from "../../components/SettingsNumberInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
-import { cardDivider, cardSectionHeader } from "../../styles";
-import { MaintenancePage } from "./MaintenancePage";
+import { cardDivider, cardSectionHeader, settingsCard } from "../../styles";
+import { DISK_ANCHORS } from "./constants";
 import { OrphanedCompanions } from "./OrphanedCompanions";
 import { RecycleBinList } from "./RecycleBinList";
 import { quarantineListHeader, quarantineValue } from "./styles";
 
-export function RecycleBinSection() {
+export function RecycleBinCard() {
   const { t } = useTranslation("settings");
   const settings = useSettings();
   const updateRecycleBin = useUpdateLibraryRecycleBin();
@@ -32,7 +32,7 @@ export function RecycleBinSection() {
   const hasEntries = Boolean(status.data && status.data.entryCount > 0);
 
   return (
-    <MaintenancePage surface="recycleBin">
+    <div className={settingsCard()} data-anchor-target={DISK_ANCHORS.recycleBin}>
       {status.isLoading ? (
         <span className="text-fg/60 text-sm">{t("quality.recycleBin.status.loading")}</span>
       ) : status.isError ? (
@@ -111,6 +111,6 @@ export function RecycleBinSection() {
           />
         </>
       ) : null}
-    </MaintenancePage>
+    </div>
   );
 }

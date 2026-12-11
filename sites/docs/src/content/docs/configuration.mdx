@@ -256,7 +256,7 @@ Administrators only. All optional:
 
 ### Maintenance
 
-Administrators only. Six tabs, each holding the list it is about and, for most, the setting that governs it. Every tab carries a live count. The sidebar shows a dot on **Maintenance** while any tab but **Downloaded albums** has something waiting.
+Administrators only. Six tabs, each holding the list it is about and, for most, the setting that governs it. Every tab but **Disk** carries a live count; **Disk** shows a warning dot while the data folder or the downloads folder is running out of room. The sidebar shows a dot on **Maintenance** while **Review**, **Duplicates**, **Quarantine** or **System status** has something waiting, or **Disk** shows its dot.
 
 **Review**
 
@@ -270,13 +270,14 @@ The files held back because they failed verification, with the reason for each. 
 
 Below it, the tracks with more than one copy on disk that are waiting for you. Listen to the copies and keep the one you want.
 
-**Recycle bin**
+**Disk**
 
-| Setting          | Default | What it does                                          |
-| ---------------- | ------- | ----------------------------------------------------- |
-| Retention period | 30 days | How long a replaced file stays recoverable. 1 to 365. |
+| Setting           | Default | What it does                                                        |
+| ----------------- | ------- | ------------------------------------------------------------------- |
+| Retention period  | 30 days | How long a replaced file stays recoverable. 1 to 365.               |
+| Keep covers up to | 1 GB    | The most room covers may take. The ones shown longest ago go first. |
 
-Alongside it, what the bin currently holds, the files it is keeping, a **Restore** on each one, and a button to empty it.
+Alongside them, what Synthseek keeps on disk besides your library and how much room each part takes. The recycle bin is here: the files it is keeping, a **Restore** on each one, and a button to empty it. Covers and the catalog answers Synthseek remembers can be cleared, and each is fetched again when it is needed. Files that finished downloads left in the downloads folder are listed for you to delete, once they have sat untouched for a day and while nothing is downloading. Synthseek never deletes those on its own.
 
 **Downloaded albums**
 
@@ -293,15 +294,16 @@ Below them, the list of current entries with the reason for each, and the **Bann
 
 **System status**
 
-What is limiting Synthseek, or soon will, such as a folder it cannot write to or a music catalog that is not answering, with the fix for each. A problem clears on its own once it is fixed, and while any remains, admins see a notice at the top of **Settings**.
+What is limiting Synthseek, or soon will, such as a folder it cannot write to, a disk that is running out of room or a music catalog that is not answering, with the fix for each. A problem clears on its own once it is fixed, and while any remains, admins see a notice at the top of **Settings**.
 
 ### System
 
-Administrators only, in two tabs, **Jobs** and **Logs**. Both are covered on the [Operations page](/operations). The log level lives under **Logs**:
+Administrators only, in two tabs, **Jobs** and **Logs**. Both are covered on the [Operations page](/operations). The log settings live under **Logs**:
 
-| Setting | Default | What it does              |
-| ------- | ------- | ------------------------- |
-| Level   | INFO    | Applied live, no restart. |
+| Setting         | Default | What it does                                                |
+| --------------- | ------- | ----------------------------------------------------------- |
+| Logging level   | INFO    | Applied live, no restart.                                   |
+| Keep logs up to | 50 MB   | The most room the logs may take. The oldest lines go first. |
 
 ### Changelog
 
@@ -341,7 +343,7 @@ Two live where you use them rather than in a settings section.
 | `PLAYLIST_COVERS_PATH`    | `/data/playlist-covers`      | Where the covers you upload for playlists are kept.                                                      |
 | `LOCAL_COVERS_PATH`       | `/data/local-covers`         | Where the covers of songs kept with their own tags are stored.                                           |
 | `THEME_PATH`              | `/data/theme`                | Where each account's [custom theme](/custom-themes#the-folder-on-the-server) is kept.                    |
-| `ARTWORK_CACHE_PATH`      | `/data/artwork-cache`        | Disk cache for proxied artwork.                                                                          |
+| `ARTWORK_CACHE_PATH`      | `/data/artwork-cache`        | Disk cache for covers. It is kept under a size limit.                                                    |
 | `AUDIO_MODELS_PATH`       | `/data/models`               | Where the audio analysis models are kept.                                                                |
 
 ### Sessions and cookies

@@ -154,18 +154,35 @@ export function formatShortDate(date: Date): string {
   });
 }
 
+export function formatMonthYear(date: Date): string {
+  return date.toLocaleDateString(i18n.language, {
+    year: "numeric",
+    month: "short",
+  });
+}
+
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB"] as const;
 
-export function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
-  if (bytes < 1024) return `${Math.round(bytes)} B`;
+export interface BytesParts {
+  value: string;
+  unit: (typeof BYTE_UNITS)[number];
+}
+
+export function formatBytesParts(bytes: number): BytesParts {
+  if (!Number.isFinite(bytes) || bytes <= 0) return { value: "0", unit: "B" };
+  if (bytes < 1024) return { value: `${Math.round(bytes)}`, unit: "B" };
   let value = bytes;
   let unitIndex = 0;
   while (value >= 1024 && unitIndex < BYTE_UNITS.length - 1) {
     value /= 1024;
     unitIndex += 1;
   }
-  return `${value.toFixed(1)} ${BYTE_UNITS[unitIndex]}`;
+  return { value: value.toFixed(1), unit: BYTE_UNITS[unitIndex] };
+}
+
+export function formatBytes(bytes: number): string {
+  const { value, unit } = formatBytesParts(bytes);
+  return `${value} ${unit}`;
 }
 
 export function formatTrackDuration(durationMs: number): string {

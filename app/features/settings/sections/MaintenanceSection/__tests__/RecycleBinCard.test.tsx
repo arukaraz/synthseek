@@ -49,7 +49,7 @@ vi.mock("@hooks/api/mutations/settings/useOrphanedCompanions", () => ({
   useSweepOrphanedCompanions: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-import { RecycleBinSection } from "../RecycleBinSection";
+import { RecycleBinCard } from "../RecycleBinCard";
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
@@ -63,12 +63,11 @@ afterEach(() => {
   statusQuery = createMockQuery<RecycleBinStatus>({ totalBytes: 0, entryCount: 0, oldestDate: null });
 });
 
-const initial = { upgradeEnabled: true };
 const recycleBin = { retentionDays: 30 };
 
-describe("RecycleBinSection", () => {
+describe("RecycleBinCard", () => {
   it("saves the full library.recycleBin draft without touching the quality settings", async () => {
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     fireEvent.change(screen.getByLabelText(enSettings.quality.recycleBin.retentionDays.ariaLabel), {
       target: { value: "90" },
@@ -87,7 +86,7 @@ describe("RecycleBinSection", () => {
       entryCount: 12,
       oldestDate: "2026-07-01",
     });
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     expect(screen.getByText("5.0 MB")).toBeInTheDocument();
     expect(screen.getByText("12")).toBeInTheDocument();
@@ -101,13 +100,13 @@ describe("RecycleBinSection", () => {
       entryCount: 12,
       oldestDate: "2026-07-01",
     });
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     expect(screen.getByText("July 1, 2026")).toBeInTheDocument();
   });
 
   it("renders a dash for the oldest date when the recycle bin is empty", () => {
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     expect(screen.getByText("0 B")).toBeInTheDocument();
     expect(screen.getByText("-")).toBeInTheDocument();
@@ -115,20 +114,20 @@ describe("RecycleBinSection", () => {
 
   it("renders the loading state while the status is fetching", () => {
     statusQuery = createLoadingQuery<RecycleBinStatus>();
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     expect(screen.getByText(enSettings.quality.recycleBin.status.loading)).toBeInTheDocument();
   });
 
   it("hides the empty action when the recycle bin has no entries", () => {
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     expect(screen.queryByRole("button", { name: enSettings.quality.recycleBin.empty.action })).not.toBeInTheDocument();
   });
 
   it("empties the recycle bin only after confirmation", async () => {
     statusQuery = createMockQuery<RecycleBinStatus>({ totalBytes: 2048, entryCount: 3, oldestDate: "2026-07-15" });
-    render(<RecycleBinSection initial={initial} recycleBin={recycleBin} />);
+    render(<RecycleBinCard />);
 
     await userEvent.click(screen.getByRole("button", { name: enSettings.quality.recycleBin.empty.action }));
     const dialog = await screen.findByRole("dialog");

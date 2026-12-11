@@ -84,3 +84,86 @@ export const problemEffect = cva("text-fg/80 text-sm break-words");
 export const problemFix = cva("bg-fg/5 text-fg/80 rounded-md px-2 py-1.5 font-mono text-xs break-words");
 
 export const statusLoadError = cva("text-destructive-vivid text-sm");
+
+export const statusLoading = cva("text-fg/60 text-sm");
+
+export const diskUseGroupHeading = cva("text-fg/40 pt-2.5 pb-0.5 text-11 font-semibold uppercase tracking-wider");
+
+export const diskUseList = cva("flex flex-col");
+
+export const diskUseRow = cva(
+  "border-fg/5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t py-2 first:border-t-0 sm:grid-cols-[minmax(0,14rem)_minmax(3.75rem,1fr)_5.75rem_10.5rem]"
+);
+
+export const diskUseName = cva(
+  "text-fg focus-visible:ring-primary-500 min-w-0 truncate rounded text-left text-sm font-medium outline-none hover:underline focus-visible:ring-2"
+);
+
+export const diskUseLink = cva(
+  "text-primary-400 focus-visible:ring-primary-500 inline-flex min-w-0 items-center gap-1 rounded text-sm font-medium outline-none hover:underline focus-visible:ring-2 [&_svg]:size-3.5 [&_svg]:shrink-0"
+);
+
+export const diskUseBarTrack = cva(
+  "bg-fg/10 order-last col-span-2 h-1.5 overflow-hidden rounded-full sm:order-none sm:col-span-1"
+);
+
+export const diskUseBarFill = cva("h-full rounded-full", {
+  variants: {
+    over: {
+      true: "bg-warning-vivid",
+      false: "bg-primary-500/70",
+    },
+  },
+  defaultVariants: { over: false },
+});
+
+export const diskUseFigure = cva("grid grid-cols-[1fr_1.5rem] items-baseline gap-x-1.5 sm:order-none");
+
+export const diskUseNumber = cva("text-fg text-right text-sm font-semibold tracking-tight tabular-nums");
+
+export const diskUseUnit = cva("text-fg/55 text-xs font-medium");
+
+export const diskUseMuted = cva("text-fg/40 col-span-full text-right text-sm");
+
+export const diskUseDetail = cva(
+  "order-last col-span-2 flex items-center gap-1.5 text-xs tabular-nums sm:order-none sm:col-span-1",
+  {
+    variants: {
+      over: {
+        true: "text-warning-vivid",
+        false: "text-fg/55",
+      },
+    },
+    defaultVariants: { over: false },
+  }
+);
+
+export const diskFigure = cva("flex flex-col items-end text-right");
+
+export const diskFigureMain = cva("flex items-baseline gap-1.5");
+
+export const diskFigureDetail = cva("text-fg/55 text-xs tabular-nums");
+
+export const diskRowActions = cva("flex flex-wrap items-center justify-end gap-3");
+
+export const diskRowNote = cva("text-fg/55 max-w-64 text-right text-sm");
+
+export const leftoversBox = cva("border-fg/10 flex flex-col overflow-hidden rounded-lg border");
+
+export const leftoverRow = cva(
+  "border-fg/10 grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 border-b px-3 py-2 text-sm last:border-b-0 sm:grid-cols-[minmax(0,1fr)_5rem_5.25rem_auto]"
+);
+
+export const leftoverName = cva("flex min-w-0 flex-col");
+
+export const leftoverFile = cva("text-fg/85 truncate font-mono text-12");
+
+export const leftoverFolder = cva("text-fg/45 truncate font-mono text-11");
+
+export const leftoverSize = cva("text-fg/60 text-right whitespace-nowrap tabular-nums");
+
+export const leftoverWhen = cva("text-fg/60 hidden text-right whitespace-nowrap sm:block");
+
+export const leftoversNote = cva("text-fg/55 px-3 py-2 text-xs");
+
+export const coversBusy = cva("text-fg/60 mt-1 flex items-center justify-end gap-1.5 text-xs");

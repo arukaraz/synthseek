@@ -1618,16 +1618,45 @@
     "toolsDocs": "See every tool in the docs"
   },
   "logs": {
-    "level": {
-      "title": "Level",
-      "description": "Set logging verbosity level.",
-      "loading": "Loading…",
-      "ariaLabel": "Server log level",
-      "options": {
-        "debug": "Debug",
-        "info": "Info",
-        "warn": "Warn",
-        "error": "Error"
+    "configuration": {
+      "title": "Configuration",
+      "description": "How much the server writes down, and how much of it is kept.",
+      "loading": "Loading the log status...",
+      "loadError": "Failed to load the log status",
+      "clear": {
+        "action": "Clear logs",
+        "locked": "The logs are already empty.",
+        "confirmTitle": "Clear the logs?",
+        "confirmMessage": "Every line the server has written down is removed. Nothing else changes, and new lines are written from now on.",
+        "confirm": "Clear logs"
+      },
+      "level": {
+        "label": "Logging level",
+        "description": "Set logging verbosity level.",
+        "loading": "Loading…",
+        "ariaLabel": "Server log level",
+        "options": {
+          "debug": "Debug",
+          "info": "Info",
+          "warn": "Warn",
+          "error": "Error"
+        }
+      },
+      "size": {
+        "label": "Size on disk",
+        "description": "Room the log files take now, and the most they may take.",
+        "value": "{{size}} of {{limit}}",
+        "trimming": "Dropping the oldest lines to fit the limit"
+      },
+      "oldest": {
+        "label": "Oldest line",
+        "description": "How far back the logs go."
+      },
+      "limit": {
+        "label": "Keep logs up to",
+        "description": "When the logs reach this size, the oldest lines are dropped.",
+        "warning": "Saving drops about {{size}} of the oldest lines.",
+        "ariaLabel": "Keep logs up to, in megabytes"
       }
     },
     "viewer": {
@@ -2041,6 +2070,7 @@
       }
     },
     "tabs": {
+      "attention": "Needs attention",
       "customization": {
         "theme": "Theme",
         "board": "Board"
@@ -2057,7 +2087,7 @@
       "maintenance": {
         "review": "Review",
         "duplicates": "Duplicates",
-        "recycleBin": "Recycle bin",
+        "disk": "Disk",
         "downloadedAlbums": "Downloaded albums",
         "quarantine": "Quarantine",
         "systemStatus": "System status"
@@ -2104,6 +2134,16 @@
         "language": "english spanish french german",
         "members": "role trusted quota request preset quality format",
         "signIn": "login log in background covers mosaic artwork public anonymous visitors",
+        "disk": "storage space size use cleanup clear artwork temporary files",
+        "recycleBin": "trash deleted files restore empty",
+        "covers": "art cover covers artwork cache images clear disk size",
+        "coversLimit": "cover artwork cache limit cap maximum size disk",
+        "logLevel": "logs level verbosity debug info warn error",
+        "logLimit": "logs limit cap maximum size rotate rotation disk",
+        "catalog": "cache catalog metadata search albums artists clear",
+        "leftovers": "cache disk leftover files temporary downloads folders empty clean",
+        "emptyFolders": "cache disk downloads folders clean temporary",
+        "databaseCopies": "cache disk database backup snapshot update",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak issuer client id secret callback redirect uri",
         "signInMode": "sso single sign-on provider first redirect automatic password form local",
         "accountCreation": "sso single sign-on jellyfin new accounts sign up provisioning approval pending",
@@ -3119,9 +3159,146 @@
       "title": "Duplicated tracks",
       "description": "Songs with more than one copy on disk that wait for your call. Listen to them and keep the one you want."
     },
-    "recycleBin": {
-      "title": "Recycle bin",
-      "description": "Files removed from your library, kept so a wrong call stays reversible."
+    "disk": {
+      "title": "Disk",
+      "description": "What Synthseek keeps on disk besides your library: how much room each part takes, and what cleans it.",
+      "lowSpaceBody": "{{free}} free on the disk that holds it. The list below shows what Synthseek keeps there.",
+      "use": {
+        "title": "Disk use",
+        "loading": "Loading disk use...",
+        "loadError": "Failed to load disk use",
+        "groups": {
+          "data": "In the data folder",
+          "downloads": "In the downloads folder"
+        },
+        "rows": {
+          "covers": "Art covers",
+          "recycleBin": "Recycle bin",
+          "heldForReview": "Held for review",
+          "database": "Database",
+          "unfinishedUploads": "Unfinished uploads",
+          "leftovers": "Left by finished downloads",
+          "downloadedAlbums": "Downloaded albums"
+        },
+        "empty": "Empty",
+        "states": {
+          "unread": "Could not be read",
+          "unchecked": "Not checked while a download is running",
+          "counting": "Counting the covers..."
+        },
+        "detail": {
+          "limit": "limit {{size}}",
+          "overLimit": "over its {{size}} limit",
+          "files_one": "{{count}} file",
+          "files_other": "{{count}} files",
+          "batches_one": "{{count}} batch",
+          "batches_other": "{{count}} batches",
+          "albums_one": "{{count}} album",
+          "albums_other": "{{count}} albums"
+        }
+      },
+      "covers": {
+        "title": "Art covers",
+        "loading": "Loading art covers...",
+        "loadError": "Failed to load art covers",
+        "counting": "Counting the covers...",
+        "clear": {
+          "action": "Clear covers",
+          "locked": "No covers on disk yet.",
+          "confirmTitle": "Clear the covers?",
+          "confirmMessage": "Every cover kept on disk is removed. Each one is fetched again the next time it is shown, so pages may fill in their covers more slowly for a while. Your music files are not touched.",
+          "confirm": "Clear covers"
+        },
+        "size": {
+          "label": "Size on disk",
+          "description": "Covers fetched from the catalog, kept so pages load fast. A cover that is removed is fetched again the next time it is shown.",
+          "value": "{{size}} of {{limit}}",
+          "trimming": "Removing the covers shown longest ago to fit the limit"
+        },
+        "files": {
+          "label": "Files",
+          "description": "Covers kept on disk, in every size they were shown at."
+        },
+        "limit": {
+          "label": "Keep covers up to",
+          "description": "When covers reach this size, the ones shown longest ago are removed to make room.",
+          "warning": "Saving removes about {{size}} of the covers shown longest ago.",
+          "ariaLabel": "Keep covers up to, in gigabytes"
+        }
+      },
+      "catalog": {
+        "title": "Catalog data",
+        "loading": "Loading catalog data...",
+        "loadError": "Failed to load catalog data",
+        "clear": {
+          "action": "Clear catalog data",
+          "locked": "Nothing remembered yet.",
+          "confirmTitle": "Clear catalog data?",
+          "confirmMessage": "What Synthseek remembers from the catalog is removed. Pages ask the catalog again the next time they open, so they may load more slowly for a while.",
+          "confirm": "Clear catalog data"
+        },
+        "answers": {
+          "label": "Remembered answers",
+          "description": "Searches, albums and artists remembered from the catalog, so pages open without asking again. Each one expires on its own, and expired ones are removed every night.",
+          "inDatabase": "{{size}} inside the database",
+          "empty": "Empty"
+        }
+      },
+      "temp": {
+        "title": "Temporary files",
+        "loading": "Loading...",
+        "loadError": "Failed to load",
+        "uploads": {
+          "label": "Unfinished uploads",
+          "description": "Files added with Import files that have not finished. A batch left alone for 7 days is removed, unless one of its files waits for your choice."
+        },
+        "leftovers": {
+          "label": "Left in the downloads folder",
+          "description": "Files in the downloads folder that no request is using. Synthseek never deletes them on its own, because your download client uses this folder too.",
+          "unit_one": "file",
+          "unit_other": "files",
+          "none": "None",
+          "show_one": "Show the file",
+          "show_other": "Show the {{count}} files",
+          "hide": "Hide files",
+          "waiting": "Not checked while a download is running. Look again when the queue is idle.",
+          "loadError": "Failed to load the files",
+          "truncated": "Showing the {{shown}} largest of {{total}} files.",
+          "delete": {
+            "action": "Delete",
+            "confirmTitle": "Delete this file?",
+            "confirmMessage": "{{name}} ({{size}}) is deleted from the downloads folder for good. It does not go to the recycle bin.",
+            "confirm": "Delete file"
+          }
+        },
+        "folders": {
+          "label": "Empty folders",
+          "description": "Folders a finished download left behind with nothing inside.",
+          "value": "{{empty}} of {{total}} folders",
+          "none": "None",
+          "action": "Remove empty folders",
+          "locked": "No empty folders.",
+          "confirmTitle_one": "Remove the empty folder?",
+          "confirmTitle_other": "Remove {{count}} empty folders?",
+          "confirmMessage": "Only folders with nothing inside are removed from the downloads folder. No file is touched."
+        }
+      },
+      "database": {
+        "title": "Database",
+        "loading": "Loading database...",
+        "loadError": "Failed to load the database size",
+        "size": {
+          "label": "Size on disk",
+          "description": "Your requests, the library index, settings and history."
+        },
+        "copies": {
+          "label": "Copies kept before updates",
+          "description_one": "A copy of the database is saved before an update changes it. The newest one is kept.",
+          "description_other": "A copy of the database is saved before an update changes it. The {{count}} newest are kept.",
+          "unit_one": "copy",
+          "unit_other": "copies"
+        }
+      }
     },
     "downloadedAlbums": {
       "title": "Downloaded albums",
@@ -3198,6 +3375,21 @@
           "title": "A setting was ignored",
           "effect": "{{name}} holds an invalid value, so Synthseek started without it.",
           "fix": "Correct it or remove it from the container environment, then restart."
+        },
+        "data_low_space": {
+          "title": "The data folder is low on space",
+          "effect": "{{free}} free on the disk that holds it. If it fills up, Synthseek cannot save requests, settings or covers.",
+          "fix": "Free up room on that disk. Settings, Maintenance, Disk shows what Synthseek keeps there and what can be cleared."
+        },
+        "downloads_low_space": {
+          "title": "The downloads folder is low on space",
+          "effect": "{{free}} free on the disk that holds it. If it fills up, downloads fail.",
+          "fix": "Free up room on that disk. Settings, Maintenance, Disk lists what finished downloads left there."
+        },
+        "library_low_space": {
+          "title": "A library path is low on space",
+          "effect": "{{free}} free on the disk that holds {{label}}. If it fills up, new music cannot be added to it.",
+          "fix": "Free up room on that disk."
         }
       }
     }

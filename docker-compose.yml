@@ -35,7 +35,7 @@ services:
 
       # Upgrading from v1.x to v2.0.0? You MUST add your existing integration values below for the
       # first boot only. Synthseek will migrate them into the Settings database automatically.
-      # After the first successful boot you can remove them — everything lives in Settings from then on.
+      # After the first successful boot you can remove them: everything lives in Settings from then on.
       # New installs can ignore this section entirely and configure everything from the Settings UI.
 
       # - ADMIN_MIGRATION_EMAIL=you@example.com
@@ -56,3 +56,9 @@ services:
       timeout: 10s
       retries: 3
       start_period: 120s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

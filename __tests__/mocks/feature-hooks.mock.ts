@@ -11,6 +11,7 @@ type SettingsOutput = RouterOutputs["settings"]["get"];
 type UsersOutput = RouterOutputs["users"]["list"];
 type JobsOutput = RouterOutputs["jobs"]["list"];
 type LogTailOutput = RouterOutputs["logs"]["tail"];
+type LogStatusOutput = RouterOutputs["logs"]["status"];
 type ApiKeysOutput = RouterOutputs["apiKeys"]["list"];
 type SlskdStatusOutput = RouterOutputs["settings"]["slskdStatus"];
 type LidarrStatusOutput = RouterOutputs["settings"]["lidarrStatus"];
@@ -136,6 +137,8 @@ export function createMockSettings(overrides: Partial<SettingsOutput> = {}): Set
       migrationCompleted: true,
       instanceId: "instance-001",
       logLevel: "INFO",
+      artworkCacheMaxSizeMb: 1024,
+      logMaxSizeMb: 50,
     },
     users: { requireApprovalForMembers: false },
     connectApps: { subsonicEnabled: false, subsonicTranscodingEnabled: false },
@@ -242,6 +245,21 @@ export const createMockUseLogTail = (
   queryOverrides: Partial<MockQueryResult<LogTailOutput>> = {}
 ): MockQueryResult<LogTailOutput> =>
   createMockQuery({ file: "synthseek.log", entries: [createMockLogEntry()], ...overrides }, queryOverrides);
+
+export function createMockLogStatus(overrides: Partial<LogStatusOutput> = {}): LogStatusOutput {
+  return {
+    sizeBytes: 20 * 1024 * 1024,
+    maxSizeBytes: 50 * 1024 * 1024,
+    oldestLineAt: new Date(2026, 5, 6, 12),
+    trimming: false,
+    ...overrides,
+  };
+}
+
+export const createMockUseLogStatus = (
+  overrides: Partial<LogStatusOutput> = {},
+  queryOverrides: Partial<MockQueryResult<LogStatusOutput>> = {}
+): MockQueryResult<LogStatusOutput> => createMockQuery(createMockLogStatus(overrides), queryOverrides);
 
 export function createMockApiKey(overrides: Partial<ApiKeysOutput[number]> = {}): ApiKeysOutput[number] {
   return {

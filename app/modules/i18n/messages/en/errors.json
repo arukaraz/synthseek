@@ -507,6 +507,30 @@
     "title": "That file is gone",
     "description": "It is no longer in the recycle bin. The retention sweep may have cleared it."
   },
+  "DOWNLOADS_FOLDER_UNAVAILABLE": {
+    "title": "The downloads folder cannot be used",
+    "description": "Synthseek could not read or change the downloads folder. Check that it is mounted and that Synthseek can write to it."
+  },
+  "DOWNLOADS_LEFTOVER_PATH_REFUSED": {
+    "title": "That is not a file here",
+    "description": "That path is not a file inside the downloads folder, so nothing was deleted."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_FOUND": {
+    "title": "That file is gone",
+    "description": "That file is no longer there. Refresh the list to see what is left."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_A_FILE": {
+    "title": "Only a file can be deleted here",
+    "description": "That is a folder or something else, so it was left alone."
+  },
+  "DOWNLOADS_LEFTOVER_IN_USE": {
+    "title": "That file may still be in use",
+    "description": "A request may still be using that file, so it was left alone. Try again once the request is done."
+  },
+  "DOWNLOADS_LEFTOVER_TOO_RECENT": {
+    "title": "That file changed too recently",
+    "description": "That file changed in the last day, so it was left alone in case something is still writing it. Try again tomorrow."
+  },
   "RECYCLE_BIN_DESTINATION_TAKEN": {
     "title": "Something is already there",
     "description": "A file already sits where this one came from, so restoring it would overwrite that one. Move or rename it first."

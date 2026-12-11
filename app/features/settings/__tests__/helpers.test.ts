@@ -11,7 +11,9 @@ import {
   describeInterval,
   formatNextRun,
   isAdminOnlySettingsPath,
+  isDiskLowSpaceProblem,
   isPathWithin,
+  isUpcomingProblem,
   lidarrChainStatus,
   serverChainStatus,
   serverConnections,
@@ -20,7 +22,7 @@ import {
   sourceChainStatus,
   sourceOrderOf,
 } from "../helpers";
-import type { DownloadSourcesAvailability, DownloadSourcesConfig } from "../types";
+import type { DownloadSourcesAvailability, DownloadSourcesConfig, SystemProblem } from "../types";
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
@@ -41,7 +43,7 @@ describe("isPathWithin", () => {
 describe("settingsPageAt", () => {
   it("finds the page owning a nested path", () => {
     expect(settingsPageAt("/settings/library/scan")).toBe(SETTINGS_PAGE_BY_ID.library);
-    expect(settingsPageAt("/settings/maintenance/recycle-bin")).toBe(SETTINGS_PAGE_BY_ID.maintenance);
+    expect(settingsPageAt("/settings/maintenance/disk")).toBe(SETTINGS_PAGE_BY_ID.maintenance);
     expect(settingsPageAt("/settings/connections/apps")).toBe(SETTINGS_PAGE_BY_ID.connections);
     expect(settingsPageAt("/settings/customization/board")).toBe(SETTINGS_PAGE_BY_ID.customization);
   });
@@ -344,5 +346,42 @@ describe("lidarrChainStatus", () => {
 
   it("treats an unknown health as not configured", () => {
     expect(lidarrChainStatus(undefined)).toEqual({ tone: "muted", label: enSettings.lidarr.status.notConfigured });
+  });
+});
+
+describe("isUpcomingProblem", () => {
+  const upcoming: SystemProblem[] = [
+    { kind: "acoustid_user_key_soon", requiredFrom: new Date("2027-01-01T00:00:00Z") },
+    { kind: "data_low_space", freeBytes: 4 * 1024 ** 3 },
+    { kind: "downloads_low_space", freeBytes: 4 * 1024 ** 3 },
+    { kind: "library_low_space", label: "Main", freeBytes: 4 * 1024 ** 3 },
+  ];
+  const limiting: SystemProblem[] = [
+    { kind: "downloads_unwritable", path: "/downloads", puid: "1000", pgid: "1000" },
+    { kind: "catalog_unreachable" },
+    { kind: "config_value_ignored", name: "ADMIN_MIGRATION_EMAIL" },
+  ];
+
+  it.each(upcoming.map((problem) => [problem.kind, problem] as const))(
+    "treats %s as nothing limited yet",
+    (_kind, problem) => {
+      expect(isUpcomingProblem(problem)).toBe(true);
+    }
+  );
+
+  it.each(limiting.map((problem) => [problem.kind, problem] as const))(
+    "treats %s as already limiting",
+    (_kind, problem) => {
+      expect(isUpcomingProblem(problem)).toBe(false);
+    }
+  );
+});
+
+describe("isDiskLowSpaceProblem", () => {
+  it("accepts the data and downloads folders and refuses a library path", () => {
+    expect(isDiskLowSpaceProblem({ kind: "data_low_space", freeBytes: 1 })).toBe(true);
+    expect(isDiskLowSpaceProblem({ kind: "downloads_low_space", freeBytes: 1 })).toBe(true);
+    expect(isDiskLowSpaceProblem({ kind: "library_low_space", label: "Main", freeBytes: 1 })).toBe(false);
+    expect(isDiskLowSpaceProblem({ kind: "catalog_unreachable" })).toBe(false);
   });
 });

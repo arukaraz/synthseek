@@ -81,6 +81,19 @@ describe("OverviewProblems", () => {
     expect(screen.getAllByRole("alert")).toHaveLength(1);
   });
 
+  it.each<SystemProblem>([
+    { kind: "data_low_space", freeBytes: 4 * 1024 ** 3 },
+    { kind: "downloads_low_space", freeBytes: 4 * 1024 ** 3 },
+    { kind: "library_low_space", label: "Main", freeBytes: 4 * 1024 ** 3 },
+  ])("shows $kind as a warning that limits nothing yet", (problem) => {
+    state.problems = [problem];
+    render(<OverviewProblems />);
+    const upcoming = screen.getByRole("status");
+    expect(upcoming).toHaveTextContent(t(`maintenance.systemStatus.problems.${problem.kind}.title`));
+    expect(upcoming).toHaveTextContent(t("overview.problems.upcomingBody"));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("sends each fix to the system status page", async () => {
     state.problems = [{ kind: "catalog_unreachable" }, { kind: "config_value_ignored", name: "ADMIN_MIGRATION_EMAIL" }];
     render(<OverviewProblems />);

@@ -12,6 +12,7 @@ export function SettingsNumberInput({
   min,
   max,
   step,
+  inputMode = "numeric",
   suffix,
   disabled,
   className,
@@ -32,7 +33,7 @@ export function SettingsNumberInput({
       <Input
         id={id}
         type="number"
-        inputMode="numeric"
+        inputMode={inputMode}
         value={shown}
         min={min}
         max={max}

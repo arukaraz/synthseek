@@ -19,6 +19,19 @@ async function redirectTarget(pathname: string): Promise<string | null> {
   return null;
 }
 
+describe("the redirect of the old recycle bin tab", () => {
+  const diskTab = SETTINGS_TABS.maintenance.find((tab) => tab.attentionKey === "disk");
+
+  it("sends the old address to the Disk tab", async () => {
+    expect(await redirectTarget("/settings/maintenance/recycle-bin")).toBe("/settings/maintenance/disk");
+    expect(diskTab?.href).toBe("/settings/maintenance/disk");
+  });
+
+  it("does not redirect the new address", async () => {
+    expect(await redirectTarget("/settings/maintenance/disk")).toBeNull();
+  });
+});
+
 describe("the redirects of the Calendar settings section", () => {
   const [calendarTab, followingTab] = SETTINGS_TABS.releases;
 

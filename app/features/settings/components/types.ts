@@ -36,6 +36,7 @@ export interface SettingsTabItem {
   label: string;
   icon: LucideIcon;
   count?: number;
+  attention?: boolean;
 }
 
 export interface SettingsTabsProps {
@@ -99,6 +100,7 @@ export interface SettingsNumberInputProps {
   min?: number;
   max?: number;
   step?: number;
+  inputMode?: "numeric" | "decimal";
   suffix?: string;
   disabled?: boolean;
   className?: string;

@@ -1,7 +1,15 @@
 import { matchesTerms, searchTerms } from "@utils/search";
 
-import { REFRESH_INTERVAL_VALUES } from "./constants";
+import { BYTES_PER_MIB, LOG_LIMIT_UNIT, REFRESH_INTERVAL_VALUES } from "./constants";
 import type { LogEntry } from "./types";
+
+export function formatLogLimit(maxSizeBytes: number): string {
+  return `${Number((maxSizeBytes / BYTES_PER_MIB).toFixed(2))} ${LOG_LIMIT_UNIT}`;
+}
+
+export function logBytesToDrop(draftMebibytes: number, sizeBytes: number): number {
+  return Math.max(sizeBytes - draftMebibytes * BYTES_PER_MIB, 0);
+}
 
 export function isRefreshOption(raw: string): boolean {
   return REFRESH_INTERVAL_VALUES.some((value) => value === raw);

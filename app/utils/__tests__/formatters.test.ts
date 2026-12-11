@@ -5,8 +5,10 @@ import {
   formatYear,
   formatRelativeTime,
   formatBytes,
+  formatBytesParts,
   formatDuration,
   formatElapsed,
+  formatMonthYear,
   formatShortDate,
   formatTimestamp,
   formatTotalDuration,
@@ -169,6 +171,20 @@ describe("formatShortDate", () => {
   });
 });
 
+describe("formatMonthYear", () => {
+  it("renders the month and the year of a date", () => {
+    const result = formatMonthYear(new Date("2026-06-04T04:15:00"));
+    expect(result).toContain("2026");
+    expect(result).toContain("Jun");
+  });
+
+  it("does not render the day or a time", () => {
+    const result = formatMonthYear(new Date("2026-06-04T04:15:00"));
+    expect(result).not.toContain("4");
+    expect(result).not.toMatch(/\d{1,2}:\d{2}/);
+  });
+});
+
 describe("formatTrackDuration", () => {
   it("formats 0ms as 0:00", () => {
     expect(formatTrackDuration(0)).toBe("0:00");
@@ -225,6 +241,31 @@ describe("formatBytes", () => {
   it("caps at terabytes", () => {
     expect(formatBytes(3 * 1024 ** 4)).toBe("3.0 TB");
     expect(formatBytes(1024 ** 5)).toBe("1024.0 TB");
+  });
+});
+
+describe("formatBytesParts", () => {
+  it("returns zero bytes for zero, negative and non-finite input", () => {
+    expect(formatBytesParts(0)).toEqual({ value: "0", unit: "B" });
+    expect(formatBytesParts(-1)).toEqual({ value: "0", unit: "B" });
+    expect(formatBytesParts(Number.NaN)).toEqual({ value: "0", unit: "B" });
+  });
+
+  it("returns whole bytes under a kilobyte", () => {
+    expect(formatBytesParts(512)).toEqual({ value: "512", unit: "B" });
+  });
+
+  it("returns the number and the unit apart", () => {
+    expect(formatBytesParts(1536)).toEqual({ value: "1.5", unit: "KB" });
+    expect(formatBytesParts(2.5 * 1024 ** 3)).toEqual({ value: "2.5", unit: "GB" });
+    expect(formatBytesParts(1024 ** 5)).toEqual({ value: "1024.0", unit: "TB" });
+  });
+
+  it("joins back into what formatBytes returns", () => {
+    for (const bytes of [0, 7, 1536, 5 * 1024 ** 2, 3 * 1024 ** 4]) {
+      const { value, unit } = formatBytesParts(bytes);
+      expect(`${value} ${unit}`).toBe(formatBytes(bytes));
+    }
   });
 });
 

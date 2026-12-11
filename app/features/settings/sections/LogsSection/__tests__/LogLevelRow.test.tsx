@@ -21,7 +21,9 @@ vi.mock("@hooks/api/mutations/settings/useUpdateLogLevel", () => ({
   useUpdateLogLevel: () => updateLogLevel,
 }));
 
-import { LogLevelCard } from "../LogLevelCard";
+import { LogLevelRow } from "../LogLevelRow";
+
+const copy = enSettings.logs.configuration.level;
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
@@ -34,38 +36,36 @@ afterEach(() => {
   updateLogLevel = createMockMutation();
 });
 
-describe("LogLevelCard", () => {
-  it("renders the level card title", () => {
-    render(<LogLevelCard />);
-    expect(screen.getByText(enSettings.logs.level.title)).toBeInTheDocument();
+describe("LogLevelRow", () => {
+  it("renders the label and description", () => {
+    render(<LogLevelRow />);
+    expect(screen.getByText(copy.label)).toBeInTheDocument();
+    expect(screen.getByText(copy.description)).toBeInTheDocument();
   });
 
   it("shows the loading label while settings load", () => {
     settingsQuery = createMockQuery<SettingsOutput | undefined>(undefined, { isLoading: true });
-    render(<LogLevelCard />);
-    expect(screen.getByText(enSettings.logs.level.loading)).toBeInTheDocument();
+    render(<LogLevelRow />);
+    expect(screen.getByText(copy.loading)).toBeInTheDocument();
   });
 
   it("checks the radio matching the current log level", () => {
     settingsQuery = createMockQuery<SettingsOutput | undefined>(
       createMockSettings({ system: { ...createMockSettings().system, logLevel: "WARN" } })
     );
-    render(<LogLevelCard />);
-    expect(screen.getByRole("radio", { name: enSettings.logs.level.options.warn })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    );
+    render(<LogLevelRow />);
+    expect(screen.getByRole("radio", { name: copy.options.warn })).toHaveAttribute("aria-checked", "true");
   });
 
   it("dispatches the chosen level through the mutation", async () => {
-    render(<LogLevelCard />);
-    await userEvent.click(screen.getByRole("radio", { name: enSettings.logs.level.options.debug }));
+    render(<LogLevelRow />);
+    await userEvent.click(screen.getByRole("radio", { name: copy.options.debug }));
     expect(updateLogLevel.mutate).toHaveBeenCalledWith({ level: "DEBUG" });
   });
 
   it("disables the control while the mutation is pending", () => {
     updateLogLevel = createMockMutation({ isPending: true });
-    render(<LogLevelCard />);
-    expect(screen.getByRole("radio", { name: enSettings.logs.level.options.info })).toBeDisabled();
+    render(<LogLevelRow />);
+    expect(screen.getByRole("radio", { name: copy.options.info })).toBeDisabled();
   });
 });

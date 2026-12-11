@@ -14,19 +14,21 @@ export type DownloadedAlbum = inferRouterOutputs<AppRouter>["settings"]["stagedR
 export type DownloadedAlbumFilter = "all" | DownloadedAlbum["source"];
 
 export type SystemProblemCopyParams = Partial<
-  Record<"path" | "puid" | "pgid" | "name" | "label" | "date" | "code", string>
+  Record<"path" | "puid" | "pgid" | "name" | "label" | "date" | "code" | "free", string>
 >;
 
 export interface SystemProblemRowProps {
   problem: SystemProblem;
 }
 
-export interface MaintenancePageProps {
+export interface MaintenanceHeadingProps {
   surface: MaintenanceSurfaceKey;
   descriptionAsTooltip?: boolean;
-  children: ReactNode;
 }
 
+export interface MaintenancePageProps extends MaintenanceHeadingProps {
+  children: ReactNode;
+}
 export type QuarantineGroup = inferRouterOutputs<AppRouter>["settings"]["quarantine"]["list"][number];
 
 export interface QuarantineGroupRowProps {
@@ -90,4 +92,71 @@ export interface RejectCopiesDialogProps {
 
 export interface ComparatorTransportProps {
   comparison: CopyComparison;
+}
+
+export type DiskUsage = inferRouterOutputs<AppRouter>["settings"]["disk"]["usage"];
+
+export type DiskUseRowKey =
+  | "covers"
+  | "recycleBin"
+  | "heldForReview"
+  | "database"
+  | "unfinishedUploads"
+  | "leftovers"
+  | "downloadedAlbums";
+
+export type DiskUseState = "measured" | "unread" | "unchecked" | "counting";
+
+export type DiskUseDetail =
+  | { kind: "limit"; maxSizeBytes: number }
+  | { kind: "overLimit"; maxSizeBytes: number }
+  | { kind: "files" | "batches" | "albums"; count: number };
+
+export type DiskUseTarget = { kind: "jump"; anchor: string } | { kind: "link"; href: string };
+
+export interface DiskUseRowModel {
+  key: DiskUseRowKey;
+  state: DiskUseState;
+  sizeBytes: number;
+  detail: DiskUseDetail | null;
+  target: DiskUseTarget;
+}
+
+export interface DiskUseGroups {
+  data: DiskUseRowModel[];
+  downloads: DiskUseRowModel[];
+}
+
+export interface DiskUseRowProps {
+  row: DiskUseRowModel;
+  scaleBytes: number;
+}
+
+export interface DiskUseGroupProps {
+  group: keyof DiskUseGroups;
+  rows: DiskUseRowModel[];
+  scaleBytes: number;
+}
+
+export interface CoversLimitDraft {
+  limitGb: number;
+}
+
+export type DiskLeftovers = inferRouterOutputs<AppRouter>["settings"]["disk"]["leftovers"];
+
+export type DiskLeftoverFile = DiskLeftovers["files"][number];
+
+export interface DiskFigureProps {
+  value: string;
+  unit?: string;
+  detail?: string;
+}
+
+export interface LeftoverParts {
+  name: string;
+  folder: string;
+}
+
+export interface LeftoversListProps {
+  open: boolean;
 }

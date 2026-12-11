@@ -507,6 +507,30 @@
     "title": "Ce fichier a disparu",
     "description": "Il n'est plus dans la corbeille. Le nettoyage de rétention l'a peut-être supprimé."
   },
+  "DOWNLOADS_FOLDER_UNAVAILABLE": {
+    "title": "Le dossier de téléchargements est inutilisable",
+    "description": "Synthseek n'a pas pu lire ni modifier le dossier de téléchargements. Vérifiez qu'il est monté et que Synthseek peut y écrire."
+  },
+  "DOWNLOADS_LEFTOVER_PATH_REFUSED": {
+    "title": "Ce n'est pas un fichier d'ici",
+    "description": "Ce chemin n'est pas un fichier du dossier de téléchargements, donc rien n'a été supprimé."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_FOUND": {
+    "title": "Ce fichier a disparu",
+    "description": "Ce fichier n'est plus là. Actualisez la liste pour voir ce qui reste."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_A_FILE": {
+    "title": "Seul un fichier peut être supprimé ici",
+    "description": "C'est un dossier ou autre chose, donc il a été laissé tel quel."
+  },
+  "DOWNLOADS_LEFTOVER_IN_USE": {
+    "title": "Ce fichier est peut-être encore utilisé",
+    "description": "Une demande utilise peut-être encore ce fichier, il a donc été laissé tel quel. Réessayez quand la demande sera terminée."
+  },
+  "DOWNLOADS_LEFTOVER_TOO_RECENT": {
+    "title": "Ce fichier a été modifié trop récemment",
+    "description": "Ce fichier a changé au cours du dernier jour, il a donc été laissé tel quel au cas où quelque chose l'écrirait encore. Réessayez demain."
+  },
   "RECYCLE_BIN_DESTINATION_TAKEN": {
     "title": "Il y a déjà quelque chose",
     "description": "Un fichier occupe déjà l'emplacement d'origine, le restaurer l'écraserait. Déplacez-le ou renommez-le d'abord."

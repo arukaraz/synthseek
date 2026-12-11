@@ -507,6 +507,30 @@
     "title": "Ese fichero ya no está",
     "description": "Ya no está en la papelera. Puede que el barrido de retención lo haya limpiado."
   },
+  "DOWNLOADS_FOLDER_UNAVAILABLE": {
+    "title": "No se puede usar la carpeta de descargas",
+    "description": "Synthseek no pudo leer ni cambiar la carpeta de descargas. Comprueba que esté montada y que Synthseek pueda escribir en ella."
+  },
+  "DOWNLOADS_LEFTOVER_PATH_REFUSED": {
+    "title": "Eso no es un fichero de aquí",
+    "description": "Esa ruta no es un fichero dentro de la carpeta de descargas, así que no se borró nada."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_FOUND": {
+    "title": "Ese fichero ya no está",
+    "description": "Ese fichero ya no está ahí. Actualiza la lista para ver lo que queda."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_A_FILE": {
+    "title": "Aquí solo se puede borrar un fichero",
+    "description": "Eso es una carpeta u otra cosa, así que se dejó como estaba."
+  },
+  "DOWNLOADS_LEFTOVER_IN_USE": {
+    "title": "Puede que ese fichero siga en uso",
+    "description": "Puede que una petición siga usando ese fichero, así que se dejó como estaba. Inténtalo de nuevo cuando termine la petición."
+  },
+  "DOWNLOADS_LEFTOVER_TOO_RECENT": {
+    "title": "Ese fichero cambió hace muy poco",
+    "description": "Ese fichero cambió en el último día, así que se dejó como estaba por si algo aún lo está escribiendo. Inténtalo de nuevo mañana."
+  },
   "RECYCLE_BIN_DESTINATION_TAKEN": {
     "title": "Ya hay algo ahí",
     "description": "Hay un fichero donde estaba este, así que restaurarlo lo sobrescribiría. Muévelo o renómbralo primero."

@@ -1618,16 +1618,45 @@
     "toolsDocs": "Alle Tools in der Dokumentation ansehen"
   },
   "logs": {
-    "level": {
-      "title": "Ebene",
-      "description": "Lege die Ausführlichkeit der Protokollierung fest.",
-      "loading": "Wird geladen…",
-      "ariaLabel": "Protokollebene des Servers",
-      "options": {
-        "debug": "Debug",
-        "info": "Info",
-        "warn": "Warnung",
-        "error": "Fehler"
+    "configuration": {
+      "title": "Konfiguration",
+      "description": "Wie viel der Server aufschreibt und wie viel davon behalten wird.",
+      "loading": "Protokollstatus wird geladen...",
+      "loadError": "Protokollstatus konnte nicht geladen werden",
+      "clear": {
+        "action": "Protokolle löschen",
+        "locked": "Die Protokolle sind bereits leer.",
+        "confirmTitle": "Protokolle löschen?",
+        "confirmMessage": "Jede Zeile, die der Server aufgeschrieben hat, wird entfernt. Sonst ändert sich nichts, und neue Zeilen werden ab jetzt geschrieben.",
+        "confirm": "Protokolle löschen"
+      },
+      "level": {
+        "label": "Protokollebene",
+        "description": "Lege die Ausführlichkeit der Protokollierung fest.",
+        "loading": "Wird geladen…",
+        "ariaLabel": "Protokollebene des Servers",
+        "options": {
+          "debug": "Debug",
+          "info": "Info",
+          "warn": "Warnung",
+          "error": "Fehler"
+        }
+      },
+      "size": {
+        "label": "Größe auf der Festplatte",
+        "description": "Platz, den die Protokolldateien jetzt belegen, und das Maximum, das sie belegen dürfen.",
+        "value": "{{size}} von {{limit}}",
+        "trimming": "Die ältesten Zeilen werden entfernt, damit das Limit eingehalten wird"
+      },
+      "oldest": {
+        "label": "Älteste Zeile",
+        "description": "Wie weit die Protokolle zurückreichen."
+      },
+      "limit": {
+        "label": "Protokolle behalten bis",
+        "description": "Erreichen die Protokolle diese Größe, werden die ältesten Zeilen entfernt.",
+        "warning": "Beim Speichern werden etwa {{size}} der ältesten Zeilen entfernt.",
+        "ariaLabel": "Protokolle behalten bis, in Megabyte"
       }
     },
     "viewer": {
@@ -2041,6 +2070,7 @@
       }
     },
     "tabs": {
+      "attention": "Braucht Aufmerksamkeit",
       "customization": {
         "theme": "Design",
         "board": "Board"
@@ -2057,7 +2087,7 @@
       "maintenance": {
         "review": "Prüfung",
         "duplicates": "Duplikate",
-        "recycleBin": "Papierkorb",
+        "disk": "Festplatte",
         "downloadedAlbums": "Heruntergeladene Alben",
         "quarantine": "Quarantäne",
         "systemStatus": "Systemstatus"
@@ -2104,6 +2134,16 @@
         "language": "englisch spanisch französisch deutsch",
         "members": "rolle vertrauenswürdig kontingent anfrage voreinstellung qualität format",
         "signIn": "login einloggen anmeldung hintergrund cover mosaik öffentlich besucher anonym",
+        "disk": "speicher platz größe belegung aufräumen leeren cover temporäre dateien",
+        "recycleBin": "gelöscht dateien wiederherstellen leeren",
+        "covers": "cover albumcover bilder cache festplatte größe löschen",
+        "coversLimit": "cover cache limit maximum größe festplatte",
+        "logLevel": "protokolle logs ebene ausführlichkeit debug info warnung fehler",
+        "logLimit": "protokolle logs limit maximum größe rotation festplatte",
+        "catalog": "cache katalog metadaten suche alben künstler löschen",
+        "leftovers": "cache festplatte reste dateien temporär downloads ordner leer aufräumen",
+        "emptyFolders": "cache festplatte downloads ordner aufräumen temporär",
+        "databaseCopies": "cache festplatte datenbank sicherung kopie update",
         "oidc": "sso single sign-on openid oidc authentik authelia keycloak aussteller client id geheimnis rückruf weiterleitung uri",
         "signInMode": "sso single sign-on anbieter zuerst weiterleitung automatisch passwortformular lokal",
         "accountCreation": "sso single sign-on jellyfin neue konten registrierung freigabe wartend",
@@ -3119,9 +3159,146 @@
       "title": "Doppelte Titel",
       "description": "Songs mit mehr als einer Kopie auf der Festplatte, die auf deine Entscheidung warten. Hör sie dir an und behalte die, die du willst."
     },
-    "recycleBin": {
-      "title": "Papierkorb",
-      "description": "Aus deiner Bibliothek entfernte Dateien, aufbewahrt damit eine falsche Entscheidung umkehrbar bleibt."
+    "disk": {
+      "title": "Festplatte",
+      "description": "Was Synthseek neben deiner Bibliothek auf der Festplatte ablegt: wie viel Platz jeder Teil belegt und was ihn aufräumt.",
+      "lowSpaceBody": "{{free}} frei auf der Festplatte, auf der er liegt. Die Liste unten zeigt, was Synthseek dort ablegt.",
+      "use": {
+        "title": "Festplattenbelegung",
+        "loading": "Festplattenbelegung wird geladen...",
+        "loadError": "Festplattenbelegung konnte nicht geladen werden",
+        "groups": {
+          "data": "Im Datenordner",
+          "downloads": "Im Download-Ordner"
+        },
+        "rows": {
+          "covers": "Cover",
+          "recycleBin": "Papierkorb",
+          "heldForReview": "Zur Prüfung zurückgehalten",
+          "database": "Datenbank",
+          "unfinishedUploads": "Unfertige Uploads",
+          "leftovers": "Reste fertiger Downloads",
+          "downloadedAlbums": "Heruntergeladene Alben"
+        },
+        "empty": "Leer",
+        "states": {
+          "unread": "Konnte nicht gelesen werden",
+          "unchecked": "Wird nicht geprüft, solange ein Download läuft",
+          "counting": "Cover werden gezählt..."
+        },
+        "detail": {
+          "limit": "Limit {{size}}",
+          "overLimit": "über dem Limit von {{size}}",
+          "files_one": "{{count}} Datei",
+          "files_other": "{{count}} Dateien",
+          "batches_one": "{{count}} Stapel",
+          "batches_other": "{{count}} Stapel",
+          "albums_one": "{{count}} Album",
+          "albums_other": "{{count}} Alben"
+        }
+      },
+      "covers": {
+        "title": "Cover",
+        "loading": "Cover werden geladen...",
+        "loadError": "Cover konnten nicht geladen werden",
+        "counting": "Cover werden gezählt...",
+        "clear": {
+          "action": "Cover löschen",
+          "locked": "Noch keine Cover auf der Festplatte.",
+          "confirmTitle": "Cover löschen?",
+          "confirmMessage": "Jedes auf der Festplatte gespeicherte Cover wird entfernt. Jedes wird beim nächsten Anzeigen erneut geladen, daher füllen sich die Cover auf den Seiten eine Weile langsamer. Deine Musikdateien bleiben unberührt.",
+          "confirm": "Cover löschen"
+        },
+        "size": {
+          "label": "Größe auf der Festplatte",
+          "description": "Aus dem Katalog geladene Cover, gespeichert, damit Seiten schnell laden. Ein entferntes Cover wird beim nächsten Anzeigen erneut geladen.",
+          "value": "{{size}} von {{limit}}",
+          "trimming": "Die am längsten nicht gezeigten Cover werden entfernt, damit das Limit eingehalten wird"
+        },
+        "files": {
+          "label": "Dateien",
+          "description": "Auf der Festplatte gespeicherte Cover, in jeder Größe, in der sie gezeigt wurden."
+        },
+        "limit": {
+          "label": "Cover behalten bis",
+          "description": "Erreichen die Cover diese Größe, werden die am längsten nicht gezeigten entfernt, um Platz zu schaffen.",
+          "warning": "Beim Speichern werden etwa {{size}} der am längsten nicht gezeigten Cover entfernt.",
+          "ariaLabel": "Cover behalten bis, in Gigabyte"
+        }
+      },
+      "catalog": {
+        "title": "Katalogdaten",
+        "loading": "Katalogdaten werden geladen...",
+        "loadError": "Katalogdaten konnten nicht geladen werden",
+        "clear": {
+          "action": "Katalogdaten löschen",
+          "locked": "Noch nichts gemerkt.",
+          "confirmTitle": "Katalogdaten löschen?",
+          "confirmMessage": "Was sich Synthseek aus dem Katalog gemerkt hat, wird entfernt. Seiten fragen den Katalog beim nächsten Öffnen erneut, daher laden sie eine Weile langsamer.",
+          "confirm": "Katalogdaten löschen"
+        },
+        "answers": {
+          "label": "Gemerkte Antworten",
+          "description": "Aus dem Katalog gemerkte Suchen, Alben und Künstler, damit sich Seiten ohne erneute Anfrage öffnen. Jede läuft von selbst ab, und abgelaufene werden jede Nacht entfernt.",
+          "inDatabase": "{{size}} in der Datenbank",
+          "empty": "Leer"
+        }
+      },
+      "temp": {
+        "title": "Temporäre Dateien",
+        "loading": "Wird geladen...",
+        "loadError": "Konnte nicht geladen werden",
+        "uploads": {
+          "label": "Unfertige Uploads",
+          "description": "Mit Dateien importieren hinzugefügte Dateien, die noch nicht fertig sind. Ein Stapel, der 7 Tage liegen bleibt, wird entfernt, es sei denn, eine seiner Dateien wartet auf deine Entscheidung."
+        },
+        "leftovers": {
+          "label": "Im Download-Ordner übrig",
+          "description": "Dateien im Download-Ordner, die keine Anfrage verwendet. Synthseek löscht sie nie von selbst, weil auch dein Download-Client diesen Ordner nutzt.",
+          "unit_one": "Datei",
+          "unit_other": "Dateien",
+          "none": "Keine",
+          "show_one": "Die Datei anzeigen",
+          "show_other": "Die {{count}} Dateien anzeigen",
+          "hide": "Dateien ausblenden",
+          "waiting": "Wird nicht geprüft, solange ein Download läuft. Sieh später noch einmal nach, wenn die Warteschlange leer ist.",
+          "loadError": "Dateien konnten nicht geladen werden",
+          "truncated": "Die {{shown}} größten von {{total}} Dateien werden angezeigt.",
+          "delete": {
+            "action": "Löschen",
+            "confirmTitle": "Diese Datei löschen?",
+            "confirmMessage": "{{name}} ({{size}}) wird endgültig aus dem Download-Ordner gelöscht. Sie landet nicht im Papierkorb.",
+            "confirm": "Datei löschen"
+          }
+        },
+        "folders": {
+          "label": "Leere Ordner",
+          "description": "Ordner, die ein fertiger Download ohne Inhalt zurückgelassen hat.",
+          "value": "{{empty}} von {{total}} Ordnern",
+          "none": "Keine",
+          "action": "Leere Ordner entfernen",
+          "locked": "Keine leeren Ordner.",
+          "confirmTitle_one": "Den leeren Ordner entfernen?",
+          "confirmTitle_other": "{{count}} leere Ordner entfernen?",
+          "confirmMessage": "Nur Ordner ohne Inhalt werden aus dem Download-Ordner entfernt. Keine Datei wird angetastet."
+        }
+      },
+      "database": {
+        "title": "Datenbank",
+        "loading": "Datenbank wird geladen...",
+        "loadError": "Die Größe der Datenbank konnte nicht geladen werden",
+        "size": {
+          "label": "Größe auf der Festplatte",
+          "description": "Deine Anfragen, der Bibliotheksindex, Einstellungen und Verlauf."
+        },
+        "copies": {
+          "label": "Vor Updates behaltene Kopien",
+          "description_one": "Vor einem Update, das die Datenbank ändert, wird eine Kopie gespeichert. Die neueste bleibt erhalten.",
+          "description_other": "Vor einem Update, das die Datenbank ändert, wird eine Kopie gespeichert. Die {{count}} neuesten bleiben erhalten.",
+          "unit_one": "Kopie",
+          "unit_other": "Kopien"
+        }
+      }
     },
     "downloadedAlbums": {
       "title": "Heruntergeladene Alben",
@@ -3198,6 +3375,21 @@
           "title": "Eine Einstellung wurde ignoriert",
           "effect": "{{name}} enthält einen ungültigen Wert, daher ist Synthseek ohne ihn gestartet.",
           "fix": "Korrigiere oder entferne ihn in der Container-Umgebung und starte dann neu."
+        },
+        "data_low_space": {
+          "title": "Im Datenordner wird der Platz knapp",
+          "effect": "{{free}} frei auf der Festplatte, auf der er liegt. Wenn sie voll ist, kann Synthseek keine Anfragen, Einstellungen oder Cover speichern.",
+          "fix": "Schaffe Platz auf dieser Festplatte. Einstellungen, Wartung, Festplatte zeigt, was Synthseek dort ablegt und was sich aufräumen lässt."
+        },
+        "downloads_low_space": {
+          "title": "Im Download-Ordner wird der Platz knapp",
+          "effect": "{{free}} frei auf der Festplatte, auf der er liegt. Wenn sie voll ist, schlagen Downloads fehl.",
+          "fix": "Schaffe Platz auf dieser Festplatte. Einstellungen, Wartung, Festplatte listet auf, was fertige Downloads dort zurückgelassen haben."
+        },
+        "library_low_space": {
+          "title": "Auf einem Bibliothekspfad wird der Platz knapp",
+          "effect": "{{free}} frei auf der Festplatte, auf der {{label}} liegt. Wenn sie voll ist, lässt sich keine neue Musik hinzufügen.",
+          "fix": "Schaffe Platz auf dieser Festplatte."
         }
       }
     }

@@ -20,6 +20,7 @@ export function useEmptyRecycleBin() {
   return trpc.settings.recycleBin.empty.useMutation({
     onSuccess: ({ removedFiles }) => {
       utils.settings.recycleBin.status.invalidate();
+      utils.settings.disk.usage.invalidate();
       toast.success(i18n.t("mutations:settings.recycleBinEmptied", { count: removedFiles }));
     },
     onError: (error) => errorToast(error, "settings.recycleBinEmptyFailed"),
@@ -32,6 +33,7 @@ export function useRestoreRecycledFile() {
     onSuccess: ({ relativePath }) => {
       utils.settings.recycleBin.list.invalidate();
       utils.settings.recycleBin.status.invalidate();
+      utils.settings.disk.usage.invalidate();
       toast.success(i18n.t("mutations:settings.recycledFileRestored", { path: relativePath }));
     },
     onError: (error) => errorToast(error, "settings.recycledFileRestoreFailed"),

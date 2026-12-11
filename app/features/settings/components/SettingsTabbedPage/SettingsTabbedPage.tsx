@@ -23,6 +23,7 @@ export function SettingsTabbedPage({ pageId, children }: SettingsTabbedPageProps
     label: t(tab.labelKey),
     icon: tab.icon,
     count: tab.countKey ? counts.data?.[tab.countKey] : undefined,
+    attention: tab.attentionKey ? (counts.data?.[tab.attentionKey] ?? 0) > 0 : undefined,
   }));
 
   return (

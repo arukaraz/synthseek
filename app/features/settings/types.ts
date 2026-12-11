@@ -10,6 +10,8 @@ export type MaintenanceCounts = RouterOutputs["maintenance"]["counts"];
 
 export type SystemProblem = RouterOutputs["maintenance"]["systemStatus"]["problems"][number];
 
+export type DiskLowSpaceProblem = Extract<SystemProblem, { kind: "data_low_space" | "downloads_low_space" }>;
+
 export type JobSummary = RouterOutputs["jobs"]["list"][number];
 
 export interface NextRunParts {
@@ -85,6 +87,7 @@ export interface SettingsTab {
   labelKey: ParseKeys<"settings">;
   icon: LucideIcon;
   countKey?: keyof MaintenanceCounts;
+  attentionKey?: keyof MaintenanceCounts;
 }
 
 export interface SettingsSearchEntry {

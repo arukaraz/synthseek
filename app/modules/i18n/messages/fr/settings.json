@@ -1618,16 +1618,45 @@
     "toolsDocs": "Voir tous les outils dans la documentation"
   },
   "logs": {
-    "level": {
-      "title": "Niveau",
-      "description": "Définir le niveau de verbosité de la journalisation.",
-      "loading": "Chargement…",
-      "ariaLabel": "Niveau de journalisation du serveur",
-      "options": {
-        "debug": "Débogage",
-        "info": "Info",
-        "warn": "Avertissement",
-        "error": "Erreur"
+    "configuration": {
+      "title": "Configuration",
+      "description": "Ce que le serveur consigne, et ce qui en est conservé.",
+      "loading": "Chargement de l'état des journaux...",
+      "loadError": "Impossible de charger l'état des journaux",
+      "clear": {
+        "action": "Effacer les journaux",
+        "locked": "Les journaux sont déjà vides.",
+        "confirmTitle": "Effacer les journaux ?",
+        "confirmMessage": "Chaque ligne écrite par le serveur est supprimée. Rien d'autre ne change, et de nouvelles lignes sont écrites à partir de maintenant.",
+        "confirm": "Effacer les journaux"
+      },
+      "level": {
+        "label": "Niveau de journalisation",
+        "description": "Définir le niveau de verbosité de la journalisation.",
+        "loading": "Chargement…",
+        "ariaLabel": "Niveau de journalisation du serveur",
+        "options": {
+          "debug": "Débogage",
+          "info": "Info",
+          "warn": "Avertissement",
+          "error": "Erreur"
+        }
+      },
+      "size": {
+        "label": "Taille sur le disque",
+        "description": "Place que les fichiers de journal occupent maintenant, et le maximum qu'ils peuvent occuper.",
+        "value": "{{size}} sur {{limit}}",
+        "trimming": "Suppression des lignes les plus anciennes pour respecter la limite"
+      },
+      "oldest": {
+        "label": "Ligne la plus ancienne",
+        "description": "Jusqu'où remontent les journaux."
+      },
+      "limit": {
+        "label": "Conserver les journaux jusqu'à",
+        "description": "Quand les journaux atteignent cette taille, les lignes les plus anciennes sont supprimées.",
+        "warning": "L'enregistrement supprime environ {{size}} des lignes les plus anciennes.",
+        "ariaLabel": "Conserver les journaux jusqu'à, en mégaoctets"
       }
     },
     "viewer": {
@@ -2041,6 +2070,7 @@
       }
     },
     "tabs": {
+      "attention": "Demande votre attention",
       "customization": {
         "theme": "Thème",
         "board": "Tableau"
@@ -2057,7 +2087,7 @@
       "maintenance": {
         "review": "Révision",
         "duplicates": "Doublons",
-        "recycleBin": "Corbeille",
+        "disk": "Disque",
         "downloadedAlbums": "Albums téléchargés",
         "quarantine": "Quarantaine",
         "systemStatus": "État du système"
@@ -2104,6 +2134,16 @@
         "language": "anglais espagnol français allemand",
         "members": "rôle confiance quota préréglage demande qualité format",
         "signIn": "login connexion arrière-plan fond pochettes mosaïque public visiteurs anonymes",
+        "disk": "stockage espace taille utilisation nettoyage vider pochettes temporaires fichiers",
+        "recycleBin": "supprimés fichiers restaurer vider",
+        "covers": "pochette pochettes jaquette images cache disque taille effacer",
+        "coversLimit": "pochette pochettes cache limite maximum taille disque",
+        "logLevel": "journaux logs niveau verbosité débogage info avertissement erreur",
+        "logLimit": "journaux logs limite maximum taille rotation disque",
+        "catalog": "cache catalogue métadonnées recherche albums artistes effacer",
+        "leftovers": "cache disque restes fichiers temporaires téléchargements dossiers vides nettoyer",
+        "emptyFolders": "cache disque téléchargements dossiers nettoyer temporaires",
+        "databaseCopies": "cache disque base de données sauvegarde copie mise à jour",
         "oidc": "sso authentification unique openid oidc authentik authelia keycloak émetteur client secret retour redirection uri",
         "signInMode": "sso authentification unique fournisseur d'abord redirection automatique formulaire mot de passe local",
         "accountCreation": "sso authentification unique jellyfin nouveaux comptes inscription validation en attente",
@@ -3119,9 +3159,146 @@
       "title": "Morceaux en double",
       "description": "Morceaux ayant plus d'une copie sur le disque qui attendent votre décision. Écoutez-les et gardez celle que vous voulez."
     },
-    "recycleBin": {
-      "title": "Corbeille",
-      "description": "Fichiers retirés de votre bibliothèque, conservés pour qu'une mauvaise décision reste réversible."
+    "disk": {
+      "title": "Disque",
+      "description": "Ce que Synthseek conserve sur le disque en plus de votre bibliothèque : la place que prend chaque partie et ce qui la nettoie.",
+      "lowSpaceBody": "{{free}} libres sur le disque qui le contient. La liste ci-dessous montre ce que Synthseek y conserve.",
+      "use": {
+        "title": "Utilisation du disque",
+        "loading": "Chargement de l'utilisation du disque...",
+        "loadError": "Impossible de charger l'utilisation du disque",
+        "groups": {
+          "data": "Dans le dossier de données",
+          "downloads": "Dans le dossier de téléchargements"
+        },
+        "rows": {
+          "covers": "Pochettes",
+          "recycleBin": "Corbeille",
+          "heldForReview": "Retenus pour vérification",
+          "database": "Base de données",
+          "unfinishedUploads": "Envois inachevés",
+          "leftovers": "Restes de téléchargements terminés",
+          "downloadedAlbums": "Albums téléchargés"
+        },
+        "empty": "Vide",
+        "states": {
+          "unread": "Lecture impossible",
+          "unchecked": "Non vérifié pendant un téléchargement",
+          "counting": "Comptage des pochettes..."
+        },
+        "detail": {
+          "limit": "limite {{size}}",
+          "overLimit": "au-delà de sa limite de {{size}}",
+          "files_one": "{{count}} fichier",
+          "files_other": "{{count}} fichiers",
+          "batches_one": "{{count}} lot",
+          "batches_other": "{{count}} lots",
+          "albums_one": "{{count}} album",
+          "albums_other": "{{count}} albums"
+        }
+      },
+      "covers": {
+        "title": "Pochettes",
+        "loading": "Chargement des pochettes...",
+        "loadError": "Impossible de charger les pochettes",
+        "counting": "Comptage des pochettes...",
+        "clear": {
+          "action": "Effacer les pochettes",
+          "locked": "Aucune pochette sur le disque pour l'instant.",
+          "confirmTitle": "Effacer les pochettes ?",
+          "confirmMessage": "Chaque pochette conservée sur le disque est supprimée. Chacune est récupérée de nouveau la prochaine fois qu'elle est affichée, les pages peuvent donc mettre plus de temps à afficher leurs pochettes pendant un moment. Vos fichiers musicaux ne sont pas touchés.",
+          "confirm": "Effacer les pochettes"
+        },
+        "size": {
+          "label": "Taille sur le disque",
+          "description": "Pochettes récupérées du catalogue, conservées pour que les pages se chargent vite. Une pochette supprimée est récupérée de nouveau la prochaine fois qu'elle est affichée.",
+          "value": "{{size}} sur {{limit}}",
+          "trimming": "Suppression des pochettes affichées il y a le plus longtemps pour respecter la limite"
+        },
+        "files": {
+          "label": "Fichiers",
+          "description": "Pochettes conservées sur le disque, dans chaque taille où elles ont été affichées."
+        },
+        "limit": {
+          "label": "Conserver les pochettes jusqu'à",
+          "description": "Quand les pochettes atteignent cette taille, celles affichées il y a le plus longtemps sont supprimées pour faire de la place.",
+          "warning": "L'enregistrement supprime environ {{size}} des pochettes affichées il y a le plus longtemps.",
+          "ariaLabel": "Conserver les pochettes jusqu'à, en gigaoctets"
+        }
+      },
+      "catalog": {
+        "title": "Données du catalogue",
+        "loading": "Chargement des données du catalogue...",
+        "loadError": "Impossible de charger les données du catalogue",
+        "clear": {
+          "action": "Effacer les données du catalogue",
+          "locked": "Rien n'est encore mémorisé.",
+          "confirmTitle": "Effacer les données du catalogue ?",
+          "confirmMessage": "Ce que Synthseek mémorise du catalogue est supprimé. Les pages interrogent de nouveau le catalogue à leur prochaine ouverture, elles peuvent donc se charger plus lentement pendant un moment.",
+          "confirm": "Effacer les données du catalogue"
+        },
+        "answers": {
+          "label": "Réponses mémorisées",
+          "description": "Recherches, albums et artistes mémorisés depuis le catalogue, pour que les pages s'ouvrent sans redemander. Chacune expire d'elle-même, et les expirées sont supprimées chaque nuit.",
+          "inDatabase": "{{size}} dans la base de données",
+          "empty": "Vide"
+        }
+      },
+      "temp": {
+        "title": "Fichiers temporaires",
+        "loading": "Chargement...",
+        "loadError": "Chargement impossible",
+        "uploads": {
+          "label": "Envois inachevés",
+          "description": "Fichiers ajoutés avec Importer des fichiers qui ne sont pas terminés. Un lot laissé tel quel pendant 7 jours est supprimé, sauf si l'un de ses fichiers attend votre choix."
+        },
+        "leftovers": {
+          "label": "Restes dans le dossier de téléchargements",
+          "description": "Fichiers du dossier de téléchargements qu'aucune demande n'utilise. Synthseek ne les supprime jamais de lui-même, car votre client de téléchargement utilise aussi ce dossier.",
+          "unit_one": "fichier",
+          "unit_other": "fichiers",
+          "none": "Aucun",
+          "show_one": "Voir le fichier",
+          "show_other": "Voir les {{count}} fichiers",
+          "hide": "Masquer les fichiers",
+          "waiting": "Non vérifié pendant un téléchargement. Revenez voir quand la file est libre.",
+          "loadError": "Impossible de charger les fichiers",
+          "truncated": "Affichage des {{shown}} plus gros fichiers sur {{total}}.",
+          "delete": {
+            "action": "Supprimer",
+            "confirmTitle": "Supprimer ce fichier ?",
+            "confirmMessage": "{{name}} ({{size}}) est supprimé définitivement du dossier de téléchargements. Il ne va pas dans la corbeille.",
+            "confirm": "Supprimer le fichier"
+          }
+        },
+        "folders": {
+          "label": "Dossiers vides",
+          "description": "Dossiers qu'un téléchargement terminé a laissés derrière lui sans rien dedans.",
+          "value": "{{empty}} sur {{total}} dossiers",
+          "none": "Aucun",
+          "action": "Retirer les dossiers vides",
+          "locked": "Aucun dossier vide.",
+          "confirmTitle_one": "Retirer le dossier vide ?",
+          "confirmTitle_other": "Retirer {{count}} dossiers vides ?",
+          "confirmMessage": "Seuls les dossiers sans rien dedans sont retirés du dossier de téléchargements. Aucun fichier n'est touché."
+        }
+      },
+      "database": {
+        "title": "Base de données",
+        "loading": "Chargement de la base de données...",
+        "loadError": "Impossible de charger la taille de la base de données",
+        "size": {
+          "label": "Taille sur le disque",
+          "description": "Vos demandes, l'index de la bibliothèque, les réglages et l'historique."
+        },
+        "copies": {
+          "label": "Copies conservées avant les mises à jour",
+          "description_one": "Une copie de la base de données est enregistrée avant qu'une mise à jour ne la modifie. La plus récente est conservée.",
+          "description_other": "Une copie de la base de données est enregistrée avant qu'une mise à jour ne la modifie. Les {{count}} plus récentes sont conservées.",
+          "unit_one": "copie",
+          "unit_other": "copies"
+        }
+      }
     },
     "downloadedAlbums": {
       "title": "Albums téléchargés",
@@ -3198,6 +3375,21 @@
           "title": "Un réglage a été ignoré",
           "effect": "{{name}} contient une valeur non valide, Synthseek a donc démarré sans elle.",
           "fix": "Corrigez-la ou supprimez-la de l'environnement du conteneur, puis redémarrez."
+        },
+        "data_low_space": {
+          "title": "Le dossier de données manque d'espace",
+          "effect": "{{free}} libres sur le disque qui le contient. S'il se remplit, Synthseek ne peut plus enregistrer les demandes, les réglages ni les pochettes.",
+          "fix": "Libérez de la place sur ce disque. Réglages, Maintenance, Disque montre ce que Synthseek y conserve et ce qui peut être nettoyé."
+        },
+        "downloads_low_space": {
+          "title": "Le dossier de téléchargements manque d'espace",
+          "effect": "{{free}} libres sur le disque qui le contient. S'il se remplit, les téléchargements échouent.",
+          "fix": "Libérez de la place sur ce disque. Réglages, Maintenance, Disque liste ce que les téléchargements terminés y ont laissé."
+        },
+        "library_low_space": {
+          "title": "Un chemin de bibliothèque manque d'espace",
+          "effect": "{{free}} libres sur le disque qui contient {{label}}. S'il se remplit, aucune nouvelle musique ne peut y être ajoutée.",
+          "fix": "Libérez de la place sur ce disque."
         }
       }
     }

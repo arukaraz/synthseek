@@ -200,6 +200,8 @@ export const integrationTabCount = cva(
   "bg-fg/10 text-fg/70 rounded-full px-1.5 py-px text-10 font-semibold tabular-nums"
 );
 
+export const integrationTabAttention = cva("bg-warning-vivid size-2 shrink-0 rounded-full");
+
 export const listManagerCount = cva("text-fg/45 text-11 font-semibold uppercase tracking-wider");
 
 export const listManagerAddRow = cva("flex items-center gap-2");

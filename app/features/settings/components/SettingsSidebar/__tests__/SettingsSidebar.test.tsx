@@ -8,7 +8,7 @@ import enSettings from "@modules/i18n/messages/en/settings.json";
 let pathname = "/settings/account";
 let isAdmin = true;
 let problems: string[] = [];
-let maintenanceCounts = { review: 2, duplicates: 5, recycleBin: 78, quarantine: 12 };
+let maintenanceCounts: Record<string, number> = { review: 2, duplicates: 5, disk: 0, quarantine: 12 };
 const push = vi.fn();
 
 vi.mock("next/navigation", () => ({
@@ -60,7 +60,7 @@ afterEach(() => {
   pathname = "/settings/account";
   isAdmin = true;
   problems = [];
-  maintenanceCounts = { review: 2, duplicates: 5, recycleBin: 78, quarantine: 12 };
+  maintenanceCounts = { review: 2, duplicates: 5, disk: 0, quarantine: 12 };
 });
 
 describe("SettingsSidebar", () => {
@@ -141,7 +141,24 @@ describe("SettingsSidebar", () => {
   });
 
   it("leaves the overview and maintenance unflagged when nothing needs attention", () => {
-    maintenanceCounts = { review: 0, duplicates: 0, recycleBin: 0, quarantine: 0 };
+    maintenanceCounts = { review: 0, duplicates: 0, disk: 0, quarantine: 0 };
+    renderSidebar();
+
+    expect(screen.queryByText(enSettings.shell.sidebar.attention)).not.toBeInTheDocument();
+  });
+
+  it("lights the maintenance dot when the disk dot is lit and nothing else waits", () => {
+    maintenanceCounts = { review: 0, duplicates: 0, disk: 1, quarantine: 0 };
+    renderSidebar();
+
+    const maintenance = linkFor(pages.maintenance.title);
+    expect(maintenance).not.toBeNull();
+    if (!maintenance) return;
+    expect(within(maintenance).getByText(enSettings.shell.sidebar.attention)).toBeInTheDocument();
+  });
+
+  it("does not light the maintenance dot for a recycle bin that holds files", () => {
+    maintenanceCounts = { review: 0, duplicates: 0, disk: 0, quarantine: 0, recycleBin: 78 };
     renderSidebar();
 
     expect(screen.queryByText(enSettings.shell.sidebar.attention)).not.toBeInTheDocument();

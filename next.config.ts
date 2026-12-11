@@ -58,6 +58,7 @@ const nextConfig: NextConfig = {
       { source: "/settings/engine", destination: "/settings/download/engine", permanent: false },
       { source: "/settings/media", destination: "/settings/library/sources", permanent: false },
       { source: "/settings/releases/:path*", destination: "/settings/calendar/:path*", permanent: false },
+      { source: "/settings/maintenance/recycle-bin", destination: "/settings/maintenance/disk", permanent: false },
     ];
   },
 

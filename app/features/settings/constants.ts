@@ -5,6 +5,7 @@ import {
   AudioLines,
   Bell,
   CalendarDays,
+  ChartPie,
   CopyCheck,
   Download,
   FileText,
@@ -25,7 +26,6 @@ import {
   ShieldBan,
   Tags,
   Timer,
-  Trash2,
   User,
   UserCheck,
   Users,
@@ -221,10 +221,10 @@ export const SETTINGS_TABS: Readonly<Record<SettingsTabbedPageId, readonly Setti
       countKey: "duplicates",
     },
     {
-      href: "/settings/maintenance/recycle-bin",
-      labelKey: "shell.tabs.maintenance.recycleBin",
-      icon: Trash2,
-      countKey: "recycleBin",
+      href: "/settings/maintenance/disk",
+      labelKey: "shell.tabs.maintenance.disk",
+      icon: ChartPie,
+      attentionKey: "disk",
     },
     {
       href: "/settings/maintenance/downloaded-albums",
@@ -251,7 +251,7 @@ export const SETTINGS_TABS: Readonly<Record<SettingsTabbedPageId, readonly Setti
   ],
 };
 
-export const MAINTENANCE_ATTENTION_KEYS = ["review", "duplicates", "recycleBin", "quarantine", "systemStatus"] as const;
+export const MAINTENANCE_ATTENTION_KEYS = ["review", "duplicates", "disk", "quarantine", "systemStatus"] as const;
 
 export const SETTINGS_HOME_BY_ROLE = {
   admin: "/settings/overview",

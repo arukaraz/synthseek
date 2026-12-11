@@ -10,7 +10,7 @@ const state = vi.hoisted(() => ({
   counts: {
     review: 2,
     duplicates: 0,
-    recycleBin: 78,
+    disk: 0,
     quarantine: 12,
     systemStatus: 1,
     downloadedAlbums: 5,
@@ -59,6 +59,7 @@ function tabs(title: string) {
 }
 
 beforeEach(() => {
+  state.counts.disk = 0;
   state.isAdmin = true;
   state.pathname = "/settings/maintenance/review";
   state.countsEnabled.mockReset();
@@ -120,7 +121,30 @@ describe("SettingsTabbedPage", () => {
       return `${t(tab.labelKey)}${count > 0 ? count : ""}`;
     });
     expect(links.map((link) => link.textContent)).toEqual(expected);
-    expect(expected.join("")).toContain("78");
+    expect(expected.join("")).toContain("12");
+  });
+
+  it("shows no number on the Disk tab, whatever the disk count is", () => {
+    state.counts.disk = 2;
+    render(<SettingsTabbedPage pageId="maintenance">{null}</SettingsTabbedPage>);
+    const disk = tabs(t(SETTINGS_PAGE_BY_ID.maintenance.labelKey)).find(
+      (link) => link.getAttribute("href") === "/settings/maintenance/disk"
+    );
+    expect(disk?.textContent).toBe("Disk");
+  });
+
+  it("lights a warning dot on the Disk tab, named Needs attention, while the disk count is above zero", () => {
+    state.counts.disk = 1;
+    render(<SettingsTabbedPage pageId="maintenance">{null}</SettingsTabbedPage>);
+    const dots = screen.getAllByRole("img", { name: "Needs attention" });
+    expect(dots).toHaveLength(1);
+    expect(dots[0].closest("a")).toHaveAttribute("href", "/settings/maintenance/disk");
+  });
+
+  it("draws no dot on any tab while the disk count is zero", () => {
+    state.counts.disk = 0;
+    render(<SettingsTabbedPage pageId="maintenance">{null}</SettingsTabbedPage>);
+    expect(screen.queryByRole("img", { name: "Needs attention" })).not.toBeInTheDocument();
   });
 
   it("does not ask for counts on another tabbed page", () => {

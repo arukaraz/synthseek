@@ -1621,16 +1621,45 @@
     "toolsDocs": "Ver todas las herramientas en la documentación"
   },
   "logs": {
-    "level": {
-      "title": "Nivel",
-      "description": "Define el nivel de detalle de los registros.",
-      "loading": "Cargando…",
-      "ariaLabel": "Nivel de registro del servidor",
-      "options": {
-        "debug": "Depuración",
-        "info": "Información",
-        "warn": "Advertencia",
-        "error": "Error"
+    "configuration": {
+      "title": "Configuración",
+      "description": "Cuánto escribe el servidor y cuánto de eso se conserva.",
+      "loading": "Cargando el estado de los registros...",
+      "loadError": "No se pudo cargar el estado de los registros",
+      "clear": {
+        "action": "Borrar registros",
+        "locked": "Los registros ya están vacíos.",
+        "confirmTitle": "¿Borrar los registros?",
+        "confirmMessage": "Se elimina cada línea que el servidor ha escrito. Nada más cambia, y las líneas nuevas se escriben a partir de ahora.",
+        "confirm": "Borrar registros"
+      },
+      "level": {
+        "label": "Nivel de registro",
+        "description": "Define el nivel de detalle de los registros.",
+        "loading": "Cargando…",
+        "ariaLabel": "Nivel de registro del servidor",
+        "options": {
+          "debug": "Depuración",
+          "info": "Información",
+          "warn": "Advertencia",
+          "error": "Error"
+        }
+      },
+      "size": {
+        "label": "Tamaño en disco",
+        "description": "Espacio que ocupan ahora los archivos de registro y el máximo que pueden ocupar.",
+        "value": "{{size}} de {{limit}}",
+        "trimming": "Eliminando las líneas más antiguas para ajustarse al límite"
+      },
+      "oldest": {
+        "label": "Línea más antigua",
+        "description": "Hasta dónde llegan los registros hacia atrás."
+      },
+      "limit": {
+        "label": "Conservar registros hasta",
+        "description": "Cuando los registros alcanzan este tamaño, se eliminan las líneas más antiguas.",
+        "warning": "Al guardar se eliminan unos {{size}} de las líneas más antiguas.",
+        "ariaLabel": "Conservar registros hasta, en megabytes"
       }
     },
     "viewer": {
@@ -2044,6 +2073,7 @@
       }
     },
     "tabs": {
+      "attention": "Necesita atención",
       "customization": {
         "theme": "Tema",
         "board": "Tablero"
@@ -2060,7 +2090,7 @@
       "maintenance": {
         "review": "Revisión",
         "duplicates": "Duplicados",
-        "recycleBin": "Papelera",
+        "disk": "Disco",
         "downloadedAlbums": "Álbumes descargados",
         "quarantine": "Cuarentena",
         "systemStatus": "Estado del sistema"
@@ -2107,6 +2137,16 @@
         "language": "inglés español francés alemán",
         "members": "rol confiable cuota preset solicitud calidad formato",
         "signIn": "login acceso entrar fondo portadas caratulas mosaico publico visitantes anonimos",
+        "disk": "almacenamiento espacio tamaño uso limpieza borrar portadas temporales ficheros",
+        "recycleBin": "borrados ficheros restaurar vaciar",
+        "covers": "portada portadas carátula imágenes caché disco tamaño borrar",
+        "coversLimit": "portada portadas caché límite máximo tamaño disco",
+        "logLevel": "registros logs nivel detalle depuración información advertencia error",
+        "logLimit": "registros logs límite máximo tamaño rotación disco",
+        "catalog": "caché catálogo metadatos búsqueda álbumes artistas borrar",
+        "leftovers": "caché disco restos archivos temporales descargas carpetas vacías limpiar",
+        "emptyFolders": "caché disco descargas carpetas limpiar temporales",
+        "databaseCopies": "caché disco base de datos copia respaldo actualización",
         "oidc": "sso inicio de sesion unico openid oidc authentik authelia keycloak emisor cliente secreto retorno redireccion uri",
         "signInMode": "sso inicio de sesion unico proveedor primero redireccion automatica formulario contraseña local",
         "accountCreation": "sso inicio de sesion unico jellyfin cuentas nuevas alta registro aprobacion pendiente",
@@ -3122,9 +3162,146 @@
       "title": "Pistas duplicadas",
       "description": "Canciones con más de una copia en disco que esperan tu decisión. Escúchalas y quédate con la que quieras."
     },
-    "recycleBin": {
-      "title": "Papelera",
-      "description": "Ficheros retirados de tu biblioteca, guardados para que una decisión equivocada siga siendo reversible."
+    "disk": {
+      "title": "Disco",
+      "description": "Lo que Synthseek guarda en disco además de tu biblioteca: cuánto espacio ocupa cada parte y qué la limpia.",
+      "lowSpaceBody": "Quedan {{free}} libres en el disco que la contiene. La lista de abajo muestra lo que Synthseek guarda ahí.",
+      "use": {
+        "title": "Uso del disco",
+        "loading": "Cargando el uso del disco...",
+        "loadError": "No se pudo cargar el uso del disco",
+        "groups": {
+          "data": "En la carpeta de datos",
+          "downloads": "En la carpeta de descargas"
+        },
+        "rows": {
+          "covers": "Portadas",
+          "recycleBin": "Papelera",
+          "heldForReview": "Retenidos para revisión",
+          "database": "Base de datos",
+          "unfinishedUploads": "Subidas sin terminar",
+          "leftovers": "Restos de descargas terminadas",
+          "downloadedAlbums": "Álbumes descargados"
+        },
+        "empty": "Vacío",
+        "states": {
+          "unread": "No se pudo leer",
+          "unchecked": "No se comprueba mientras hay una descarga en curso",
+          "counting": "Contando las portadas..."
+        },
+        "detail": {
+          "limit": "límite {{size}}",
+          "overLimit": "por encima de su límite de {{size}}",
+          "files_one": "{{count}} archivo",
+          "files_other": "{{count}} archivos",
+          "batches_one": "{{count}} lote",
+          "batches_other": "{{count}} lotes",
+          "albums_one": "{{count}} álbum",
+          "albums_other": "{{count}} álbumes"
+        }
+      },
+      "covers": {
+        "title": "Portadas",
+        "loading": "Cargando las portadas...",
+        "loadError": "No se pudieron cargar las portadas",
+        "counting": "Contando las portadas...",
+        "clear": {
+          "action": "Borrar portadas",
+          "locked": "Aún no hay portadas en el disco.",
+          "confirmTitle": "¿Borrar las portadas?",
+          "confirmMessage": "Se elimina cada portada guardada en el disco. Cada una se vuelve a descargar la próxima vez que se muestre, así que las páginas pueden tardar más en rellenar sus portadas durante un tiempo. Tus archivos de música no se tocan.",
+          "confirm": "Borrar portadas"
+        },
+        "size": {
+          "label": "Tamaño en disco",
+          "description": "Portadas descargadas del catálogo y guardadas para que las páginas carguen rápido. Una portada eliminada se vuelve a descargar la próxima vez que se muestre.",
+          "value": "{{size}} de {{limit}}",
+          "trimming": "Eliminando las portadas mostradas hace más tiempo para ajustarse al límite"
+        },
+        "files": {
+          "label": "Archivos",
+          "description": "Portadas guardadas en el disco, en cada tamaño en que se mostraron."
+        },
+        "limit": {
+          "label": "Conservar portadas hasta",
+          "description": "Cuando las portadas alcanzan este tamaño, se eliminan las mostradas hace más tiempo para hacer sitio.",
+          "warning": "Al guardar se eliminan unos {{size}} de las portadas mostradas hace más tiempo.",
+          "ariaLabel": "Conservar portadas hasta, en gigabytes"
+        }
+      },
+      "catalog": {
+        "title": "Datos del catálogo",
+        "loading": "Cargando los datos del catálogo...",
+        "loadError": "No se pudieron cargar los datos del catálogo",
+        "clear": {
+          "action": "Borrar datos del catálogo",
+          "locked": "Aún no se ha recordado nada.",
+          "confirmTitle": "¿Borrar los datos del catálogo?",
+          "confirmMessage": "Se elimina lo que Synthseek recuerda del catálogo. Las páginas vuelven a preguntar al catálogo la próxima vez que se abran, así que pueden cargar más despacio durante un tiempo.",
+          "confirm": "Borrar datos del catálogo"
+        },
+        "answers": {
+          "label": "Respuestas recordadas",
+          "description": "Búsquedas, álbumes y artistas recordados del catálogo, para que las páginas se abran sin volver a preguntar. Cada una caduca por sí sola y las caducadas se eliminan cada noche.",
+          "inDatabase": "{{size}} dentro de la base de datos",
+          "empty": "Vacío"
+        }
+      },
+      "temp": {
+        "title": "Archivos temporales",
+        "loading": "Cargando...",
+        "loadError": "No se pudo cargar",
+        "uploads": {
+          "label": "Subidas sin terminar",
+          "description": "Archivos añadidos con Importar archivos que no han terminado. Un lote que se deja solo durante 7 días se elimina, salvo que alguno de sus archivos espere tu decisión."
+        },
+        "leftovers": {
+          "label": "Restos en la carpeta de descargas",
+          "description": "Archivos de la carpeta de descargas que ninguna petición está usando. Synthseek nunca los elimina por su cuenta, porque tu cliente de descargas también usa esta carpeta.",
+          "unit_one": "archivo",
+          "unit_other": "archivos",
+          "none": "Ninguno",
+          "show_one": "Ver el archivo",
+          "show_other": "Ver los {{count}} archivos",
+          "hide": "Ocultar archivos",
+          "waiting": "No se comprueba mientras hay una descarga en curso. Vuelve a mirar cuando la cola esté libre.",
+          "loadError": "No se pudieron cargar los archivos",
+          "truncated": "Se muestran los {{shown}} más grandes de {{total}} archivos.",
+          "delete": {
+            "action": "Eliminar",
+            "confirmTitle": "¿Eliminar este archivo?",
+            "confirmMessage": "{{name}} ({{size}}) se elimina de la carpeta de descargas para siempre. No pasa a la papelera.",
+            "confirm": "Eliminar archivo"
+          }
+        },
+        "folders": {
+          "label": "Carpetas vacías",
+          "description": "Carpetas que una descarga terminada dejó atrás sin nada dentro.",
+          "value": "{{empty}} de {{total}} carpetas",
+          "none": "Ninguna",
+          "action": "Quitar carpetas vacías",
+          "locked": "No hay carpetas vacías.",
+          "confirmTitle_one": "¿Quitar la carpeta vacía?",
+          "confirmTitle_other": "¿Quitar {{count}} carpetas vacías?",
+          "confirmMessage": "Solo se quitan las carpetas de la carpeta de descargas que no tienen nada dentro. No se toca ningún archivo."
+        }
+      },
+      "database": {
+        "title": "Base de datos",
+        "loading": "Cargando la base de datos...",
+        "loadError": "No se pudo cargar el tamaño de la base de datos",
+        "size": {
+          "label": "Tamaño en disco",
+          "description": "Tus peticiones, el índice de la biblioteca, los ajustes y el historial."
+        },
+        "copies": {
+          "label": "Copias guardadas antes de actualizar",
+          "description_one": "Se guarda una copia de la base de datos antes de que una actualización la cambie. Se conserva la más reciente.",
+          "description_other": "Se guarda una copia de la base de datos antes de que una actualización la cambie. Se conservan las {{count}} más recientes.",
+          "unit_one": "copia",
+          "unit_other": "copias"
+        }
+      }
     },
     "downloadedAlbums": {
       "title": "Álbumes descargados",
@@ -3201,6 +3378,21 @@
           "title": "Se ha ignorado un ajuste",
           "effect": "{{name}} tiene un valor no válido, así que Synthseek arrancó sin él.",
           "fix": "Corrígelo o quítalo del entorno del contenedor y reinicia."
+        },
+        "data_low_space": {
+          "title": "La carpeta de datos tiene poco espacio",
+          "effect": "Quedan {{free}} libres en el disco que la contiene. Si se llena, Synthseek no puede guardar peticiones, ajustes ni carátulas.",
+          "fix": "Libera espacio en ese disco. Ajustes, Mantenimiento, Disco muestra lo que Synthseek guarda ahí y lo que se puede limpiar."
+        },
+        "downloads_low_space": {
+          "title": "La carpeta de descargas tiene poco espacio",
+          "effect": "Quedan {{free}} libres en el disco que la contiene. Si se llena, las descargas fallan.",
+          "fix": "Libera espacio en ese disco. Ajustes, Mantenimiento, Disco lista lo que dejaron ahí las descargas terminadas."
+        },
+        "library_low_space": {
+          "title": "Una ruta de la biblioteca tiene poco espacio",
+          "effect": "Quedan {{free}} libres en el disco que contiene {{label}}. Si se llena, no se puede añadir música nueva.",
+          "fix": "Libera espacio en ese disco."
         }
       }
     }

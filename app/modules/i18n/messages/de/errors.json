@@ -507,6 +507,30 @@
     "title": "Diese Datei ist weg",
     "description": "Sie liegt nicht mehr im Papierkorb. Der Aufbewahrungslauf hat sie womöglich entfernt."
   },
+  "DOWNLOADS_FOLDER_UNAVAILABLE": {
+    "title": "Der Download-Ordner lässt sich nicht nutzen",
+    "description": "Synthseek konnte den Download-Ordner nicht lesen oder ändern. Prüfe, ob er eingebunden ist und Synthseek darin schreiben darf."
+  },
+  "DOWNLOADS_LEFTOVER_PATH_REFUSED": {
+    "title": "Das ist hier keine Datei",
+    "description": "Dieser Pfad ist keine Datei im Download-Ordner, daher wurde nichts gelöscht."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_FOUND": {
+    "title": "Diese Datei ist weg",
+    "description": "Diese Datei ist nicht mehr da. Lade die Liste neu, um zu sehen, was übrig ist."
+  },
+  "DOWNLOADS_LEFTOVER_NOT_A_FILE": {
+    "title": "Hier lässt sich nur eine Datei löschen",
+    "description": "Das ist ein Ordner oder etwas anderes, daher wurde es unberührt gelassen."
+  },
+  "DOWNLOADS_LEFTOVER_IN_USE": {
+    "title": "Diese Datei wird vielleicht noch benutzt",
+    "description": "Eine Anfrage nutzt diese Datei vielleicht noch, daher wurde sie unberührt gelassen. Versuche es erneut, wenn die Anfrage fertig ist."
+  },
+  "DOWNLOADS_LEFTOVER_TOO_RECENT": {
+    "title": "Diese Datei wurde zu kürzlich geändert",
+    "description": "Diese Datei wurde am letzten Tag geändert, daher wurde sie unberührt gelassen, falls noch etwas hineinschreibt. Versuche es morgen erneut."
+  },
   "RECYCLE_BIN_DESTINATION_TAKEN": {
     "title": "Dort liegt schon etwas",
     "description": "An der Herkunftsstelle liegt bereits eine Datei, das Wiederherstellen würde sie überschreiben. Verschiebe oder benenne sie zuerst um."

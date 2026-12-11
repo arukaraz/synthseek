@@ -27,6 +27,20 @@ export const selectorGroups = cva("flex w-full flex-wrap items-end gap-x-6 gap-y
 
 export const toolbarActions = cva("flex w-full flex-wrap items-center gap-2 sm:w-auto");
 
+export const configValue = cva("text-fg text-sm font-medium");
+
+export const configBusy = cva("text-fg/60 mt-1 flex items-center justify-end gap-1.5 text-xs");
+
+export const configStatusLine = cva("text-sm", {
+  variants: {
+    tone: {
+      loading: "text-fg/60",
+      error: "text-destructive-vivid",
+    },
+  },
+  defaultVariants: { tone: "loading" },
+});
+
 export const exportActions = cva("flex flex-wrap items-center gap-3");
 
 export const logTerminal = cva(

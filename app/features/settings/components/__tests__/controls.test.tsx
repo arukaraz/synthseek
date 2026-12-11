@@ -23,6 +23,14 @@ afterEach(() => {
 });
 
 describe("SettingsNumberInput", () => {
+  it("asks for the numeric keyboard unless a decimal one is requested", () => {
+    const { rerender } = render(<SettingsNumberInput value={1} onChange={vi.fn()} ariaLabel="count" />);
+    expect(screen.getByLabelText("count")).toHaveAttribute("inputmode", "numeric");
+
+    rerender(<SettingsNumberInput value={1} onChange={vi.fn()} inputMode="decimal" ariaLabel="count" />);
+    expect(screen.getByLabelText("count")).toHaveAttribute("inputmode", "decimal");
+  });
+
   it("renders the current value and a suffix", () => {
     render(<SettingsNumberInput value={42} onChange={vi.fn()} suffix="ms" ariaLabel="count" />);
     expect(screen.getByLabelText("count")).toHaveValue(42);

@@ -2,16 +2,35 @@ import type { TFunction } from "i18next";
 
 import type { ComparedCopy, TimelineBounds } from "@hooks/ui/copyComparison";
 import { libraryCopyAudioSrc } from "@hooks/ui/trackPreview";
-import { formatCalendarDate, formatTrackDuration } from "@utils/formatters";
+import { formatBytes, formatCalendarDate, formatTrackDuration } from "@utils/formatters";
 import { matchesTerms, searchTerms } from "@utils/search";
 
 import type { SystemProblem } from "../../types";
-import { CONTAINER_DEFAULT_OWNER_ID, MS_PER_SECOND, RULER_TICKS, WAVEFORM } from "./constants";
+import {
+  BYTES_PER_MIB,
+  CONTAINER_DEFAULT_OWNER_ID,
+  COVERS_LIMIT_UNIT,
+  DISK_ANCHORS,
+  DOWNLOADED_ALBUMS_HREF,
+  HELD_FOR_REVIEW_HREF,
+  LEFTOVER_PATH_SEPARATOR,
+  MIB_PER_GIB,
+  MS_PER_SECOND,
+  RULER_TICKS,
+  WAVEFORM,
+} from "./constants";
 import type {
   CopyPlace,
+  DiskUsage,
+  DiskUseDetail,
+  DiskUseGroups,
+  DiskUseRowKey,
+  DiskUseRowModel,
+  DiskUseTarget,
   DownloadedAlbum,
   DownloadedAlbumFilter,
   DuplicateCopy,
+  LeftoverParts,
   DuplicateGroup,
   SystemProblemCopyParams,
 } from "./types";
@@ -69,6 +88,11 @@ export function problemCopyParams(problem: SystemProblem): SystemProblemCopyPara
       return { code: String(problem.code) };
     case "config_value_ignored":
       return { name: problem.name };
+    case "data_low_space":
+    case "downloads_low_space":
+      return { free: formatBytes(problem.freeBytes) };
+    case "library_low_space":
+      return { free: formatBytes(problem.freeBytes), label: problem.label };
   }
 }
 
@@ -122,4 +146,108 @@ export function percent(fraction: number): string {
 export function positionAtPointer(clientX: number, box: DOMRect, bounds: TimelineBounds): number {
   const fraction = box.width <= 0 ? 0 : (clientX - box.left) / box.width;
   return bounds.start + Math.min(Math.max(fraction, 0), 1) * (bounds.end - bounds.start);
+}
+
+export function mebibytesToGigabytes(mebibytes: number): number {
+  return mebibytes / MIB_PER_GIB;
+}
+
+export function gigabytesToMebibytes(gigabytes: number): number {
+  return Math.round(gigabytes * MIB_PER_GIB);
+}
+
+export function formatCoversLimit(maxSizeBytes: number): string {
+  const gigabytes = maxSizeBytes / (BYTES_PER_MIB * MIB_PER_GIB);
+  return `${Number(gigabytes.toFixed(2))} ${COVERS_LIMIT_UNIT}`;
+}
+
+export function coversBytesToRemove(draftGigabytes: number, savedMebibytes: number, sizeBytes: number): number {
+  const draftMebibytes = gigabytesToMebibytes(draftGigabytes);
+  if (draftMebibytes >= savedMebibytes) return 0;
+  return Math.max(sizeBytes - draftMebibytes * BYTES_PER_MIB, 0);
+}
+
+export function diskUseDetailParams(detail: DiskUseDetail): { size: string } | { count: number } {
+  if (detail.kind === "limit" || detail.kind === "overLimit") return { size: formatCoversLimit(detail.maxSizeBytes) };
+  return { count: detail.count };
+}
+
+function jumpTo(anchor: string): DiskUseTarget {
+  return { kind: "jump", anchor };
+}
+
+function linkTo(href: string): DiskUseTarget {
+  return { kind: "link", href };
+}
+
+function slotRow<T extends { sizeBytes: number }>(
+  key: DiskUseRowKey,
+  slot: T | null,
+  target: DiskUseTarget,
+  detailOf?: (slot: T) => DiskUseDetail
+): DiskUseRowModel {
+  if (!slot) return { key, state: "unread", sizeBytes: 0, detail: null, target };
+  return { key, state: "measured", sizeBytes: slot.sizeBytes, detail: detailOf ? detailOf(slot) : null, target };
+}
+
+function coversRow(slot: DiskUsage["dataFolder"]["covers"]): DiskUseRowModel {
+  const target = jumpTo(DISK_ANCHORS.covers);
+  if (!slot) return { key: "covers", state: "unread", sizeBytes: 0, detail: null, target };
+  if (!slot.ready) return { key: "covers", state: "counting", sizeBytes: 0, detail: null, target };
+  const over = slot.sizeBytes > slot.maxSizeBytes;
+  return {
+    key: "covers",
+    state: "measured",
+    sizeBytes: slot.sizeBytes,
+    detail: { kind: over ? "overLimit" : "limit", maxSizeBytes: slot.maxSizeBytes },
+    target,
+  };
+}
+
+function leftoversRow(slot: DiskUsage["downloadsFolder"]["leftovers"]): DiskUseRowModel {
+  const target = jumpTo(DISK_ANCHORS.leftovers);
+  if (slot?.waitingForDownloads) return { key: "leftovers", state: "unchecked", sizeBytes: 0, detail: null, target };
+  return slotRow("leftovers", slot, target, (leftovers) => ({ kind: "files", count: leftovers.fileCount }));
+}
+
+export function diskUseGroups(usage: DiskUsage): DiskUseGroups {
+  const { dataFolder, downloadsFolder } = usage;
+  return {
+    data: [
+      coversRow(dataFolder.covers),
+      slotRow("recycleBin", dataFolder.recycleBin, jumpTo(DISK_ANCHORS.recycleBin), (bin) => ({
+        kind: "files",
+        count: bin.fileCount,
+      })),
+      slotRow("heldForReview", dataFolder.heldForReview, linkTo(HELD_FOR_REVIEW_HREF), (held) => ({
+        kind: "files",
+        count: held.fileCount,
+      })),
+      slotRow("database", dataFolder.database, jumpTo(DISK_ANCHORS.database)),
+      slotRow("unfinishedUploads", dataFolder.unfinishedUploads, jumpTo(DISK_ANCHORS.unfinishedUploads), (uploads) => ({
+        kind: "batches",
+        count: uploads.batchCount,
+      })),
+    ],
+    downloads: [
+      leftoversRow(downloadsFolder.leftovers),
+      slotRow("downloadedAlbums", downloadsFolder.downloadedAlbums, linkTo(DOWNLOADED_ALBUMS_HREF), (albums) => ({
+        kind: "albums",
+        count: albums.albumCount,
+      })),
+    ],
+  };
+}
+
+export function leftoverParts(path: string): LeftoverParts {
+  const cut = path.lastIndexOf(LEFTOVER_PATH_SEPARATOR);
+  if (cut < 0) return { name: path, folder: "" };
+  return { name: path.slice(cut + 1), folder: path.slice(0, cut + 1) };
+}
+
+export function diskUseScale(groups: DiskUseGroups): number {
+  const sizes = [...groups.data, ...groups.downloads]
+    .filter((row) => row.state === "measured")
+    .map((row) => row.sizeBytes);
+  return Math.max(1, ...sizes);
 }

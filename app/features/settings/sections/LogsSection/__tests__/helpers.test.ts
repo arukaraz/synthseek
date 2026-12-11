@@ -1,7 +1,27 @@
 import { describe, it, expect } from "vitest";
 
-import { entriesToText, filterEntries, isRefreshOption } from "../helpers";
+import { entriesToText, filterEntries, formatLogLimit, isRefreshOption, logBytesToDrop } from "../helpers";
 import type { LogEntry } from "../types";
+
+const MIB = 1024 * 1024;
+
+describe("formatLogLimit", () => {
+  it("writes the limit in megabytes without a trailing fraction", () => {
+    expect(formatLogLimit(50 * MIB)).toBe("50 MB");
+    expect(formatLogLimit(1024 * MIB)).toBe("1024 MB");
+  });
+});
+
+describe("logBytesToDrop", () => {
+  it("is the part of the current size above the draft limit", () => {
+    expect(logBytesToDrop(30, 48 * MIB)).toBe(18 * MIB);
+  });
+
+  it("is zero when the draft limit holds the whole size", () => {
+    expect(logBytesToDrop(60, 48 * MIB)).toBe(0);
+    expect(logBytesToDrop(48, 48 * MIB)).toBe(0);
+  });
+});
 
 function entry(overrides: Partial<LogEntry> = {}): LogEntry {
   return { raw: "[INFO] hello", level: "INFO", requestId: null, ...overrides };
