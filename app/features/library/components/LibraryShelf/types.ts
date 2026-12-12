@@ -22,6 +22,7 @@ export interface ShelfTitleBarProps {
 
 export interface ShelfViewPillsProps {
   view: LibraryView;
+  defaultView: LibraryView;
   onViewChange: (view: LibraryView) => void;
 }
 
@@ -40,6 +41,8 @@ export interface ShelfSortSheetProps {
   controller: LibraryUrlController;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  defaultView: LibraryView;
+  onSetDefaultView: (view: LibraryView) => void;
 }
 
 export interface ShelfActiveChipsProps {

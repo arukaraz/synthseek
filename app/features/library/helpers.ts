@@ -20,6 +20,7 @@ import type { KeyboardEvent } from "react";
 
 import {
   EVERYONE_FILTER_KEY,
+  FACTORY_LIBRARY_VIEW,
   FILTER_ON,
   GRID_ITEMS_SELECTOR,
   LOCAL_ORIGIN_LABEL_KEYS,
@@ -238,6 +239,10 @@ export function isLibraryView(value: string | undefined): value is LibraryView {
   return (
     value === "tracks" || value === "albums" || value === "artists" || value === "playlists" || value === "stations"
   );
+}
+
+export function marksDefault(view: LibraryView, defaultView: LibraryView): boolean {
+  return view === defaultView && defaultView !== FACTORY_LIBRARY_VIEW;
 }
 
 export function scrollChildToTop(root: HTMLElement, index: number): boolean {

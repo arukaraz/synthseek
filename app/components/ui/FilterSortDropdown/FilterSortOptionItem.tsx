@@ -7,10 +7,14 @@ import { cn } from "@utils/cn";
 import { filterSortCount, filterSortLabel, filterSortStatus } from "./styles";
 import type { FilterSortOptionItemProps } from "./types";
 
-export function FilterSortOptionItem({ option }: FilterSortOptionItemProps) {
+export function FilterSortOptionItem({ option, className }: FilterSortOptionItemProps) {
   const Icon = option.icon;
   const item = (
-    <DropdownMenuRadioItem value={option.value} aria-label={option.content ? option.label : undefined}>
+    <DropdownMenuRadioItem
+      value={option.value}
+      aria-label={option.content ? option.label : undefined}
+      className={className}
+    >
       {Icon && <Icon className={cn("mr-2 size-3.5", option.iconClassName)} />}
       <span className={filterSortLabel()}>{option.content ?? option.label}</span>
       {option.status !== undefined ? (

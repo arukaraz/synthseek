@@ -1,5 +1,6 @@
 "use client";
 
+import { useSetLibraryDefaultView } from "@hooks/api/mutations/auth/useSetLibraryDefaultView";
 import type { LibraryAlbumItem } from "@hooks/api/queries/library/types";
 import { PHONE_QUERY } from "@hooks/ui/constants";
 import { useLocalStorage } from "@hooks/ui/useLocalStorage";
@@ -17,7 +18,7 @@ import { LocalTrackFlow } from "./components/LocalTrackFlow";
 import { PlaylistsViewMode } from "./components/PlaylistsViewMode";
 import { AddStationDialog, StationsViewMode } from "./components/StationsViewMode";
 import { TracksViewMode } from "./components/TracksViewMode";
-import { LIBRARY_DENSITY_STORAGE_KEY } from "./constants";
+import { FACTORY_LIBRARY_VIEW, LIBRARY_DENSITY_STORAGE_KEY } from "./constants";
 import { countActiveFilters, isLibraryDensity, spendsSelection } from "./helpers";
 import { useLibraryFileRequest } from "./hooks/useLibraryFileRequest";
 import { useLibraryLocalRequest } from "./hooks/useLibraryLocalRequest";
@@ -27,7 +28,10 @@ import { libraryBody, libraryScreen, libraryToolbarRow } from "./styles";
 import type { LibraryView, LibraryViewShell } from "./types";
 
 export function LibraryScreen() {
-  const controller = useLibraryUrlState();
+  const { isAdmin, currentUser } = useAuthContext();
+  const defaultView = currentUser?.libraryDefaultView ?? FACTORY_LIBRARY_VIEW;
+  const controller = useLibraryUrlState(defaultView);
+  const setDefaultView = useSetLibraryDefaultView();
   const trackSelection = useLibrarySelection();
   const albumSelection = useSelection<LibraryAlbumItem>();
   const fileRequest = useLibraryFileRequest();
@@ -36,7 +40,6 @@ export function LibraryScreen() {
   const [storedDensity, setDensity] = useLocalStorage(LIBRARY_DENSITY_STORAGE_KEY, "comfortable", isLibraryDensity);
   const density = isLibraryDensity(storedDensity) ? storedDensity : "comfortable";
   const phone = useMediaQuery(PHONE_QUERY);
-  const { isAdmin } = useAuthContext();
   const [selectMode, setSelectMode] = useState(false);
   const [addingStation, setAddingStation] = useState(false);
   const onAddStation = controller.view === "stations" ? () => setAddingStation(true) : undefined;
@@ -61,6 +64,11 @@ export function LibraryScreen() {
     controller.setTab(view);
   };
 
+  const handleSetDefaultView = (view: LibraryView) => {
+    controller.holdView();
+    setDefaultView.mutate({ libraryDefaultView: view });
+  };
+
   const handleShowArtistTracks = (artist: string) => {
     leaveView();
     controller.showArtistTracks(artist);
@@ -71,6 +79,8 @@ export function LibraryScreen() {
     filtersOpen,
     onFiltersOpenChange: setFiltersOpen,
     onViewChange: handleViewChange,
+    defaultView,
+    onSetDefaultView: handleSetDefaultView,
     onShowArtistTracks: handleShowArtistTracks,
     density,
     onDensityChange: setDensity,
@@ -91,6 +101,8 @@ export function LibraryScreen() {
           searchPlaceholderKey={controller.config.searchPlaceholderKey}
           onSearchChange={controller.setSearch}
           onViewChange={handleViewChange}
+          defaultView={defaultView}
+          onSetDefaultView={handleSetDefaultView}
           onOpenFilters={() => setFiltersOpen(true)}
           activeFilterCount={activeFilterCount}
           onAddStation={onAddStation}

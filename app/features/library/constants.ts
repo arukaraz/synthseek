@@ -16,6 +16,8 @@ import type {
 
 export const LIBRARY_VIEWS: readonly LibraryView[] = ["tracks", "albums", "artists", "playlists", "stations"];
 
+export const FACTORY_LIBRARY_VIEW: LibraryView = "tracks";
+
 export const LIBRARY_DENSITY_STORAGE_KEY = "synthseek.library.density";
 
 export const IMPORT_BATCH_PARAM = "importBatch";
@@ -76,7 +78,7 @@ const PLAY_SORT_OPTIONS: readonly SortOptionDef<PlaySort>[] = [
 ];
 
 export const LIBRARY_BASE_PARAMS = {
-  tab: { defaultValue: "tracks" as LibraryView, validValues: LIBRARY_VIEWS },
+  tab: { validValues: LIBRARY_VIEWS },
   q: { defaultValue: "" as string },
   sort: { defaultValue: "" as string },
   dir: { validValues: LIBRARY_SORT_DIRECTIONS },

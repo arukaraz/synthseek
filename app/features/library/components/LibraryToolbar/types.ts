@@ -7,6 +7,8 @@ export interface LibraryToolbarProps {
   searchPlaceholderKey: LibraryKey;
   onSearchChange: (value: string) => void;
   onViewChange: (view: LibraryView) => void;
+  defaultView: LibraryView;
+  onSetDefaultView: (view: LibraryView) => void;
   onOpenFilters: () => void;
   activeFilterCount: number;
   onAddStation?: () => void;

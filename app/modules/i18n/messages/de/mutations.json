@@ -154,6 +154,7 @@
     "changePasswordFailed": "Passwort konnte nicht geändert werden",
     "loginFailed": "Anmeldung fehlgeschlagen",
     "updateProfileFailed": "Profil konnte nicht aktualisiert werden",
+    "defaultViewFailed": "Standardansicht konnte nicht geändert werden",
     "plexUnlinkFailed": "Plex konnte nicht getrennt werden",
     "passwordChanged": "Passwort geändert",
     "profileUpdated": "Profil aktualisiert",

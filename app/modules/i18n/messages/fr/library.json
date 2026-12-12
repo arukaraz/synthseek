@@ -346,6 +346,14 @@
       "playlists": "Playlists",
       "stations": "Radio en direct"
     },
+    "defaultView": {
+      "set": "Définir {{view}} comme vue par défaut",
+      "current": "{{view}} est votre vue par défaut",
+      "note": "La bibliothèque s'ouvre sur {{view}}. Pour votre compte, sur tous les appareils.",
+      "opensOn": "La bibliothèque s'ouvre sur",
+      "scope": "Pour votre compte, sur tous les appareils.",
+      "saved": "La bibliothèque s'ouvre désormais sur {{view}}"
+    },
     "toolbar": {
       "searchTracks": "Rechercher des pistes…",
       "searchAlbums": "Rechercher des albums…",

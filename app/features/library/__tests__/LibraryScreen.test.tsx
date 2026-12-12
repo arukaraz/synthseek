@@ -7,9 +7,19 @@ import type { LibrarySelection } from "../hooks/useLibrarySelection";
 const controllerMock = vi.hoisted(() => ({ current: undefined as unknown as LibraryUrlController }));
 const selectionClearMock = vi.hoisted(() => vi.fn());
 const setTabMock = vi.hoisted(() => vi.fn());
+const urlStateDefaultMock = vi.hoisted(() => vi.fn());
+const setDefaultViewMock = vi.hoisted(() => vi.fn());
+const authMock = vi.hoisted(() => ({ libraryDefaultView: "tracks" }));
 
 vi.mock("../hooks/useLibraryUrlState", () => ({
-  useLibraryUrlState: () => controllerMock.current,
+  useLibraryUrlState: (defaultView: string) => {
+    urlStateDefaultMock(defaultView);
+    return controllerMock.current;
+  },
+}));
+
+vi.mock("@hooks/api/mutations/auth/useSetLibraryDefaultView", () => ({
+  useSetLibraryDefaultView: () => ({ mutate: setDefaultViewMock }),
 }));
 
 vi.mock("../hooks/useLibrarySelection", () => ({
@@ -27,14 +37,19 @@ vi.mock("../components/LibraryToolbar/LibraryToolbar", () => ({
     onViewChange,
     onSearchChange,
     onOpenFilters,
+    onSetDefaultView,
   }: {
     onViewChange: (view: string) => void;
     onSearchChange: (value: string) => void;
     onOpenFilters: () => void;
+    onSetDefaultView: (view: string) => void;
   }) => (
     <>
       <button type="button" onClick={() => onViewChange("albums")}>
         change-view
+      </button>
+      <button type="button" onClick={() => onSetDefaultView("artists")}>
+        set-default
       </button>
       <button type="button" onClick={() => onSearchChange("query")}>
         change-search
@@ -58,7 +73,9 @@ vi.mock("../components/ArtistsViewMode", () => ({
 vi.mock("../components/PlaylistsViewMode", () => ({ PlaylistsViewMode: () => <div>playlists-view</div> }));
 vi.mock("../components/ImportBatchFromLink", () => ({ ImportBatchFromLink: () => null }));
 
-vi.mock("@modules/providers/AuthProvider", () => ({ useAuthContext: () => ({ isAdmin: true }) }));
+vi.mock("@modules/providers/AuthProvider", () => ({
+  useAuthContext: () => ({ isAdmin: true, currentUser: { libraryDefaultView: authMock.libraryDefaultView } }),
+}));
 vi.mock("@hooks/api/queries/useLibraryPaths", () => ({ useLibraryPaths: () => ({ data: undefined }) }));
 
 vi.mock("../components/LibraryFileFlow", () => ({
@@ -113,6 +130,7 @@ import { LibraryScreen } from "../LibraryScreen";
 import type { LibraryFileRequest, LibraryView } from "../types";
 
 const setSearchMock = vi.hoisted(() => vi.fn());
+const holdViewMock = vi.hoisted(() => vi.fn());
 
 function makeController(view: LibraryView): LibraryUrlController {
   return {
@@ -122,11 +140,16 @@ function makeController(view: LibraryView): LibraryUrlController {
     filters: {},
     setSearch: setSearchMock,
     setTab: setTabMock,
+    holdView: holdViewMock,
   } as unknown as LibraryUrlController;
 }
 
 describe("LibraryScreen", () => {
   beforeEach(() => {
+    authMock.libraryDefaultView = "tracks";
+    urlStateDefaultMock.mockReset();
+    setDefaultViewMock.mockReset();
+    holdViewMock.mockReset();
     selectionClearMock.mockReset();
     albumSelectionClearMock.mockReset();
     setTabMock.mockReset();
@@ -139,6 +162,26 @@ describe("LibraryScreen", () => {
 
     expect(screen.getByText("tracks-view")).toBeInTheDocument();
     expect(screen.queryByText("albums-view")).not.toBeInTheDocument();
+  });
+
+  it("resolves the address against the view the account saved", () => {
+    authMock.libraryDefaultView = "playlists";
+    controllerMock.current = makeController("playlists");
+    renderWithProviders(<LibraryScreen />);
+
+    expect(urlStateDefaultMock).toHaveBeenLastCalledWith("playlists");
+  });
+
+  it("holds the view on screen before saving the new default, so setting it never switches the view", async () => {
+    controllerMock.current = makeController("tracks");
+    const { user } = renderWithProviders(<LibraryScreen />);
+
+    await user.click(screen.getByRole("button", { name: "set-default" }));
+
+    expect(setDefaultViewMock).toHaveBeenCalledWith({ libraryDefaultView: "artists" });
+    expect(holdViewMock).toHaveBeenCalledTimes(1);
+    expect(holdViewMock.mock.invocationCallOrder[0]).toBeLessThan(setDefaultViewMock.mock.invocationCallOrder[0]);
+    expect(setTabMock).not.toHaveBeenCalled();
   });
 
   it("renders only the albums view for the albums tab", () => {

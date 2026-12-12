@@ -33,10 +33,11 @@ function isSortDirection(value: string | undefined): value is SortDirection {
   return value === "asc" || value === "desc";
 }
 
-export function useLibraryUrlState() {
+export function useLibraryUrlState(defaultView: LibraryView) {
   const { values, set, setMany } = useUrlParams(SCHEMA);
 
-  const view: LibraryView = isLibraryView(values.tab) ? values.tab : "tracks";
+  const viewInUrl = isLibraryView(values.tab);
+  const view: LibraryView = isLibraryView(values.tab) ? values.tab : defaultView;
   const config = VIEW_CONFIG[view];
 
   const sort = values.sort || config.defaultSort;
@@ -66,6 +67,10 @@ export function useLibraryUrlState() {
     },
     [setMany]
   );
+
+  const holdView = useCallback(() => {
+    if (!viewInUrl) set("tab", view);
+  }, [set, view, viewInUrl]);
 
   const setSearch = useCallback(
     (next: string) => {
@@ -138,6 +143,7 @@ export function useLibraryUrlState() {
     filters,
     facetSearch,
     setTab,
+    holdView,
     setSearch,
     setSort,
     setDir,

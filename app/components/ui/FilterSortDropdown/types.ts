@@ -14,6 +14,19 @@ export interface FilterSortFilterOption<F extends string> {
 
 export interface FilterSortOptionItemProps {
   option: FilterSortFilterOption<string>;
+  className?: string;
+}
+
+export interface FilterSortOptionActionConfig<F extends string> {
+  icon: LucideIcon;
+  activeValue: F;
+  label: (value: F, active: boolean) => string;
+  onSelect: (value: F) => void;
+}
+
+export interface FilterSortOptionActionProps<F extends string> {
+  action: FilterSortOptionActionConfig<F>;
+  value: F;
 }
 
 export interface FilterSortOrderProps {
@@ -43,6 +56,8 @@ export interface FilterSortFilter<F extends string> {
   options: ReadonlyArray<FilterSortFilterOption<F>>;
   sectionLabel?: string;
   sectionIcon?: LucideIcon;
+  optionAction?: FilterSortOptionActionConfig<F>;
+  note?: string;
 }
 
 export interface FilterSortDropdownProps<F extends string, S extends string = string> {

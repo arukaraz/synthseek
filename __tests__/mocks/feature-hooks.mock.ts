@@ -156,7 +156,7 @@ export const createMockUseSettings = (
   overrides: Partial<MockQueryResult<SettingsOutput>> = {}
 ): MockQueryResult<SettingsOutput> => createMockQuery(createMockSettings(), overrides);
 
-type MockUser = UsersOutput[number] & Pick<PublicUser, "accessibility">;
+type MockUser = UsersOutput[number] & Pick<PublicUser, "accessibility" | "libraryDefaultView">;
 
 export function createMockUser(overrides: Partial<MockUser> = {}): MockUser {
   return {
@@ -182,6 +182,7 @@ export function createMockUser(overrides: Partial<MockUser> = {}): MockUser {
       nowPlaying: { default: false, private: false },
     },
     accessibility: { ...DEFAULT_ACCESSIBILITY },
+    libraryDefaultView: "tracks",
     plex_username: null,
     plexLinked: false,
     hasPassword: true,

@@ -154,6 +154,7 @@
     "changePasswordFailed": "Failed to change password",
     "loginFailed": "Login failed",
     "updateProfileFailed": "Failed to update profile",
+    "defaultViewFailed": "Could not change the default view",
     "plexUnlinkFailed": "Failed to disconnect Plex",
     "passwordChanged": "Password changed",
     "profileUpdated": "Profile updated",

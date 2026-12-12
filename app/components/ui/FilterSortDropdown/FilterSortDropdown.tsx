@@ -16,14 +16,17 @@ import { cn } from "@utils/cn";
 import { ArrowDown, ArrowUp, ChevronDown, Filter, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { FilterSortOptionAction } from "./FilterSortOptionAction";
 import { FilterSortOptionItem } from "./FilterSortOptionItem";
 import { FilterSortOrder } from "./FilterSortOrder";
 import { filterColumnsOf, selectedValue } from "./helpers";
 import {
+  filterSortActionRow,
   filterSortColumn,
   filterSortColumns,
   filterSortColumnsContent,
   filterSortFooter,
+  filterSortNote,
   filterSortTriggerDefault,
 } from "./styles";
 import type { FilterSortDropdownProps } from "./types";
@@ -140,10 +143,18 @@ export function FilterSortDropdown<F extends string, S extends string = string>(
                   if (next !== null) filter.onChange(next);
                 }}
               >
-                {filter.options.map((option) => (
-                  <FilterSortOptionItem key={option.value} option={option} />
-                ))}
+                {filter.options.map((option) =>
+                  filter.optionAction ? (
+                    <div key={option.value} className={filterSortActionRow()}>
+                      <FilterSortOptionItem option={option} className="min-w-0 flex-1" />
+                      <FilterSortOptionAction action={filter.optionAction} value={option.value} />
+                    </div>
+                  ) : (
+                    <FilterSortOptionItem key={option.value} option={option} />
+                  )
+                )}
               </DropdownMenuRadioGroup>
+              {filter.note ? <p className={filterSortNote()}>{filter.note}</p> : null}
             </>
           )}
 

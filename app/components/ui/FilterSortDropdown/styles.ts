@@ -12,6 +12,20 @@ export const filterSortStatus = cva("text-fg/50 ml-2 shrink-0 text-10 font-semib
 
 export const filterSortFooter = cva("px-2 pt-1 pb-2");
 
+export const filterSortActionRow = cva("flex items-center gap-1");
+
+export const filterSortActionItem = cva("grid size-7 shrink-0 place-items-center p-0 [&>svg]:size-3.5", {
+  variants: {
+    active: {
+      true: "text-primary-400 hover:text-primary-400 focus:text-primary-400 [&>svg]:fill-primary-400/30",
+      false: "text-fg/25 hover:text-fg/80 focus:text-fg/80",
+    },
+  },
+  defaultVariants: { active: false },
+});
+
+export const filterSortNote = cva("text-fg/45 px-3 pt-1 pb-1 text-xs");
+
 export const filterSortColumnsContent = cva("w-[calc(100vw-2rem)] max-w-xs sm:w-auto sm:max-w-none");
 
 export const filterSortColumns = cva("grid grid-cols-1 sm:auto-cols-[minmax(11rem,1fr)] sm:grid-flow-col");

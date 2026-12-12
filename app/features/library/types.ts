@@ -196,6 +196,8 @@ export interface LibraryViewShell {
   filtersOpen: boolean;
   onFiltersOpenChange: (open: boolean) => void;
   onViewChange: (view: LibraryView) => void;
+  defaultView: LibraryView;
+  onSetDefaultView: (view: LibraryView) => void;
   onShowArtistTracks: (artist: string) => void;
   density: LibraryDensity;
   onDensityChange: (density: LibraryDensity) => void;
