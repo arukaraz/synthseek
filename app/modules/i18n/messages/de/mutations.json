@@ -108,6 +108,8 @@
     "databaseCopiesKeptSaved": "Anzahl der Kopien gespeichert",
     "databaseCopiesRemoved_one": "Gespeichert, die älteste Kopie wurde gelöscht",
     "databaseCopiesRemoved_other": "Gespeichert, die {{count}} ältesten Kopien wurden gelöscht",
+    "databaseCopiesNotRemoved_one": "Gespeichert, aber eine Kopie konnte nicht gelöscht werden. Das Serverprotokoll nennt den Grund.",
+    "databaseCopiesNotRemoved_other": "Gespeichert, aber {{count}} Kopien konnten nicht gelöscht werden. Das Serverprotokoll nennt den Grund.",
     "databaseCopiesKeptFailed": "Anzahl der Kopien konnte nicht gespeichert werden",
     "logsCleared": "Protokolle gelöscht",
     "logsClearFailed": "Protokolle konnten nicht gelöscht werden",

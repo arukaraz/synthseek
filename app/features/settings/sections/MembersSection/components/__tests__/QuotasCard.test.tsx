@@ -69,4 +69,32 @@ describe("QuotasCard", () => {
 
     await waitFor(() => expect(spies.mutateAsync).toHaveBeenCalledWith({ ...QUOTAS, tracksPerWindow: 25 }));
   });
+
+  it("saves a fraction of a gigabyte in each storage quota, and a whole number of tracks and days", async () => {
+    const user = userEvent.setup();
+    render(<QuotasCard />);
+
+    fireEvent.change(screen.getByLabelText(enSettings.members.quotas.userStorageGb.ariaLabel), {
+      target: { value: "1.5" },
+    });
+    fireEvent.change(screen.getByLabelText(enSettings.members.quotas.libraryStorageGb.ariaLabel), {
+      target: { value: "20.25" },
+    });
+    fireEvent.change(screen.getByLabelText(enSettings.members.quotas.tracksPerWindow.ariaLabel), {
+      target: { value: "25.5" },
+    });
+    fireEvent.change(screen.getByLabelText(enSettings.members.quotas.windowDays.ariaLabel), {
+      target: { value: "3.2" },
+    });
+    await user.click(screen.getByRole("button", { name: /save/i }));
+
+    await waitFor(() =>
+      expect(spies.mutateAsync).toHaveBeenCalledWith({
+        tracksPerWindow: 26,
+        windowDays: 3,
+        userStorageGb: 1.5,
+        libraryStorageGb: 20.25,
+      })
+    );
+  });
 });

@@ -41,8 +41,8 @@ export function LogsConfigurationCard() {
 
   const status = logStatus.data;
   const bytesToDrop =
-    status && form.draft && savedMebibytes !== undefined
-      ? logBytesToDrop(form.draft.limitMb, savedMebibytes, status.sizeBytes, status.limit.trimToFraction)
+    status && form.draft && form.isDirty && !status.trimming
+      ? logBytesToDrop(form.draft.limitMb, status.sizeBytes, status.largestSegmentBytes, status.limit.segmentCount)
       : 0;
 
   const clearAction = status ? (

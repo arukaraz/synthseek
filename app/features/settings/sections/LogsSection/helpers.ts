@@ -10,12 +10,14 @@ export function formatLogLimit(maxSizeBytes: number): string {
 
 export function logBytesToDrop(
   draftMebibytes: number,
-  savedMebibytes: number,
   sizeBytes: number,
-  trimToFraction: number
+  largestSegmentBytes: number,
+  segmentCount: number
 ): number {
-  if (draftMebibytes >= savedMebibytes) return 0;
-  return Math.max(sizeBytes - Math.floor(draftMebibytes * BYTES_PER_MIB * trimToFraction), 0);
+  const draftBytes = draftMebibytes * BYTES_PER_MIB;
+  const segmentBytes = Math.max(1, Math.floor(draftBytes / segmentCount));
+  if (sizeBytes <= draftBytes && largestSegmentBytes <= segmentBytes) return 0;
+  return Math.max(sizeBytes - (draftBytes - segmentBytes), 0);
 }
 
 export function isRefreshOption(raw: string): boolean {

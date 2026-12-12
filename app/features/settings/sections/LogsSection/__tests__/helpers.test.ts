@@ -13,22 +13,26 @@ describe("formatLogLimit", () => {
 });
 
 describe("logBytesToDrop", () => {
-  it("is what a lowered limit trims, down to the share of the new limit the server keeps", () => {
-    expect(logBytesToDrop(30, 50, 48 * MIB, 0.8)).toBe(24 * MIB);
+  it("is what a limit under the size trims: everything past the new limit less one of its segments", () => {
+    expect(logBytesToDrop(30, 48 * MIB, 10 * MIB, 5)).toBe(24 * MIB);
   });
 
-  it("counts the lines a lowered limit drops while the size is still under it, since the trim keeps only that share", () => {
-    expect(logBytesToDrop(48, 50, 45 * MIB, 0.8)).toBe(45 * MIB - Math.floor(48 * MIB * 0.8));
+  it("counts the lines dropped while the size still fits the new limit, when one file is larger than a file of that limit", () => {
+    expect(logBytesToDrop(48, 45 * MIB, 10 * MIB, 5)).toBe(45 * MIB - (48 * MIB - Math.floor((48 * MIB) / 5)));
   });
 
-  it("is zero when the size fits the share a lowered limit keeps", () => {
-    expect(logBytesToDrop(40, 50, 32 * MIB, 0.8)).toBe(0);
-    expect(logBytesToDrop(40, 50, 10 * MIB, 0.8)).toBe(0);
+  it("is zero while the size fits the new limit and no file is larger than a file of that limit, since the server then trims nothing", () => {
+    expect(logBytesToDrop(48, 45 * MIB, 9 * MIB, 5)).toBe(0);
+    expect(logBytesToDrop(40, 10 * MIB, 8 * MIB, 5)).toBe(0);
   });
 
-  it("is zero when the draft does not lower the saved limit", () => {
-    expect(logBytesToDrop(60, 50, 48 * MIB, 0.8)).toBe(0);
-    expect(logBytesToDrop(50, 50, 48 * MIB, 0.8)).toBe(0);
+  it("is zero when a file is larger than a file of the new limit and every line still fits what the trim keeps", () => {
+    expect(logBytesToDrop(40, 32 * MIB, 10 * MIB, 5)).toBe(0);
+  });
+
+  it("is zero when the limit is raised or kept", () => {
+    expect(logBytesToDrop(60, 48 * MIB, 10 * MIB, 5)).toBe(0);
+    expect(logBytesToDrop(50, 48 * MIB, 10 * MIB, 5)).toBe(0);
   });
 });
 

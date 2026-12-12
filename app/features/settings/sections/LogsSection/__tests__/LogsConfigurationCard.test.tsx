@@ -174,8 +174,8 @@ describe("LogsConfigurationCard", () => {
     expect(screen.getByText("Saving drops about 24.0 MB of the oldest lines.")).toBeInTheDocument();
   });
 
-  it("warns under a lower limit the size still fits, since the server drops down to four fifths of it", () => {
-    statusQuery = createMockUseLogStatus({ sizeBytes: 28 * MIB });
+  it("warns under a lower limit the size still fits, when a file is larger than a file of that limit and the server drops down to four fifths", () => {
+    statusQuery = createMockUseLogStatus({ sizeBytes: 28 * MIB, largestSegmentBytes: 10 * MIB });
     render(<LogsConfigurationCard />);
 
     fireEvent.change(limitInput(), { target: { value: "30" } });
@@ -183,8 +183,17 @@ describe("LogsConfigurationCard", () => {
     expect(screen.getByText("Saving drops about 4.0 MB of the oldest lines.")).toBeInTheDocument();
   });
 
+  it("does not warn under a lower limit the size still fits with no file larger than a file of that limit, since the server trims nothing", () => {
+    statusQuery = createMockUseLogStatus({ sizeBytes: 28 * MIB, largestSegmentBytes: 6 * MIB });
+    render(<LogsConfigurationCard />);
+
+    fireEvent.change(limitInput(), { target: { value: "30" } });
+
+    expect(screen.queryByText(/Saving drops about/)).not.toBeInTheDocument();
+  });
+
   it("takes the bounds of the limit from the server", () => {
-    statusQuery = createMockUseLogStatus({ limit: { minSizeMb: 20, maxSizeMb: 512, trimToFraction: 0.8 } });
+    statusQuery = createMockUseLogStatus({ limit: { minSizeMb: 20, maxSizeMb: 512, segmentCount: 5 } });
     render(<LogsConfigurationCard />);
 
     expect(limitInput()).toHaveAttribute("min", "20");
@@ -205,6 +214,22 @@ describe("LogsConfigurationCard", () => {
     render(<LogsConfigurationCard />);
 
     fireEvent.change(limitInput(), { target: { value: "100" } });
+
+    expect(screen.queryByText(/Saving drops about/)).not.toBeInTheDocument();
+  });
+
+  it("does not warn on a limit nobody changed, though the log is over it", () => {
+    statusQuery = createMockUseLogStatus({ sizeBytes: 600 * MIB, largestSegmentBytes: 600 * MIB });
+    render(<LogsConfigurationCard />);
+
+    expect(screen.queryByText(/Saving drops about/)).not.toBeInTheDocument();
+  });
+
+  it("does not warn while the server is already dropping the oldest lines", () => {
+    statusQuery = createMockUseLogStatus({ sizeBytes: 600 * MIB, largestSegmentBytes: 600 * MIB, trimming: true });
+    render(<LogsConfigurationCard />);
+
+    fireEvent.change(limitInput(), { target: { value: "30" } });
 
     expect(screen.queryByText(/Saving drops about/)).not.toBeInTheDocument();
   });

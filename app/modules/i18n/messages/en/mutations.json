@@ -108,6 +108,8 @@
     "databaseCopiesKeptSaved": "Copies to keep saved",
     "databaseCopiesRemoved_one": "Saved, the oldest copy was deleted",
     "databaseCopiesRemoved_other": "Saved, the {{count}} oldest copies were deleted",
+    "databaseCopiesNotRemoved_one": "Saved, but one copy could not be deleted. The server log says why.",
+    "databaseCopiesNotRemoved_other": "Saved, but {{count}} copies could not be deleted. The server log says why.",
     "databaseCopiesKeptFailed": "Failed to save the copies to keep",
     "logsCleared": "Logs cleared",
     "logsClearFailed": "Failed to clear the logs",

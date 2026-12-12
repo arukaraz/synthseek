@@ -77,11 +77,62 @@ describe("SettingsNumberInput", () => {
     expect(onChange).toHaveBeenLastCalledWith(10);
   });
 
-  it("falls back to min on blur when the value is not a number", () => {
+  it("goes back to the number it held when it loses focus emptied, and changes nothing", async () => {
     const onChange = vi.fn();
     render(<SettingsNumberInput value={5} onChange={onChange} min={3} ariaLabel="count" />);
+    const input = screen.getByLabelText("count");
+    await userEvent.clear(input);
+    expect(input).toHaveValue(null);
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input).toHaveValue(5);
+  });
+
+  it("takes its minimum when it loses focus emptied and holds no number to go back to", () => {
+    const onChange = vi.fn();
+    render(<SettingsNumberInput value={Number.NaN} onChange={onChange} min={3} ariaLabel="count" />);
     fireEvent.blur(screen.getByLabelText("count"), { target: { value: "" } });
     expect(onChange).toHaveBeenCalledWith(3);
+  });
+
+  it("holds a whole number when a fraction is typed, while it is typed and once it loses focus", async () => {
+    const onChange = vi.fn();
+    function Controlled() {
+      const [value, setValue] = useState(4);
+      return (
+        <SettingsNumberInput
+          value={value}
+          onChange={(next) => {
+            onChange(next);
+            setValue(next);
+          }}
+          min={1}
+          max={50}
+          ariaLabel="count"
+        />
+      );
+    }
+    render(<Controlled />);
+    const input = screen.getByLabelText("count");
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "2.5");
+    expect(input).toHaveValue(2.5);
+    expect(onChange).toHaveBeenLastCalledWith(3);
+    await userEvent.tab();
+
+    expect(input).toHaveValue(3);
+    expect(onChange).toHaveBeenLastCalledWith(3);
+  });
+
+  it("keeps a fraction where the field takes decimals", () => {
+    const onChange = vi.fn();
+    render(<SettingsNumberInput value={1} onChange={onChange} inputMode="decimal" ariaLabel="size" />);
+    const input = screen.getByLabelText("size");
+    fireEvent.change(input, { target: { value: "1.25" } });
+    fireEvent.blur(input, { target: { value: "1.25" } });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(1.25);
   });
 
   it("clamps to min on blur when below the floor", () => {

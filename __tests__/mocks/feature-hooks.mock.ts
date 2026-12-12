@@ -250,10 +250,11 @@ export const createMockUseLogTail = (
 export function createMockLogStatus(overrides: Partial<LogStatusOutput> = {}): LogStatusOutput {
   return {
     sizeBytes: 20 * 1024 * 1024,
+    largestSegmentBytes: 10 * 1024 * 1024,
     maxSizeBytes: 50 * 1024 * 1024,
     oldestLineAt: new Date(2026, 5, 6, 12),
     trimming: false,
-    limit: { minSizeMb: 10, maxSizeMb: 1024, trimToFraction: 0.8 },
+    limit: { minSizeMb: 10, maxSizeMb: 1024, segmentCount: 5 },
     ...overrides,
   };
 }

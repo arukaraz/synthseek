@@ -24,6 +24,7 @@ export function SettingsNumberInput({
   const [typed, setTyped] = useState<TypedNumber | null>(null);
   const [measureSuffix, suffixWidth] = useElementWidth<HTMLSpanElement>();
   const shown = typed !== null && Object.is(typed.value, value) ? typed.text : Number.isFinite(value) ? value : "";
+  const held = (n: number): number => (inputMode === "decimal" ? n : Math.round(n));
   const clamp = (n: number): number => {
     let clamped = n;
     if (typeof min === "number" && clamped < min) clamped = min;
@@ -44,20 +45,21 @@ export function SettingsNumberInput({
         disabled={disabled}
         aria-label={ariaLabel}
         onChange={(e) => {
-          const next = e.target.valueAsNumber;
-          const finite = Number.isFinite(next);
-          setTyped({ text: e.target.value, value: finite ? next : value });
+          const raw = e.target.valueAsNumber;
+          const finite = Number.isFinite(raw);
+          const next = finite ? held(raw) : value;
+          setTyped({ text: e.target.value, value: next });
           if (finite) onChange(next);
         }}
         onBlur={(e) => {
           setTyped(null);
           const raw = e.target.valueAsNumber;
           if (!Number.isFinite(raw)) {
-            if (typeof min === "number") onChange(min);
+            if (!Number.isFinite(value) && typeof min === "number") onChange(min);
             return;
           }
-          const clamped = clamp(raw);
-          if (clamped !== raw) onChange(clamped);
+          const settled = clamp(held(raw));
+          if (settled !== raw) onChange(settled);
         }}
         className={cn("text-right tabular-nums", suffix ? "pr-8" : undefined)}
         style={suffix && suffixWidth > 0 ? { paddingRight: suffixWidth } : undefined}

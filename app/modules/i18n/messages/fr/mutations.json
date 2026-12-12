@@ -108,6 +108,8 @@
     "databaseCopiesKeptSaved": "Nombre de copies enregistré",
     "databaseCopiesRemoved_one": "Enregistré, la copie la plus ancienne a été supprimée",
     "databaseCopiesRemoved_other": "Enregistré, les {{count}} copies les plus anciennes ont été supprimées",
+    "databaseCopiesNotRemoved_one": "Enregistré, mais une copie n'a pas pu être supprimée. Le journal du serveur indique pourquoi.",
+    "databaseCopiesNotRemoved_other": "Enregistré, mais {{count}} copies n'ont pas pu être supprimées. Le journal du serveur indique pourquoi.",
     "databaseCopiesKeptFailed": "Impossible d'enregistrer le nombre de copies",
     "logsCleared": "Journaux effacés",
     "logsClearFailed": "Impossible d'effacer les journaux",

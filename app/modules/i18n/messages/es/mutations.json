@@ -108,6 +108,8 @@
     "databaseCopiesKeptSaved": "Copias a conservar guardadas",
     "databaseCopiesRemoved_one": "Guardado, se borró la copia más antigua",
     "databaseCopiesRemoved_other": "Guardado, se borraron las {{count}} copias más antiguas",
+    "databaseCopiesNotRemoved_one": "Guardado, pero no se pudo borrar una copia. El registro del servidor dice por qué.",
+    "databaseCopiesNotRemoved_other": "Guardado, pero no se pudieron borrar {{count}} copias. El registro del servidor dice por qué.",
     "databaseCopiesKeptFailed": "No se pudieron guardar las copias a conservar",
     "logsCleared": "Registros borrados",
     "logsClearFailed": "No se pudieron borrar los registros",

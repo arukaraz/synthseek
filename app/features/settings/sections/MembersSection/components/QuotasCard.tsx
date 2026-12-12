@@ -62,6 +62,7 @@ export function QuotasCard() {
             value={draft.userStorageGb}
             onChange={(value) => setField("userStorageGb", value)}
             min={0}
+            inputMode="decimal"
             suffix={t("members.quotas.unitGb")}
             ariaLabel={t("members.quotas.userStorageGb.ariaLabel")}
           />
@@ -76,6 +77,7 @@ export function QuotasCard() {
             value={draft.libraryStorageGb}
             onChange={(value) => setField("libraryStorageGb", value)}
             min={0}
+            inputMode="decimal"
             suffix={t("members.quotas.unitGb")}
             ariaLabel={t("members.quotas.libraryStorageGb.ariaLabel")}
           />
