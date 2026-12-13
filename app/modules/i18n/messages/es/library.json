@@ -346,14 +346,6 @@
       "playlists": "Listas",
       "stations": "Radio en vivo"
     },
-    "defaultView": {
-      "set": "Poner {{view}} como vista predeterminada",
-      "current": "{{view}} es tu vista predeterminada",
-      "note": "La biblioteca abre en {{view}}. Para tu cuenta, en todos los dispositivos.",
-      "opensOn": "La biblioteca abre en",
-      "scope": "Para tu cuenta, en todos los dispositivos.",
-      "saved": "La biblioteca ahora abre en {{view}}"
-    },
     "toolbar": {
       "searchTracks": "Buscar canciones…",
       "searchAlbums": "Buscar álbumes…",

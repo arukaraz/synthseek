@@ -75,13 +75,7 @@ export function ShelfControls({ controller, onOpenFilters, shell }: ShelfControl
           <ListChecks className="size-5" />
         </button>
       ) : null}
-      <ShelfSortSheet
-        controller={controller}
-        open={sortOpen}
-        onOpenChange={setSortOpen}
-        defaultView={shell.defaultView}
-        onSetDefaultView={shell.onSetDefaultView}
-      />
+      <ShelfSortSheet controller={controller} open={sortOpen} onOpenChange={setSortOpen} />
     </div>
   );
 }

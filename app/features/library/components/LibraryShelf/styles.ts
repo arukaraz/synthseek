@@ -152,22 +152,6 @@ export const sheetMenuItem = cva(
 
 export const sheetMenuCheck = cva("text-primary-400 ml-auto size-4");
 
-export const sheetViewIcon = cva("text-fg/60 size-4 shrink-0");
-
-export const sheetDefaultMark = cva("ml-auto grid size-7 shrink-0 place-items-center [&>svg]:size-4", {
-  variants: {
-    active: {
-      true: "text-primary-400 [&>svg]:fill-primary-400/30",
-      false: "text-fg/25",
-    },
-  },
-  defaultVariants: { active: false },
-});
-
-export const sheetNote = cva("text-fg/60 px-3.5 pt-1 pb-2 text-12");
-
-export const shelfTabDefaultMark = cva("text-fg/45 size-3 shrink-0");
-
 export const sheetSeparator = cva("bg-fg/10 mx-3 my-1.5 h-px");
 
 export const sheetOrderRow = cva("px-3 pb-1.5");

@@ -33,6 +33,16 @@ export type StationSort = "name" | "recent" | "country";
 
 export type LibraryDensity = "comfortable" | "compact" | "list";
 
+export interface LibraryViewMemory {
+  sort: string;
+  dir?: SortDirection;
+}
+
+export interface LibraryMemory {
+  view: LibraryView;
+  sorts: Partial<Record<LibraryView, LibraryViewMemory>>;
+}
+
 export type CardChrome = "overlay" | "corner" | "bare";
 
 export type FacetKey =
@@ -196,8 +206,6 @@ export interface LibraryViewShell {
   filtersOpen: boolean;
   onFiltersOpenChange: (open: boolean) => void;
   onViewChange: (view: LibraryView) => void;
-  defaultView: LibraryView;
-  onSetDefaultView: (view: LibraryView) => void;
   onShowArtistTracks: (artist: string) => void;
   density: LibraryDensity;
   onDensityChange: (density: LibraryDensity) => void;

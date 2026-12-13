@@ -16,12 +16,11 @@ export const createLibraryShell = (overrides: Partial<LibraryViewShell> = {}): L
   admin: false,
   selectMode: false,
   onSelectModeChange: vi.fn(),
-  defaultView: "tracks",
-  onSetDefaultView: vi.fn(),
   ...overrides,
 });
 
 export const createLibraryController = (overrides: Partial<LibraryUrlController> = {}): LibraryUrlController => ({
+  ready: true,
   view: "tracks",
   config: VIEW_CONFIG.tracks,
   search: "",
@@ -39,7 +38,6 @@ export const createLibraryController = (overrides: Partial<LibraryUrlController>
   setFacetSearch: vi.fn(),
   clearFilters: vi.fn(),
   showArtistTracks: vi.fn(),
-  holdView: vi.fn(),
   ...overrides,
 });
 

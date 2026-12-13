@@ -20,35 +20,14 @@ import { ShelfViewPills } from "../ShelfViewPills";
 
 const tabs = enLibrary.page.tabs;
 
-function startsWith(prefix: string) {
-  return (accessibleName: string) => accessibleName.startsWith(prefix);
-}
-
 describe("ShelfViewPills", () => {
   beforeEach(() => {
     counts.data = undefined;
     stations.data = undefined;
   });
 
-  it("marks the pill of the account's default view when it is not tracks", () => {
-    renderWithProviders(<ShelfViewPills view="tracks" defaultView="artists" onViewChange={vi.fn()} />);
-
-    expect(screen.getByRole("tab", { name: startsWith(tabs.artists) })).toHaveTextContent(
-      enLibrary.page.defaultView.current.replace("{{view}}", tabs.artists)
-    );
-    expect(screen.getByRole("tab", { name: tabs.tracks })).toBeInTheDocument();
-  });
-
-  it("marks no pill while the default is tracks", () => {
-    renderWithProviders(<ShelfViewPills view="albums" defaultView="tracks" onViewChange={vi.fn()} />);
-
-    for (const tab of screen.getAllByRole("tab")) {
-      expect(tab).not.toHaveTextContent(/default view/);
-    }
-  });
-
   it("offers one tab per view and selects the current one", () => {
-    renderWithProviders(<ShelfViewPills view="albums" defaultView="tracks" onViewChange={vi.fn()} />);
+    renderWithProviders(<ShelfViewPills view="albums" onViewChange={vi.fn()} />);
 
     expect(screen.getByRole("tablist", { name: tabs.label })).toBeInTheDocument();
     expect(screen.getAllByRole("tab")).toHaveLength(5);
@@ -60,9 +39,11 @@ describe("ShelfViewPills", () => {
   it("shows each view's count once the counts load", () => {
     counts.data = { tracks: 1200, albums: 3, artists: 2, playlists: 0 };
     stations.data = [{ id: "a" }, { id: "b" }, { id: "c" }];
-    renderWithProviders(<ShelfViewPills view="tracks" defaultView="tracks" onViewChange={vi.fn()} />);
+    renderWithProviders(<ShelfViewPills view="tracks" onViewChange={vi.fn()} />);
 
-    const [tracks, , , playlists, liveRadio] = screen.getAllByRole("tab");
+    const [artists, albums, tracks, playlists, liveRadio] = screen.getAllByRole("tab");
+    expect(artists).toHaveTextContent(`${tabs.artists}2`);
+    expect(albums).toHaveTextContent(`${tabs.albums}3`);
     expect(tracks).toHaveTextContent(`${tabs.tracks}1,200`);
     expect(playlists).toHaveTextContent(`${tabs.playlists}0`);
     expect(liveRadio).toHaveTextContent(`${tabs.stations}3`);
@@ -70,9 +51,7 @@ describe("ShelfViewPills", () => {
 
   it("switches to the live radio view from its pill", async () => {
     const onViewChange = vi.fn();
-    const { user } = renderWithProviders(
-      <ShelfViewPills view="tracks" defaultView="tracks" onViewChange={onViewChange} />
-    );
+    const { user } = renderWithProviders(<ShelfViewPills view="tracks" onViewChange={onViewChange} />);
 
     await user.click(screen.getByRole("tab", { name: tabs.stations }));
 
@@ -80,16 +59,14 @@ describe("ShelfViewPills", () => {
   });
 
   it("shows no count before the counts load", () => {
-    renderWithProviders(<ShelfViewPills view="tracks" defaultView="tracks" onViewChange={vi.fn()} />);
+    renderWithProviders(<ShelfViewPills view="tracks" onViewChange={vi.fn()} />);
 
     expect(screen.getByRole("tab", { name: tabs.tracks })).toHaveTextContent(new RegExp(`^${tabs.tracks}$`));
   });
 
   it("switches to the view whose tab is clicked", async () => {
     const onViewChange = vi.fn();
-    const { user } = renderWithProviders(
-      <ShelfViewPills view="tracks" defaultView="tracks" onViewChange={onViewChange} />
-    );
+    const { user } = renderWithProviders(<ShelfViewPills view="tracks" onViewChange={onViewChange} />);
 
     await user.click(screen.getByRole("tab", { name: tabs.artists }));
 

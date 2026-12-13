@@ -21,16 +21,7 @@ vi.mock("@hooks/api/queries/internet-radio/useInternetRadioStations", () => ({
 }));
 
 interface CapturedProps {
-  filter: {
-    value: string;
-    options: { value: string; count?: number }[];
-    optionAction?: {
-      activeValue: string;
-      label: (value: string, active: boolean) => string;
-      onSelect: (value: string) => void;
-    };
-    note?: string;
-  };
+  filter: { value: string; options: { value: string; count?: number }[] };
   sort: { value: string; options: { value: string }[] };
   direction: { value: string };
 }
@@ -54,7 +45,6 @@ vi.mock("@components/ui/FilterSortDropdown", () => ({
 
 import { VIEW_CONFIG } from "../../../constants";
 import { LibraryFilterSortMenu } from "../LibraryFilterSortMenu";
-import type { LibraryFilterSortMenuProps } from "../types";
 
 function makeController(overrides?: Partial<LibraryUrlController>): LibraryUrlController {
   return createLibraryController(overrides);
@@ -72,17 +62,31 @@ describe("LibraryFilterSortMenu", () => {
     useLibraryCountsMock.mockReturnValue({ data: { tracks: 12, albums: 3, artists: 7, playlists: 2 } });
     useStationsMock.mockReturnValue({ data: [{ id: "a" }, { id: "b" }] });
 
-    renderMenu();
+    renderWithProviders(<LibraryFilterSortMenu controller={makeController()} onViewChange={vi.fn()} />);
 
     expect(screen.getByTestId("view-tracks")).toHaveTextContent("tracks:12");
     expect(screen.getByTestId("view-artists")).toHaveTextContent("artists:7");
     expect(screen.getByTestId("view-stations")).toHaveTextContent("stations:2");
   });
 
+  it("lists the views with Artists first", () => {
+    useLibraryCountsMock.mockReturnValue({ data: undefined });
+
+    renderWithProviders(<LibraryFilterSortMenu controller={makeController()} onViewChange={vi.fn()} />);
+
+    expect(captured.props?.filter.options.map((option) => option.value)).toEqual([
+      "artists",
+      "albums",
+      "tracks",
+      "playlists",
+      "stations",
+    ]);
+  });
+
   it("leaves the counts undefined while they are still loading", () => {
     useLibraryCountsMock.mockReturnValue({ data: undefined });
 
-    renderMenu();
+    renderWithProviders(<LibraryFilterSortMenu controller={makeController()} onViewChange={vi.fn()} />);
 
     expect(screen.getByTestId("view-albums")).toHaveTextContent("albums:none");
   });
@@ -90,7 +94,12 @@ describe("LibraryFilterSortMenu", () => {
   it("maps the active view's sort options and forwards the current sort and direction", () => {
     useLibraryCountsMock.mockReturnValue({ data: undefined });
 
-    renderMenu({ controller: makeController({ sort: "title", effectiveDirection: "asc" }) });
+    renderWithProviders(
+      <LibraryFilterSortMenu
+        controller={makeController({ sort: "title", effectiveDirection: "asc" })}
+        onViewChange={vi.fn()}
+      />
+    );
 
     expect(captured.props?.sort.value).toBe("title");
     expect(captured.props?.direction.value).toBe("asc");
@@ -98,34 +107,4 @@ describe("LibraryFilterSortMenu", () => {
       VIEW_CONFIG.tracks.sortOptions.map((option) => option.value)
     );
   });
-
-  it("puts a house beside each view that sets the account's default view", () => {
-    useLibraryCountsMock.mockReturnValue({ data: undefined });
-    const onSetDefaultView = vi.fn();
-    const onViewChange = vi.fn();
-
-    renderMenu({ defaultView: "albums", onSetDefaultView, onViewChange });
-
-    const action = captured.props?.filter.optionAction;
-    expect(action?.activeValue).toBe("albums");
-    expect(action?.label("artists", false)).toBe("page.defaultView.set");
-    expect(action?.label("albums", true)).toBe("page.defaultView.current");
-    expect(captured.props?.filter.note).toBe("page.defaultView.note");
-
-    action?.onSelect("artists");
-    expect(onSetDefaultView).toHaveBeenCalledWith("artists");
-    expect(onViewChange).not.toHaveBeenCalled();
-  });
 });
-
-function renderMenu(props: Partial<LibraryFilterSortMenuProps> = {}) {
-  return renderWithProviders(
-    <LibraryFilterSortMenu
-      controller={makeController()}
-      onViewChange={vi.fn()}
-      defaultView="tracks"
-      onSetDefaultView={vi.fn()}
-      {...props}
-    />
-  );
-}

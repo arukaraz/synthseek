@@ -17,12 +17,14 @@ import i18n from "@locale";
 import { capitalize } from "@utils/string";
 import { isTextEntryTarget } from "@utils/text-entry";
 import type { KeyboardEvent } from "react";
+import { z } from "zod";
 
 import {
   EVERYONE_FILTER_KEY,
-  FACTORY_LIBRARY_VIEW,
   FILTER_ON,
+  FIRST_LIBRARY_VIEW,
   GRID_ITEMS_SELECTOR,
+  LIBRARY_SORT_DIRECTIONS,
   LOCAL_ORIGIN_LABEL_KEYS,
   SHELF_COLLAPSE_AFTER_PX,
   SHELF_COLLAPSE_MIN_OVERFLOW_PX,
@@ -40,7 +42,9 @@ import type {
   LibraryFileRequest,
   LibraryDensity,
   LibraryFileTarget,
+  LibraryMemory,
   LibraryView,
+  LibraryViewMemory,
   LibraryViewCounts,
   LibraryViewShell,
   SelectionShortcutTarget,
@@ -241,8 +245,53 @@ export function isLibraryView(value: string | undefined): value is LibraryView {
   );
 }
 
-export function marksDefault(view: LibraryView, defaultView: LibraryView): boolean {
-  return view === defaultView && defaultView !== FACTORY_LIBRARY_VIEW;
+export function isSortDirection(value: string | undefined): value is SortDirection {
+  return LIBRARY_SORT_DIRECTIONS.some((direction) => direction === value);
+}
+
+const storedLibraryMemory = z.object({
+  view: z.string(),
+  sorts: z
+    .record(
+      z.string(),
+      z.object({
+        sort: z.string(),
+        dir: z.custom<SortDirection>((value) => typeof value === "string" && isSortDirection(value)).optional(),
+      })
+    )
+    .default({}),
+});
+
+function offersSort(config: ViewConfig, sort: string): boolean {
+  return config.sortOptions.some((option) => option.value === sort);
+}
+
+function firstLibraryMemory(): LibraryMemory {
+  return { view: FIRST_LIBRARY_VIEW, sorts: {} };
+}
+
+export function parseLibraryMemory(raw: string): LibraryMemory {
+  let stored: unknown;
+  try {
+    stored = JSON.parse(raw);
+  } catch {
+    return firstLibraryMemory();
+  }
+  const parsed = storedLibraryMemory.safeParse(stored);
+  if (!parsed.success) return firstLibraryMemory();
+  const sorts: Partial<Record<LibraryView, LibraryViewMemory>> = {};
+  for (const [view, entry] of Object.entries(parsed.data.sorts)) {
+    if (isLibraryView(view) && offersSort(VIEW_CONFIG[view], entry.sort)) sorts[view] = entry;
+  }
+  return { view: isLibraryView(parsed.data.view) ? parsed.data.view : FIRST_LIBRARY_VIEW, sorts };
+}
+
+export function rememberView(memory: LibraryMemory, view: LibraryView, entry: LibraryViewMemory): LibraryMemory {
+  return { view, sorts: { ...memory.sorts, [view]: entry } };
+}
+
+export function sameViewMemory(a: LibraryViewMemory | undefined, b: LibraryViewMemory): boolean {
+  return a !== undefined && a.sort === b.sort && a.dir === b.dir;
 }
 
 export function scrollChildToTop(root: HTMLElement, index: number): boolean {

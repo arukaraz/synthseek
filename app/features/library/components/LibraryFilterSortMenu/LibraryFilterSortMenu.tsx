@@ -1,7 +1,7 @@
 "use client";
 
 import { FilterSortDropdown } from "@components/ui/FilterSortDropdown";
-import { House, Library } from "lucide-react";
+import { Library } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { LIBRARY_VIEWS, VIEW_CONFIG } from "../../constants";
@@ -10,12 +10,7 @@ import { useLibraryViewCounts } from "../../hooks/useLibraryViewCounts";
 import type { LibraryView } from "../../types";
 import type { LibraryFilterSortMenuProps } from "./types";
 
-export function LibraryFilterSortMenu({
-  controller,
-  onViewChange,
-  defaultView,
-  onSetDefaultView,
-}: LibraryFilterSortMenuProps) {
+export function LibraryFilterSortMenu({ controller, onViewChange }: LibraryFilterSortMenuProps) {
   const { t } = useTranslation("library");
   const counts = useLibraryViewCounts();
   const { config, view, sort, effectiveDirection } = controller;
@@ -42,16 +37,6 @@ export function LibraryFilterSortMenu({
         options: viewOptions,
         sectionLabel: t("page.tabs.label"),
         sectionIcon: config.icon,
-        optionAction: {
-          icon: House,
-          activeValue: defaultView,
-          label: (value, active) =>
-            t(active ? "page.defaultView.current" : "page.defaultView.set", {
-              view: t(VIEW_CONFIG[value].labelKey),
-            }),
-          onSelect: onSetDefaultView,
-        },
-        note: t("page.defaultView.note", { view: t(VIEW_CONFIG[defaultView].labelKey) }),
       }}
       sort={{
         value: sort,

@@ -346,14 +346,6 @@
       "playlists": "Playlists",
       "stations": "Live radio"
     },
-    "defaultView": {
-      "set": "Set {{view}} as default view",
-      "current": "{{view}} is your default view",
-      "note": "Library opens on {{view}}. For your account, on every device.",
-      "opensOn": "Library opens on",
-      "scope": "For your account, on every device.",
-      "saved": "Library now opens on {{view}}"
-    },
     "toolbar": {
       "searchTracks": "Search tracks…",
       "searchAlbums": "Search albums…",

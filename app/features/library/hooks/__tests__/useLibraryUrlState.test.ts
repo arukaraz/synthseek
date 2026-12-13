@@ -26,6 +26,7 @@ describe("useLibraryUrlState", () => {
   beforeEach(() => {
     currentSearch = "";
     replaceMock.mockClear();
+    window.localStorage.clear();
   });
 
   afterEach(() => {
@@ -33,7 +34,7 @@ describe("useLibraryUrlState", () => {
   });
 
   it("persists the FULL search string", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setSearch("rock"));
     rerender();
@@ -42,7 +43,7 @@ describe("useLibraryUrlState", () => {
   });
 
   it("persists the FULL facet-search value, not just the last character", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setFacetSearch("genre", "Ro"));
     rerender();
@@ -54,7 +55,7 @@ describe("useLibraryUrlState", () => {
 
   it("toggles a facet value into the URL and keeps an existing search param", () => {
     currentSearch = "q=rock";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setFilterValues("status", ["failed"]));
     rerender();
@@ -65,7 +66,7 @@ describe("useLibraryUrlState", () => {
   });
 
   it("writes the sort param", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setSort("title"));
     rerender();
@@ -74,7 +75,7 @@ describe("useLibraryUrlState", () => {
   });
 
   it("composes cumulative params across successive control changes", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setFilterValues("status", ["failed"]));
     rerender();
@@ -90,14 +91,16 @@ describe("useLibraryUrlState", () => {
   });
 
   it("reflects the active sort's default direction when dir is unset", () => {
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    currentSearch = "tab=tracks";
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.direction).toBeUndefined();
     expect(result.current.effectiveDirection).toBe("desc");
   });
 
-  it("writes dir to the URL only when it differs from the sort default", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+  it("writes the chosen dir to the URL", () => {
+    currentSearch = "tab=tracks";
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setDir("asc"));
     rerender();
@@ -107,21 +110,22 @@ describe("useLibraryUrlState", () => {
     expect(result.current.effectiveDirection).toBe("asc");
   });
 
-  it("drops the dir param when toggled back to the sort default", () => {
-    currentSearch = "dir=asc";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+  it("keeps a dir that equals the sort default in the URL, so it outweighs a remembered one", () => {
+    currentSearch = "tab=tracks&dir=asc";
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.direction).toBe("asc");
 
     act(() => result.current.setDir("desc"));
     rerender();
 
-    expect(lastReplacedParams().get("dir")).toBeNull();
+    expect(lastReplacedParams().get("dir")).toBe("desc");
+    expect(lastReplacedParams().get("sort")).toBe("recent");
   });
 
   it("clears dir when the sort changes", () => {
     currentSearch = "sort=title&dir=desc";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setSort("artist"));
     rerender();
@@ -133,7 +137,7 @@ describe("useLibraryUrlState", () => {
 
   it("clears sort and dir when the view changes", () => {
     currentSearch = "tab=albums&sort=name&dir=asc";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setTab("artists"));
     rerender();
@@ -146,20 +150,20 @@ describe("useLibraryUrlState", () => {
 
   it("round-trips an ignored dir value back to undefined", () => {
     currentSearch = "dir=sideways";
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.direction).toBeUndefined();
   });
 
   it.each(["tracks", "albums"])("reads the library path filter from the URL on the %s view", (tab) => {
     currentSearch = `tab=${tab}&libraryPath=music,archive`;
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.filters.libraryPath).toEqual(["music", "archive"]);
   });
 
   it("writes a library path choice to the URL", () => {
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setFilterValues("libraryPath", ["archive"]));
     rerender();
@@ -169,7 +173,7 @@ describe("useLibraryUrlState", () => {
 
   it("drops the library path filter with the rest when the filters are cleared", () => {
     currentSearch = "libraryPath=archive&status=failed";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.clearFilters());
     rerender();
@@ -179,7 +183,7 @@ describe("useLibraryUrlState", () => {
 
   it("shows an artist's tracks alone: the track view, that artist, and nothing left of the earlier query", () => {
     currentSearch = "tab=artists&q=sol&sort=name&dir=desc&genre=rock&status=failed&fs_genre=ro";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.showArtistTracks("Sol Baena"));
     rerender();
@@ -200,7 +204,7 @@ describe("useLibraryUrlState", () => {
 
   it("opens the live radio view from the address and reads its country and tag filters", () => {
     currentSearch = "tab=stations&country=DE,US&tag=jazz";
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.view).toBe("stations");
     expect(result.current.filters.country).toEqual(["DE", "US"]);
@@ -210,14 +214,14 @@ describe("useLibraryUrlState", () => {
 
   it("ignores the country filter on a view that does not own it", () => {
     currentSearch = "tab=tracks&country=DE";
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.filters.country).toBeUndefined();
   });
 
   it("writes a country choice to the URL on the live radio view", () => {
     currentSearch = "tab=stations";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result, rerender } = renderHook(() => useLibraryUrlState());
 
     act(() => result.current.setFilterValues("country", ["DE"]));
     rerender();
@@ -227,56 +231,150 @@ describe("useLibraryUrlState", () => {
 
   it("reads the play-count sort from the URL", () => {
     currentSearch = "sort=allPlays";
-    const { result } = renderHook(() => useLibraryUrlState("tracks"));
+    const { result } = renderHook(() => useLibraryUrlState());
 
     expect(result.current.sort).toBe("allPlays");
   });
+});
 
-  it("opens a bare address on the account's default view", () => {
-    const { result } = renderHook(() => useLibraryUrlState("albums"));
+describe("useLibraryUrlState remembers the last choice in this browser", () => {
+  beforeEach(() => {
+    currentSearch = "";
+    replaceMock.mockClear();
+    window.localStorage.clear();
+  });
+
+  function visit(search: string) {
+    currentSearch = search;
+    return renderHook(() => useLibraryUrlState());
+  }
+
+  it("opens on Artists, sorted by name, before anything was chosen", () => {
+    const { result } = visit("");
+
+    expect(result.current.ready).toBe(true);
+    expect(result.current.view).toBe("artists");
+    expect(result.current.sort).toBe("name");
+    expect(result.current.effectiveDirection).toBe("asc");
+  });
+
+  it("opens on the view chosen last, after leaving the library", () => {
+    const first = visit("");
+    act(() => first.result.current.setTab("albums"));
+    first.rerender();
+    first.unmount();
+
+    const { result } = visit("");
 
     expect(result.current.view).toBe("albums");
-    expect(result.current.sort).toBe("recent");
   });
 
-  it("lets the view in the address win over the account's default", () => {
-    currentSearch = "tab=artists";
-    const { result } = renderHook(() => useLibraryUrlState("albums"));
+  it("keeps each view's own sort and order", () => {
+    const first = visit("tab=artists");
+    act(() => first.result.current.setSort("myPlays"));
+    first.rerender();
+    act(() => first.result.current.setDir("asc"));
+    first.rerender();
+    act(() => first.result.current.setTab("albums"));
+    first.rerender();
+
+    expect(first.result.current.view).toBe("albums");
+    expect(first.result.current.sort).toBe("recent");
+    first.unmount();
+
+    const { result } = visit("tab=artists");
+
+    expect(result.current.sort).toBe("myPlays");
+    expect(result.current.effectiveDirection).toBe("asc");
+  });
+
+  it("brings back the last view with its sort on a bare address", () => {
+    const first = visit("tab=artists");
+    act(() => first.result.current.setSort("allPlays"));
+    first.rerender();
+    first.unmount();
+
+    const { result } = visit("");
 
     expect(result.current.view).toBe("artists");
+    expect(result.current.sort).toBe("allPlays");
+    expect(result.current.effectiveDirection).toBe("desc");
   });
 
-  it("falls back to the account's default when the address names no known view", () => {
-    currentSearch = "tab=genres";
-    const { result } = renderHook(() => useLibraryUrlState("playlists"));
+  it("replaces a remembered sort when the view's default sort is chosen", () => {
+    const first = visit("tab=artists");
+    act(() => first.result.current.setSort("allPlays"));
+    first.rerender();
+    first.unmount();
 
-    expect(result.current.view).toBe("playlists");
+    const second = visit("");
+    act(() => second.result.current.setSort("name"));
+    second.rerender();
+    second.unmount();
+
+    const { result } = visit("");
+
+    expect(result.current.sort).toBe("name");
   });
 
-  it("writes the track view into the address when it is picked, so a non-track default cannot replace it", () => {
-    currentSearch = "tab=albums";
-    const { result, rerender } = renderHook(() => useLibraryUrlState("albums"));
+  it("lets the address win over what is remembered, and remembers it", () => {
+    const first = visit("tab=artists");
+    act(() => first.result.current.setSort("allPlays"));
+    first.rerender();
+    first.unmount();
 
-    act(() => result.current.setTab("tracks"));
-    rerender();
+    const linked = visit("tab=stations");
+    expect(linked.result.current.view).toBe("stations");
+    linked.unmount();
 
-    expect(lastReplacedParams().get("tab")).toBe("tracks");
+    const { result } = visit("");
+
+    expect(result.current.view).toBe("stations");
   });
 
-  it("holds the view a bare address resolved to by writing it into the address", () => {
-    const { result } = renderHook(() => useLibraryUrlState("albums"));
+  it("leaves another tab's choice alone and keeps its own view while open", () => {
+    const opened = visit("tab=artists");
+    const bare = visit("");
+    expect(bare.result.current.view).toBe("artists");
 
-    act(() => result.current.holdView());
+    const otherTab = JSON.stringify({ view: "albums", sorts: { albums: { sort: "recent" } } });
+    act(() => {
+      window.localStorage.setItem("synthseek.library.view", otherTab);
+      window.dispatchEvent(new StorageEvent("storage", { key: "synthseek.library.view", newValue: otherTab }));
+    });
+    opened.rerender();
+    bare.rerender();
 
-    expect(lastReplacedParams().get("tab")).toBe("albums");
+    expect(window.localStorage.getItem("synthseek.library.view")).toBe(otherTab);
+    expect(opened.result.current.view).toBe("artists");
+    expect(bare.result.current.view).toBe("artists");
+    opened.unmount();
+    bare.unmount();
+
+    expect(visit("").result.current.view).toBe("albums");
   });
 
-  it("leaves the address alone when it already names the view", () => {
-    currentSearch = "tab=artists";
-    const { result } = renderHook(() => useLibraryUrlState("albums"));
+  it("starts over on Artists when what is stored cannot be read", () => {
+    window.localStorage.setItem("synthseek.library.view", "{not json");
 
-    act(() => result.current.holdView());
+    const { result } = visit("");
 
-    expect(replaceMock).not.toHaveBeenCalled();
+    expect(result.current.view).toBe("artists");
+    expect(result.current.sort).toBe("name");
+  });
+
+  it("ignores a stored view or sort the library does not offer", () => {
+    window.localStorage.setItem(
+      "synthseek.library.view",
+      JSON.stringify({ view: "genres", sorts: { artists: { sort: "bogus" }, albums: { sort: "name", dir: "asc" } } })
+    );
+
+    const { result } = visit("");
+
+    expect(result.current.view).toBe("artists");
+    expect(result.current.sort).toBe("name");
+    act(() => result.current.setTab("albums"));
+    expect(result.current.sort).toBe("name");
+    expect(result.current.effectiveDirection).toBe("asc");
   });
 });

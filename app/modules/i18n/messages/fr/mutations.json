@@ -154,7 +154,6 @@
     "changePasswordFailed": "Échec du changement de mot de passe",
     "loginFailed": "Échec de la connexion",
     "updateProfileFailed": "Échec de la mise à jour du profil",
-    "defaultViewFailed": "Impossible de changer la vue par défaut",
     "plexUnlinkFailed": "Échec de la déconnexion de Plex",
     "passwordChanged": "Mot de passe modifié",
     "profileUpdated": "Profil mis à jour",

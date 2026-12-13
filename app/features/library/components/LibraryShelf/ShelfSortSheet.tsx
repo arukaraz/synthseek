@@ -1,25 +1,21 @@
 "use client";
 
 import { BottomSheet, BottomSheetHeader, bottomSheetBody } from "@components/ui/BottomSheet";
-import { ArrowDown, ArrowUp, Check, House } from "lucide-react";
+import { ArrowDown, ArrowUp, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { LIBRARY_VIEWS, VIEW_CONFIG } from "../../constants";
 import {
-  sheetDefaultMark,
   sheetGroupHeading,
   sheetMenuCheck,
   sheetMenuItem,
-  sheetNote,
   sheetOrderButton,
   sheetOrderRow,
   sheetOrderSegment,
   sheetSeparator,
-  sheetViewIcon,
 } from "./styles";
 import type { ShelfSortSheetProps } from "./types";
 
-export function ShelfSortSheet({ controller, open, onOpenChange, defaultView, onSetDefaultView }: ShelfSortSheetProps) {
+export function ShelfSortSheet({ controller, open, onOpenChange }: ShelfSortSheetProps) {
   const { t } = useTranslation(["library", "components"]);
   const { config, sort, effectiveDirection } = controller;
 
@@ -64,33 +60,6 @@ export function ShelfSortSheet({ controller, open, onOpenChange, defaultView, on
             </button>
           </div>
         </div>
-        <div className={sheetSeparator()} />
-        <p className={sheetGroupHeading()}>{t("page.defaultView.opensOn")}</p>
-        {LIBRARY_VIEWS.map((view) => {
-          const ViewIcon = VIEW_CONFIG[view].icon;
-          const viewLabel = t(VIEW_CONFIG[view].labelKey);
-          const active = view === defaultView;
-          return (
-            <button
-              key={view}
-              type="button"
-              className={sheetMenuItem()}
-              aria-pressed={active}
-              aria-label={t(active ? "page.defaultView.current" : "page.defaultView.set", { view: viewLabel })}
-              onClick={() => {
-                onOpenChange(false);
-                if (!active) onSetDefaultView(view);
-              }}
-            >
-              <ViewIcon className={sheetViewIcon()} />
-              <span className="min-w-0 flex-1">{viewLabel}</span>
-              <span className={sheetDefaultMark({ active })}>
-                <House />
-              </span>
-            </button>
-          );
-        })}
-        <p className={sheetNote()}>{t("page.defaultView.scope")}</p>
       </div>
     </BottomSheet>
   );

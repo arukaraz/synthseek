@@ -26,8 +26,6 @@ function makeProps(overrides?: Partial<LibraryToolbarProps>): LibraryToolbarProp
     onViewChange: vi.fn(),
     onOpenFilters: vi.fn(),
     activeFilterCount: 0,
-    defaultView: "tracks",
-    onSetDefaultView: vi.fn(),
     ...overrides,
   };
 }

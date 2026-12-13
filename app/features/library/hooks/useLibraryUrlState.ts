@@ -2,11 +2,20 @@
 
 import { useUrlParams } from "@hooks/ui/useUrlParam";
 import type { UrlParamConfig } from "@hooks/ui/useUrlParam";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
 import { LIBRARY_ALL_FILTER_KEYS, LIBRARY_BASE_PARAMS, LIBRARY_FACET_SEARCH_KEYS, VIEW_CONFIG } from "../constants";
-import { isLibraryView, parseFilterValues, resolveEffectiveDirection, serializeFilterValues } from "../helpers";
+import {
+  isLibraryView,
+  isSortDirection,
+  parseFilterValues,
+  rememberView,
+  resolveEffectiveDirection,
+  sameViewMemory,
+  serializeFilterValues,
+} from "../helpers";
 import type { FacetSearchState, FilterParamMap, LibraryView, SortDirection } from "../types";
+import { useLibraryMemory } from "./useLibraryMemory";
 
 function buildSchema() {
   const schema: Record<string, UrlParamConfig> = {
@@ -29,20 +38,25 @@ function clearedFilterParams(): Record<string, string | null> {
   return changes;
 }
 
-function isSortDirection(value: string | undefined): value is SortDirection {
-  return value === "asc" || value === "desc";
-}
-
-export function useLibraryUrlState(defaultView: LibraryView) {
+export function useLibraryUrlState() {
   const { values, set, setMany } = useUrlParams(SCHEMA);
+  const { ready, memory, remember } = useLibraryMemory();
 
-  const viewInUrl = isLibraryView(values.tab);
-  const view: LibraryView = isLibraryView(values.tab) ? values.tab : defaultView;
+  const view: LibraryView = isLibraryView(values.tab) ? values.tab : memory.view;
   const config = VIEW_CONFIG[view];
+  const kept = memory.sorts[view];
 
-  const sort = values.sort || config.defaultSort;
-  const rawDir = isSortDirection(values.dir) ? values.dir : undefined;
+  const sort = values.sort || kept?.sort || config.defaultSort;
+  const urlDir = isSortDirection(values.dir) ? values.dir : undefined;
+  const rawDir = urlDir ?? (values.sort ? undefined : kept?.dir);
   const effectiveDirection = resolveEffectiveDirection(config, sort, rawDir);
+
+  useEffect(() => {
+    if (!ready) return;
+    const entry = { sort, dir: rawDir };
+    if (memory.view === view && sameViewMemory(memory.sorts[view], entry)) return;
+    remember(rememberView(memory, view, entry));
+  }, [ready, memory, remember, view, sort, rawDir]);
 
   const filters = useMemo<FilterParamMap>(() => {
     const map: FilterParamMap = {};
@@ -68,10 +82,6 @@ export function useLibraryUrlState(defaultView: LibraryView) {
     [setMany]
   );
 
-  const holdView = useCallback(() => {
-    if (!viewInUrl) set("tab", view);
-  }, [set, view, viewInUrl]);
-
   const setSearch = useCallback(
     (next: string) => {
       set("q", next || null);
@@ -81,17 +91,16 @@ export function useLibraryUrlState(defaultView: LibraryView) {
 
   const setSort = useCallback(
     (next: string) => {
-      setMany({ sort: next === config.defaultSort ? null : next, dir: null });
+      setMany({ sort: next, dir: null });
     },
-    [setMany, config.defaultSort]
+    [setMany]
   );
 
   const setDir = useCallback(
     (next: SortDirection) => {
-      const sortDefault = resolveEffectiveDirection(config, sort, undefined);
-      set("dir", next === sortDefault ? null : next);
+      setMany({ sort, dir: next });
     },
-    [set, config, sort]
+    [setMany, sort]
   );
 
   const setFilterValues = useCallback(
@@ -134,6 +143,7 @@ export function useLibraryUrlState(defaultView: LibraryView) {
   );
 
   return {
+    ready,
     view,
     config,
     search: values.q ?? "",
@@ -143,7 +153,6 @@ export function useLibraryUrlState(defaultView: LibraryView) {
     filters,
     facetSearch,
     setTab,
-    holdView,
     setSearch,
     setSort,
     setDir,

@@ -17,8 +17,6 @@ export function LibraryToolbar({
   searchPlaceholderKey,
   onSearchChange,
   onViewChange,
-  defaultView,
-  onSetDefaultView,
   onOpenFilters,
   activeFilterCount,
   onAddStation,
@@ -28,12 +26,7 @@ export function LibraryToolbar({
 
   return (
     <div className={toolbarRow()}>
-      <LibraryFilterSortMenu
-        controller={controller}
-        onViewChange={onViewChange}
-        defaultView={defaultView}
-        onSetDefaultView={onSetDefaultView}
-      />
+      <LibraryFilterSortMenu controller={controller} onViewChange={onViewChange} />
 
       <div className={searchBox()}>
         <Search className={searchIcon()} />

@@ -14,11 +14,13 @@ import type {
   ViewConfigMap,
 } from "./types";
 
-export const LIBRARY_VIEWS: readonly LibraryView[] = ["tracks", "albums", "artists", "playlists", "stations"];
+export const LIBRARY_VIEWS: readonly LibraryView[] = ["artists", "albums", "tracks", "playlists", "stations"];
 
-export const FACTORY_LIBRARY_VIEW: LibraryView = "tracks";
+export const FIRST_LIBRARY_VIEW: LibraryView = "artists";
 
 export const LIBRARY_DENSITY_STORAGE_KEY = "synthseek.library.density";
+
+export const LIBRARY_MEMORY_STORAGE_KEY = "synthseek.library.view";
 
 export const IMPORT_BATCH_PARAM = "importBatch";
 

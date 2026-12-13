@@ -33,7 +33,6 @@ export function makeRequestsUser(overrides: Partial<PublicUser> = {}): PublicUse
       nowPlaying: { default: false, private: false },
     },
     accessibility: { ...DEFAULT_ACCESSIBILITY },
-    libraryDefaultView: "tracks",
     plex_username: null,
     plexLinked: false,
     hasPassword: true,
