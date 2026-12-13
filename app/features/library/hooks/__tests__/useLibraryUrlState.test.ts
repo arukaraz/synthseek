@@ -354,6 +354,25 @@ describe("useLibraryUrlState remembers the last choice in this browser", () => {
     expect(visit("").result.current.view).toBe("albums");
   });
 
+  it("keeps the sort another tab saved for another view when this tab saves its own", () => {
+    const opened = visit("tab=artists");
+    const otherTab = JSON.stringify({ view: "albums", sorts: { albums: { sort: "year", dir: "asc" } } });
+    act(() => window.localStorage.setItem("synthseek.library.view", otherTab));
+
+    act(() => opened.result.current.setSort("myPlays"));
+    opened.rerender();
+    opened.unmount();
+
+    const bare = visit("");
+    expect(bare.result.current.view).toBe("artists");
+    expect(bare.result.current.sort).toBe("myPlays");
+    bare.unmount();
+
+    const { result } = visit("tab=albums");
+    expect(result.current.sort).toBe("year");
+    expect(result.current.effectiveDirection).toBe("asc");
+  });
+
   it("starts over on Artists when what is stored cannot be read", () => {
     window.localStorage.setItem("synthseek.library.view", "{not json");
 

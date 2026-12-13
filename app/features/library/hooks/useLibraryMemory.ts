@@ -4,8 +4,8 @@ import { useHydrated } from "@hooks/ui/useHydrated";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 
 import { LIBRARY_MEMORY_STORAGE_KEY } from "../constants";
-import { parseLibraryMemory } from "../helpers";
-import type { LibraryMemory } from "../types";
+import { parseLibraryMemory, rememberView } from "../helpers";
+import type { LibraryView, LibraryViewMemory } from "../types";
 
 const listeners = new Set<() => void>();
 let held: string | null = null;
@@ -36,8 +36,9 @@ export function useLibraryMemory() {
 
   useEffect(hold, []);
 
-  const remember = useCallback((next: LibraryMemory) => {
-    held = JSON.stringify(next);
+  const remember = useCallback((view: LibraryView, entry: LibraryViewMemory) => {
+    const stored = parseLibraryMemory(window.localStorage.getItem(LIBRARY_MEMORY_STORAGE_KEY) ?? "");
+    held = JSON.stringify(rememberView(stored, view, entry));
     window.localStorage.setItem(LIBRARY_MEMORY_STORAGE_KEY, held);
     listeners.forEach((listener) => listener());
   }, []);

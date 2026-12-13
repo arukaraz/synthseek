@@ -9,7 +9,6 @@ import {
   isLibraryView,
   isSortDirection,
   parseFilterValues,
-  rememberView,
   resolveEffectiveDirection,
   sameViewMemory,
   serializeFilterValues,
@@ -55,7 +54,7 @@ export function useLibraryUrlState() {
     if (!ready) return;
     const entry = { sort, dir: rawDir };
     if (memory.view === view && sameViewMemory(memory.sorts[view], entry)) return;
-    remember(rememberView(memory, view, entry));
+    remember(view, entry);
   }, [ready, memory, remember, view, sort, rawDir]);
 
   const filters = useMemo<FilterParamMap>(() => {
