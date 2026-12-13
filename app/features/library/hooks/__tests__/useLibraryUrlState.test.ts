@@ -373,6 +373,32 @@ describe("useLibraryUrlState remembers the last choice in this browser", () => {
     expect(result.current.effectiveDirection).toBe("asc");
   });
 
+  it("opens another view with the sort another tab saved for it since this tab opened", () => {
+    const opened = visit("tab=albums");
+    const otherTab = JSON.stringify({ view: "artists", sorts: { artists: { sort: "myPlays" } } });
+    act(() => window.localStorage.setItem("synthseek.library.view", otherTab));
+
+    act(() => opened.result.current.setTab("artists"));
+    opened.rerender();
+
+    expect(opened.result.current.sort).toBe("myPlays");
+    opened.unmount();
+    expect(visit("tab=artists").result.current.sort).toBe("myPlays");
+  });
+
+  it("shows an artist's tracks with the track sort another tab saved since this tab opened", () => {
+    const opened = visit("tab=artists");
+    const otherTab = JSON.stringify({ view: "tracks", sorts: { tracks: { sort: "artist", dir: "desc" } } });
+    act(() => window.localStorage.setItem("synthseek.library.view", otherTab));
+
+    act(() => opened.result.current.showArtistTracks("Eminem"));
+    opened.rerender();
+
+    expect(opened.result.current.view).toBe("tracks");
+    expect(opened.result.current.sort).toBe("artist");
+    expect(opened.result.current.effectiveDirection).toBe("desc");
+  });
+
   it("starts over on Artists when what is stored cannot be read", () => {
     window.localStorage.setItem("synthseek.library.view", "{not json");
 

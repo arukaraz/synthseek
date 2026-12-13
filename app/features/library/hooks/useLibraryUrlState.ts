@@ -39,7 +39,7 @@ function clearedFilterParams(): Record<string, string | null> {
 
 export function useLibraryUrlState() {
   const { values, set, setMany } = useUrlParams(SCHEMA);
-  const { ready, memory, remember } = useLibraryMemory();
+  const { ready, memory, remember, reload } = useLibraryMemory();
 
   const view: LibraryView = isLibraryView(values.tab) ? values.tab : memory.view;
   const config = VIEW_CONFIG[view];
@@ -76,9 +76,10 @@ export function useLibraryUrlState() {
 
   const setTab = useCallback(
     (next: LibraryView) => {
+      reload();
       setMany({ tab: next, sort: null, dir: null });
     },
-    [setMany]
+    [reload, setMany]
   );
 
   const setSearch = useCallback(
@@ -129,6 +130,7 @@ export function useLibraryUrlState() {
 
   const showArtistTracks = useCallback(
     (artist: string) => {
+      reload();
       setMany({
         ...clearedFilterParams(),
         tab: "tracks",
@@ -138,7 +140,7 @@ export function useLibraryUrlState() {
         artist: serializeFilterValues([artist]),
       });
     },
-    [setMany]
+    [reload, setMany]
   );
 
   return {

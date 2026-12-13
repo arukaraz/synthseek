@@ -43,5 +43,9 @@ export function useLibraryMemory() {
     listeners.forEach((listener) => listener());
   }, []);
 
-  return { ready, memory, remember };
+  const reload = useCallback(() => {
+    held = window.localStorage.getItem(LIBRARY_MEMORY_STORAGE_KEY) ?? "";
+  }, []);
+
+  return { ready, memory, remember, reload };
 }
