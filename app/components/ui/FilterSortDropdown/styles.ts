@@ -24,7 +24,7 @@ export const filterSortActionItem = cva("grid size-7 shrink-0 place-items-center
   defaultVariants: { active: false },
 });
 
-export const filterSortNote = cva("text-fg/45 px-3 pt-1 pb-1 text-xs");
+export const filterSortNote = cva("text-fg/45 w-0 min-w-full px-3 pt-1 pb-1 text-xs");
 
 export const filterSortColumnsContent = cva("w-[calc(100vw-2rem)] max-w-xs sm:w-auto sm:max-w-none");
 
