@@ -16,7 +16,7 @@ import { PlaylistWorkshop, WorkshopSurface } from "./components/PlaylistWorkshop
 import { ContentDetailActionsProvider } from "./ContentDetailActionsContext";
 import { ContentDetailCloseProvider } from "./ContentDetailCloseContext";
 import { MINI_HEADER_SCROLL_THRESHOLD } from "./constants";
-import { showsInLibraryPill } from "./helpers";
+import { keepEscapeOnRevertingField, showsInLibraryPill } from "./helpers";
 import { useContentDetail } from "./hooks/useContentDetail";
 import { backBar, modalContainer, modalShell } from "./styles";
 import type { ContentDetailModalProps } from "./types";
@@ -119,6 +119,7 @@ export function ContentDetailModal({ open, session, onClose, target, actions }: 
         event.preventDefault();
         shellRef.current?.focus();
       }}
+      onEscapeKeyDown={keepEscapeOnRevertingField}
     >
       <ContentDetailActionsProvider actions={actions}>
         <ContentDetailCloseProvider onClose={close}>

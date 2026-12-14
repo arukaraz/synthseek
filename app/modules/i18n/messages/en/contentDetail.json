@@ -168,7 +168,16 @@
       "partial": "Nothing in {{type}} is half done: what you have there is complete.",
       "missing": "You have something from every release in {{type}}."
     },
-    "showAll": "Show all"
+    "showAll": "Show all",
+    "search": {
+      "open": "Search the discography",
+      "close": "Close the search",
+      "label": "Search the discography",
+      "placeholder": "Title, year or type",
+      "summary_one": "{{count}} match for “{{query}}”",
+      "summary_other": "{{count}} matches for “{{query}}”",
+      "empty": "Nothing in this discography matches “{{query}}”."
+    }
   },
   "requestTopTracks": "Request top tracks",
   "rail": {

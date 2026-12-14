@@ -45,7 +45,12 @@ const bodies = vi.hoisted(() => ({ navigate: null as ((target: DetailTarget) => 
 vi.mock("../components/ArtistDetailBody", () => ({
   ArtistDetailBody: ({ target, onNavigate }: { target: DetailTarget; onNavigate: (next: DetailTarget) => void }) => {
     bodies.navigate = onNavigate;
-    return <div data-testid="artist-body">{target.name}</div>;
+    return (
+      <div data-testid="artist-body">
+        {target.name}
+        <input aria-label="field that reverts on Escape" data-escape-reverts="" />
+      </div>
+    );
   },
 }));
 
@@ -323,6 +328,16 @@ describe("closing the modal", () => {
     await userEvent.setup().keyboard("{Escape}");
 
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves an Escape pressed in a field that reverts on Escape to that field, and stays open", async () => {
+    const { onClose, user } = renderModal({ mode: "artist", id: "artist-1", name: "Daft Punk" });
+
+    await user.click(screen.getByRole("textbox", { name: "field that reverts on Escape" }));
+    await user.keyboard("{Escape}");
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByTestId("artist-body")).toBeInTheDocument();
   });
 
   it("gives focus back to whatever opened it once it closes", async () => {

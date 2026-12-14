@@ -188,6 +188,48 @@ describe("the discography", () => {
     expect(screen.getByText("Discovery")).toBeInTheDocument();
   });
 
+  it("searches every kind of release whatever Type and Filter say, and closing the search brings the view back", async () => {
+    window.localStorage.setItem("synthseek.discography.filter", "complete");
+    api.discography = {
+      groups: [
+        { recordType: "album", albums: [album("a1", "Discovery", 2001), album("a2", "Homework", 1997)] },
+        { recordType: "single", albums: [album("s1", "Da Funk", 1995)] },
+      ],
+    };
+    const { user } = renderDiscography();
+
+    await user.click(screen.getByRole("button", { name: "Search the discography" }));
+    await user.type(screen.getByRole("searchbox", { name: "Search the discography" }), "da funk");
+
+    expect(screen.getByText("1 match for “da funk”")).toBeInTheDocument();
+    expect(screen.getByText("Da Funk")).toBeInTheDocument();
+    expect(screen.getByText("1995 • Single")).toBeInTheDocument();
+    expect(screen.queryByText("Discovery")).not.toBeInTheDocument();
+
+    await user.clear(screen.getByRole("searchbox"));
+    await user.type(screen.getByRole("searchbox"), "1997");
+    expect(screen.getByText("Homework")).toBeInTheDocument();
+
+    await user.type(screen.getByRole("searchbox"), "x");
+    expect(screen.getByText("Nothing in this discography matches “1997x”.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Close the search" }));
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(screen.getByText("Nothing in Albums is complete in your library yet.")).toBeInTheDocument();
+  });
+
+  it("closes the search with Escape", async () => {
+    api.discography = { groups: [{ recordType: "album", albums: [album("a1", "Discovery")] }] };
+    const { user } = renderDiscography();
+
+    await user.click(screen.getByRole("button", { name: "Search the discography" }));
+    expect(screen.getByRole("searchbox")).toHaveAttribute("data-escape-reverts");
+    await user.type(screen.getByRole("searchbox"), "zzz{Escape}");
+
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(screen.getByText("Discovery")).toBeInTheDocument();
+  });
+
   it("gives fans under Popularity only to the releases the catalog counted, and year and kind to the library's own", () => {
     window.localStorage.setItem("synthseek.discography.sort", "popularity");
     api.discography = {

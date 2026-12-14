@@ -1,6 +1,6 @@
 {
   "dialogTitle": "Detalles de {{name}}",
-  "dialogDescription": "Informacion detallada sobre {{name}}",
+  "dialogDescription": "Información detallada sobre {{name}}",
   "back": "Volver a {{name}}",
   "backFallback": "Volver",
   "openDetail": "Abrir detalles de {{name}}",
@@ -109,8 +109,8 @@
   "shareCollapse": "Ocultar enlaces sociales",
   "badge": {
     "artist": "Artista",
-    "album": "Album",
-    "playlist": "Lista de reproduccion"
+    "album": "Álbum",
+    "playlist": "Lista de reproducción"
   },
   "social": {
     "spotify": "Spotify",
@@ -120,7 +120,7 @@
     "website": "Sitio web oficial"
   },
   "recordType": {
-    "album": "Albumes",
+    "album": "Álbumes",
     "ep": "EPs",
     "single": "Sencillos",
     "live": "En vivo",
@@ -168,15 +168,24 @@
       "partial": "No tienes nada a medias en {{type}}: lo que tienes ahí está completo.",
       "missing": "Ya tienes algo de cada lanzamiento de {{type}}."
     },
-    "showAll": "Ver todo"
+    "showAll": "Ver todo",
+    "search": {
+      "open": "Buscar en la discografía",
+      "close": "Cerrar la búsqueda",
+      "label": "Buscar en la discografía",
+      "placeholder": "Título, año o tipo",
+      "summary_one": "{{count}} resultado para “{{query}}”",
+      "summary_other": "{{count}} resultados para “{{query}}”",
+      "empty": "Nada en esta discografía coincide con “{{query}}”."
+    }
   },
   "requestTopTracks": "Solicitar mejores pistas",
   "rail": {
-    "prev": "Desplazar atras",
+    "prev": "Desplazar atrás",
     "next": "Desplazar adelante"
   },
   "bio": {
-    "more": "Ver mas",
+    "more": "Ver más",
     "less": "Ver menos",
     "readOn": "Leer en {{source}}"
   },
@@ -207,13 +216,13 @@
   },
   "sections": {
     "topTracks": "Mejores pistas",
-    "discography": "Discografia",
+    "discography": "Discografía",
     "about": "Acerca de",
     "details": "Detalles",
     "similar": "Artistas similares",
-    "moreFrom": "Mas de {{name}}",
+    "moreFrom": "Más de {{name}}",
     "tracklist": "Lista de pistas",
-    "credits": "Creditos",
+    "credits": "Créditos",
     "whereToBuy": "Dónde comprar",
     "supportArtist": "Apoya al artista",
     "shows": "Conciertos"
@@ -224,26 +233,26 @@
       "soloArtist": "Artista solista",
       "band": "Banda"
     },
-    "country": "Pais",
+    "country": "País",
     "formed": "Formado",
     "realName": "Nombre real",
     "born": "Nacimiento",
     "members": "Miembros",
     "awards": "Premios",
-    "albumsInLibrary": "Albumes en biblioteca",
+    "albumsInLibrary": "Álbumes en biblioteca",
     "released": "Publicado",
     "label": "Sello",
     "producer": "Productor",
     "studio": "Estudio",
-    "certification": "Certificacion",
-    "length": "Duracion",
-    "showMore": "Ver mas ({{count}})",
+    "certification": "Certificación",
+    "length": "Duración",
+    "showMore": "Ver más ({{count}})",
     "showLess": "Ver menos"
   },
   "playlistTrackCount_one": "{{count}} pista",
   "playlistTrackCount_other": "{{count}} pistas",
   "tracklistCount": "{{inLibrary}} / {{total}}",
-  "trackPlays_one": "{{plays}} reproduccion",
+  "trackPlays_one": "{{plays}} reproducción",
   "trackPlays_other": "{{plays}} reproducciones",
   "libraryTrackCount": "{{count}} / {{total}}",
   "loadFailed": "No se pudo cargar. Ciérralo y vuelve a intentarlo.",

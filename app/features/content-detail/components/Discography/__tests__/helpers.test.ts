@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { filterDiscography, isDiscographyFilter, isDiscographySort, orderedGroups, sortDiscography } from "../helpers";
+import {
+  filterDiscography,
+  isDiscographyFilter,
+  isDiscographySort,
+  orderedGroups,
+  searchDiscography,
+  sortDiscography,
+} from "../helpers";
 import type { DiscographyAlbum, DiscographyGroup } from "../types";
 
 function album(id: string, overrides: Partial<DiscographyAlbum> = {}): DiscographyAlbum {
@@ -106,6 +113,39 @@ describe("Discography helpers", () => {
         "oldMissing",
         "newMissing",
       ]);
+    });
+
+    it("keeps the releases with no fan count last by popularity in either direction", () => {
+      expect(ids(sortDiscography(all, { sort: "popularity", direction: "asc" })).slice(0, 2)).toEqual([
+        "newMissing",
+        "oldMissing",
+      ]);
+      expect(ids(sortDiscography(all, { sort: "popularity", direction: "desc" })).slice(2)).toEqual([
+        "little",
+        "over",
+        "complete",
+        "mostly",
+      ]);
+    });
+  });
+
+  describe("searchDiscography", () => {
+    const groups: DiscographyGroup[] = [
+      { recordType: "album", albums: [album("Innuendo", { releaseDate: "1991-02-04" }), complete] },
+      { recordType: "single", albums: [album("Innuendo (Single)", { releaseDate: "1991-01-14" })] },
+      { recordType: "live", albums: [album("Live Killers", { releaseDate: "1979-06-22", libraryTrackCount: 3 })] },
+    ];
+    const label = (recordType: DiscographyGroup["recordType"]) => (recordType === "live" ? "En vivo" : recordType);
+
+    it("searches every type at once, by title, year or kind, without accents or case", () => {
+      expect(ids(searchDiscography(groups, "innuendo", label))).toEqual(["Innuendo", "Innuendo (Single)"]);
+      expect(ids(searchDiscography(groups, "1979", label))).toEqual(["Live Killers"]);
+      expect(ids(searchDiscography(groups, "EN VÍVO", label))).toEqual(["Live Killers"]);
+      expect(ids(searchDiscography(groups, "1991 single", label))).toEqual(["Innuendo (Single)"]);
+    });
+
+    it("matches the year only, never the month or day of the release date", () => {
+      expect(searchDiscography(groups, "02", label)).toEqual([]);
     });
   });
 

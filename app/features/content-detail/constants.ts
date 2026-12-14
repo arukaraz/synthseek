@@ -5,6 +5,8 @@ import type { TracklistTrack } from "./components/Tracklist/types";
 
 export const MINI_HEADER_SCROLL_THRESHOLD = 150;
 
+export const ESCAPE_REVERTS_SELECTOR = "[data-escape-reverts]";
+
 export const DISCOVER_ROUTE = "/";
 
 export const SEARCH_ROUTE = "/search";

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { ContentCardItem } from "../../types";
 
 export type DiscographyRecordType = "album" | "live" | "single" | "ep" | "compilation";
@@ -28,6 +30,15 @@ export interface DiscographyViewControls extends DiscographyView {
   setFilter: (filter: DiscographyFilter) => void;
   setSort: (sort: DiscographySort) => void;
   setDirection: (direction: DiscographyDirection) => void;
+}
+
+export interface DiscographySearchProps {
+  open: boolean;
+  query: string;
+  onOpen: () => void;
+  onQueryChange: (query: string) => void;
+  onClose: () => void;
+  children: ReactNode;
 }
 
 export interface DiscographyProps {

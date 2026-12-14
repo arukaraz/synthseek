@@ -20,6 +20,7 @@ import type { CSSProperties } from "react";
 import {
   ARTIST_TYPE_LABEL_KEYS,
   DISCOVER_ROUTE,
+  ESCAPE_REVERTS_SELECTOR,
   MISSING_CATALOG_IDS,
   PLAYS_HUNDRED_K,
   PLAYS_MILLION,
@@ -36,6 +37,12 @@ import type {
   PlaylistPreloadedTargetInput,
   TrackRequestInput,
 } from "./types";
+
+export function keepEscapeOnRevertingField(event: KeyboardEvent): void {
+  if (event.target instanceof Element && event.target.closest(ESCAPE_REVERTS_SELECTOR) !== null) {
+    event.preventDefault();
+  }
+}
 
 export function isFullyInLibrary(item: Pick<ContentCardItem, "libraryTrackCount" | "totalTracks">): boolean {
   return item.totalTracks > 0 && item.libraryTrackCount >= item.totalTracks;

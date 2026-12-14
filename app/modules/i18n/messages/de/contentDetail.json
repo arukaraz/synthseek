@@ -168,7 +168,16 @@
       "partial": "In {{type}} ist nichts halb fertig: Was du dort hast, ist vollständig.",
       "missing": "Du hast von jeder Veröffentlichung in {{type}} etwas."
     },
-    "showAll": "Alle anzeigen"
+    "showAll": "Alle anzeigen",
+    "search": {
+      "open": "Diskografie durchsuchen",
+      "close": "Suche schließen",
+      "label": "Diskografie durchsuchen",
+      "placeholder": "Titel, Jahr oder Art",
+      "summary_one": "{{count}} Treffer für „{{query}}“",
+      "summary_other": "{{count}} Treffer für „{{query}}“",
+      "empty": "Nichts in dieser Diskografie passt zu „{{query}}“."
+    }
   },
   "requestTopTracks": "Top-Titel anfordern",
   "rail": {

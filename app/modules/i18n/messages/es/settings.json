@@ -1448,10 +1448,10 @@
       "notConnected": "Sin conectar",
       "notConfigured": "Pide a un administrador que ponga las credenciales de la API.",
       "scrobblePlays": "Hacer scrobble de mis escuchas",
-      "otherApps": "Enviar tambien las escuchas de estas aplicaciones",
+      "otherApps": "Enviar también las escuchas de estas aplicaciones",
       "lastfm": {
         "name": "Last.fm",
-        "authorizeHint": "Autoriza Synthseek en la pestana que se acaba de abrir y vuelve aqui para terminar.",
+        "authorizeHint": "Autoriza Synthseek en la pestaña que se acaba de abrir y vuelve aquí para terminar.",
         "finish": "Ya lo he autorizado"
       },
       "listenbrainz": {
@@ -1461,9 +1461,9 @@
         "tokenPlaceholder": "Token de usuario"
       },
       "failure": {
-        "unauthorized": "El servicio ha rechazado la conexion. Vuelve a conectarlo.",
-        "unavailable": "No se ha podido contactar con el servicio. Tus escuchas estan esperando.",
-        "rejected": "El servicio ha rechazado las ultimas escuchas enviadas."
+        "unauthorized": "El servicio ha rechazado la conexión. Vuelve a conectarlo.",
+        "unavailable": "No se ha podido contactar con el servicio. Tus escuchas están esperando.",
+        "rejected": "El servicio ha rechazado las últimas escuchas enviadas."
       }
     },
     "quota": {
@@ -1847,8 +1847,8 @@
         "description": "Mide lo fuerte que suena cada pista, para que la reproducción pueda igualar el volumen entre ellas."
       },
       "scrobble-relay": {
-        "name": "Reenvio de escuchas",
-        "description": "Envia lo que has escuchado a tus servicios de escucha conectados."
+        "name": "Reenvío de escuchas",
+        "description": "Envía lo que has escuchado a tus servicios de escucha conectados."
       },
       "playback-source-links": {
         "name": "Enlaces de fuentes de reproducción",
@@ -2139,7 +2139,7 @@
         "theme": "oscuro medianoche océano color personalizado css fuente fuentes radio sombra importar exportar apariencia",
         "language": "inglés español francés alemán",
         "members": "rol confiable cuota preset solicitud calidad formato",
-        "signIn": "login acceso entrar fondo portadas caratulas mosaico publico visitantes anonimos",
+        "signIn": "login acceso entrar fondo portadas carátulas mosaico público visitantes anónimos",
         "disk": "almacenamiento espacio tamaño uso limpieza borrar portadas temporales ficheros",
         "recycleBin": "borrados ficheros restaurar vaciar",
         "covers": "portada portadas carátula imágenes caché disco tamaño borrar",
@@ -2150,10 +2150,10 @@
         "leftovers": "caché disco restos archivos temporales descargas carpetas vacías limpiar",
         "emptyFolders": "caché disco descargas carpetas limpiar temporales",
         "databaseCopies": "caché disco base de datos copia respaldo actualización conservar número cuántas",
-        "oidc": "sso inicio de sesion unico openid oidc authentik authelia keycloak emisor cliente secreto retorno redireccion uri",
-        "signInMode": "sso inicio de sesion unico proveedor primero redireccion automatica formulario contraseña local",
-        "accountCreation": "sso inicio de sesion unico jellyfin cuentas nuevas alta registro aprobacion pendiente",
-        "signInAccounts": "sso inicio de sesion unico openid jellyfin vincular desvincular entrar identidad formas de entrar",
+        "oidc": "sso inicio de sesión único openid oidc authentik authelia keycloak emisor cliente secreto retorno redirección uri",
+        "signInMode": "sso inicio de sesión único proveedor primero redirección automática formulario contraseña local",
+        "accountCreation": "sso inicio de sesión único jellyfin cuentas nuevas alta registro aprobación pendiente",
+        "signInAccounts": "sso inicio de sesión único openid jellyfin vincular desvincular entrar identidad formas de entrar",
         "board": "densidad tamaño de texto fondo plantillas organizar disposición widgets apariencia",
         "scrobble": "scrobble reproducciones historial escucha",
         "privacy": "privado visibilidad compartir reproduciendo ahora incógnito historial borrar nombre",
@@ -2385,7 +2385,7 @@
     },
     "transcoding": {
       "label": "Convertir al vuelo",
-      "description": "Enviar un flujo mas pequeno cuando una aplicacion lo pida. Consume procesador mientras suena.",
+      "description": "Enviar un flujo más pequeño cuando una aplicación lo pida. Consume procesador mientras suena.",
       "ariaLabel": "Convertir audio al vuelo"
     }
   },

@@ -195,6 +195,18 @@ export const sectionEmpty = cva("text-fg/50 text-sm");
 
 export const discographyEmptyRow = cva("flex flex-wrap items-center gap-3");
 
+export const discographySearchButton = cva(
+  "border-fg/10 bg-fg/5 text-fg/70 hover:bg-fg/10 hover:text-fg inline-flex size-9 shrink-0 items-center justify-center rounded-lg border transition-colors"
+);
+
+export const discographySearchField = cva(
+  "border-fg/15 bg-fg/[0.04] text-fg/60 focus-within:border-primary-400/60 focus-within:ring-primary-500/20 flex h-9 w-40 items-center gap-2 rounded-lg border px-3 text-sm focus-within:ring-3 sm:w-64"
+);
+
+export const discographySearchInput = cva(
+  "text-fg placeholder:text-fg/50 min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
+);
+
 export const trackRow = cva(
   "group border-fg/5 flex items-center gap-2 rounded-lg border-b px-2 py-2.5 transition-colors last:border-b-0",
   {

@@ -548,15 +548,15 @@
     "description": "Synthseek no pudo servir el archivo. Si se estaba convirtiendo, reproducirlo en su calidad original todavía puede funcionar."
   },
   "LISTENING_SERVICE_NOT_CONFIGURED": {
-    "title": "Ese servicio aun no esta configurado",
-    "description": "Un administrador tiene que anadir sus credenciales de la API antes de que nadie pueda conectar una cuenta."
+    "title": "Ese servicio aún no está configurado",
+    "description": "Un administrador tiene que añadir sus credenciales de la API antes de que nadie pueda conectar una cuenta."
   },
   "LISTENING_SERVICE_AUTHORIZATION_EXPIRED": {
-    "title": "Esa autorizacion ha caducado",
-    "description": "Empieza la conexion otra vez y autorizala en unos minutos."
+    "title": "Esa autorización ha caducado",
+    "description": "Empieza la conexión otra vez y autorízala en unos minutos."
   },
   "LISTENING_SERVICE_REFUSED": {
-    "title": "El servicio ha rechazado la conexion",
+    "title": "El servicio ha rechazado la conexión",
     "description": "Revisa el token o vuelve a intentarlo en un momento."
   },
   "LYRICS_LOOKUP_UNAVAILABLE": {

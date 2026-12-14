@@ -1,3 +1,4 @@
+import { matchesTerms, searchTerms } from "@utils/search";
 import type { TFunction } from "i18next";
 
 import { formatStat, isFullyInLibrary } from "../../helpers";
@@ -36,6 +37,19 @@ export function albumMeta(
   if (sort !== "popularity" || album.fans === null) return releaseMeta(t, album.releaseYear, recordType);
   const type = `${formatStat(album.fans)} ${t("stats.fansUnit")}`;
   return album.releaseYear === null ? type : t("releaseMeta", { year: album.releaseYear, type });
+}
+
+export function searchDiscography(
+  groups: DiscographyGroup[],
+  query: string,
+  typeLabel: (recordType: DiscographyRecordType) => string
+): DiscographyAlbum[] {
+  const terms = searchTerms(query);
+  return groups.flatMap((group) =>
+    group.albums.filter((album) =>
+      matchesTerms(terms, [album.title, album.releaseDate?.slice(0, 4), typeLabel(group.recordType)])
+    )
+  );
 }
 
 export function isDiscographyFilter(raw: string): raw is DiscographyFilter {
@@ -82,7 +96,11 @@ export function sortDiscography(albums: DiscographyAlbum[], view: Omit<Discograp
     have: tracksYouHave(sign),
     date: (a, b) => sign * (a.releaseDate ?? "").localeCompare(b.releaseDate ?? "") || a.title.localeCompare(b.title),
     name: (a, b) => sign * a.title.localeCompare(b.title),
-    popularity: (a, b) => sign * ((a.fans ?? 0) - (b.fans ?? 0)) || byDateDesc(a, b),
+    popularity: (a, b) => {
+      if (a.fans === null || b.fans === null)
+        return Number(a.fans === null) - Number(b.fans === null) || byDateDesc(a, b);
+      return sign * (a.fans - b.fans) || byDateDesc(a, b);
+    },
   };
   return [...albums].sort(compare[view.sort]);
 }

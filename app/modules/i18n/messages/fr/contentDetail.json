@@ -168,7 +168,16 @@
       "partial": "Rien dans {{type}} n'est à moitié : ce que vous avez là est complet.",
       "missing": "Vous avez quelque chose de chaque sortie de {{type}}."
     },
-    "showAll": "Tout afficher"
+    "showAll": "Tout afficher",
+    "search": {
+      "open": "Rechercher dans la discographie",
+      "close": "Fermer la recherche",
+      "label": "Rechercher dans la discographie",
+      "placeholder": "Titre, année ou type",
+      "summary_one": "{{count}} résultat pour « {{query}} »",
+      "summary_other": "{{count}} résultats pour « {{query}} »",
+      "empty": "Rien dans cette discographie ne correspond à « {{query}} »."
+    }
   },
   "requestTopTracks": "Demander les meilleures pistes",
   "rail": {
