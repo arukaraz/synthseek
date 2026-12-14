@@ -2264,7 +2264,7 @@
       "get": {
         "operationId": "get_artist_discography",
         "summary": "What you are missing",
-        "description": "Lists an artist's releases and how many tracks of each your own requests brought in.",
+        "description": "Lists an artist's releases and how many tracks of each the library holds.",
         "tags": ["Catalog"],
         "x-stability-level": "beta",
         "x-required-scope": "catalog:read",
@@ -2288,7 +2288,7 @@
             "name": "missing_only",
             "in": "query",
             "required": false,
-            "description": "Only the releases not fully in your library.",
+            "description": "Only the releases not fully in the library.",
             "schema": {
               "type": "boolean"
             }

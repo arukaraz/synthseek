@@ -134,6 +134,42 @@
     "compilation": "Recopilatorio"
   },
   "releaseMeta": "{{year}} • {{type}}",
+  "discography": {
+    "type": "Tipo",
+    "filter": {
+      "all": "Todo",
+      "inLibrary": "En biblioteca",
+      "complete": "Completos",
+      "partial": "Parciales",
+      "missing": "Sin tener"
+    },
+    "sort": {
+      "have": "Pistas que tienes",
+      "date": "Fecha de lanzamiento",
+      "popularity": "Popularidad"
+    },
+    "count": {
+      "album_one": "{{count}} álbum",
+      "album_other": "{{count}} álbumes",
+      "ep_one": "{{count}} EP",
+      "ep_other": "{{count}} EPs",
+      "single_one": "{{count}} sencillo",
+      "single_other": "{{count}} sencillos",
+      "live_one": "{{count}} en vivo",
+      "live_other": "{{count}} en vivo",
+      "compilation_one": "{{count}} recopilatorio",
+      "compilation_other": "{{count}} recopilatorios"
+    },
+    "summary": "{{releases}} · {{inLibrary}} en biblioteca",
+    "summaryFiltered": "{{shown}} de {{releases}}",
+    "empty": {
+      "inLibrary": "Aún no tienes nada de {{type}} en tu biblioteca.",
+      "complete": "Aún no tienes completo nada de {{type}}.",
+      "partial": "No tienes nada a medias en {{type}}: lo que tienes ahí está completo.",
+      "missing": "Ya tienes algo de cada lanzamiento de {{type}}."
+    },
+    "showAll": "Ver todo"
+  },
   "requestTopTracks": "Solicitar mejores pistas",
   "rail": {
     "prev": "Desplazar atras",

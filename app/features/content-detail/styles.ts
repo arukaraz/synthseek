@@ -193,6 +193,8 @@ export const sectionSkeleton = cva("bg-fg/5 w-full animate-pulse rounded-xl");
 
 export const sectionEmpty = cva("text-fg/50 text-sm");
 
+export const discographyEmptyRow = cva("flex flex-wrap items-center gap-3");
+
 export const trackRow = cva(
   "group border-fg/5 flex items-center gap-2 rounded-lg border-b px-2 py-2.5 transition-colors last:border-b-0",
   {

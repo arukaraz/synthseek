@@ -11,15 +11,18 @@ export interface WidgetHeaderAction {
   external?: boolean;
 }
 
-export interface WidgetHeaderProps {
+export interface WidgetHeaderLeadProps {
   icon?: LucideIcon;
   title: string;
   subtitle: string;
   headingLevel?: WidgetHeaderHeadingLevel;
-  action?: WidgetHeaderAction;
-  aside?: ReactNode;
   titleId?: string;
   info?: string;
+}
+
+export interface WidgetHeaderProps extends WidgetHeaderLeadProps {
+  action?: WidgetHeaderAction;
+  aside?: ReactNode;
 }
 
 export interface WidgetHeaderActionLinkProps {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -9,10 +9,13 @@ interface DiscographyAlbum {
   externalId: string;
   title: string;
   releaseYear: number | null;
+  releaseDate: string | null;
   image: string | null;
   inLibrary: boolean;
   libraryTrackCount: number;
   totalTracks: number;
+  fans: number | null;
+  origin: "catalog" | "library";
 }
 
 interface SimilarArtist {
@@ -45,12 +48,29 @@ import { ArtistDiscographyWidget } from "../ArtistDiscographyWidget";
 import { ArtistSimilarWidget } from "../ArtistSimilarWidget";
 import { MoreFromArtistWidget } from "../MoreFromArtistWidget";
 
-function album(externalId: string, title: string, releaseYear: number | null = 2001): DiscographyAlbum {
-  return { externalId, title, releaseYear, image: null, inLibrary: false, libraryTrackCount: 0, totalTracks: 10 };
+function album(
+  externalId: string,
+  title: string,
+  releaseYear: number | null = 2001,
+  libraryTrackCount = 0
+): DiscographyAlbum {
+  return {
+    externalId,
+    title,
+    releaseYear,
+    releaseDate: releaseYear === null ? null : `${releaseYear}-01-01`,
+    image: null,
+    inLibrary: false,
+    libraryTrackCount,
+    totalTracks: 10,
+    fans: null,
+    origin: "catalog",
+  };
 }
 
 beforeEach(() => {
   vi.clearAllMocks();
+  window.localStorage.clear();
   api.discography = undefined;
   api.discographyLoading = false;
   api.similar = undefined;
@@ -100,28 +120,23 @@ describe("the discography", () => {
     expect(api.discographyArgs).toHaveBeenCalledWith({ catalogArtistId: "artist-1", artistName: "Daft Punk" });
   });
 
-  it("offers no tabs when the artist has only one kind of release", () => {
-    api.discography = { groups: [{ recordType: "album", albums: [album("a1", "Discovery")] }] };
-
-    renderDiscography();
-
-    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
-  });
-
-  it("offers a tab per kind of release, each with its count", () => {
+  it("draws no tabs, and offers each kind of release with its count in the menu's Type column", async () => {
     api.discography = {
       groups: [
         { recordType: "album", albums: [album("a1", "Discovery")] },
         { recordType: "single", albums: [album("s1", "One More Time"), album("s2", "Aerodynamic")] },
       ],
     };
+    const { user } = renderDiscography();
 
-    renderDiscography();
+    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Albums · Release date/ }));
 
-    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    const type = within(await screen.findByRole("group", { name: "Type" }));
+    expect(type.getAllByRole("menuitemradio").map((item) => item.textContent)).toEqual(["Albums1", "Singles2"]);
   });
 
-  it("switches the rail to the kind the listener picked", async () => {
+  it("switches the grid to the kind the listener picked in the menu", async () => {
     api.discography = {
       groups: [
         { recordType: "album", albums: [album("a1", "Discovery")] },
@@ -130,10 +145,67 @@ describe("the discography", () => {
     };
     const { user } = renderDiscography();
 
-    await user.click(screen.getAllByRole("tab")[1] ?? document.body);
+    await user.click(screen.getByRole("button", { name: /Albums · Release date/ }));
+    await user.click(await screen.findByRole("menuitemradio", { name: /Singles/ }));
 
     expect(screen.getByText("One More Time")).toBeInTheDocument();
     expect(screen.queryByText("Discovery")).not.toBeInTheDocument();
+  });
+
+  it("sums up the kind shown, and keeps only what the library holds under In library, remembered for the next artist", async () => {
+    api.discography = {
+      groups: [
+        {
+          recordType: "album",
+          albums: [
+            album("a1", "Discovery", 2001, 4),
+            album("a2", "Homework", 1997),
+            album("a3", "Human After All", 2005, 1),
+          ],
+        },
+      ],
+    };
+    const { user } = renderDiscography();
+
+    expect(screen.getByText("3 albums · 2 in library")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Albums · Release date/ }));
+    await user.click(await screen.findByRole("menuitemradio", { name: /In library/ }));
+
+    expect(screen.getByText("2 of 3 albums")).toBeInTheDocument();
+    expect(screen.queryByText("Homework")).not.toBeInTheDocument();
+    expect(screen.getByText("Discovery")).toBeInTheDocument();
+    expect(window.localStorage.getItem("synthseek.discography.filter")).toBe("inLibrary");
+  });
+
+  it("says when the filter leaves nothing, and offers to show everything again", async () => {
+    window.localStorage.setItem("synthseek.discography.filter", "complete");
+    api.discography = { groups: [{ recordType: "album", albums: [album("a1", "Discovery", 2001, 4)] }] };
+    const { user } = renderDiscography();
+
+    expect(screen.getByText("Nothing in Albums is complete in your library yet.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Show all" }));
+
+    expect(screen.getByText("Discovery")).toBeInTheDocument();
+  });
+
+  it("gives fans under Popularity only to the releases the catalog counted, and year and kind to the library's own", () => {
+    window.localStorage.setItem("synthseek.discography.sort", "popularity");
+    api.discography = {
+      groups: [
+        {
+          recordType: "album",
+          albums: [
+            { ...album("a1", "Discovery", 2001), fans: 900 },
+            { ...album("library:own", "Own Rip", 2004), origin: "library" },
+          ],
+        },
+      ],
+    };
+
+    renderDiscography();
+
+    expect(screen.getByText("2001 • 900 fans")).toBeInTheDocument();
+    expect(screen.getByText("2004 • Album")).toBeInTheDocument();
   });
 
   it("opens the release the listener chose, carrying the artist with it", async () => {

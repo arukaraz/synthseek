@@ -5,7 +5,7 @@ import { artworkImage } from "@utils/artworkProxy";
 import { Check, Download } from "lucide-react";
 import Image from "next/image";
 
-import { cardRingFillStyle, detailInitials } from "../../helpers";
+import { cardRingFillStyle, detailInitials, isFullyInLibrary } from "../../helpers";
 import {
   cardBody,
   cardButton,
@@ -29,7 +29,7 @@ import {
 import type { ContentCardProps } from "../../types";
 
 export function ContentCard({ item, onSelect }: ContentCardProps) {
-  const fullyInLibrary = item.totalTracks > 0 && item.libraryTrackCount >= item.totalTracks;
+  const fullyInLibrary = isFullyInLibrary(item);
   const countState = fullyInLibrary ? "full" : item.libraryTrackCount > 0 ? "partial" : "none";
 
   return (

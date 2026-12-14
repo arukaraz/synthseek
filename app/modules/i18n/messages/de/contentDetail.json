@@ -134,6 +134,42 @@
     "compilation": "Kompilation"
   },
   "releaseMeta": "{{year}} • {{type}}",
+  "discography": {
+    "type": "Typ",
+    "filter": {
+      "all": "Alle",
+      "inLibrary": "In der Bibliothek",
+      "complete": "Vollständig",
+      "partial": "Teilweise",
+      "missing": "Nicht in der Bibliothek"
+    },
+    "sort": {
+      "have": "Titel, die du hast",
+      "date": "Erscheinungsdatum",
+      "popularity": "Beliebtheit"
+    },
+    "count": {
+      "album_one": "{{count}} Album",
+      "album_other": "{{count}} Alben",
+      "ep_one": "{{count}} EP",
+      "ep_other": "{{count}} EPs",
+      "single_one": "{{count}} Single",
+      "single_other": "{{count}} Singles",
+      "live_one": "{{count}} Live",
+      "live_other": "{{count}} Live",
+      "compilation_one": "{{count}} Kompilation",
+      "compilation_other": "{{count}} Kompilationen"
+    },
+    "summary": "{{releases}} · {{inLibrary}} in der Bibliothek",
+    "summaryFiltered": "{{shown}} von {{releases}}",
+    "empty": {
+      "inLibrary": "Aus {{type}} ist noch nichts in deiner Bibliothek.",
+      "complete": "In {{type}} ist noch nichts vollständig in deiner Bibliothek.",
+      "partial": "In {{type}} ist nichts halb fertig: Was du dort hast, ist vollständig.",
+      "missing": "Du hast von jeder Veröffentlichung in {{type}} etwas."
+    },
+    "showAll": "Alle anzeigen"
+  },
   "requestTopTracks": "Top-Titel anfordern",
   "rail": {
     "prev": "Zurück blättern",

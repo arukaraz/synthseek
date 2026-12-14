@@ -1,6 +1,7 @@
 "use client";
 
 import { Notice } from "@components/ui/Notice";
+import { WidgetHeaderLead } from "@components/WidgetHeader";
 import { cn } from "@utils/cn";
 
 import {
@@ -20,6 +21,7 @@ export function DetailSection({
   isEmpty = false,
   skeletonHeight,
   count,
+  lead,
   inlineSlot,
   trailingSlot,
   children,
@@ -48,7 +50,11 @@ export function DetailSection({
   return (
     <section className={sectionRoot()}>
       <div className={sectionHeaderRow()}>
-        <h3 className={sectionTitle()}>{title}</h3>
+        {lead ? (
+          <WidgetHeaderLead icon={lead.icon} title={title} subtitle={lead.subtitle} headingLevel="h3" />
+        ) : (
+          <h3 className={sectionTitle()}>{title}</h3>
+        )}
         {count !== undefined && count !== null ? <span className={sectionCount()}>{count}</span> : null}
         {inlineSlot}
         <span aria-hidden className={sectionDivider()} />

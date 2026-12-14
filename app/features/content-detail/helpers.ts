@@ -30,11 +30,16 @@ import type { HeroRequestState } from "./components/DetailHero/types";
 import type {
   AlbumRequestInput,
   ArtistRequestInput,
+  ContentCardItem,
   DetailTarget,
   FactItem,
   PlaylistPreloadedTargetInput,
   TrackRequestInput,
 } from "./types";
+
+export function isFullyInLibrary(item: Pick<ContentCardItem, "libraryTrackCount" | "totalTracks">): boolean {
+  return item.totalTracks > 0 && item.libraryTrackCount >= item.totalTracks;
+}
 
 function artistTypeMessageKey(
   normalized: string

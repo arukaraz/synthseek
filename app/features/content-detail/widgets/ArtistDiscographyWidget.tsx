@@ -1,17 +1,34 @@
 "use client";
 
-import { SegmentTabs } from "@components/ui/SegmentTabs";
-import type { SegmentTabItem } from "@components/ui/SegmentTabs";
+import { FilterSortDropdown } from "@components/ui/FilterSortDropdown";
 import { useArtistDiscography } from "@hooks/api/queries/content-detail";
+import { ghostButton } from "@theme/utilities/styles";
+import { Disc3, Filter } from "lucide-react";
 import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { RECORD_TYPE_LABEL_KEY } from "../components/Discography/constants";
+import {
+  DISCOGRAPHY_EMPTY_KEY,
+  DISCOGRAPHY_FILTER_LABEL_KEY,
+  DISCOGRAPHY_FILTERS,
+  DISCOGRAPHY_SORT_LABEL_KEY,
+  DISCOGRAPHY_SORTS,
+  RECORD_TYPE_COUNT_KEY,
+  RECORD_TYPE_LABEL_KEY,
+} from "../components/Discography/constants";
 import { Discography } from "../components/Discography";
-import { orderedGroups, releaseMeta } from "../components/Discography/helpers";
-import type { DiscographyGroup, DiscographyRecordType } from "../components/Discography/types";
+import {
+  albumMeta,
+  filterDiscography,
+  isDiscographyFilter,
+  orderedGroups,
+  sortDiscography,
+} from "../components/Discography/helpers";
+import type { DiscographyGroup, DiscographyRecordType, DiscographySort } from "../components/Discography/types";
 import { DetailEmpty, DetailSection } from "../components/DetailSection";
 import { albumTarget, failedToLoad } from "../helpers";
+import { useDiscographyView } from "../hooks/useDiscographyView";
+import { discographyEmptyRow } from "../styles";
 import type { ArtistDiscographyWidgetProps, ContentCardItem } from "../types";
 
 function ArtistDiscographyWidgetComponent({
@@ -20,47 +37,90 @@ function ArtistDiscographyWidgetComponent({
   onSelectAlbum,
 }: ArtistDiscographyWidgetProps) {
   const { t } = useTranslation("contentDetail");
+  const { t: tc } = useTranslation("components");
   const query = useArtistDiscography({ catalogArtistId, artistName });
   const { data, isLoading } = query;
+  const view = useDiscographyView();
 
   const groups: DiscographyGroup[] = (data?.groups ?? []).map((group) => ({
     recordType: group.recordType,
     albums: group.albums.map((album) => ({
       id: album.externalId,
       title: album.title,
-      subtitle: releaseMeta(t, album.releaseYear, group.recordType),
+      subtitle: albumMeta(t, view.sort, album, group.recordType),
       image: album.image,
       inLibrary: album.inLibrary,
       libraryTrackCount: album.libraryTrackCount,
       totalTracks: album.totalTracks,
+      releaseDate: album.releaseDate,
+      fans: album.fans,
     })),
   }));
 
   const visibleGroups = orderedGroups(groups);
   const [active, setActive] = useState<DiscographyRecordType>(visibleGroups[0]?.recordType ?? "album");
   const activeGroup = visibleGroups.find((group) => group.recordType === active) ?? visibleGroups[0];
-  const totalCount = visibleGroups.reduce((sum, group) => sum + group.albums.length, 0);
+  const typeAlbums = activeGroup?.albums ?? [];
+  const shown = sortDiscography(filterDiscography(typeAlbums, view.filter), view);
+  const owned = filterDiscography(typeAlbums, "inLibrary").length;
+  const releases = activeGroup ? t(RECORD_TYPE_COUNT_KEY[activeGroup.recordType], { count: typeAlbums.length }) : "";
+  const typeLabel = activeGroup ? t(RECORD_TYPE_LABEL_KEY[activeGroup.recordType]) : "";
 
   const handleSelect = (item: ContentCardItem) => {
     onSelectAlbum(albumTarget({ id: item.id, name: item.title, artistName, cover: item.image }));
   };
 
-  const tabs: SegmentTabItem<DiscographyRecordType>[] = visibleGroups.map((group) => ({
-    value: group.recordType,
-    label: t(RECORD_TYPE_LABEL_KEY[group.recordType]),
-    count: group.albums.length,
-  }));
+  const selectType = (value: string) => {
+    const match = visibleGroups.find((group) => group.recordType === value);
+    if (match) setActive(match.recordType);
+  };
 
-  const inlineSlot =
-    visibleGroups.length > 1 ? (
-      <SegmentTabs
-        items={tabs}
-        value={active}
-        onValueChange={setActive}
-        layoutId="discography-tabs"
-        ariaLabel={t("sections.discography")}
-      />
-    ) : undefined;
+  const menu = activeGroup ? (
+    <FilterSortDropdown<DiscographyRecordType, DiscographySort>
+      dataCy="discography-filter-sort-trigger"
+      align="end"
+      triggerLabel={[
+        typeLabel,
+        view.filter === "all" ? null : t(DISCOGRAPHY_FILTER_LABEL_KEY[view.filter]),
+        t(DISCOGRAPHY_SORT_LABEL_KEY[view.sort]),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
+      filter={{
+        value: activeGroup.recordType,
+        onChange: selectType,
+        options: visibleGroups.map((group) => ({
+          value: group.recordType,
+          label: t(RECORD_TYPE_LABEL_KEY[group.recordType]),
+          count: group.albums.length,
+        })),
+        sectionLabel: t("discography.type"),
+        sectionIcon: Disc3,
+      }}
+      filterGroups={[
+        {
+          id: "library",
+          label: tc("filterSort.filterLabel"),
+          icon: Filter,
+          value: view.filter,
+          onChange: (value) => {
+            if (isDiscographyFilter(value)) view.setFilter(value);
+          },
+          options: DISCOGRAPHY_FILTERS.map((filter) => ({
+            value: filter,
+            label: t(DISCOGRAPHY_FILTER_LABEL_KEY[filter]),
+            count: filterDiscography(typeAlbums, filter).length,
+          })),
+        },
+      ]}
+      sort={{
+        value: view.sort,
+        onChange: view.setSort,
+        options: DISCOGRAPHY_SORTS.map((sort) => ({ value: sort, label: t(DISCOGRAPHY_SORT_LABEL_KEY[sort]) })),
+      }}
+      direction={{ value: view.direction, onChange: view.setDirection }}
+    />
+  ) : undefined;
 
   return (
     <DetailSection
@@ -68,13 +128,34 @@ function ArtistDiscographyWidgetComponent({
       isLoading={isLoading}
       errorMessage={failedToLoad(query) ? t("loadFailed") : null}
       skeletonHeight="h-56"
-      count={visibleGroups.length > 0 ? totalCount : undefined}
-      inlineSlot={inlineSlot}
+      lead={
+        activeGroup
+          ? {
+              icon: Disc3,
+              subtitle:
+                view.filter === "all"
+                  ? t("discography.summary", { releases, inLibrary: owned })
+                  : t("discography.summaryFiltered", { shown: shown.length, releases }),
+            }
+          : undefined
+      }
+      trailingSlot={menu}
     >
-      {activeGroup ? (
-        <Discography albums={activeGroup.albums} onSelectAlbum={handleSelect} />
-      ) : (
+      {!activeGroup ? (
         <DetailEmpty message={t("empty.discography")} />
+      ) : shown.length === 0 && view.filter !== "all" ? (
+        <div className={discographyEmptyRow()}>
+          <DetailEmpty message={t(DISCOGRAPHY_EMPTY_KEY[view.filter], { type: typeLabel })} />
+          <button
+            type="button"
+            className={ghostButton({ size: "sm", hover: "default" })}
+            onClick={() => view.setFilter("all")}
+          >
+            {t("discography.showAll")}
+          </button>
+        </div>
+      ) : (
+        <Discography albums={shown} onSelectAlbum={handleSelect} />
       )}
     </DetailSection>
   );

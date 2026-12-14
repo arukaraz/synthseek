@@ -1,5 +1,6 @@
 import type { MusicAlbum, MusicArtist, MusicTrack } from "@api/__generated__/types";
 import type { PlayableTracksTarget } from "@hooks/api/queries/library/types";
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { TracklistTrack } from "./components/Tracklist/types";
@@ -29,12 +30,18 @@ export interface ContentDetailModalProps {
   actions: ContentDetailActions;
 }
 
+export interface DetailSectionLead {
+  icon: LucideIcon;
+  subtitle: string;
+}
+
 export interface DetailSectionProps {
   title: string;
   isLoading: boolean;
   isEmpty?: boolean;
   skeletonHeight?: string;
   count?: ReactNode;
+  lead?: DetailSectionLead;
   inlineSlot?: ReactNode;
   trailingSlot?: ReactNode;
   children?: ReactNode;
