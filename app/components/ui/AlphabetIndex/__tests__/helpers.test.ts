@@ -39,20 +39,45 @@ describe("slotIndexAt", () => {
   const rect = new DOMRect(0, 100, 20, 270);
 
   it("maps a point to the slot it falls in", () => {
-    expect(slotIndexAt(100, rect, 27)).toBe(0);
-    expect(slotIndexAt(109, rect, 27)).toBe(0);
-    expect(slotIndexAt(110, rect, 27)).toBe(1);
-    expect(slotIndexAt(235, rect, 27)).toBe(13);
+    expect(slotIndexAt(10, 100, rect, 27, 1)).toBe(0);
+    expect(slotIndexAt(10, 109, rect, 27, 1)).toBe(0);
+    expect(slotIndexAt(10, 110, rect, 27, 1)).toBe(1);
+    expect(slotIndexAt(10, 235, rect, 27, 1)).toBe(13);
+  });
+
+  it("ignores the horizontal position on a strip of one column", () => {
+    expect(slotIndexAt(-50, 110, rect, 27, 1)).toBe(1);
+    expect(slotIndexAt(90, 110, rect, 27, 1)).toBe(1);
   });
 
   it("clamps a point above or below the strip to its first or last slot", () => {
-    expect(slotIndexAt(40, rect, 27)).toBe(0);
-    expect(slotIndexAt(370, rect, 27)).toBe(26);
-    expect(slotIndexAt(900, rect, 27)).toBe(26);
+    expect(slotIndexAt(10, 40, rect, 27, 1)).toBe(0);
+    expect(slotIndexAt(10, 370, rect, 27, 1)).toBe(26);
+    expect(slotIndexAt(10, 900, rect, 27, 1)).toBe(26);
   });
 
   it("stays finite on a strip that has not been laid out", () => {
-    expect(slotIndexAt(100, new DOMRect(0, 100, 0, 0), 27)).toBe(0);
-    expect(slotIndexAt(101, new DOMRect(0, 100, 0, 0), 27)).toBe(26);
+    expect(slotIndexAt(0, 100, new DOMRect(0, 100, 0, 0), 27, 1)).toBe(0);
+    expect(slotIndexAt(0, 101, new DOMRect(0, 100, 0, 0), 27, 1)).toBe(26);
+  });
+
+  describe("on a strip of two columns", () => {
+    const grid = new DOMRect(0, 100, 48, 14 * 24);
+
+    it("reads the row from the height and the column from the width", () => {
+      expect(slotIndexAt(12, 112, grid, 27, 2)).toBe(0);
+      expect(slotIndexAt(36, 112, grid, 27, 2)).toBe(1);
+      expect(slotIndexAt(12, 232, grid, 27, 2)).toBe(10);
+      expect(slotIndexAt(36, 232, grid, 27, 2)).toBe(11);
+    });
+
+    it("sends the empty cell after an odd count to the last slot", () => {
+      expect(slotIndexAt(36, 430, grid, 27, 2)).toBe(26);
+    });
+
+    it("clamps a point beside the strip to its nearest column", () => {
+      expect(slotIndexAt(-30, 232, grid, 27, 2)).toBe(10);
+      expect(slotIndexAt(90, 232, grid, 27, 2)).toBe(11);
+    });
   });
 });

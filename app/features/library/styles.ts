@@ -19,7 +19,7 @@ export const resultsScroll = cva("player-clearance min-h-0 flex-1 overflow-y-aut
       false: "",
     },
     indexed: {
-      true: "max-sm:pr-7 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden",
+      true: "max-sm:pr-7 max-sm:a11y-mode:pr-12 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden",
       false: "",
     },
   },

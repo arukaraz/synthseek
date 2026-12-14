@@ -1,9 +1,10 @@
 "use client";
 
+import { useAccessibility } from "@modules/providers/AccessibilityProvider";
 import { cn } from "@utils/cn";
 import { type PointerEvent, useMemo, useRef, useState } from "react";
 
-import { ALPHABET_INDEX_HAPTIC_MS } from "./constants";
+import { ALPHABET_INDEX_COLUMNS, ALPHABET_INDEX_HAPTIC_MS } from "./constants";
 import { alphabetIndexSlots, slotIndexAt } from "./helpers";
 import { alphabetIndexBubble, alphabetIndexLetter, alphabetIndexRoot, alphabetIndexStrip } from "./styles";
 import type { AlphabetIndexProps, AlphabetIndexScrub } from "./types";
@@ -17,6 +18,8 @@ export function AlphabetIndex({
   onSelect,
   className,
 }: AlphabetIndexProps) {
+  const { mode } = useAccessibility();
+  const layout = mode ? "grid" : "rail";
   const slots = useMemo(() => alphabetIndexSlots(entries, letters, descending), [entries, letters, descending]);
   const stripRef = useRef<HTMLDivElement | null>(null);
   const scrubbingRef = useRef(false);
@@ -26,7 +29,16 @@ export function AlphabetIndex({
   const pick = (event: PointerEvent<HTMLElement>) => {
     const strip = stripRef.current;
     if (!strip) return;
-    const slot = slots[slotIndexAt(event.clientY, strip.getBoundingClientRect(), slots.length)];
+    const slot =
+      slots[
+        slotIndexAt(
+          event.clientX,
+          event.clientY,
+          strip.getBoundingClientRect(),
+          slots.length,
+          ALPHABET_INDEX_COLUMNS[layout]
+        )
+      ];
     if (!slot) return;
     setScrub({ letter: slot.letter, y: event.clientY - event.currentTarget.getBoundingClientRect().top });
     if (lastLetterRef.current === slot.letter) return;
@@ -45,7 +57,7 @@ export function AlphabetIndex({
   return (
     <nav
       aria-label={label}
-      className={cn(alphabetIndexRoot(), className)}
+      className={cn(alphabetIndexRoot({ layout }), className)}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
         scrubbingRef.current = true;
@@ -58,7 +70,7 @@ export function AlphabetIndex({
       onPointerCancel={end}
       onLostPointerCapture={end}
     >
-      <div ref={stripRef} className={alphabetIndexStrip()}>
+      <div ref={stripRef} className={alphabetIndexStrip({ layout })}>
         {slots.map((slot) => {
           const available = entries.some((entry) => entry.letter === slot.letter);
           return (
@@ -68,6 +80,7 @@ export function AlphabetIndex({
               disabled={!available}
               aria-label={letterLabel(slot.letter)}
               className={alphabetIndexLetter({
+                layout,
                 state: scrub?.letter === slot.letter ? "active" : available ? "idle" : "empty",
               })}
               onClick={(event) => {
@@ -80,7 +93,7 @@ export function AlphabetIndex({
         })}
       </div>
       {scrub ? (
-        <span aria-hidden className={alphabetIndexBubble()} style={{ top: scrub.y }}>
+        <span aria-hidden className={alphabetIndexBubble({ layout })} style={{ top: scrub.y }}>
           {scrub.letter}
         </span>
       ) : null}

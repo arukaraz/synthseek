@@ -5,6 +5,13 @@ import { fireEvent, renderWithProviders, screen, within } from "@test/test-utils
 import { AlphabetIndex } from "../AlphabetIndex";
 import type { AlphabetIndexEntry } from "../types";
 
+const accessibility = vi.hoisted(() => ({ mode: false }));
+
+vi.mock("@modules/providers/AccessibilityProvider", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@modules/providers/AccessibilityProvider")>();
+  return { ...actual, useAccessibility: () => ({ ...actual.useAccessibility(), mode: accessibility.mode }) };
+});
+
 const A: AlphabetIndexEntry = { letter: "A", offset: 0 };
 const D: AlphabetIndexEntry = { letter: "D", offset: 7 };
 const SLOT_PX = 10;
@@ -40,6 +47,44 @@ function bubble(nav: HTMLElement): HTMLElement | null {
 describe("AlphabetIndex", () => {
   afterEach(() => {
     Reflect.deleteProperty(navigator, "vibrate");
+    accessibility.mode = false;
+  });
+
+  describe("with the accessibility mode on", () => {
+    const CELL_PX = 24;
+
+    function renderTwoColumns(onSelect = vi.fn()) {
+      accessibility.mode = true;
+      const rendered = renderIndex(onSelect);
+      const strip = screen.getByRole("button", { name: "Jump to A" }).parentElement;
+      if (!strip) throw new Error("strip missing");
+      strip.getBoundingClientRect = () => new DOMRect(0, 0, 2 * CELL_PX, 14 * CELL_PX);
+      return rendered;
+    }
+
+    it("lays the letters out in two columns of full-size targets", () => {
+      renderTwoColumns();
+
+      const letter = screen.getByRole("button", { name: "Jump to A" });
+      expect(letter.parentElement).toHaveClass("grid-cols-2");
+      expect(letter).toHaveClass("size-6");
+    });
+
+    it("picks the letter in the column under the pointer", () => {
+      const { nav } = renderTwoColumns();
+
+      fireEvent.pointerDown(nav, { pointerId: 1, clientX: CELL_PX * 1.5, clientY: CELL_PX * 5.5 });
+
+      expect(bubble(nav)).toHaveTextContent("K");
+    });
+
+    it("leaves the rail in one column when the mode is off", () => {
+      renderIndex();
+
+      const letter = screen.getByRole("button", { name: "Jump to A" });
+      expect(letter.parentElement).not.toHaveClass("grid-cols-2");
+      expect(letter).not.toHaveClass("size-6");
+    });
   });
 
   it("disables the letters that have no entry of their own", () => {

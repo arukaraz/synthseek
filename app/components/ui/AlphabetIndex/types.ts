@@ -18,6 +18,8 @@ export interface AlphabetIndexProps {
   className?: string;
 }
 
+export type AlphabetIndexLayout = "rail" | "grid";
+
 export interface AlphabetIndexScrub {
   letter: string;
   y: number;
