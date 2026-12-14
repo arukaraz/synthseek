@@ -5,7 +5,7 @@ import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DetailSection } from "../components/DetailSection";
-import { PurchaseLinks } from "../components/PurchaseLinks";
+import { PurchaseLinks, SUPPORT_LINKS_COLLAPSED_LIMIT } from "../components/PurchaseLinks";
 import type { ArtistSupportLinksWidgetProps } from "../types";
 
 function ArtistSupportLinksWidgetComponent({ catalogArtistId, artistName }: ArtistSupportLinksWidgetProps) {
@@ -19,7 +19,7 @@ function ArtistSupportLinksWidgetComponent({ catalogArtistId, artistName }: Arti
       isLoading={isLoading || data?.pending === true}
       isEmpty={links.length === 0}
     >
-      <PurchaseLinks links={links} />
+      <PurchaseLinks links={links} collapsedLimit={SUPPORT_LINKS_COLLAPSED_LIMIT} />
     </DetailSection>
   );
 }

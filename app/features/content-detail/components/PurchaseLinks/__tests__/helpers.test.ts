@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { leadsWithBandcamp, linkCaption, linkName, storeMark } from "../helpers";
+import { collapsedLinks, leadsWithBandcamp, linkCaption, linkName, storeMark } from "../helpers";
 import type { PurchaseLink } from "../types";
 
 function link(overrides: Partial<PurchaseLink> = {}): PurchaseLink {
@@ -40,6 +40,26 @@ describe("purchase link wording", () => {
     expect(storeMark(link())).toBe("bc");
     expect(storeMark(link({ store: "qobuz" }))).toBe("Q");
     expect(storeMark(link({ store: "other" }))).toBeNull();
+  });
+});
+
+describe("collapsedLinks", () => {
+  const stores = ["a", "b", "c", "d"].map((name) =>
+    link({ store: "other", label: name, url: `https://${name}.example` })
+  );
+  const search = link({ kind: "search", url: "https://bandcamp.com/search?q=x" });
+
+  it("keeps a list that fits as it is", () => {
+    const short = [stores[0], search];
+    expect(collapsedLinks(short, 3)).toBe(short);
+  });
+
+  it("takes the first links when none of them is a search", () => {
+    expect(collapsedLinks(stores, 3)).toEqual(stores.slice(0, 3));
+  });
+
+  it("keeps the search inside the limit, after the first links", () => {
+    expect(collapsedLinks([...stores, search], 3)).toEqual([stores[0], stores[1], search]);
   });
 });
 

@@ -6,4 +6,5 @@ export type PurchaseLink = inferRouterOutputs<AppRouter>["contentDetail"]["album
 export interface PurchaseLinksProps {
   links: readonly PurchaseLink[];
   onImport?: () => void;
+  collapsedLimit?: number;
 }

@@ -168,6 +168,30 @@ describe("supporting an artist", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("shows three links with the Bandcamp search among them and hides the rest behind Show more", async () => {
+    const stores: PurchaseLink[] = ["7digital", "Beatport", "cdjapan.co.jp"].map((label) => ({
+      store: "other",
+      label,
+      url: `https://${label}.example/artist`,
+      kind: "artist",
+    }));
+    api.artist = { links: [...stores, WEBSITE, { ...SEARCH, kind: "search" }], pending: false };
+    const user = userEvent.setup();
+    renderArtist();
+
+    const shown = () =>
+      within(screen.getByRole("list"))
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"));
+    expect(shown()).toEqual([stores[0].url, stores[1].url, SEARCH.url]);
+
+    await user.click(screen.getByRole("button", { name: "Show more (2)" }));
+    expect(shown()).toEqual([...stores.map((store) => store.url), WEBSITE.url, SEARCH.url]);
+
+    await user.click(screen.getByRole("button", { name: "Show less" }));
+    expect(shown()).toHaveLength(3);
+  });
+
   it("leaves the section out for an artist with no known page", () => {
     api.artist = { links: [], pending: false };
 
