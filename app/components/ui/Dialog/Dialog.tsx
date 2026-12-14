@@ -4,36 +4,49 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { gradientOverlay } from "@theme/utilities/styles";
 import { cn } from "@utils/cn";
 import { X } from "lucide-react";
-import { type HTMLAttributes, use } from "react";
+import { type HTMLAttributes, use, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { closeButton } from "../styles";
-import { DialogCloseShownContext } from "./context";
+import { RemoveScrollBar } from "react-remove-scroll-bar";
+import { closeButton, dialogOverlay } from "../styles";
+import { DialogCloseShownContext, DialogStateContext } from "./context";
 import { keepOpenForCompanions } from "./helpers";
 import { dialogContent, dialogFrame, dialogHeader, dialogLayer } from "./styles";
 import type {
   DialogContentProps,
   DialogDescriptionProps,
   DialogOverlayProps,
+  DialogProps,
   DialogSurfaceProps,
   DialogTitleProps,
 } from "./types";
 import { useOpenerFocus } from "./useOpenerFocus";
 
-export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogPortal = DialogPrimitive.Portal;
 export const DialogClose = DialogPrimitive.Close;
 
-export function DialogOverlay({ className, ref, ...props }: DialogOverlayProps) {
+export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, modal = true, ...props }: DialogProps) {
+  const [openState, setOpenState] = useState(defaultOpen);
+  const open = openProp ?? openState;
+  const changeOpen = (next: boolean) => {
+    setOpenState(next);
+    onOpenChange?.(next);
+  };
   return (
-    <DialogPrimitive.Overlay
-      ref={ref}
-      className={cn(
-        "bg-surface/90 sm:bg-surface/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 sm:backdrop-blur-md",
-        className
-      )}
-      {...props}
-    />
+    <DialogStateContext value={{ open, modal }}>
+      <DialogPrimitive.Root open={open} onOpenChange={changeOpen} modal={modal} {...props} />
+    </DialogStateContext>
+  );
+}
+
+export function DialogOverlay({ className, ref, ...props }: DialogOverlayProps) {
+  const { open, modal } = use(DialogStateContext);
+  if (!modal) return null;
+  return (
+    <>
+      <RemoveScrollBar />
+      <div ref={ref} data-state={open ? "open" : "closed"} className={cn(dialogOverlay(), className)} {...props} />
+    </>
   );
 }
 

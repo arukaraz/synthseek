@@ -4,7 +4,12 @@ import type { ComponentProps } from "react";
 
 import type { dialogContent } from "./styles";
 
-export type DialogOverlayProps = ComponentProps<typeof DialogPrimitive.Overlay>;
+export type DialogProps = ComponentProps<typeof DialogPrimitive.Root>;
+export interface DialogState {
+  open: boolean;
+  modal: boolean;
+}
+export type DialogOverlayProps = ComponentProps<"div">;
 export type DialogContentProps = ComponentProps<typeof DialogPrimitive.Content> &
   VariantProps<typeof dialogContent> & {
     showClose?: boolean;

@@ -200,11 +200,19 @@ export const discographySearchButton = cva(
 );
 
 export const discographySearchField = cva(
-  "border-fg/15 bg-fg/[0.04] text-fg/60 focus-within:border-primary-400/60 focus-within:ring-primary-500/20 flex h-9 w-40 items-center gap-2 rounded-lg border px-3 text-sm focus-within:ring-3 sm:w-64"
+  "bg-fg/[0.04] text-fg/60 focus-within:border-primary-400/60 focus-within:ring-primary-500/20 flex h-9 shrink-0 items-center gap-2 overflow-hidden rounded-lg text-sm focus-within:ring-3 motion-safe:transition-[width,opacity,padding,margin] motion-safe:duration-200 motion-safe:ease-out",
+  {
+    variants: {
+      open: {
+        true: "border-fg/15 ml-0 w-40 border px-3 opacity-100 sm:w-64",
+        false: "-ml-2 w-0 border-0 px-0 opacity-0",
+      },
+    },
+  }
 );
 
 export const discographySearchInput = cva(
-  "text-fg placeholder:text-fg/50 min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
+  "text-fg placeholder:text-fg/50 min-w-0 flex-1 border-0 bg-transparent text-sm outline-none [&::-webkit-search-cancel-button]:hidden"
 );
 
 export const trackRow = cva(

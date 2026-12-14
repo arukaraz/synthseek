@@ -5,7 +5,15 @@ import { type ReactNode, useState } from "react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@components/ui/DropdownMenu";
 import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover";
 
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogSurface, DialogTitle } from "../Dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogSurface,
+  DialogTitle,
+  DialogTrigger,
+} from "../Dialog";
 
 afterEach(() => {
   cleanup();
@@ -280,5 +288,61 @@ describe("one blur under an open dialog", () => {
     );
 
     expect(screen.getByText("Details").className).not.toMatch(/backdrop-blur/);
+  });
+});
+
+describe("scrolling under an open dialog", () => {
+  function Scrollable({ open, modal }: { open: boolean; modal?: boolean }) {
+    return (
+      <Dialog open={open} modal={modal}>
+        <DialogContent>
+          <DialogTitle>Discography</DialogTitle>
+          <DialogDescription>Albums</DialogDescription>
+          <div data-testid="scroller">Albums</div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  it("leaves a wheel at the end of the dialog's scroll to the browser, so momentum is never cancelled", () => {
+    render(<Scrollable open />);
+
+    expect(fireEvent.wheel(screen.getByTestId("scroller"), { deltaY: 40 })).toBe(true);
+  });
+
+  it("locks the page behind the dialog while it is open and frees it once it closes", () => {
+    const { rerender } = render(<Scrollable open />);
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(true);
+
+    rerender(<Scrollable open={false} />);
+
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(false);
+  });
+
+  it("draws no overlay and locks nothing for a dialog that is not modal", () => {
+    render(<Scrollable open modal={false} />);
+
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(false);
+    expect(document.querySelector('.fixed.inset-0[data-state="open"]')).toBeNull();
+  });
+
+  it("opens and closes a dialog that keeps its own state", async () => {
+    render(
+      <Dialog>
+        <DialogTrigger>Open</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Accessibility</DialogTitle>
+          <DialogDescription>Options</DialogDescription>
+        </DialogContent>
+      </Dialog>
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(true);
+
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });

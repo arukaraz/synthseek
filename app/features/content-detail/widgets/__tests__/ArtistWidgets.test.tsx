@@ -68,6 +68,12 @@ function album(
   };
 }
 
+function searchField(): HTMLElement {
+  const field = screen.getByRole("searchbox", { hidden: true }).closest("label");
+  if (field === null) throw new Error("the discography search field is not rendered");
+  return field;
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   window.localStorage.clear();
@@ -214,11 +220,12 @@ describe("the discography", () => {
     expect(screen.getByText("Nothing in this discography matches “1997x”.")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Close the search" }));
-    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(searchField()).toHaveAttribute("inert");
+    expect(screen.getByRole("button", { name: "Search the discography" })).toHaveFocus();
     expect(screen.getByText("Nothing in Albums is complete in your library yet.")).toBeInTheDocument();
   });
 
-  it("closes the search with Escape", async () => {
+  it("closes the search with Escape and hands the keyboard back to the magnifier", async () => {
     api.discography = { groups: [{ recordType: "album", albums: [album("a1", "Discovery")] }] };
     const { user } = renderDiscography();
 
@@ -226,8 +233,23 @@ describe("the discography", () => {
     expect(screen.getByRole("searchbox")).toHaveAttribute("data-escape-reverts");
     await user.type(screen.getByRole("searchbox"), "zzz{Escape}");
 
-    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(searchField()).toHaveAttribute("inert");
+    expect(screen.getByRole("button", { name: "Search the discography" })).toHaveFocus();
     expect(screen.getByText("Discovery")).toBeInTheDocument();
+  });
+
+  it("opens the field to the right of the menu, between it and the magnifier", async () => {
+    api.discography = { groups: [{ recordType: "album", albums: [album("a1", "Discovery")] }] };
+    const { user } = renderDiscography();
+
+    await user.click(screen.getByRole("button", { name: "Search the discography" }));
+
+    const menu = screen.getByRole("button", { name: /Albums/ });
+    const toggle = screen.getByRole("button", { name: "Close the search" });
+    const field = searchField();
+    expect(field).not.toHaveAttribute("inert");
+    expect(menu.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(field.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("gives fans under Popularity only to the releases the catalog counted, and year and kind to the library's own", () => {
