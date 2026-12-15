@@ -24,6 +24,7 @@ export async function rehydrateRequestDock(utils: Utils): Promise<void> {
   try {
     const inFlight = await utils.client.requests.getPopulatingPlaylists.query(undefined, {
       signal: giveUp.signal,
+      context: { skipBatch: true },
     });
     if (question > appliedQuestion) {
       appliedQuestion = question;
