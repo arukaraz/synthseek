@@ -17,6 +17,7 @@ import {
   metaHint,
   metaName,
   rangeInput,
+  rangeMeta,
   rangeRow,
   rangeValue,
   swatch,
@@ -57,7 +58,7 @@ export function IconFieldRow({ field, declared, config, off, changed, unsaved, o
     />
   );
   const metaBlock = (
-    <div className={meta()}>
+    <div className={cn(meta(), field.kind !== "color" && rangeMeta())}>
       <span id={nameId} className={metaName()}>
         {label}
       </span>

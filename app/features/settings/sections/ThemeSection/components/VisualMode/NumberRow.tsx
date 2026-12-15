@@ -3,6 +3,8 @@
 import type { ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 
+import { cn } from "@utils/cn";
+
 import { plainNumber, unitOf } from "./helpers";
 import { ResetDot } from "./ResetDot";
 import {
@@ -13,6 +15,7 @@ import {
   metaHint,
   metaName,
   rangeInput,
+  rangeMeta,
   rangeRow,
   rangeValue,
 } from "./styles";
@@ -41,7 +44,7 @@ export function NumberRow({
 
   return (
     <div className={rangeRow()} data-token={token.name}>
-      <div className={meta()}>
+      <div className={cn(meta(), rangeMeta())}>
         <span className={metaName()}>{label}</span>
         <span className={metaHint()} title={hint}>
           {hint}

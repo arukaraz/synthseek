@@ -27,6 +27,7 @@ import { IconPreview } from "./IconPreview";
 import { IconSection } from "./IconSection";
 import {
   accordion,
+  builderFrame,
   builderLayout,
   formPreview,
   formPreviewLabel,
@@ -98,58 +99,60 @@ export function AppIconBuilder({ editor }: AppIconBuilderProps) {
   };
 
   return (
-    <div className={builderLayout()}>
-      <div className={previewColumn()}>
-        <IconPreview
-          config={config}
-          shape={shape}
-          spots={spots}
-          showSpots={showSpots}
-          selected={selected}
-          onPick={pick}
-        />
-        <div className={formPreview()}>
-          <span className={formPreviewLabel()} aria-hidden>
-            {t("appIcon.formPreview")}
-          </span>
-          <FadeScroll axis="x" className={formPreviewScroller()}>
-            <SegmentedControl
-              value={shape}
-              ariaLabel={t("appIcon.formPreview")}
-              options={APP_ICON_SHAPES.map((option) => ({ value: option, label: t(`appIcon.shapes.${option}`) }))}
-              onChange={setShape}
-            />
-          </FadeScroll>
+    <div className={builderFrame()}>
+      <div className={builderLayout()}>
+        <div className={previewColumn()}>
+          <IconPreview
+            config={config}
+            shape={shape}
+            spots={spots}
+            showSpots={showSpots}
+            selected={selected}
+            onPick={pick}
+          />
+          <div className={formPreview()}>
+            <span className={formPreviewLabel()} aria-hidden>
+              {t("appIcon.formPreview")}
+            </span>
+            <FadeScroll axis="x" className={formPreviewScroller()}>
+              <SegmentedControl
+                value={shape}
+                ariaLabel={t("appIcon.formPreview")}
+                options={APP_ICON_SHAPES.map((option) => ({ value: option, label: t(`appIcon.shapes.${option}`) }))}
+                onChange={setShape}
+              />
+            </FadeScroll>
+          </div>
+          <div className={spotsToggle()}>
+            <span id={spotsLabelId} className={spotsLabel()}>
+              {t("appIcon.showSpots")}
+            </span>
+            <Switch checked={showSpots} aria-labelledby={spotsLabelId} onCheckedChange={setShowSpots} />
+          </div>
         </div>
-        <div className={spotsToggle()}>
-          <span id={spotsLabelId} className={spotsLabel()}>
-            {t("appIcon.showSpots")}
-          </span>
-          <Switch checked={showSpots} aria-labelledby={spotsLabelId} onCheckedChange={setShowSpots} />
+        <div ref={scroller} className={accordion()}>
+          {APP_ICON_SECTIONS.map((section, index) => {
+            const fields = sectionFields(section.id);
+            return (
+              <IconSection
+                key={section.id}
+                section={section}
+                index={index}
+                open={open.includes(section.id)}
+                selected={selected === section.id}
+                dirty={fields.some((name) => unsaved.has(name))}
+                declared={declared}
+                config={config}
+                changed={changed}
+                unsaved={unsaved}
+                onToggle={toggle}
+                onWrite={write}
+                onReset={reset}
+                sectionRef={sectionRef}
+              />
+            );
+          })}
         </div>
-      </div>
-      <div ref={scroller} className={accordion()}>
-        {APP_ICON_SECTIONS.map((section, index) => {
-          const fields = sectionFields(section.id);
-          return (
-            <IconSection
-              key={section.id}
-              section={section}
-              index={index}
-              open={open.includes(section.id)}
-              selected={selected === section.id}
-              dirty={fields.some((name) => unsaved.has(name))}
-              declared={declared}
-              config={config}
-              changed={changed}
-              unsaved={unsaved}
-              onToggle={toggle}
-              onWrite={write}
-              onReset={reset}
-              sectionRef={sectionRef}
-            />
-          );
-        })}
       </div>
     </div>
   );

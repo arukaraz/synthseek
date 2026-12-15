@@ -37,13 +37,17 @@ export const linkButton = cva(
 
 export const emptyText = cva("text-fg/60 py-4 text-sm");
 
-export const rowList = cva("flex flex-col");
+export const rowList = cva("@container flex flex-col");
 
 const rowBase = "border-fg/10 grid items-center gap-2.5 border-t py-2 first:border-t-0";
 
 export const colorRow = cva(`${rowBase} grid-cols-[2.125rem_minmax(0,1fr)_auto_auto_1.375rem]`);
 
-export const rangeRow = cva(`${rowBase} grid-cols-[minmax(0,1fr)_minmax(5.5rem,44%)_minmax(3.25rem,auto)_1.375rem]`);
+export const rangeRow = cva(
+  `${rowBase} grid-cols-[minmax(0,1fr)_minmax(3.25rem,auto)_1.375rem] @sm:grid-cols-[minmax(0,1fr)_minmax(5.5rem,44%)_minmax(3.25rem,auto)_1.375rem]`
+);
+
+export const rangeMeta = cva("col-span-full @sm:col-span-1");
 
 export const fontRow = cva(`${rowBase} grid-cols-[minmax(0,1fr)_minmax(8rem,50%)_1.375rem]`);
 

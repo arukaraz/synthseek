@@ -1,10 +1,12 @@
 import { cva } from "class-variance-authority";
 
+export const builderFrame = cva("@container min-w-0");
+
 export const builderLayout = cva(
-  "grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[21.25rem_minmax(0,1fr)]"
+  "grid grid-cols-[minmax(0,1fr)] items-start gap-5 @3xl:grid-cols-[21.25rem_minmax(0,1fr)]"
 );
 
-export const previewColumn = cva("flex min-w-0 flex-col items-center gap-4 py-5 lg:sticky lg:top-4");
+export const previewColumn = cva("flex min-w-0 flex-col items-center gap-4 py-5 @3xl:sticky @3xl:top-4");
 
 export const previewStage = cva("relative size-[min(18.75rem,70vw)]");
 
@@ -90,7 +92,7 @@ export const chevronGlyph = cva("size-4 transition-transform", {
   defaultVariants: { open: false },
 });
 
-export const sectionPanel = cva("px-4 pb-2");
+export const sectionPanel = cva("@container px-4 pb-2");
 
 export const groupHeader = cva(
   "bg-surface-elevated border-fg/10 text-fg/50 sticky top-13 z-1 -mx-4 border-y px-4 py-2 text-11 font-semibold uppercase tracking-wider"
