@@ -19,10 +19,32 @@ const dismissTimers = new Map<string, ReturnType<typeof setTimeout>>();
 const pendingTerminalByRequestId = new Map<string, DockJobStatus>();
 
 let snapshot: DockJob[] = [];
+let awaitingAnswer = false;
+
+function hasUncorrelatedRequestJob(): boolean {
+  for (const job of jobs.values()) {
+    if (job.kind === "request" && job.status === "running" && job.requestId === undefined) return true;
+  }
+  return false;
+}
+
+function canClaimTerminal(): boolean {
+  return awaitingAnswer || hasUncorrelatedRequestJob();
+}
+
+function dropUnclaimableTerminals(): void {
+  if (!canClaimTerminal()) pendingTerminalByRequestId.clear();
+}
 
 function publish(): void {
   snapshot = Array.from(jobs.values()).sort((a, b) => a.updatedAt - b.updatedAt);
+  dropUnclaimableTerminals();
   listeners.forEach((listener) => listener());
+}
+
+export function awaitRequestDockAnswer(awaiting: boolean): void {
+  awaitingAnswer = awaiting;
+  dropUnclaimableTerminals();
 }
 
 function subscribe(listener: () => void): () => void {
@@ -55,6 +77,7 @@ export function seedDockJob(job: Omit<DockJob, "updatedAt">): void {
 }
 
 export function stashPendingTerminal(requestId: string, status: DockJobStatus): void {
+  if (!canClaimTerminal()) return;
   pendingTerminalByRequestId.set(requestId, status);
 }
 
@@ -69,12 +92,11 @@ export function discardPendingTerminal(requestId: string): void {
 export function correlateDockJob(jobId: string, requestId: string): void {
   const job = jobs.get(jobId);
   if (!job) return;
+  const pending = pendingTerminalByRequestId.get(requestId);
+  pendingTerminalByRequestId.delete(requestId);
   jobs.set(jobId, { ...job, requestId, updatedAt: Date.now() });
   publish();
-  const pending = pendingTerminalByRequestId.get(requestId);
-  if (pending === undefined) return;
-  pendingTerminalByRequestId.delete(requestId);
-  setDockJobStatus(jobId, pending);
+  if (pending !== undefined) setDockJobStatus(jobId, pending);
 }
 
 export function findRunningRequestJobId(requestId: string): string | null {
@@ -230,6 +252,7 @@ export function resetDockStore(): void {
   jobs.clear();
   dismissed.clear();
   pendingTerminalByRequestId.clear();
+  awaitingAnswer = false;
   openRequest = null;
   publish();
 }

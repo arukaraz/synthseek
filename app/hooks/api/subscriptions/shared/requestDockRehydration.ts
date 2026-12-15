@@ -1,19 +1,37 @@
 import type { trpc } from "@utils/trpc";
 
-import { reconcileRequestDock, snapshotRequestDock } from "./progressDock";
+import {
+  awaitRequestDockAnswer,
+  reconcileRequestDock,
+  REQUEST_DOCK_ANSWER_TIMEOUT_MS,
+  snapshotRequestDock,
+} from "./progressDock";
 
 type Utils = ReturnType<typeof trpc.useUtils>;
 
-let lastRun: Promise<void> = Promise.resolve();
+let askedQuestions = 0;
+let appliedQuestion = 0;
+let openQuestions = 0;
 
-async function askAndReconcile(utils: Utils): Promise<void> {
+export async function rehydrateRequestDock(utils: Utils): Promise<void> {
+  askedQuestions += 1;
+  const question = askedQuestions;
+  openQuestions += 1;
+  awaitRequestDockAnswer(true);
   const before = snapshotRequestDock();
-  const inFlight = await utils.requests.getPopulatingPlaylists.fetch(undefined, { staleTime: 0 });
-  reconcileRequestDock(before, inFlight);
-}
-
-export function rehydrateRequestDock(utils: Utils): Promise<void> {
-  const run = lastRun.then(() => askAndReconcile(utils));
-  lastRun = run.catch(() => undefined);
-  return run;
+  const giveUp = new AbortController();
+  const deadline = setTimeout(() => giveUp.abort(), REQUEST_DOCK_ANSWER_TIMEOUT_MS);
+  try {
+    const inFlight = await utils.client.requests.getPopulatingPlaylists.query(undefined, {
+      signal: giveUp.signal,
+    });
+    if (question > appliedQuestion) {
+      appliedQuestion = question;
+      reconcileRequestDock(before, inFlight);
+    }
+  } finally {
+    clearTimeout(deadline);
+    openQuestions -= 1;
+    awaitRequestDockAnswer(openQuestions > 0);
+  }
 }

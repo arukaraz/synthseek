@@ -42,6 +42,11 @@ const handlers = vi.hoisted(() => ({
 }));
 
 const utilsStub = vi.hoisted(() => ({
+  client: {
+    requests: {
+      getPopulatingPlaylists: { query: vi.fn(async (): Promise<InFlightRequest[]> => []) },
+    },
+  },
   requests: {
     list: { invalidate: vi.fn() },
     summary: { invalidate: vi.fn() },
@@ -54,7 +59,6 @@ const utilsStub = vi.hoisted(() => ({
     review: { list: { invalidate: vi.fn() } },
     activeReleases: { invalidate: vi.fn() },
     keptReleases: { invalidate: vi.fn() },
-    getPopulatingPlaylists: { fetch: vi.fn(async (): Promise<InFlightRequest[]> => []) },
   },
   music: {
     searchOverview: { invalidate: vi.fn() },
@@ -308,14 +312,14 @@ describe("useSubscriptions", () => {
   });
 
   it("asks what is being filled each time the stream connects, the first time included", async () => {
-    utilsStub.requests.getPopulatingPlaylists.fetch.mockClear();
+    utilsStub.client.requests.getPopulatingPlaylists.query.mockClear();
     renderHookWithProviders(() => useSubscriptions());
 
     captured.onStarted?.();
-    await waitFor(() => expect(utilsStub.requests.getPopulatingPlaylists.fetch).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(utilsStub.client.requests.getPopulatingPlaylists.query).toHaveBeenCalledTimes(1));
 
     captured.onStarted?.();
-    await waitFor(() => expect(utilsStub.requests.getPopulatingPlaylists.fetch).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(utilsStub.client.requests.getPopulatingPlaylists.query).toHaveBeenCalledTimes(2));
   });
 
   it("closes the card of a playlist the server stopped filling while the stream was down", async () => {

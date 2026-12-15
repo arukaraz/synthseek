@@ -7,6 +7,7 @@ import {
   correlateRequestDockJob,
   findRunningRequestJobId,
   getDockJob,
+  REQUEST_DOCK_ANSWER_TIMEOUT_MS,
   resetDockStore,
   seedDockJob,
   seedRequestDockJob,
@@ -19,16 +20,16 @@ import { useRehydrateRequestDock } from "../useRehydrateRequestDock";
 
 const server = vi.hoisted(() => {
   const state: {
-    answer: () => Promise<InFlightRequest[]>;
+    answer: (signal?: AbortSignal) => Promise<InFlightRequest[]>;
     fetch: ReturnType<typeof vi.fn>;
-    utils: { requests: { getPopulatingPlaylists: { fetch: ReturnType<typeof vi.fn> } } };
+    utils: { client: { requests: { getPopulatingPlaylists: { query: ReturnType<typeof vi.fn> } } } };
   } = {
     answer: async () => [],
     fetch: vi.fn(),
-    utils: { requests: { getPopulatingPlaylists: { fetch: vi.fn() } } },
+    utils: { client: { requests: { getPopulatingPlaylists: { query: vi.fn() } } } },
   };
-  state.fetch = vi.fn(() => state.answer());
-  state.utils = { requests: { getPopulatingPlaylists: { fetch: state.fetch } } };
+  state.fetch = vi.fn((_input?: unknown, options?: { signal?: AbortSignal }) => state.answer(options?.signal));
+  state.utils = { client: { requests: { getPopulatingPlaylists: { query: state.fetch } } } };
   return state;
 });
 
@@ -38,6 +39,12 @@ vi.mock("@utils/trpc", () => ({
 
 function inFlight(...playlists: InFlightRequest[]): void {
   server.answer = async () => playlists;
+}
+
+function neverAnswered(signal?: AbortSignal): Promise<InFlightRequest[]> {
+  return new Promise<InFlightRequest[]>((_resolve, reject) => {
+    signal?.addEventListener("abort", () => reject(new Error("given up")), { once: true });
+  });
 }
 
 function runningCard(requestId: string): string {
@@ -75,10 +82,10 @@ describe("useRehydrateRequestDock", () => {
     expect(findRunningRequestJobId("pl_b")).not.toBeNull();
   });
 
-  it("asks the server afresh on every load instead of trusting an earlier answer", async () => {
+  it("asks the server itself on every load instead of trusting a cached answer", async () => {
     await rehydrated();
 
-    expect(server.fetch).toHaveBeenCalledWith(undefined, { staleTime: 0 });
+    expect(server.fetch).toHaveBeenCalledTimes(1);
   });
 
   it("does not duplicate a card when a running request job already exists for that playlist", async () => {
@@ -128,30 +135,95 @@ describe("useRehydrateRequestDock", () => {
     expect(findRunningRequestJobId("pl_new")).toBe(requestedMeanwhile);
   });
 
-  it("gives a rehydration that overlaps another an answer of its own, since the cache would hand it the older one", async () => {
+  it("lets the newest of two overlapping questions decide, whichever answers last", async () => {
     const answers: Array<(playlists: InFlightRequest[]) => void> = [];
-    let unanswered: Promise<InFlightRequest[]> | null = null;
-    server.answer = () => {
-      unanswered ??= new Promise<InFlightRequest[]>((resolve) => {
-        answers.push((playlists) => {
-          unanswered = null;
-          resolve(playlists);
-        });
+    server.answer = () =>
+      new Promise<InFlightRequest[]>((resolve) => {
+        answers.push(resolve);
       });
-      return unanswered;
-    };
 
     const first = rehydrateRequestDock(server.utils as never);
     await waitFor(() => expect(answers).toHaveLength(1));
     const requestedMeanwhile = runningCard("pl_new");
     const second = rehydrateRequestDock(server.utils as never);
-    answers[0]([]);
-    await first;
     await waitFor(() => expect(answers).toHaveLength(2));
     answers[1]([{ playlistId: "pl_new", name: "pl_new", totalTracks: 3 }]);
     await second;
+    answers[0]([]);
+    await first;
 
     expect(findRunningRequestJobId("pl_new")).toBe(requestedMeanwhile);
+  });
+
+  it("does not let a question that never answers hold back the next one", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const missed = runningCard("pl_missed");
+      server.answer = neverAnswered;
+      const hung = rehydrateRequestDock(server.utils as never).catch(() => undefined);
+      inFlight();
+
+      await rehydrateRequestDock(server.utils as never);
+
+      expect(getDockJob(missed)).toBeNull();
+      vi.advanceTimersByTime(REQUEST_DOCK_ANSWER_TIMEOUT_MS);
+      await hung;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("applies an older answer that arrived when the newer question fails", async () => {
+    const missed = runningCard("pl_missed");
+    const answers: Array<{ resolve: (playlists: InFlightRequest[]) => void; reject: (error: Error) => void }> = [];
+    server.answer = () =>
+      new Promise<InFlightRequest[]>((resolve, reject) => {
+        answers.push({ resolve, reject });
+      });
+
+    const first = rehydrateRequestDock(server.utils as never);
+    const second = rehydrateRequestDock(server.utils as never).catch(() => undefined);
+    await waitFor(() => expect(answers).toHaveLength(2));
+    answers[0].resolve([]);
+    await first;
+    answers[1].reject(new Error("offline"));
+    await second;
+
+    expect(getDockJob(missed)).toBeNull();
+  });
+
+  it("gives up a question that never answers, so an end nothing can claim is no longer kept", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      server.answer = neverAnswered;
+      const hung = rehydrateRequestDock(server.utils as never).catch(() => undefined);
+      settleRequestDockJobByRequestId("pl_elsewhere", "complete");
+
+      vi.advanceTimersByTime(REQUEST_DOCK_ANSWER_TIMEOUT_MS);
+      await hung;
+      const card = runningCard("pl_elsewhere");
+
+      expect(getDockJob(card)?.status).toBe("running");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps no end announced for a playlist no card of this tab could still claim", async () => {
+    settleRequestDockJobByRequestId("pl_elsewhere", "complete");
+
+    const card = runningCard("pl_elsewhere");
+
+    expect(getDockJob(card)?.status).toBe("running");
+  });
+
+  it("hands the end announced before its request answered to the card that request seeded", async () => {
+    const clicked = seedRequestDockJob({ name: "Just clicked", trackCount: 2 });
+    settleRequestDockJobByRequestId("pl_fast", "complete");
+
+    correlateRequestDockJob(clicked, "pl_fast");
+
+    expect(getDockJob(clicked)?.status).toBe("complete");
   });
 
   it("does not hand a card it seeds an end that was announced before the question left", async () => {

@@ -13,6 +13,7 @@ export {
   correlateDockJob,
   findRunningRequestJobId,
   stashPendingTerminal,
+  awaitRequestDockAnswer,
   useDockJobs,
   getDockJob,
   appendDockItems,
@@ -46,6 +47,7 @@ export type { ReviewApprovalSeed, ReviewDockRow } from "./reviewDock";
 export {
   PLAYLIST_SYNC_DOCK_ID,
   REQUEST_DOCK_AUTO_DISMISS_MS,
+  REQUEST_DOCK_ANSWER_TIMEOUT_MS,
   REVIEW_DOCK_ID,
   REVIEW_DOCK_AUTO_DISMISS_MS,
 } from "./constants";

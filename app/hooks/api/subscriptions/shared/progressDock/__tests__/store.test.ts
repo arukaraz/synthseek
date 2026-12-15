@@ -305,8 +305,8 @@ describe("progressDock store", () => {
     });
 
     it("clears a pending terminal when the correlated job is re-seeded", () => {
-      stashPendingTerminal("pl_reseed", "failed");
       seedRequest("rendezvous-e", "Fresh Job");
+      stashPendingTerminal("pl_reseed", "failed");
       correlateDockJob("rendezvous-e", "pl_reseed");
       expect(statusOf("rendezvous-e")).toBe("failed");
 
