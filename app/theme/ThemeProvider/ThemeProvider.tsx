@@ -9,6 +9,7 @@ import { useAuthContext } from "@modules/providers/AuthProvider";
 import { FACTORY_BOOT, FALLBACK_THEME_CONTEXT } from "./constants";
 import { asksForFactoryTheme, bootOf, paintTheme, withoutFactoryThemeParam } from "./helpers";
 import { ThemeFavicon } from "./ThemeFavicon";
+import { ThemeStatusBar } from "./ThemeStatusBar";
 import type { Theme, ThemeContextValue, ThemeDraftPaint, ThemeProviderProps } from "./types";
 
 const ThemeContext = createContext<ThemeContextValue>(FALLBACK_THEME_CONTEXT);
@@ -102,6 +103,7 @@ export function ThemeProvider({ boot, children }: ThemeProviderProps) {
   return (
     <ThemeContext.Provider value={value}>
       <ThemeFavicon />
+      <ThemeStatusBar />
       {children}
     </ThemeContext.Provider>
   );

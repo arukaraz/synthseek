@@ -1,4 +1,13 @@
 {
+  "installedApp": {
+    "description": "Busca, descarga y reproduce tu biblioteca de música.",
+    "exitHint": "Pulsa atrás otra vez para salir",
+    "offline": {
+      "title": "No se puede conectar con Synthseek",
+      "body": "Revisa tu conexión y que el servidor esté encendido, y vuelve a intentarlo.",
+      "retry": "Reintentar"
+    }
+  },
   "appShell": {
     "loader": {
       "library": "Cargando tu biblioteca"

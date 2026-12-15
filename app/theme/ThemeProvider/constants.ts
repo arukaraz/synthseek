@@ -24,6 +24,10 @@ export const THEME_ICON_SELECTOR = 'link[rel~="icon"]';
 export const THEME_ICON_SIZE = 64;
 export const THEME_ICON_TYPE = "image/png";
 
+export const THEME_COLOR_NAME = "theme-color";
+export const THEME_COLOR_SELECTOR = `meta[name="${THEME_COLOR_NAME}"]`;
+export const THEME_SURFACE_TOKEN = "--surface-bg";
+
 export const FACTORY_BOOT: ThemeBoot = { theme: "dark", base: "dark", scheme: "dark", fingerprint: null };
 
 export const FALLBACK_THEME_CONTEXT: ThemeContextValue = {

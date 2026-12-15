@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { Dialog, DialogSurface, DialogTitle } from "@components/ui/Dialog";
 import { playerPanel, playerPanelFromTop } from "@utils/animations";
+import { refuseEscapeKeyOnly } from "@utils/closeWatcher";
 
 import { SETTINGS_TOGGLE_SELECTOR } from "./constants";
 import { labelled, panelClosesUpward, panelEdge, returnFocusTo } from "./helpers";
@@ -29,7 +30,7 @@ export function SettingsMenu({ view, actions, chain, hanging = false }: PlayerPa
         className={panelAnchor({ width: "settings", chain })}
         aria-describedby={undefined}
         onInteractOutside={(event) => event.preventDefault()}
-        onEscapeKeyDown={(event) => event.preventDefault()}
+        onEscapeKeyDown={refuseEscapeKeyOnly}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           returnFocusTo(SETTINGS_TOGGLE_SELECTOR);

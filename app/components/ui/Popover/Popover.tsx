@@ -2,6 +2,7 @@
 
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { cn } from "@utils/cn";
+import { CloseOnBack } from "../CloseOnBack";
 import { popoverLayer } from "../styles";
 import type { PopoverContentProps } from "./types";
 
@@ -9,7 +10,14 @@ export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 export const PopoverAnchor = PopoverPrimitive.Anchor;
 
-export function PopoverContent({ className, sideOffset = 6, align = "center", ref, ...props }: PopoverContentProps) {
+export function PopoverContent({
+  className,
+  sideOffset = 6,
+  align = "center",
+  ref,
+  children,
+  ...props
+}: PopoverContentProps) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -26,7 +34,10 @@ export function PopoverContent({ className, sideOffset = 6, align = "center", re
           className
         )}
         {...props}
-      />
+      >
+        <CloseOnBack />
+        {children}
+      </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   );
 }

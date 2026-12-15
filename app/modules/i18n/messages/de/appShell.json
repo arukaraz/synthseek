@@ -1,4 +1,13 @@
 {
+  "installedApp": {
+    "description": "Finde, lade und spiele deine Musikbibliothek.",
+    "exitHint": "Zum Beenden erneut zurück drücken",
+    "offline": {
+      "title": "Synthseek ist nicht erreichbar",
+      "body": "Prüfe deine Verbindung und ob der Server läuft, und versuche es dann erneut.",
+      "retry": "Erneut versuchen"
+    }
+  },
   "appShell": {
     "loader": {
       "library": "Deine Bibliothek wird geladen"

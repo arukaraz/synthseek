@@ -1,6 +1,13 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import {
+  activeWatchers,
+  backGesture,
+  installCloseWatcher,
+  removeCloseWatcher,
+} from "@utils/__tests__/fakeCloseWatcher";
+
 import { useDismissable } from "../useDismissable";
 
 describe("useDismissable", () => {
@@ -68,5 +75,30 @@ describe("useDismissable", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     });
     expect(result.current.open).toBe(false);
+  });
+
+  describe("the back gesture", () => {
+    beforeEach(() => {
+      installCloseWatcher();
+    });
+
+    afterEach(() => {
+      removeCloseWatcher();
+    });
+
+    it("closes it by itself, without an Escape that would also close the layer under it", () => {
+      const keys: string[] = [];
+      const listener = (event: KeyboardEvent) => keys.push(event.key);
+      document.addEventListener("keydown", listener, { capture: true });
+      const { result } = renderHook(() => useDismissable<HTMLDivElement>());
+      act(() => result.current.toggle());
+
+      act(() => backGesture());
+      document.removeEventListener("keydown", listener, { capture: true });
+
+      expect(result.current.open).toBe(false);
+      expect(keys).toEqual([]);
+      expect(activeWatchers()).toHaveLength(0);
+    });
   });
 });

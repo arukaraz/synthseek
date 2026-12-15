@@ -1,4 +1,13 @@
 {
+  "installedApp": {
+    "description": "Find, download and play your music library.",
+    "exitHint": "Press back again to exit",
+    "offline": {
+      "title": "Synthseek can't be reached",
+      "body": "Check your connection and that the server is running, then try again.",
+      "retry": "Try again"
+    }
+  },
   "appShell": {
     "loader": {
       "library": "Loading your library"

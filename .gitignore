@@ -58,6 +58,7 @@ Thumbs.db
 /scripts/*
 !/scripts/smoke-multiarch.sh
 !/scripts/build-changelog.ts
+!/scripts/generate-app-icons.ts
 !/scripts/changelog/
 !/scripts/__tests__/
 cypress.config.ts

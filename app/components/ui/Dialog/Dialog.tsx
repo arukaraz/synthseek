@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import { type HTMLAttributes, use, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RemoveScrollBar } from "react-remove-scroll-bar";
+import { CloseOnBack } from "../CloseOnBack";
 import { closeButton, dialogOverlay } from "../styles";
 import { DialogCloseShownContext, DialogStateContext } from "./context";
 import { keepOpenForCompanions } from "./helpers";
@@ -76,6 +77,7 @@ export function DialogContent({
         onCloseAutoFocus={openerFocus.onCloseAutoFocus}
         {...props}
       >
+        <CloseOnBack />
         <div className={gradientOverlay({ direction: "toBr", intensity: "mixed", rounded: "2xl" })} />
 
         <DialogCloseShownContext value={showClose}>
@@ -114,6 +116,7 @@ export function DialogSurface({
         onCloseAutoFocus={openerFocus.onCloseAutoFocus}
         {...props}
       >
+        <CloseOnBack />
         {children}
       </DialogPrimitive.Content>
     </DialogPortal>

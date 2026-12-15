@@ -2,6 +2,7 @@
 
 import { Dialog, DialogSurface, DialogTitle } from "@components/ui/Dialog";
 import { playerPanel, playerPanelFromTop } from "@utils/animations";
+import { refuseEscapeKeyOnly } from "@utils/closeWatcher";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -28,7 +29,7 @@ export function QueueMenu({ view, actions, chain, hanging = false }: PlayerPanel
         className={panelAnchor({ width: "queue", chain, anchored: "column" })}
         aria-describedby={undefined}
         onInteractOutside={(event) => event.preventDefault()}
-        onEscapeKeyDown={(event) => event.preventDefault()}
+        onEscapeKeyDown={refuseEscapeKeyOnly}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           returnFocusTo(QUEUE_TOGGLE_SELECTOR);

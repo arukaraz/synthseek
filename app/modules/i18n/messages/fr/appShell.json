@@ -1,4 +1,13 @@
 {
+  "installedApp": {
+    "description": "Trouvez, téléchargez et écoutez votre bibliothèque musicale.",
+    "exitHint": "Appuyez à nouveau sur retour pour quitter",
+    "offline": {
+      "title": "Synthseek est injoignable",
+      "body": "Vérifiez votre connexion et que le serveur est en marche, puis réessayez.",
+      "retry": "Réessayer"
+    }
+  },
   "appShell": {
     "loader": {
       "library": "Chargement de votre bibliothèque"

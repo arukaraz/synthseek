@@ -1,4 +1,6 @@
+import { BackExitGuard } from "@components/BackExitGuard";
 import { PageTitle } from "@components/PageTitle";
+import { ServiceWorkerRegistration } from "@components/ServiceWorkerRegistration";
 import { TruncationTitles } from "@components/TruncationTitles";
 import { Toaster } from "@components/ui/Toaster";
 import { TooltipProvider } from "@components/ui/Tooltip";
@@ -17,6 +19,7 @@ import { ClientSessionIdProvider } from "@modules/providers/ClientSessionIdProvi
 import { CountryProvider } from "@modules/providers/CountryProvider";
 import { I18nProvider } from "@modules/providers/I18nProvider";
 import { MotionProvider } from "@modules/providers/MotionProvider";
+import { APPLE_TOUCH_ICON_PATH, MANIFEST_PATH } from "@modules/pwa";
 import { TRPCProvider } from "@modules/providers/TRPCProvider";
 import { fontVariables } from "@theme/fonts";
 import "@theme/index.css";
@@ -67,6 +70,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="manifest" href={MANIFEST_PATH} crossOrigin="use-credentials" />
+        <link rel="apple-touch-icon" href={APPLE_TOUCH_ICON_PATH} />
         <ThemeHead boot={boot} />
       </head>
       <body className={`${fontVariables} antialiased`} suppressHydrationWarning>
@@ -80,6 +85,8 @@ export default async function RootLayout({
                       <MotionProvider>
                         <PageTitle />
                         <TruncationTitles />
+                        <BackExitGuard />
+                        <ServiceWorkerRegistration />
                         <CountryProvider>{children}</CountryProvider>
                       </MotionProvider>
                     </I18nProvider>

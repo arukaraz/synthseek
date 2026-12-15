@@ -1,9 +1,16 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { type ReactNode, useState } from "react";
 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@components/ui/DropdownMenu";
 import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover";
+import { keepEscapeOnRevertingField } from "@features/content-detail/helpers";
+import {
+  activeWatchers,
+  backGesture,
+  installCloseWatcher,
+  removeCloseWatcher,
+} from "@utils/__tests__/fakeCloseWatcher";
 
 import {
   Dialog,
@@ -344,5 +351,132 @@ describe("scrolling under an open dialog", () => {
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+});
+
+describe("the back gesture", () => {
+  beforeEach(() => {
+    installCloseWatcher();
+  });
+
+  afterEach(() => {
+    removeCloseWatcher();
+  });
+
+  it("closes the open dialog, as Escape does", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <DialogContent>
+          <DialogTitle>Review</DialogTitle>
+          <DialogDescription>Files</DialogDescription>
+        </DialogContent>
+      </Dialog>
+    );
+
+    backGesture();
+
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps open a dialog that refuses Escape", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <DialogSurface onEscapeKeyDown={(event) => event.preventDefault()}>
+          <DialogTitle>Uploading</DialogTitle>
+          <DialogDescription>Files</DialogDescription>
+        </DialogSurface>
+      </Dialog>
+    );
+
+    backGesture();
+
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("closes on the next back a dialog that used the first one for itself", async () => {
+    const onOpenChange = vi.fn();
+    function Editing() {
+      const [editing, setEditing] = useState(true);
+      return (
+        <Dialog open onOpenChange={onOpenChange}>
+          <DialogContent
+            onEscapeKeyDown={(event) => {
+              if (!editing) return;
+              event.preventDefault();
+              setEditing(false);
+            }}
+          >
+            <DialogTitle>Rename</DialogTitle>
+            <DialogDescription>{editing ? "Editing" : "Idle"}</DialogDescription>
+          </DialogContent>
+        </Dialog>
+      );
+    }
+    render(<Editing />);
+
+    backGesture();
+    await screen.findByText("Idle");
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    backGesture();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("sends back to the focused field, so a field that reverts on Escape keeps its dialog open", () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <DialogContent onEscapeKeyDown={keepEscapeOnRevertingField}>
+          <DialogTitle>Rename</DialogTitle>
+          <DialogDescription>Playlist</DialogDescription>
+          <input aria-label="Name" data-escape-reverts="" />
+        </DialogContent>
+      </Dialog>
+    );
+    screen.getByRole("textbox", { name: "Name" }).focus();
+
+    backGesture();
+
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it("closes only the popover open inside a dialog", () => {
+    const onDialogChange = vi.fn();
+    const onPopoverChange = vi.fn();
+    render(
+      <Dialog open onOpenChange={onDialogChange}>
+        <DialogContent>
+          <DialogTitle>Review</DialogTitle>
+          <DialogDescription>Files</DialogDescription>
+          <Popover open onOpenChange={onPopoverChange}>
+            <PopoverTrigger>Info</PopoverTrigger>
+            <PopoverContent aria-label="Info details">Details</PopoverContent>
+          </Popover>
+        </DialogContent>
+      </Dialog>
+    );
+
+    backGesture();
+
+    expect(onPopoverChange).toHaveBeenCalledWith(false);
+    expect(onDialogChange).not.toHaveBeenCalled();
+  });
+
+  it("stops watching once the dialog is gone", () => {
+    const { unmount } = render(
+      <Dialog open>
+        <DialogContent>
+          <DialogTitle>Review</DialogTitle>
+          <DialogDescription>Files</DialogDescription>
+        </DialogContent>
+      </Dialog>
+    );
+    expect(activeWatchers()).toHaveLength(1);
+
+    unmount();
+
+    expect(activeWatchers()).toHaveLength(0);
   });
 });

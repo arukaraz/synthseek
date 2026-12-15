@@ -17,6 +17,14 @@ export const TABBABLE_SELECTOR =
 
 export const PHONE_QUERY = "(max-width: 639px)";
 
+export const INSTALLED_APP_QUERY = "(display-mode: standalone)";
+
+export const COARSE_POINTER_QUERY = "(pointer: coarse)";
+
+export const EXIT_HINT_MS = 2000;
+
+export const EXIT_HINT_TOAST_ID = "back-exit-hint";
+
 export const DESKTOP_AUTOFOCUS_QUERY = "(min-width: 640px) and (hover: hover) and (pointer: fine)";
 
 export const COUNTDOWN_TICK_MS = 1000;

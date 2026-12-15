@@ -5,6 +5,7 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 import type { HTMLAttributes } from "react";
 
 import { cn } from "@utils/cn";
+import { CloseOnBack } from "../CloseOnBack";
 import { menuFitsViewport, popoverLayer } from "../styles";
 import { composePointerHandlers, skipKeyboardPress } from "./helpers";
 import type {
@@ -72,7 +73,7 @@ export function DropdownMenuSubContent({ className, ref, ...props }: DropdownMen
   );
 }
 
-export function DropdownMenuContent({ className, sideOffset = 8, ref, ...props }: DropdownMenuContentProps) {
+export function DropdownMenuContent({ className, sideOffset = 8, ref, children, ...props }: DropdownMenuContentProps) {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
@@ -85,7 +86,10 @@ export function DropdownMenuContent({ className, sideOffset = 8, ref, ...props }
           className
         )}
         {...props}
-      />
+      >
+        <CloseOnBack />
+        {children}
+      </DropdownMenuPrimitive.Content>
     </DropdownMenuPrimitive.Portal>
   );
 }

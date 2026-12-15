@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createPlayerActions, createPlayerView } from "@test/factories";
 import { EQUALIZER_MAX_DB, EQUALIZER_MIN_DB, EQUALIZER_PRESETS, EQUALIZER_STEP_DB } from "@hooks/ui/player/constants";
 import enPlayer from "@modules/i18n/messages/en/player.json";
+import { backGesture, installCloseWatcher, removeCloseWatcher } from "@utils/__tests__/fakeCloseWatcher";
 
 import { EQUALIZER_PAGE_STEP_DB } from "../constants";
 import { SettingsMenu } from "../SettingsMenu";
@@ -141,6 +142,19 @@ describe("the playback settings panel", () => {
     await user.keyboard("{Escape}");
 
     expect(actions.toggleSettings).not.toHaveBeenCalled();
+  });
+
+  it("closes on the phone's back gesture, which would otherwise do nothing while it is open", () => {
+    installCloseWatcher();
+    try {
+      const { actions } = renderMenu();
+
+      backGesture();
+
+      expect(actions.toggleSettings).toHaveBeenCalledTimes(1);
+    } finally {
+      removeCloseWatcher();
+    }
   });
 });
 

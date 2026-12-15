@@ -8,7 +8,8 @@ import {
   LOGO_WIDTH,
 } from "@components/ui/LogoIcon/constants";
 
-import { THEME_CHANGE_EVENT, THEME_ICON_SELECTOR, THEME_ICON_SIZE, THEME_ICON_TYPE } from "./constants";
+import { THEME_ICON_SELECTOR, THEME_ICON_SIZE, THEME_ICON_TYPE } from "./constants";
+import { followThemeChanges } from "./follow";
 
 export function drawThemeIcon(target: Document): string | null {
   const view = target.defaultView;
@@ -52,20 +53,5 @@ export function applyThemeIcon(target: Document, draw: (target: Document) => str
 }
 
 export function followThemeIcon(target: Document): () => void {
-  const view = target.defaultView;
-  if (view === null) return () => undefined;
-  let frame = 0;
-  const schedule = () => {
-    view.cancelAnimationFrame(frame);
-    frame = view.requestAnimationFrame(() => applyThemeIcon(target));
-  };
-  const observer = new view.MutationObserver(schedule);
-  observer.observe(target.head, { childList: true });
-  target.addEventListener(THEME_CHANGE_EVENT, schedule);
-  schedule();
-  return () => {
-    view.cancelAnimationFrame(frame);
-    observer.disconnect();
-    target.removeEventListener(THEME_CHANGE_EVENT, schedule);
-  };
+  return followThemeChanges(target, () => applyThemeIcon(target));
 }

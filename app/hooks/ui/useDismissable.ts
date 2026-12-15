@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { UseDismissableResult } from "./types";
+import { useCloseWatcher } from "./useCloseWatcher";
 
 export function useDismissable<TElement extends HTMLElement>(): UseDismissableResult<TElement> {
   const [open, setOpen] = useState(false);
@@ -8,6 +9,7 @@ export function useDismissable<TElement extends HTMLElement>(): UseDismissableRe
 
   const close = useCallback(() => setOpen(false), []);
   const toggle = useCallback(() => setOpen((prev) => !prev), []);
+  useCloseWatcher(open, close);
 
   useEffect(() => {
     if (!open) return;
