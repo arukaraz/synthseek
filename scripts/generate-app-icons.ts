@@ -10,9 +10,9 @@ import {
   APP_ICON_PURPOSES,
   APP_ICON_SIZES,
   APP_SHORTCUTS,
-  APPLE_TOUCH_ICON_PATH,
   APPLE_TOUCH_ICON_SIZE,
   SHORTCUT_ICON_SIZE,
+  STATIC_APPLE_TOUCH_ICON_PATH,
 } from "../app/modules/pwa/constants";
 import { appIconPath, logoSvg, shortcutIconPath } from "../app/modules/pwa/helpers";
 import type { AppIconPurpose, AppShortcutId } from "../app/modules/pwa/types";
@@ -108,7 +108,7 @@ async function main(): Promise<void> {
       await writePng(appIconPath(purpose, size), appIconSvg(size, LOGO_HEIGHT_RATIO[purpose], corner));
     }
   }
-  await writePng(APPLE_TOUCH_ICON_PATH, appIconSvg(APPLE_TOUCH_ICON_SIZE, LOGO_HEIGHT_RATIO.touch, 0));
+  await writePng(STATIC_APPLE_TOUCH_ICON_PATH, appIconSvg(APPLE_TOUCH_ICON_SIZE, LOGO_HEIGHT_RATIO.touch, 0));
   for (const shortcut of APP_SHORTCUTS) {
     await writePng(shortcutIconPath(shortcut.id), shortcutIconSvg(SHORTCUT_GLYPHS[shortcut.id]));
   }

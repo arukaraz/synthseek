@@ -8,7 +8,10 @@ export const THEME_PRESET_IDS = THEME_CONTRACT.presets.map((preset) => preset.id
 export const CONTRACT_TOKENS = new Map(THEME_CONTRACT.tokens.map((token) => [token.name, token]));
 
 export { themePresetIdSchema } from "./schema";
+export const APP_ICON_FIELDS = new Map(THEME_CONTRACT.appIcon.map((field) => [field.name, field]));
+
 export type {
+  AppIconField,
   ContractFile,
   ContractPart,
   ContractToken,

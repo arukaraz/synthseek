@@ -114,7 +114,7 @@
   },
   "export": {
     "title": "Dieses Design exportieren",
-    "intro": "Ein einziges JSON-Dokument mit deinen Token-Dateien und, wenn du willst, deinem freien CSS. Teile es oder bewahre es als Sicherung auf. Schriften, die du hochgeladen hast, sind nicht enthalten: Das Design nennt die Schrift, und wer es importiert, fügt die Datei hinzu.",
+    "intro": "Ein einziges JSON-Dokument mit deinen Token-Dateien, deinem App-Symbol und, wenn du willst, deinem freien CSS. Teile es oder bewahre es als Sicherung auf. Schriften, die du hochgeladen hast, sind nicht enthalten: Das Design nennt die Schrift, und wer es importiert, fügt die Datei hinzu.",
     "name": "Name des Designs",
     "includeFree": "Mein freies CSS einschließen: components/ und custom.css",
     "document": "Design-Dokument",
@@ -185,7 +185,9 @@
     "notAVariable": "In diese Datei gehören nur Token-Werte; das hier wird beim Speichern entfernt",
     "internalClass": "Klassennamen sind intern und können sich in jeder Version ändern; ziele stattdessen auf ein data-part",
     "remoteResource": "Ein Design kann nichts von einer anderen Website laden; das hier wird beim Speichern entfernt",
-    "unsupportedAtRule": "Diese at-rule wird in der App nicht angewendet"
+    "unsupportedAtRule": "Diese at-rule wird in der App nicht angewendet",
+    "appIconOnly": "Diese Datei liest nur @app-icon-Blöcke mit Variablen; das hier wird ignoriert",
+    "invalidValue": "Ungültiger Wert, der von Synthseek wird verwendet: {{detail}}"
   },
   "insert": {
     "search": "Suchen",
@@ -216,6 +218,101 @@
       "volume": "Auf dem Server bearbeitet",
       "preset": "Aus einer Voreinstellung erstellt",
       "assistant": "Von einem Assistenten geschrieben"
+    }
+  },
+  "appIcon": {
+    "nav": "App Icon",
+    "previewAlt": "Vorschau des App-Symbols",
+    "formPreview": "Form Preview",
+    "showSpots": "Punkte zeigen",
+    "edit": "{{name}} bearbeiten",
+    "backToDefault": "Zurück zum Wert von Synthseek",
+    "cornersNote": "Android und iPhone schneiden das Symbol in ihre eigene Form, dort rundet es daher nur den inneren Ring.",
+    "shapes": {
+      "squircle": "One UI",
+      "circle": "Kreis",
+      "square": "Quadrat",
+      "teardrop": "Tropfen",
+      "any": "Normal"
+    },
+    "sections": {
+      "background": { "name": "Hintergrund", "sub": "Farben, Verlauf und Textur" },
+      "halo1": { "name": "Halo 1", "sub": "Erstes Farblicht" },
+      "halo2": { "name": "Halo 2", "sub": "Zweites Farblicht" },
+      "glass": { "name": "Glasglanz", "sub": "Licht von oben und seine Linie" },
+      "ring": { "name": "Innerer Ring", "sub": "Eine Linie mit Abstand zum Rand" },
+      "logo": { "name": "Logo (das S)", "sub": "" },
+      "corners": { "name": "Ecken", "sub": "Rundung des normalen Symbols" }
+    },
+    "groups": {
+      "texture": "Textur",
+      "shadow": "Schatten",
+      "glow": "Leuchten",
+      "stroke": "Kontur"
+    },
+    "options": {
+      "--background": { "solid": "Einfarbig", "linear": "Linear", "radial": "Radial" },
+      "--texture": { "none": "Keins", "dots": "Punkte", "lines": "Linien", "grid": "Raster" },
+      "--logo-fill": { "gradient": "Verlauf", "solid": "Einfarbig" }
+    },
+    "fields": {
+      "--background": { "label": "Art", "hint": "Wie sich die Farben verteilen" },
+      "--background-color-1": { "label": "Farbe 1", "hint": "Wo der Verlauf beginnt" },
+      "--background-color-2": { "label": "Farbe 2", "hint": "Die Mitte des Verlaufs" },
+      "--background-color-3": { "label": "Farbe 3", "hint": "Wo der Verlauf endet" },
+      "--background-angle": { "label": "Winkel", "hint": "Die Richtung des linearen Verlaufs" },
+      "--background-x": { "label": "Mitte horizontal", "hint": "Wo der radiale Verlauf beginnt" },
+      "--background-y": { "label": "Mitte vertikal", "hint": "Wo der radiale Verlauf beginnt" },
+      "--texture": { "label": "Muster", "hint": "Eine feine Zeichnung über dem Hintergrund" },
+      "--texture-color": { "label": "Farbe", "hint": "Die Farbe des Musters" },
+      "--texture-opacity": { "label": "Deckkraft", "hint": "In Launcher-Größe kaum sichtbar" },
+      "--texture-density": { "label": "Dichte", "hint": "Wie oft es sich pro Seite wiederholt" },
+      "--halo-1": { "label": "An", "hint": "Ein weiches Farblicht über dem Hintergrund" },
+      "--halo-1-color": { "label": "Farbe", "hint": "Die Farbe des Lichts" },
+      "--halo-1-x": { "label": "Horizontal", "hint": "Wo es sitzt, von links nach rechts" },
+      "--halo-1-y": { "label": "Vertikal", "hint": "Wo es sitzt, von oben nach unten" },
+      "--halo-1-size": { "label": "Größe", "hint": "Wie weit das Licht reicht" },
+      "--halo-1-strength": { "label": "Stärke", "hint": "Wie stark es sichtbar ist" },
+      "--halo-2": { "label": "An", "hint": "Ein weiches Farblicht über dem Hintergrund" },
+      "--halo-2-color": { "label": "Farbe", "hint": "Die Farbe des Lichts" },
+      "--halo-2-x": { "label": "Horizontal", "hint": "Wo es sitzt, von links nach rechts" },
+      "--halo-2-y": { "label": "Vertikal", "hint": "Wo es sitzt, von oben nach unten" },
+      "--halo-2-size": { "label": "Größe", "hint": "Wie weit das Licht reicht" },
+      "--halo-2-strength": { "label": "Stärke", "hint": "Wie stark es sichtbar ist" },
+      "--glass": { "label": "An", "hint": "Weißes Licht, das von oben kommt" },
+      "--glass-strength": { "label": "Stärke", "hint": "Wie stark das Licht von oben kommt" },
+      "--glass-line": { "label": "Lichtlinie", "hint": "Die feine Linie an der Oberkante" },
+      "--ring": { "label": "An", "hint": "Eine Linie mit Abstand zum Rand" },
+      "--ring-color": { "label": "Farbe", "hint": "Die Farbe der Linie" },
+      "--ring-width": { "label": "Stärke", "hint": "Gemessen an der Seite des Symbols" },
+      "--ring-inset": {
+        "label": "Abstand zum Rand",
+        "hint": "Weg vom Rand, damit der Zuschnitt sie nicht abschneidet"
+      },
+      "--ring-opacity": { "label": "Deckkraft", "hint": "Wie sichtbar sie ist" },
+      "--logo-fill": { "label": "Füllung", "hint": "Ein Verlauf aus zwei Farben oder eine einzige" },
+      "--logo-color-1": { "label": "Farbe 1", "hint": "Wo das S beginnt" },
+      "--logo-color-2": { "label": "Farbe 2", "hint": "Wo das S endet" },
+      "--logo-angle": { "label": "Winkel", "hint": "Die Richtung des Verlaufs" },
+      "--logo-size": { "label": "Größe", "hint": "Höhe des S an der Seite des Symbols" },
+      "--logo-x": { "label": "Horizontal", "hint": "Zur Seite verschieben" },
+      "--logo-y": { "label": "Vertikal", "hint": "Nach oben oder unten verschieben" },
+      "--logo-rotate": { "label": "Drehung", "hint": "Das S drehen" },
+      "--logo-opacity": { "label": "Deckkraft", "hint": "Wie voll es wirkt" },
+      "--shadow": { "label": "An", "hint": "Hebt das S vom Hintergrund ab" },
+      "--shadow-color": { "label": "Farbe", "hint": "Die Farbe des Schattens" },
+      "--shadow-blur": { "label": "Weichzeichnung", "hint": "Wie weich sein Rand ist" },
+      "--shadow-x": { "label": "Horizontal", "hint": "Wohin er fällt, zur Seite" },
+      "--shadow-y": { "label": "Vertikal", "hint": "Wohin er fällt, nach oben oder unten" },
+      "--shadow-opacity": { "label": "Deckkraft", "hint": "Wie dunkel er ist" },
+      "--glow": { "label": "An", "hint": "Ein Licht um das S, wie Neon" },
+      "--glow-color": { "label": "Farbe", "hint": "Die Farbe des Lichts" },
+      "--glow-blur": { "label": "Reichweite", "hint": "Wie weit es reicht" },
+      "--glow-opacity": { "label": "Stärke", "hint": "Wie stark es leuchtet" },
+      "--stroke": { "label": "An", "hint": "Eine Linie um das S" },
+      "--stroke-color": { "label": "Farbe", "hint": "Die Farbe der Linie" },
+      "--stroke-width": { "label": "Stärke", "hint": "Gemessen an der Seite des Symbols" },
+      "--corner-radius": { "label": "Eckenradius", "hint": "Das Desktop-Symbol und der innere Ring" }
     }
   }
 }

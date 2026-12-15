@@ -114,7 +114,7 @@
   },
   "export": {
     "title": "Export this theme",
-    "intro": "One JSON document with your token files and, if you want, your free CSS. Share it, or keep it as a backup. Fonts you uploaded are not included: the theme names the font, and whoever imports it adds the file.",
+    "intro": "One JSON document with your token files, your app icon and, if you want, your free CSS. Share it, or keep it as a backup. Fonts you uploaded are not included: the theme names the font, and whoever imports it adds the file.",
     "name": "Theme name",
     "includeFree": "Include my free CSS: components/ and custom.css",
     "document": "Theme document",
@@ -185,7 +185,9 @@
     "notAVariable": "Only token values belong in this file; this is removed when you save",
     "internalClass": "Class names are internal and can change in any release; target a data-part instead",
     "remoteResource": "A theme cannot load from another site; this is removed when you save",
-    "unsupportedAtRule": "This at-rule is not applied to the app"
+    "unsupportedAtRule": "This at-rule is not applied to the app",
+    "appIconOnly": "This file only reads @app-icon blocks of variables; this is ignored",
+    "invalidValue": "Invalid value, Synthseek's own is used: {{detail}}"
   },
   "insert": {
     "search": "Search",
@@ -216,6 +218,98 @@
       "volume": "Edited on the server",
       "preset": "Created from a preset",
       "assistant": "Written by an assistant"
+    }
+  },
+  "appIcon": {
+    "nav": "App Icon",
+    "previewAlt": "Preview of the app icon",
+    "formPreview": "Form Preview",
+    "showSpots": "Show spots",
+    "edit": "Edit {{name}}",
+    "backToDefault": "Back to Synthseek's value",
+    "cornersNote": "Android and iPhone cut the icon to their own shape, so there it rounds only the inner ring.",
+    "shapes": {
+      "squircle": "One UI",
+      "circle": "Circle",
+      "square": "Square",
+      "teardrop": "Teardrop",
+      "any": "Normal"
+    },
+    "sections": {
+      "background": { "name": "Background", "sub": "Colors, gradient and texture" },
+      "halo1": { "name": "Halo 1", "sub": "First light of color" },
+      "halo2": { "name": "Halo 2", "sub": "Second light of color" },
+      "glass": { "name": "Glass shine", "sub": "Light from above and its line" },
+      "ring": { "name": "Inner ring", "sub": "A line set in from the edge" },
+      "logo": { "name": "Logo (the S)", "sub": "" },
+      "corners": { "name": "Corners", "sub": "Rounding of the normal icon" }
+    },
+    "groups": {
+      "texture": "Texture",
+      "shadow": "Shadow",
+      "glow": "Glow",
+      "stroke": "Outline"
+    },
+    "options": {
+      "--background": { "solid": "Solid", "linear": "Linear", "radial": "Radial" },
+      "--texture": { "none": "None", "dots": "Dots", "lines": "Lines", "grid": "Grid" },
+      "--logo-fill": { "gradient": "Gradient", "solid": "Plain" }
+    },
+    "fields": {
+      "--background": { "label": "Type", "hint": "How the colors are spread" },
+      "--background-color-1": { "label": "Color 1", "hint": "Where the gradient starts" },
+      "--background-color-2": { "label": "Color 2", "hint": "The middle of the gradient" },
+      "--background-color-3": { "label": "Color 3", "hint": "Where the gradient ends" },
+      "--background-angle": { "label": "Angle", "hint": "The direction of the linear gradient" },
+      "--background-x": { "label": "Horizontal center", "hint": "Where the radial gradient starts" },
+      "--background-y": { "label": "Vertical center", "hint": "Where the radial gradient starts" },
+      "--texture": { "label": "Pattern", "hint": "A fine drawing over the background" },
+      "--texture-color": { "label": "Color", "hint": "The color of the pattern" },
+      "--texture-opacity": { "label": "Opacity", "hint": "At launcher size it barely shows" },
+      "--texture-density": { "label": "Density", "hint": "How many times it repeats per side" },
+      "--halo-1": { "label": "On", "hint": "A soft light of color over the background" },
+      "--halo-1-color": { "label": "Color", "hint": "The color of the light" },
+      "--halo-1-x": { "label": "Horizontal", "hint": "Where it sits, left to right" },
+      "--halo-1-y": { "label": "Vertical", "hint": "Where it sits, top to bottom" },
+      "--halo-1-size": { "label": "Size", "hint": "How far the light reaches" },
+      "--halo-1-strength": { "label": "Strength", "hint": "How strong it shows" },
+      "--halo-2": { "label": "On", "hint": "A soft light of color over the background" },
+      "--halo-2-color": { "label": "Color", "hint": "The color of the light" },
+      "--halo-2-x": { "label": "Horizontal", "hint": "Where it sits, left to right" },
+      "--halo-2-y": { "label": "Vertical", "hint": "Where it sits, top to bottom" },
+      "--halo-2-size": { "label": "Size", "hint": "How far the light reaches" },
+      "--halo-2-strength": { "label": "Strength", "hint": "How strong it shows" },
+      "--glass": { "label": "On", "hint": "White light coming down from the top" },
+      "--glass-strength": { "label": "Strength", "hint": "How strong the light comes down" },
+      "--glass-line": { "label": "Light line", "hint": "The thin line along the top edge" },
+      "--ring": { "label": "On", "hint": "A line set in from the edge" },
+      "--ring-color": { "label": "Color", "hint": "The color of the line" },
+      "--ring-width": { "label": "Thickness", "hint": "Measured on the side of the icon" },
+      "--ring-inset": { "label": "Distance from the edge", "hint": "Away from the edge so the crop does not cut it" },
+      "--ring-opacity": { "label": "Opacity", "hint": "How visible it is" },
+      "--logo-fill": { "label": "Fill", "hint": "A two-color gradient or a single color" },
+      "--logo-color-1": { "label": "Color 1", "hint": "Where the S starts" },
+      "--logo-color-2": { "label": "Color 2", "hint": "Where the S ends" },
+      "--logo-angle": { "label": "Angle", "hint": "The direction of the gradient" },
+      "--logo-size": { "label": "Size", "hint": "Height of the S on the side of the icon" },
+      "--logo-x": { "label": "Horizontal", "hint": "Move it sideways" },
+      "--logo-y": { "label": "Vertical", "hint": "Move it up or down" },
+      "--logo-rotate": { "label": "Rotation", "hint": "Turn the S" },
+      "--logo-opacity": { "label": "Opacity", "hint": "How solid it looks" },
+      "--shadow": { "label": "On", "hint": "Lifts the S off the background" },
+      "--shadow-color": { "label": "Color", "hint": "The color of the shadow" },
+      "--shadow-blur": { "label": "Blur", "hint": "How soft its edge is" },
+      "--shadow-x": { "label": "Horizontal", "hint": "Where it falls, sideways" },
+      "--shadow-y": { "label": "Vertical", "hint": "Where it falls, up or down" },
+      "--shadow-opacity": { "label": "Opacity", "hint": "How dark it is" },
+      "--glow": { "label": "On", "hint": "A light around the S, like neon" },
+      "--glow-color": { "label": "Color", "hint": "The color of the light" },
+      "--glow-blur": { "label": "Reach", "hint": "How far it reaches" },
+      "--glow-opacity": { "label": "Strength", "hint": "How strong it shines" },
+      "--stroke": { "label": "On", "hint": "A line around the S" },
+      "--stroke-color": { "label": "Color", "hint": "The color of the line" },
+      "--stroke-width": { "label": "Thickness", "hint": "Measured on the side of the icon" },
+      "--corner-radius": { "label": "Corner radius", "hint": "The desktop icon and the inner ring" }
     }
   }
 }

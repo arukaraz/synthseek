@@ -80,7 +80,7 @@ function declarationOf(css: string, start: number, end: number): TokenDeclaratio
   const valueStart = cursor;
   let valueEnd = end;
   while (valueEnd > valueStart && isSpace(css[valueEnd - 1])) valueEnd -= 1;
-  return { name, value: css.slice(valueStart, valueEnd), valueStart, valueEnd };
+  return { name, value: css.slice(valueStart, valueEnd), start, valueStart, valueEnd };
 }
 
 interface Statement {
@@ -125,7 +125,7 @@ function readRoot(css: string, from: number, declarations: TokenDeclaration[]): 
   }
 }
 
-function analyze(css: string): Analysis {
+function analyze(css: string, block: string): Analysis {
   const declarations: TokenDeclaration[] = [];
   const roots: RootBlock[] = [];
   let selector = "";
@@ -143,7 +143,7 @@ function analyze(css: string): Analysis {
       selector = "";
       cursor += 1;
     } else if (char === "{") {
-      if (selector.trim() === ROOT_SELECTOR) {
+      if (selector.trim() === block) {
         const root = readRoot(css, cursor + 1, declarations);
         roots.push({ open: cursor, close: root.close, danglingEnd: root.dangling });
         cursor = Math.min(root.close + 1, css.length);
@@ -159,13 +159,13 @@ function analyze(css: string): Analysis {
   return { declarations, roots };
 }
 
-export function scanDeclarations(css: string): TokenDeclaration[] {
-  return analyze(css).declarations;
+export function scanDeclarations(css: string, block = ROOT_SELECTOR): TokenDeclaration[] {
+  return analyze(css, block).declarations;
 }
 
-export function valuesOf(css: string): Map<string, string> {
+export function valuesOf(css: string, block = ROOT_SELECTOR): Map<string, string> {
   const values = new Map<string, string>();
-  for (const declaration of scanDeclarations(css)) values.set(declaration.name, declaration.value);
+  for (const declaration of scanDeclarations(css, block)) values.set(declaration.name, declaration.value);
   return values;
 }
 
@@ -188,9 +188,39 @@ function insertAt(css: string, index: number, text: string): string {
   return css.slice(0, index) + text + css.slice(index);
 }
 
-export function setDeclaration(css: string, name: string, value: string): string {
+function statementEnd(css: string, declaration: TokenDeclaration): number {
+  let cursor = declaration.valueEnd;
+  while (cursor < css.length && (css[cursor] === " " || css[cursor] === "\t")) cursor += 1;
+  return css[cursor] === ";" ? cursor + 1 : declaration.valueEnd;
+}
+
+function lineBounds(css: string, start: number, end: number): { from: number; to: number } {
+  let from = start;
+  while (from > 0 && (css[from - 1] === " " || css[from - 1] === "\t")) from -= 1;
+  let to = end;
+  while (to < css.length && (css[to] === " " || css[to] === "\t")) to += 1;
+  const ownLine = (from === 0 || css[from - 1] === "\n") && (to === css.length || css[to] === "\n" || css[to] === "\r");
+  if (!ownLine) return { from: start, to: end };
+  if (css[to] === "\r") to += 1;
+  if (css[to] === "\n") to += 1;
+  return { from, to };
+}
+
+export function removeDeclaration(css: string, name: string, block = ROOT_SELECTOR): string {
+  const { declarations } = analyze(css, block);
+  let text = css;
+  for (let index = declarations.length - 1; index >= 0; index -= 1) {
+    const declaration = declarations[index];
+    if (declaration.name !== name) continue;
+    const { from, to } = lineBounds(text, declaration.start, statementEnd(text, declaration));
+    text = text.slice(0, from) + text.slice(to);
+  }
+  return text;
+}
+
+export function setDeclaration(css: string, name: string, value: string, block = ROOT_SELECTOR): string {
   if (!name.startsWith("--") || name.length === 2 || breaksDeclaration(value)) return css;
-  const { declarations, roots } = analyze(css);
+  const { declarations, roots } = analyze(css, block);
   for (let index = declarations.length - 1; index >= 0; index -= 1) {
     const declaration = declarations[index];
     if (declaration.name === name) {
@@ -201,7 +231,7 @@ export function setDeclaration(css: string, name: string, value: string): string
   const root = roots[roots.length - 1];
   if (!root) {
     const lead = css === "" || css.endsWith("\n") ? "" : "\n";
-    return `${css}${lead}${ROOT_SELECTOR} {\n${line}\n}\n`;
+    return `${css}${lead}${block} {\n${line}\n}\n`;
   }
   let text = css;
   let close = root.close;

@@ -101,16 +101,36 @@ beforeEach(() => {
 });
 
 describe("VisualMode sections", () => {
-  it("lists the ten sections of the contract and marks the current one", () => {
+  it("lists the ten sections of the contract and the app icon after them, and marks the current one", () => {
     render(<Harness />);
 
     const nav = screen.getByRole("navigation", { name: visual.sections });
     const buttons = within(nav).getAllByRole("button");
 
-    expect(buttons.map((button) => button.textContent)).toEqual(Object.values(enTheme.sections));
-    expect(buttons).toHaveLength(10);
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      ...Object.values(enTheme.sections),
+      enThemeEditor.appIcon.nav,
+    ]);
+    expect(buttons).toHaveLength(11);
     expect(screen.getByRole("button", { name: enTheme.sections.brand })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("button", { name: enTheme.sections.surfaces })).not.toHaveAttribute("aria-current");
+  });
+
+  it("shows the app icon builder in place of the token rows, and dots it while the icon is unsaved", async () => {
+    const saved = makeDraft();
+    const { container } = render(
+      <Harness
+        saved={saved}
+        draft={{ ...saved, files: { ...saved.files, "app-icon.css": "@app-icon { --glass: off; }" } }}
+      />
+    );
+    const entry = screen.getByRole("button", { name: new RegExp(enThemeEditor.appIcon.nav) });
+    expect(within(entry).getByText(enThemeEditor.bar.unsaved)).toBeInTheDocument();
+
+    await userEvent.click(entry);
+
+    expect(screen.getByRole("img", { name: enThemeEditor.appIcon.previewAlt })).toBeInTheDocument();
+    expect(rowCount(container)).toBe(0);
   });
 
   it("asks the editor to change section when one is picked", async () => {

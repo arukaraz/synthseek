@@ -14,12 +14,13 @@ Synthseek ships three themes: Synthseek, Midnight and Ocean. **Custom** is a fou
 
 Open **Settings**, then **Customization**, then **Theme**, and pick **Custom**. The first time, it starts as a copy of the theme you were using. The **Custom theme** card under the picker is its editor.
 
-A theme holds two kinds of things.
+A theme holds three kinds of things.
 
-| Kind     | What it is                                                         | Where you edit it                          |
-| -------- | ------------------------------------------------------------------ | ------------------------------------------ |
-| Tokens   | Named values: colors, text sizes, fonts, corner radius and shadows | **Visual**, or the files under `tokens/`   |
-| Free CSS | Your own rules for parts of the app                                | **CSS**, in `components/` and `custom.css` |
+| Kind     | What it is                                                         | Where you edit it                                |
+| -------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| Tokens   | Named values: colors, text sizes, fonts, corner radius and shadows | **Visual**, or the files under `tokens/`         |
+| Free CSS | Your own rules for parts of the app                                | **CSS**, in `components/` and `custom.css`       |
+| App icon | The icon of the installed app                                      | **Visual**, then **App Icon**, or `app-icon.css` |
 
 ## The visual editor
 
@@ -46,6 +47,7 @@ A color that carries text shows its contrast against the surface behind it, and 
 | `tokens/*.css`     | One file per section of the visual editor. Synthseek reads the variables inside its `:root { }` block. |
 | `components/*.css` | Your rules. A theme starts with `navigation.css`, `board.css` and `player.css`, and you can add files. |
 | `custom.css`       | Your rules, loaded last.                                                                               |
+| `app-icon.css`     | The [app icon](#the-app-icon), inside an `@app-icon { }` block. It styles nothing in the app.          |
 
 The editor suggests token names after `--` and inside `var(`, and part names inside `[data-part="`. **Insert** lists the tokens, the parts and a few ready-made snippets. A problem shows under the editor with its line.
 
@@ -89,6 +91,16 @@ An uploaded font joins the font lists under its file name, and **Use** makes it 
 
 The name in the logo keeps its own font, whichever font tokens you set.
 
+## The app icon
+
+**Visual**, then **App Icon**, designs the icon Synthseek uses when you [install it as an app](/faq).
+
+**Form Preview** shows the icon in the shapes a phone may cut it to. A phone cuts it to its own shape, so there **Corners** rounds only the inner ring.
+
+Until you change them, the background, the halos and the logo follow your theme's Brand and Surfaces colors. The three built-in themes get the same icon in their own colors. A color you pick here is opaque.
+
+The icon applies when you press **Save theme**, and it travels with the tokens when you share a theme. An app installed before the change can keep its old icon until you install it again.
+
 ## Saving, drafts and preview
 
 Your changes show as you make them, in this browser. **Save theme** stores them, and your other devices pick them up.
@@ -109,16 +121,16 @@ Each file keeps its last 8 versions. **History**, in the CSS editor, lists them 
 
 A theme travels as one JSON document, from **Theme options**, then **Share**.
 
-**Export** names the theme and offers **Copy JSON** and **Download .json**. Clear **Include my free CSS** to share the tokens alone.
+**Export** names the theme and offers **Copy JSON** and **Download .json**. Clear **Include my free CSS** to share only the tokens and the app icon.
 
 **Import** takes a pasted document or its file.
 
 1. Press **Check**. Nothing changes yet. You see how many tokens it sets, which files carry free CSS, and how many remote resources were removed.
-2. Tick **Tokens only** to leave your own free CSS as it is.
+2. Tick **Tokens only** to leave your own free CSS as it is. The app icon still comes with the tokens.
 3. Press **Apply to draft**. The theme loads as a draft over yours.
 4. Press **Save theme** to keep it, or **Discard** to go back to yours.
 
-Free CSS can restyle or hide parts of the interface. Import the tokens alone when you do not trust where a theme came from.
+Free CSS can restyle or hide parts of the interface. Tick **Tokens only** when you do not trust where a theme came from.
 
 Fonts do not travel in the document. The theme names the font, and whoever imports it uploads the file.
 
@@ -139,6 +151,7 @@ A custom theme is a folder of files. In the container it lives under `/data/them
 │   ├── board.css
 │   └── player.css
 ├── custom.css
+├── app-icon.css
 └── fonts/
 ```
 

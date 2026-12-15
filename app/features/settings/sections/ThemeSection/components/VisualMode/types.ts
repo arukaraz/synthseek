@@ -94,6 +94,15 @@ export interface ResetDotProps {
   onReset: (name: string) => void;
 }
 
+export interface ResetControlProps {
+  name: string;
+  label: string;
+  resetTitle: string;
+  changed: boolean;
+  unsaved: boolean;
+  onReset: (name: string) => void;
+}
+
 export interface SectionNavProps {
   sections: readonly SectionEntry[];
   current: string;

@@ -2,7 +2,7 @@ import type { Text } from "@codemirror/state";
 
 import { THEME_CONTRACT } from "@theme/contract";
 import { matchesTerms, searchTerms } from "@utils/search";
-import { COMPONENTS_DIRECTORY, CUSTOM_FILE, isFreePath, parseColor, tokenPathOf } from "@theme/custom";
+import { APP_ICON_FILE, COMPONENTS_DIRECTORY, CUSTOM_FILE, isFreePath, parseColor, tokenPathOf } from "@theme/custom";
 import type { ThemeDraft } from "@theme/custom";
 
 import type { ThemeDiagnostic } from "../../types";
@@ -64,6 +64,7 @@ export function treeOf(draft: ThemeDraft, saved: ThemeDraft, broken: readonly st
       .sort()
       .map(entry),
     custom: Object.hasOwn(draft.files, CUSTOM_FILE) ? entry(CUSTOM_FILE) : null,
+    appIcon: Object.hasOwn(draft.files, APP_ICON_FILE) ? entry(APP_ICON_FILE) : null,
   };
 }
 
@@ -73,6 +74,7 @@ export function allPaths(model: FileTreeModel): string[] {
     ...model.tokens.map((file) => file.path),
     ...model.components.map((file) => file.path),
     ...(model.custom === null ? [] : [model.custom.path]),
+    ...(model.appIcon === null ? [] : [model.appIcon.path]),
   ];
 }
 

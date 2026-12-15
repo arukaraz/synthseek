@@ -8,4 +8,5 @@ export {
   OFFLINE_PALETTE,
   SERVICE_WORKER_PATH,
 } from "./constants";
-export { appManifestFor, offlinePageHtml } from "./helpers";
+export { appleTouchIconPath, appManifestFor, offlinePageHtml } from "./helpers";
+export { appIconBaseFor } from "./iconSource";

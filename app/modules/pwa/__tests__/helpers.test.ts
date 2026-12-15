@@ -2,7 +2,7 @@ import { getServerT } from "@modules/i18n/server";
 import { describe, expect, it } from "vitest";
 
 import { OFFLINE_PALETTE } from "../constants";
-import { appManifestFor, escapeHtml, offlinePageHtml } from "../helpers";
+import { appleTouchIconPath, appManifestFor, escapeHtml, offlinePageHtml } from "../helpers";
 
 describe("appManifestFor", () => {
   it("opens the app standalone from the root, with both icon purposes at each size", async () => {
@@ -17,6 +17,19 @@ describe("appManifestFor", () => {
       ])
     );
     expect(manifest.icons).toHaveLength(4);
+  });
+
+  it("points every icon at the account's own icon when it has one", async () => {
+    const base = "/api/v1/app-icon/0123456789abcdef01234567";
+    const manifest = appManifestFor(await getServerT("en"), "en", base);
+    expect(manifest.icons?.map((icon) => icon.src)).toEqual([
+      `${base}/any-192.png`,
+      `${base}/maskable-192.png`,
+      `${base}/any-512.png`,
+      `${base}/maskable-512.png`,
+    ]);
+    expect(appleTouchIconPath(base)).toBe(`${base}/apple-touch.png`);
+    expect(appleTouchIconPath(null)).toBe("/icons/apple-touch-icon.png");
   });
 
   it("names the shortcuts and the description in the reader's language", async () => {

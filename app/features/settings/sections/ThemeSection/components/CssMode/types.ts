@@ -62,6 +62,7 @@ export interface FileTreeModel {
   tokens: TreeFile[];
   components: TreeFile[];
   custom: TreeFile | null;
+  appIcon: TreeFile | null;
 }
 
 export interface FileStatus {

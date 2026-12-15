@@ -1,4 +1,5 @@
 export {
+  APP_ICON_FILE,
   COMPONENTS_DIRECTORY,
   CONTRAST_MINIMUM,
   CONTRAST_UNREADABLE,
@@ -11,7 +12,7 @@ export {
   UNDO_MAX_STEPS,
 } from "./constants";
 export { contrastRatio, followedColor, formatOklch, fromHex, parseColor, relativeLuminance, toHex } from "./color";
-export { scanDeclarations, setDeclaration, valuesOf } from "./declarations";
+export { removeDeclaration, scanDeclarations, setDeclaration, valuesOf } from "./declarations";
 export {
   changedPaths,
   draftValues,

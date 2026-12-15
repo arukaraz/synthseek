@@ -1,7 +1,33 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 
-import { scanDeclarations, setDeclaration, valuesOf } from "../declarations";
+import { removeDeclaration, scanDeclarations, setDeclaration, valuesOf } from "../declarations";
+
+describe("declarations of another block", () => {
+  const ICON = "@app-icon";
+
+  it("reads and writes inside the named block only", () => {
+    const css = ":root {\n  --a: 1;\n}\n@app-icon {\n  --a: 2;\n}\n";
+    expect(Object.fromEntries(valuesOf(css, ICON))).toEqual({ "--a": "2" });
+    expect(Object.fromEntries(valuesOf(setDeclaration(css, "--a", "3", ICON)))).toEqual({ "--a": "1" });
+    expect(Object.fromEntries(valuesOf(setDeclaration(css, "--a", "3", ICON), ICON))).toEqual({ "--a": "3" });
+  });
+
+  it("opens the block when the text has none", () => {
+    expect(setDeclaration("", "--glass", "off", ICON)).toBe("@app-icon {\n  --glass: off;\n}\n");
+  });
+
+  it("removes the whole line of a declaration and leaves the others", () => {
+    const css = "@app-icon {\n  --a: 1;\n  --b: 2;\n}\n";
+    expect(removeDeclaration(css, "--a", ICON)).toBe("@app-icon {\n  --b: 2;\n}\n");
+    expect(removeDeclaration(css, "--z", ICON)).toBe(css);
+  });
+
+  it("removes nothing from another block", () => {
+    const css = ":root {\n  --a: 1;\n}\n";
+    expect(removeDeclaration(css, "--a", ICON)).toBe(css);
+  });
+});
 
 function pairs(css: string): [string, string][] {
   return scanDeclarations(css).map((declaration) => [declaration.name, declaration.value]);

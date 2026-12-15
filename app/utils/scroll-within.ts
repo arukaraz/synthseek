@@ -17,6 +17,13 @@ export function revealAcross(target: HTMLElement, scroller: HTMLElement): void {
   else if (targetBox.left < scrollerBox.left) scroller.scrollLeft -= scrollerBox.left - targetBox.left;
 }
 
+export function alignTopWithin(target: HTMLElement, scroller: HTMLElement): void {
+  scroller.scrollTo({
+    top: Math.max(0, documentTop(target) - documentTop(scroller)),
+    behavior: readMotionReduced() ? "auto" : "smooth",
+  });
+}
+
 export function centerWithin(target: HTMLElement, scroller: HTMLElement): void {
   const slack = Math.max(0, (scroller.clientHeight - target.offsetHeight) / 2);
   scroller.scrollTo({

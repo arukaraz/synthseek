@@ -114,7 +114,7 @@
   },
   "export": {
     "title": "Exporter ce thème",
-    "intro": "Un seul document JSON avec vos fichiers de tokens et, si vous le voulez, votre CSS libre. Partagez-le, ou gardez-le comme sauvegarde. Les polices que vous avez envoyées ne sont pas incluses : le thème nomme la police, et celui qui l'importe ajoute le fichier.",
+    "intro": "Un seul document JSON avec vos fichiers de tokens, votre icône d'app et, si vous le voulez, votre CSS libre. Partagez-le, ou gardez-le comme sauvegarde. Les polices que vous avez envoyées ne sont pas incluses : le thème nomme la police, et celui qui l'importe ajoute le fichier.",
     "name": "Nom du thème",
     "includeFree": "Inclure mon CSS libre : components/ et custom.css",
     "document": "Document du thème",
@@ -185,7 +185,9 @@
     "notAVariable": "Seules des valeurs de tokens ont leur place dans ce fichier ; ceci est retiré à l'enregistrement",
     "internalClass": "Les noms de classe sont internes et peuvent changer à chaque version ; ciblez plutôt un data-part",
     "remoteResource": "Un thème ne peut rien charger depuis un autre site ; ceci est retiré à l'enregistrement",
-    "unsupportedAtRule": "Cette at-rule n'est pas appliquée à l'app"
+    "unsupportedAtRule": "Cette at-rule n'est pas appliquée à l'app",
+    "appIconOnly": "Ce fichier ne lit que des blocs @app-icon de variables ; ceci est ignoré",
+    "invalidValue": "Valeur invalide, celle de Synthseek est utilisée : {{detail}}"
   },
   "insert": {
     "search": "Rechercher",
@@ -216,6 +218,98 @@
       "volume": "Modifié sur le serveur",
       "preset": "Créé à partir d'un préréglage",
       "assistant": "Écrit par un assistant"
+    }
+  },
+  "appIcon": {
+    "nav": "App Icon",
+    "previewAlt": "Aperçu de l'icône de l'app",
+    "formPreview": "Form Preview",
+    "showSpots": "Afficher les points",
+    "edit": "Modifier {{name}}",
+    "backToDefault": "Revenir à la valeur de Synthseek",
+    "cornersNote": "Android et iPhone découpent l'icône à leur propre forme, donc là, seul l'anneau intérieur est arrondi.",
+    "shapes": {
+      "squircle": "One UI",
+      "circle": "Cercle",
+      "square": "Carré",
+      "teardrop": "Goutte",
+      "any": "Normale"
+    },
+    "sections": {
+      "background": { "name": "Fond", "sub": "Couleurs, dégradé et texture" },
+      "halo1": { "name": "Halo 1", "sub": "Première lumière de couleur" },
+      "halo2": { "name": "Halo 2", "sub": "Deuxième lumière de couleur" },
+      "glass": { "name": "Reflet de verre", "sub": "La lumière du haut et sa ligne" },
+      "ring": { "name": "Anneau intérieur", "sub": "Une ligne en retrait du bord" },
+      "logo": { "name": "Logo (le S)", "sub": "" },
+      "corners": { "name": "Coins", "sub": "L'arrondi de l'icône normale" }
+    },
+    "groups": {
+      "texture": "Texture",
+      "shadow": "Ombre",
+      "glow": "Lueur",
+      "stroke": "Contour"
+    },
+    "options": {
+      "--background": { "solid": "Uni", "linear": "Linéaire", "radial": "Radial" },
+      "--texture": { "none": "Aucun", "dots": "Points", "lines": "Lignes", "grid": "Grille" },
+      "--logo-fill": { "gradient": "Dégradé", "solid": "Uni" }
+    },
+    "fields": {
+      "--background": { "label": "Type", "hint": "Comment les couleurs se répartissent" },
+      "--background-color-1": { "label": "Couleur 1", "hint": "Là où commence le dégradé" },
+      "--background-color-2": { "label": "Couleur 2", "hint": "Le milieu du dégradé" },
+      "--background-color-3": { "label": "Couleur 3", "hint": "Là où finit le dégradé" },
+      "--background-angle": { "label": "Angle", "hint": "La direction du dégradé linéaire" },
+      "--background-x": { "label": "Centre horizontal", "hint": "Là où naît le dégradé radial" },
+      "--background-y": { "label": "Centre vertical", "hint": "Là où naît le dégradé radial" },
+      "--texture": { "label": "Motif", "hint": "Un dessin fin sur le fond" },
+      "--texture-color": { "label": "Couleur", "hint": "La couleur du motif" },
+      "--texture-opacity": { "label": "Opacité", "hint": "À la taille du lanceur, il se voit à peine" },
+      "--texture-density": { "label": "Densité", "hint": "Combien de fois il se répète par côté" },
+      "--halo-1": { "label": "Activé", "hint": "Une lumière de couleur diffuse sur le fond" },
+      "--halo-1-color": { "label": "Couleur", "hint": "La couleur de la lumière" },
+      "--halo-1-x": { "label": "Horizontal", "hint": "Où il se trouve, de gauche à droite" },
+      "--halo-1-y": { "label": "Vertical", "hint": "Où il se trouve, de haut en bas" },
+      "--halo-1-size": { "label": "Taille", "hint": "Jusqu'où va la lumière" },
+      "--halo-1-strength": { "label": "Intensité", "hint": "À quel point il se voit" },
+      "--halo-2": { "label": "Activé", "hint": "Une lumière de couleur diffuse sur le fond" },
+      "--halo-2-color": { "label": "Couleur", "hint": "La couleur de la lumière" },
+      "--halo-2-x": { "label": "Horizontal", "hint": "Où il se trouve, de gauche à droite" },
+      "--halo-2-y": { "label": "Vertical", "hint": "Où il se trouve, de haut en bas" },
+      "--halo-2-size": { "label": "Taille", "hint": "Jusqu'où va la lumière" },
+      "--halo-2-strength": { "label": "Intensité", "hint": "À quel point il se voit" },
+      "--glass": { "label": "Activé", "hint": "Une lumière blanche qui descend du haut" },
+      "--glass-strength": { "label": "Intensité", "hint": "La force de la lumière qui descend" },
+      "--glass-line": { "label": "Ligne de lumière", "hint": "La ligne fine du bord du haut" },
+      "--ring": { "label": "Activé", "hint": "Une ligne en retrait du bord" },
+      "--ring-color": { "label": "Couleur", "hint": "La couleur de la ligne" },
+      "--ring-width": { "label": "Épaisseur", "hint": "Mesurée sur le côté de l'icône" },
+      "--ring-inset": { "label": "Distance au bord", "hint": "Loin du bord pour que la découpe ne la coupe pas" },
+      "--ring-opacity": { "label": "Opacité", "hint": "À quel point elle se voit" },
+      "--logo-fill": { "label": "Remplissage", "hint": "Un dégradé de deux couleurs ou une seule" },
+      "--logo-color-1": { "label": "Couleur 1", "hint": "Là où commence le S" },
+      "--logo-color-2": { "label": "Couleur 2", "hint": "Là où finit le S" },
+      "--logo-angle": { "label": "Angle", "hint": "La direction du dégradé" },
+      "--logo-size": { "label": "Taille", "hint": "La hauteur du S sur le côté de l'icône" },
+      "--logo-x": { "label": "Horizontal", "hint": "Déplacer sur les côtés" },
+      "--logo-y": { "label": "Vertical", "hint": "Déplacer en haut ou en bas" },
+      "--logo-rotate": { "label": "Rotation", "hint": "Tourner le S" },
+      "--logo-opacity": { "label": "Opacité", "hint": "À quel point il paraît plein" },
+      "--shadow": { "label": "Activée", "hint": "Détache le S du fond" },
+      "--shadow-color": { "label": "Couleur", "hint": "La couleur de l'ombre" },
+      "--shadow-blur": { "label": "Flou", "hint": "La douceur de son bord" },
+      "--shadow-x": { "label": "Horizontal", "hint": "Où elle tombe, sur les côtés" },
+      "--shadow-y": { "label": "Vertical", "hint": "Où elle tombe, en haut ou en bas" },
+      "--shadow-opacity": { "label": "Opacité", "hint": "À quel point elle est sombre" },
+      "--glow": { "label": "Activée", "hint": "Une lumière autour du S, comme un néon" },
+      "--glow-color": { "label": "Couleur", "hint": "La couleur de la lumière" },
+      "--glow-blur": { "label": "Portée", "hint": "Jusqu'où elle va" },
+      "--glow-opacity": { "label": "Intensité", "hint": "À quel point elle brille" },
+      "--stroke": { "label": "Activé", "hint": "Une ligne autour du S" },
+      "--stroke-color": { "label": "Couleur", "hint": "La couleur de la ligne" },
+      "--stroke-width": { "label": "Épaisseur", "hint": "Mesurée sur le côté de l'icône" },
+      "--corner-radius": { "label": "Rayon des coins", "hint": "L'icône du bureau et l'anneau intérieur" }
     }
   }
 }

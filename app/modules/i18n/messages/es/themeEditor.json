@@ -114,7 +114,7 @@
   },
   "export": {
     "title": "Exportar este tema",
-    "intro": "Un único documento JSON con tus archivos de tokens y, si quieres, tu CSS libre. Compártelo o guárdalo como copia de seguridad. Las fuentes que subiste no se incluyen: el tema nombra la fuente y quien lo importe añade el archivo.",
+    "intro": "Un único documento JSON con tus archivos de tokens, tu icono de la app y, si quieres, tu CSS libre. Compártelo o guárdalo como copia de seguridad. Las fuentes que subiste no se incluyen: el tema nombra la fuente y quien lo importe añade el archivo.",
     "name": "Nombre del tema",
     "includeFree": "Incluir mi CSS libre: components/ y custom.css",
     "document": "Documento del tema",
@@ -185,7 +185,9 @@
     "notAVariable": "En este archivo solo caben valores de tokens; esto se elimina al guardar",
     "internalClass": "Los nombres de clase son internos y pueden cambiar en cualquier versión; apunta a un data-part en su lugar",
     "remoteResource": "Un tema no puede cargar nada de otro sitio; esto se elimina al guardar",
-    "unsupportedAtRule": "Esta at-rule no se aplica a la app"
+    "unsupportedAtRule": "Esta at-rule no se aplica a la app",
+    "appIconOnly": "Este archivo solo lee bloques @app-icon con variables; esto se ignora",
+    "invalidValue": "Valor no válido, se usa el de Synthseek: {{detail}}"
   },
   "insert": {
     "search": "Buscar",
@@ -216,6 +218,98 @@
       "volume": "Editado en el servidor",
       "preset": "Creado desde un preajuste",
       "assistant": "Escrito por un asistente"
+    }
+  },
+  "appIcon": {
+    "nav": "App Icon",
+    "previewAlt": "Vista previa del icono de la app",
+    "formPreview": "Form Preview",
+    "showSpots": "Mostrar puntos",
+    "edit": "Editar {{name}}",
+    "backToDefault": "Volver al valor de Synthseek",
+    "cornersNote": "Android y iPhone recortan el icono con su propia forma, así que ahí solo redondea el anillo interior.",
+    "shapes": {
+      "squircle": "One UI",
+      "circle": "Círculo",
+      "square": "Cuadrado",
+      "teardrop": "Gota",
+      "any": "Normal"
+    },
+    "sections": {
+      "background": { "name": "Fondo", "sub": "Colores, degradado y textura" },
+      "halo1": { "name": "Halo 1", "sub": "Primera luz de color" },
+      "halo2": { "name": "Halo 2", "sub": "Segunda luz de color" },
+      "glass": { "name": "Brillo de vidrio", "sub": "Luz de arriba y su línea" },
+      "ring": { "name": "Anillo interior", "sub": "Línea separada de la orilla" },
+      "logo": { "name": "Logo (la S)", "sub": "" },
+      "corners": { "name": "Esquinas", "sub": "Redondeo del icono normal" }
+    },
+    "groups": {
+      "texture": "Textura",
+      "shadow": "Sombra",
+      "glow": "Resplandor",
+      "stroke": "Contorno"
+    },
+    "options": {
+      "--background": { "solid": "Sólido", "linear": "Lineal", "radial": "Radial" },
+      "--texture": { "none": "Ninguno", "dots": "Puntos", "lines": "Líneas", "grid": "Cuadrícula" },
+      "--logo-fill": { "gradient": "Degradado", "solid": "Liso" }
+    },
+    "fields": {
+      "--background": { "label": "Tipo", "hint": "Cómo se reparten los colores" },
+      "--background-color-1": { "label": "Color 1", "hint": "Donde empieza el degradado" },
+      "--background-color-2": { "label": "Color 2", "hint": "El centro del degradado" },
+      "--background-color-3": { "label": "Color 3", "hint": "Donde termina el degradado" },
+      "--background-angle": { "label": "Ángulo", "hint": "La dirección del degradado lineal" },
+      "--background-x": { "label": "Centro horizontal", "hint": "Dónde nace el degradado radial" },
+      "--background-y": { "label": "Centro vertical", "hint": "Dónde nace el degradado radial" },
+      "--texture": { "label": "Patrón", "hint": "Un dibujo fino sobre el fondo" },
+      "--texture-color": { "label": "Color", "hint": "El color del patrón" },
+      "--texture-opacity": { "label": "Opacidad", "hint": "A tamaño de launcher casi no se ve" },
+      "--texture-density": { "label": "Densidad", "hint": "Cuántas veces se repite por lado" },
+      "--halo-1": { "label": "Activado", "hint": "Una luz de color difuminada sobre el fondo" },
+      "--halo-1-color": { "label": "Color", "hint": "El color de la luz" },
+      "--halo-1-x": { "label": "Horizontal", "hint": "Dónde está, de izquierda a derecha" },
+      "--halo-1-y": { "label": "Vertical", "hint": "Dónde está, de arriba abajo" },
+      "--halo-1-size": { "label": "Tamaño", "hint": "Hasta dónde llega la luz" },
+      "--halo-1-strength": { "label": "Intensidad", "hint": "Qué tan fuerte se ve" },
+      "--halo-2": { "label": "Activado", "hint": "Una luz de color difuminada sobre el fondo" },
+      "--halo-2-color": { "label": "Color", "hint": "El color de la luz" },
+      "--halo-2-x": { "label": "Horizontal", "hint": "Dónde está, de izquierda a derecha" },
+      "--halo-2-y": { "label": "Vertical", "hint": "Dónde está, de arriba abajo" },
+      "--halo-2-size": { "label": "Tamaño", "hint": "Hasta dónde llega la luz" },
+      "--halo-2-strength": { "label": "Intensidad", "hint": "Qué tan fuerte se ve" },
+      "--glass": { "label": "Activado", "hint": "Luz blanca que baja desde arriba" },
+      "--glass-strength": { "label": "Intensidad", "hint": "Qué tan fuerte baja la luz" },
+      "--glass-line": { "label": "Línea de luz", "hint": "La línea fina del borde de arriba" },
+      "--ring": { "label": "Activado", "hint": "Una línea separada de la orilla" },
+      "--ring-color": { "label": "Color", "hint": "El color de la línea" },
+      "--ring-width": { "label": "Grosor", "hint": "Medido sobre el lado del icono" },
+      "--ring-inset": { "label": "Distancia a la orilla", "hint": "Lejos del borde para que el recorte no la corte" },
+      "--ring-opacity": { "label": "Opacidad", "hint": "Qué tan visible es" },
+      "--logo-fill": { "label": "Relleno", "hint": "Degradado de dos colores o uno solo" },
+      "--logo-color-1": { "label": "Color 1", "hint": "Donde empieza la S" },
+      "--logo-color-2": { "label": "Color 2", "hint": "Donde termina la S" },
+      "--logo-angle": { "label": "Ángulo", "hint": "La dirección del degradado" },
+      "--logo-size": { "label": "Tamaño", "hint": "Alto de la S sobre el lado del icono" },
+      "--logo-x": { "label": "Horizontal", "hint": "Mover a los lados" },
+      "--logo-y": { "label": "Vertical", "hint": "Mover arriba o abajo" },
+      "--logo-rotate": { "label": "Rotación", "hint": "Girar la S" },
+      "--logo-opacity": { "label": "Opacidad", "hint": "Qué tan sólida se ve" },
+      "--shadow": { "label": "Activada", "hint": "Separa la S del fondo" },
+      "--shadow-color": { "label": "Color", "hint": "El color de la sombra" },
+      "--shadow-blur": { "label": "Desenfoque", "hint": "Qué tan suave es la orilla" },
+      "--shadow-x": { "label": "Horizontal", "hint": "Hacia dónde cae, a los lados" },
+      "--shadow-y": { "label": "Vertical", "hint": "Hacia dónde cae, arriba o abajo" },
+      "--shadow-opacity": { "label": "Opacidad", "hint": "Qué tan oscura es" },
+      "--glow": { "label": "Activado", "hint": "Una luz alrededor de la S, como neón" },
+      "--glow-color": { "label": "Color", "hint": "El color de la luz" },
+      "--glow-blur": { "label": "Alcance", "hint": "Hasta dónde llega" },
+      "--glow-opacity": { "label": "Intensidad", "hint": "Qué tan fuerte brilla" },
+      "--stroke": { "label": "Activado", "hint": "Una línea alrededor de la S" },
+      "--stroke-color": { "label": "Color", "hint": "El color de la línea" },
+      "--stroke-width": { "label": "Grosor", "hint": "Medido sobre el lado del icono" },
+      "--corner-radius": { "label": "Radio de las esquinas", "hint": "El icono de escritorio y el anillo interior" }
     }
   }
 }

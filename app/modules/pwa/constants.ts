@@ -16,7 +16,13 @@ export const ICONS_DIR = "/icons";
 export const APP_ICON_SIZES = [192, 512] as const;
 export const APP_ICON_PURPOSES = ["any", "maskable"] as const;
 export const APPLE_TOUCH_ICON_SIZE = 180;
-export const APPLE_TOUCH_ICON_PATH = `${ICONS_DIR}/apple-touch-icon.png`;
+export const STATIC_APPLE_TOUCH_ICON_PATH = `${ICONS_DIR}/apple-touch-icon.png`;
+export const APPLE_TOUCH_ICON_PATH = "/apple-touch-icon";
+export const APP_ICON_SOURCE_PATH = "/api/v1/app-icon";
+export const APPLE_TOUCH_ICON_FILE = "apple-touch";
+export const APP_ICON_KEY_LENGTH = 24;
+export const APP_ICON_LOOKUP_TIMEOUT_MS = 3000;
+export const APP_ICON_KEY_DIGITS = "0123456789abcdef";
 export const SHORTCUT_ICON_SIZE = 96;
 export const PNG_TYPE = "image/png";
 

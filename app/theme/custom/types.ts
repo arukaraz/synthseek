@@ -22,6 +22,7 @@ export interface ThemeDraft {
 export interface TokenDeclaration {
   name: string;
   value: string;
+  start: number;
   valueStart: number;
   valueEnd: number;
 }

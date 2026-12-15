@@ -68,6 +68,11 @@ export function FileTree({ folder, model, open, draft, onOpen, onDelete, onCreat
             <TreeRow file={model.custom} current={open === model.custom.path} top onOpen={onOpen} />
           </ul>
         )}
+        {model.appIcon === null ? null : (
+          <ul>
+            <TreeRow file={model.appIcon} current={open === model.appIcon.path} top onOpen={onOpen} />
+          </ul>
+        )}
       </nav>
       <NewFileForm draft={draft} onCreate={onCreate} />
     </div>

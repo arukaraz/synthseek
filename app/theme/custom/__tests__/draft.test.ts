@@ -155,6 +155,17 @@ describe("exportDocument", () => {
     expect(Object.keys(document.files)).not.toContain("stray.txt");
   });
 
+  it("carries the app icon with the tokens, free css or not, and a tokens-only import takes it", () => {
+    const icon = "@app-icon {\n  --glass: off;\n}\n";
+    const document = exportDocument(withFiles(draft, { "app-icon.css": icon }), { includeFreeCss: false });
+    expect(document.files["app-icon.css"]).toBe(icon);
+    const imported = {
+      ...document,
+      files: Object.entries(document.files).map(([path, text]) => ({ path, text })),
+    };
+    expect(withImport(presetDraft(), imported, true).files["app-icon.css"]).toBe(icon);
+  });
+
   it("does not share the follows list with the draft", () => {
     const document = exportDocument(draft, { includeFreeCss: false });
     document.follows.push("--x");

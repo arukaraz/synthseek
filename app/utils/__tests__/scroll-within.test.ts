@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { centerWithin, revealAcross } from "../scroll-within";
+import { alignTopWithin, centerWithin, revealAcross } from "../scroll-within";
 
 function boxed(tag: string, left: number, width: number): HTMLElement {
   const element = document.createElement(tag);
@@ -93,5 +93,17 @@ describe("centerWithin", () => {
     centerWithin(target, scroller);
 
     expect(scroller.scrollTo).toHaveBeenCalledWith({ top: 450, behavior: "auto" });
+  });
+});
+
+describe("alignTopWithin", () => {
+  it("scrolls so the target starts at the top of its scroller", () => {
+    const scroller = sized("div", { top: 250, clientHeight: 400 });
+    const target = sized("section", { top: 850 });
+    scroller.appendChild(target);
+
+    alignTopWithin(target, scroller);
+
+    expect(scroller.scrollTo).toHaveBeenCalledWith({ top: 600, behavior: "smooth" });
   });
 });

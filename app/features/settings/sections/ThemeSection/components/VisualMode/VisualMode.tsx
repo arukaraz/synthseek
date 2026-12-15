@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_ICON_SECTION, isIconDirty } from "@theme/app-icon";
 import { THEME_CONTRACT } from "@theme/contract";
 import { draftValues, fontFamilyOf, isFontFile, resetToken, setToken, tokenPathOf } from "@theme/custom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -10,6 +11,7 @@ import { useThemeFonts } from "@hooks/api/queries/theme";
 
 import { appliedFontFiles } from "../../helpers";
 import type { EditorModeProps } from "../../types";
+import { AppIconBuilder } from "../AppIconBuilder";
 import { ControlsHeader } from "./ControlsHeader";
 import { SECTION_TOKENS, FONT_SANS, TYPOGRAPHY_SECTION } from "./constants";
 import { FontList } from "./FontList";
@@ -84,19 +86,38 @@ export function VisualMode({ editor }: EditorModeProps) {
   const canExpand = sectionTokens.length > essentials.length;
   const presetName = t(`presets.${draft.meta.startedFrom}`);
 
-  const sections = THEME_CONTRACT.files.map((file) => ({
-    id: file.id,
-    label: sectionLabels[file.id] ?? file.id,
-    dirty: dirtySections.has(file.id),
-  }));
+  const sections = [
+    ...THEME_CONTRACT.files.map((file) => ({
+      id: file.id,
+      label: sectionLabels[file.id] ?? file.id,
+      dirty: dirtySections.has(file.id),
+    })),
+    { id: APP_ICON_SECTION, label: t("appIcon.nav"), dirty: isIconDirty(draft, saved) },
+  ];
 
   const applyFont = (file: string) => write(FONT_SANS, fontStackOf(FONT_SANS, fontFamilyOf(file)));
+  const nav = (
+    <FadeScroll axis="x" className={sectionsScroller()}>
+      <SectionNav
+        sections={sections}
+        current={view.section === APP_ICON_SECTION ? APP_ICON_SECTION : section}
+        onSelect={(id) => editor.setView({ section: id })}
+      />
+    </FadeScroll>
+  );
+
+  if (view.section === APP_ICON_SECTION) {
+    return (
+      <div className={editorLayout()}>
+        {nav}
+        <AppIconBuilder editor={editor} />
+      </div>
+    );
+  }
 
   return (
     <div className={editorLayout()}>
-      <FadeScroll axis="x" className={sectionsScroller()}>
-        <SectionNav sections={sections} current={section} onSelect={(id) => editor.setView({ section: id })} />
-      </FadeScroll>
+      {nav}
       <div className={controlsColumn()}>
         <ControlsHeader
           query={query}

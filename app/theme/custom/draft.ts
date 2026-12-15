@@ -1,7 +1,7 @@
 import { THEME_CONTRACT, THEME_PRESETS } from "@theme/contract";
 import type { ThemePresetId, ThemeScheme } from "@theme/contract";
 
-import { COMPONENTS_DIRECTORY, CUSTOM_FILE, TOKENS_DIRECTORY } from "./constants";
+import { APP_ICON_FILE, COMPONENTS_DIRECTORY, CUSTOM_FILE, TOKENS_DIRECTORY } from "./constants";
 import { valuesOf } from "./declarations";
 import type { ThemeDocument, ThemeDraft } from "./types";
 
@@ -30,6 +30,10 @@ export function isTokenPath(path: string): boolean {
 
 export function isFreePath(path: string): boolean {
   return path === CUSTOM_FILE || isDirectChild(path, COMPONENTS_DIRECTORY);
+}
+
+export function travelsWithTokens(path: string): boolean {
+  return isTokenPath(path) || path === APP_ICON_FILE;
 }
 
 export function tokenPathOf(fileId: string): string {
@@ -79,7 +83,7 @@ export function draftValues(draft: ThemeDraft): Map<string, string> {
 export function exportDocument(draft: ThemeDraft, options: { includeFreeCss: boolean }): ThemeDocument {
   const files: Record<string, string> = {};
   for (const [path, text] of Object.entries(draft.files)) {
-    if (isTokenPath(path) || (options.includeFreeCss && isFreePath(path))) files[path] = text;
+    if (travelsWithTokens(path) || (options.includeFreeCss && isFreePath(path))) files[path] = text;
   }
   return {
     synthseek: "theme",
@@ -104,7 +108,7 @@ export function withPreset(draft: ThemeDraft, preset: PresetFiles, presetId: The
 export function withImport(draft: ThemeDraft, imported: ImportedTheme, tokensOnly: boolean): ThemeDraft {
   const files: Record<string, string> = { ...draft.files };
   for (const file of imported.files) {
-    if (isTokenPath(file.path) || (!tokensOnly && isFreePath(file.path))) files[file.path] = file.text;
+    if (travelsWithTokens(file.path) || (!tokensOnly && isFreePath(file.path))) files[file.path] = file.text;
   }
   return {
     meta: {

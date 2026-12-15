@@ -11,6 +11,8 @@ import type { MetadataRoute } from "next";
 import {
   APP_ICON_PURPOSES,
   APP_ICON_SIZES,
+  APPLE_TOUCH_ICON_FILE,
+  STATIC_APPLE_TOUCH_ICON_PATH,
   APP_NAME,
   APP_SCOPE,
   APP_SHORTCUTS,
@@ -23,15 +25,19 @@ import {
 } from "./constants";
 import type { AppIconPurpose, AppShortcutId, LogoGradient, OfflinePalette, ServerT } from "./types";
 
-export function appIconPath(purpose: AppIconPurpose, size: number): string {
-  return `${ICONS_DIR}/app-${purpose}-${size}.png`;
+export function appIconPath(purpose: AppIconPurpose, size: number, iconBase: string | null = null): string {
+  return iconBase === null ? `${ICONS_DIR}/app-${purpose}-${size}.png` : `${iconBase}/${purpose}-${size}.png`;
+}
+
+export function appleTouchIconPath(iconBase: string | null): string {
+  return iconBase === null ? STATIC_APPLE_TOUCH_ICON_PATH : `${iconBase}/${APPLE_TOUCH_ICON_FILE}.png`;
 }
 
 export function shortcutIconPath(id: AppShortcutId): string {
   return `${ICONS_DIR}/shortcut-${id}.png`;
 }
 
-export function appManifestFor(t: ServerT, locale: Locale): MetadataRoute.Manifest {
+export function appManifestFor(t: ServerT, locale: Locale, iconBase: string | null = null): MetadataRoute.Manifest {
   return {
     id: APP_START_URL,
     name: APP_NAME,
@@ -45,7 +51,7 @@ export function appManifestFor(t: ServerT, locale: Locale): MetadataRoute.Manife
     theme_color: MANIFEST_COLORS.theme,
     icons: APP_ICON_SIZES.flatMap((size) =>
       APP_ICON_PURPOSES.map((purpose) => ({
-        src: appIconPath(purpose, size),
+        src: appIconPath(purpose, size, iconBase),
         sizes: `${size}x${size}`,
         type: PNG_TYPE,
         purpose,
