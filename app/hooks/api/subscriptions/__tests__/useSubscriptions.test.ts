@@ -8,7 +8,15 @@ import {
   type SubscriptionEvent,
 } from "@api/__generated__/types";
 import { createTestQueryClient, renderHookWithProviders } from "@test/test-utils";
+import { waitFor } from "@testing-library/react";
 
+import {
+  correlateRequestDockJob,
+  findRunningRequestJobId,
+  resetDockStore,
+  seedRequestDockJob,
+  type InFlightRequest,
+} from "../shared/progressDock";
 import { useSubscriptions } from "../useSubscriptions";
 import { resetThrottledInvalidations } from "../shared/throttledInvalidation";
 
@@ -46,6 +54,7 @@ const utilsStub = vi.hoisted(() => ({
     review: { list: { invalidate: vi.fn() } },
     activeReleases: { invalidate: vi.fn() },
     keptReleases: { invalidate: vi.fn() },
+    getPopulatingPlaylists: { fetch: vi.fn(async (): Promise<InFlightRequest[]> => []) },
   },
   music: {
     searchOverview: { invalidate: vi.fn() },
@@ -296,6 +305,29 @@ describe("useSubscriptions", () => {
     captured.onStarted?.();
 
     for (const invalidate of everyPushFedInvalidate) expect(invalidate).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks what is being filled each time the stream connects, the first time included", async () => {
+    utilsStub.requests.getPopulatingPlaylists.fetch.mockClear();
+    renderHookWithProviders(() => useSubscriptions());
+
+    captured.onStarted?.();
+    await waitFor(() => expect(utilsStub.requests.getPopulatingPlaylists.fetch).toHaveBeenCalledTimes(1));
+
+    captured.onStarted?.();
+    await waitFor(() => expect(utilsStub.requests.getPopulatingPlaylists.fetch).toHaveBeenCalledTimes(2));
+  });
+
+  it("closes the card of a playlist the server stopped filling while the stream was down", async () => {
+    resetDockStore();
+    const jobId = seedRequestDockJob({ name: "Road Trip", trackCount: 12 });
+    correlateRequestDockJob(jobId, "pl_missed");
+    renderHookWithProviders(() => useSubscriptions());
+
+    captured.onStarted?.();
+
+    await waitFor(() => expect(findRunningRequestJobId("pl_missed")).toBeNull());
+    resetDockStore();
   });
 
   it("asks who holds the audio when the stream comes back, since a missed announcement is never replayed", () => {

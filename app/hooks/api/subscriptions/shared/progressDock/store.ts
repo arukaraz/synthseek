@@ -58,6 +58,14 @@ export function stashPendingTerminal(requestId: string, status: DockJobStatus): 
   pendingTerminalByRequestId.set(requestId, status);
 }
 
+export function pendingTerminalRequestIds(): string[] {
+  return [...pendingTerminalByRequestId.keys()];
+}
+
+export function discardPendingTerminal(requestId: string): void {
+  pendingTerminalByRequestId.delete(requestId);
+}
+
 export function correlateDockJob(jobId: string, requestId: string): void {
   const job = jobs.get(jobId);
   if (!job) return;
@@ -74,6 +82,16 @@ export function findRunningRequestJobId(requestId: string): string | null {
     if (job.kind === "request" && job.status === "running" && job.requestId === requestId) return job.id;
   }
   return null;
+}
+
+export function runningRequestIds(): string[] {
+  const requestIds: string[] = [];
+  for (const job of jobs.values()) {
+    if (job.kind === "request" && job.status === "running" && job.requestId !== undefined) {
+      requestIds.push(job.requestId);
+    }
+  }
+  return requestIds;
 }
 
 export function autoDismiss(jobId: string, ms: number): void {

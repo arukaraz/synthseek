@@ -29,6 +29,8 @@ export {
   seedRequestDockJob,
   correlateRequestDockJob,
   failRequestDockJob,
+  reconcileRequestDock,
+  snapshotRequestDock,
   settleRequestDockJob,
   settleRequestDockJobByRequestId,
 } from "./requestDock";
@@ -54,6 +56,8 @@ export type {
   DockJob,
   DockJobKind,
   DockJobStatus,
+  InFlightRequest,
   LibraryImportFailureReason,
   PlaylistSyncSeedItem,
+  RequestDockSnapshot,
 } from "./types";

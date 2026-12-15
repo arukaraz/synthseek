@@ -51,6 +51,17 @@ export interface PlaylistSyncSeedItem {
   state?: DockItemState;
 }
 
+export interface InFlightRequest {
+  playlistId: string;
+  name: string;
+  totalTracks: number;
+}
+
+export interface RequestDockSnapshot {
+  running: ReadonlyArray<string>;
+  settled: ReadonlyArray<string>;
+}
+
 export interface DockJob {
   id: string;
   kind: DockJobKind;

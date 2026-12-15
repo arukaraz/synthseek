@@ -38,6 +38,7 @@ import {
 } from "./shared/progressAnnouncements";
 import { invalidateKeptReleases, invalidateLibrarySummary, invalidateLibraryViews } from "./shared/libraryInvalidation";
 import { resyncPushFedQueries } from "./shared/pushFedResync";
+import { rehydrateRequestDock } from "./shared/requestDockRehydration";
 import { invalidateRequestListNow } from "./shared/requestListInvalidation";
 
 const TERMINAL_STATUSES = new Set<string>([
@@ -66,6 +67,7 @@ export function useSubscriptions() {
     onStarted: () => {
       reconnectAttemptsRef.current = 0;
 
+      void rehydrateRequestDock(utils).catch(() => undefined);
       if (hasStreamConnectedRef.current) {
         resyncPushFedQueries(utils, queryClient);
         void utils.playback.activeState.refetch();
