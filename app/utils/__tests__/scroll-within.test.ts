@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { alignTopWithin, centerWithin, revealAcross } from "../scroll-within";
+import { alignTopWithin, centerWithin, revealAcross, revealNearest } from "../scroll-within";
 
 function boxed(tag: string, left: number, width: number): HTMLElement {
   const element = document.createElement(tag);
@@ -93,6 +93,33 @@ describe("centerWithin", () => {
     centerWithin(target, scroller);
 
     expect(scroller.scrollTo).toHaveBeenCalledWith({ top: 450, behavior: "auto" });
+  });
+});
+
+describe("revealNearest", () => {
+  const matchMedia = window.matchMedia;
+
+  afterEach(() => {
+    window.matchMedia = matchMedia;
+  });
+
+  it("brings the target into view by the shortest scroll, gliding", () => {
+    const target = document.createElement("div");
+    target.scrollIntoView = vi.fn();
+
+    revealNearest(target);
+
+    expect(target.scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  });
+
+  it("jumps instead of gliding when the viewer asks for reduced motion", () => {
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true });
+    const target = document.createElement("div");
+    target.scrollIntoView = vi.fn();
+
+    revealNearest(target);
+
+    expect(target.scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest", behavior: "auto" });
   });
 });
 

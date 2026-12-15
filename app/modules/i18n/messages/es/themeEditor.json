@@ -222,6 +222,12 @@
   },
   "appIcon": {
     "nav": "App Icon",
+    "info": {
+      "trigger": "Sobre el icono de la app",
+      "description": "Diseña el icono que usa Synthseek cuando lo instalas como app en tu teléfono.",
+      "install": "Para instalarla, abre Synthseek en Chrome en una dirección https:// y elige Instalar app o Agregar a la pantalla principal en el menú de Chrome.",
+      "reinstall": "Tus cambios se aplican al pulsar Guardar tema, pero una app ya instalada puede conservar su icono anterior: desinstálala y vuelve a instalarla para tener el nuevo."
+    },
     "previewAlt": "Vista previa del icono de la app",
     "formPreview": "Form Preview",
     "showSpots": "Mostrar puntos",

@@ -14,6 +14,7 @@ export {
   formatIconNumber,
   isValidIconValue,
   numberWithUnit,
+  pickedIconColor,
   referencedToken,
   resolveIcon,
 } from "./config";

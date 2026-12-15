@@ -1,6 +1,6 @@
 "use client";
 
-import { formatIconNumber, paintOf, SWITCH_OFF, SWITCH_ON } from "@theme/app-icon";
+import { formatIconNumber, paintOf, pickedIconColor, SWITCH_OFF, SWITCH_ON } from "@theme/app-icon";
 import type { ChangeEvent } from "react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +9,7 @@ import { SegmentedControl } from "@components/ui/SegmentedControl";
 import { Switch } from "@components/ui/Switch";
 import { cn } from "@utils/cn";
 
-import { copyOf } from "../VisualMode/helpers";
+import { copyOf, percentOf } from "../VisualMode/helpers";
 import { ResetControl } from "../VisualMode/ResetControl";
 import {
   colorRow,
@@ -78,11 +78,16 @@ export function IconFieldRow({ field, declared, config, off, changed, unsaved, o
             className={swatchInput()}
             value={paint.hex}
             aria-labelledby={nameId}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => onWrite(field.name, event.target.value)}
+            onChange={(event: ChangeEvent<HTMLInputElement>) =>
+              onWrite(field.name, pickedIconColor(event.target.value, paint.alpha))
+            }
           />
         </label>
         {metaBlock}
-        <code className={valueText()}>{paint.hex}</code>
+        <code className={valueText()}>
+          {paint.hex}
+          {paint.alpha < 1 ? ` ${t("visual.opacity", { percent: percentOf(paint.alpha) })}` : ""}
+        </code>
         <span />
         {reset}
       </div>

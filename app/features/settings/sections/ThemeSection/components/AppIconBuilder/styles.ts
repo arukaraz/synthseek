@@ -1,8 +1,10 @@
 import { cva } from "class-variance-authority";
 
-export const builderLayout = cva("grid items-start gap-5 lg:grid-cols-[21.25rem_minmax(0,1fr)]");
+export const builderLayout = cva(
+  "grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[21.25rem_minmax(0,1fr)]"
+);
 
-export const previewColumn = cva("flex flex-col items-center gap-4 p-5 lg:sticky lg:top-4");
+export const previewColumn = cva("flex min-w-0 flex-col items-center gap-4 py-5 lg:sticky lg:top-4");
 
 export const previewStage = cva("relative size-[min(18.75rem,70vw)]");
 
@@ -23,7 +25,9 @@ export const spotButton = cva(
   }
 );
 
-export const formPreview = cva("flex flex-col items-center gap-2");
+export const formPreview = cva("flex max-w-full min-w-0 flex-col items-center gap-2");
+
+export const formPreviewScroller = cva("max-w-full");
 
 export const formPreviewLabel = cva("text-fg/50 text-11 font-semibold uppercase tracking-wider");
 
@@ -43,8 +47,10 @@ export const sectionCard = cva("bg-surface-elevated shrink-0 rounded-xl border",
   defaultVariants: { selected: false },
 });
 
+export const sectionHeading = cva("sticky top-0 z-2");
+
 export const sectionHeader = cva(
-  "bg-surface-elevated text-fg focus-visible:ring-primary-500/50 sticky top-0 z-2 flex h-13 w-full cursor-pointer items-center gap-3 pr-2 pl-3.5 text-left outline-none focus-visible:ring-2",
+  "bg-surface-elevated text-fg focus-visible:ring-primary-500/50 flex h-13 w-full cursor-pointer items-center gap-3 pr-2 pl-3.5 text-left outline-none focus-visible:ring-2",
   {
     variants: {
       open: {
@@ -99,7 +105,7 @@ export const switchCell = cva("col-span-2 flex justify-end");
 export const fieldRow = cva("", {
   variants: {
     off: {
-      true: "opacity-45",
+      true: "opacity-45 a11y-mode:opacity-100",
       false: "",
     },
   },

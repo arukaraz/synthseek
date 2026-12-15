@@ -92,7 +92,16 @@ export function VisualMode({ editor }: EditorModeProps) {
       label: sectionLabels[file.id] ?? file.id,
       dirty: dirtySections.has(file.id),
     })),
-    { id: APP_ICON_SECTION, label: t("appIcon.nav"), dirty: isIconDirty(draft, saved) },
+    {
+      id: APP_ICON_SECTION,
+      label: t("appIcon.nav"),
+      dirty: isIconDirty(draft, saved),
+      info: {
+        trigger: t("appIcon.info.trigger"),
+        description: t("appIcon.info.description"),
+        points: [t("appIcon.info.install"), t("appIcon.info.reinstall")],
+      },
+    },
   ];
 
   const applyFont = (file: string) => write(FONT_SANS, fontStackOf(FONT_SANS, fontFamilyOf(file)));

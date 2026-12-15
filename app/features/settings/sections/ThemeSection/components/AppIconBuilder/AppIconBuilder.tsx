@@ -17,9 +17,10 @@ import type { AppIconSectionId, AppIconShape } from "@theme/app-icon";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { FadeScroll } from "@components/FadeScroll";
 import { SegmentedControl } from "@components/ui/SegmentedControl";
 import { Switch } from "@components/ui/Switch";
-import { alignTopWithin } from "@utils/scroll-within";
+import { alignTopWithin, revealNearest } from "@utils/scroll-within";
 
 import { DEFAULT_SECTION, DEFAULT_SHAPE } from "./constants";
 import { IconPreview } from "./IconPreview";
@@ -29,6 +30,7 @@ import {
   builderLayout,
   formPreview,
   formPreviewLabel,
+  formPreviewScroller,
   previewColumn,
   spotsLabel,
   spotsToggle,
@@ -77,6 +79,7 @@ export function AppIconBuilder({ editor }: AppIconBuilderProps) {
     const element = sections.current.get(pendingScroll.id);
     if (box === null || element === undefined) return;
     alignTopWithin(element, box);
+    revealNearest(box);
   }, [pendingScroll]);
 
   const pick = (id: AppIconSectionId) => {
@@ -109,12 +112,14 @@ export function AppIconBuilder({ editor }: AppIconBuilderProps) {
           <span className={formPreviewLabel()} aria-hidden>
             {t("appIcon.formPreview")}
           </span>
-          <SegmentedControl
-            value={shape}
-            ariaLabel={t("appIcon.formPreview")}
-            options={APP_ICON_SHAPES.map((option) => ({ value: option, label: t(`appIcon.shapes.${option}`) }))}
-            onChange={setShape}
-          />
+          <FadeScroll axis="x" className={formPreviewScroller()}>
+            <SegmentedControl
+              value={shape}
+              ariaLabel={t("appIcon.formPreview")}
+              options={APP_ICON_SHAPES.map((option) => ({ value: option, label: t(`appIcon.shapes.${option}`) }))}
+              onChange={setShape}
+            />
+          </FadeScroll>
         </div>
         <div className={spotsToggle()}>
           <span id={spotsLabelId} className={spotsLabel()}>

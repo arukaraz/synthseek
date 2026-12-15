@@ -107,11 +107,12 @@ describe("VisualMode sections", () => {
     const nav = screen.getByRole("navigation", { name: visual.sections });
     const buttons = within(nav).getAllByRole("button");
 
-    expect(buttons.map((button) => button.textContent)).toEqual([
+    expect(buttons.map((button) => button.textContent || button.getAttribute("aria-label"))).toEqual([
       ...Object.values(enTheme.sections),
       enThemeEditor.appIcon.nav,
+      enThemeEditor.appIcon.info.trigger,
     ]);
-    expect(buttons).toHaveLength(11);
+    expect(buttons).toHaveLength(12);
     expect(screen.getByRole("button", { name: enTheme.sections.brand })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("button", { name: enTheme.sections.surfaces })).not.toHaveAttribute("aria-current");
   });
@@ -131,6 +132,17 @@ describe("VisualMode sections", () => {
 
     expect(screen.getByRole("img", { name: enThemeEditor.appIcon.previewAlt })).toBeInTheDocument();
     expect(rowCount(container)).toBe(0);
+  });
+
+  it("explains the app icon, how to install the app and that a reinstall takes the change, beside its entry", async () => {
+    render(<Harness />);
+    const info = enThemeEditor.appIcon.info;
+
+    await userEvent.click(screen.getByRole("button", { name: info.trigger }));
+
+    expect(await screen.findByText(info.description)).toBeInTheDocument();
+    expect(screen.getByText(info.install)).toBeInTheDocument();
+    expect(screen.getByText(info.reinstall)).toBeInTheDocument();
   });
 
   it("asks the editor to change section when one is picked", async () => {

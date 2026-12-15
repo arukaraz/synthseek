@@ -6,6 +6,10 @@ export const sectionsScroller = cva("md:overflow-visible");
 
 export const sectionsList = cva("flex gap-1 md:flex-col md:gap-0.5");
 
+export const sectionWithInfo = cva("flex shrink-0 items-center gap-0.5");
+
+export const sectionWithInfoButton = cva("flex-1");
+
 export const sectionButton = cva(
   "focus-visible:ring-primary-500/50 flex shrink-0 cursor-pointer items-center justify-between gap-1.5 rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-2",
   {

@@ -39,10 +39,17 @@ export interface UnreadablePair {
   ratio: number;
 }
 
+export interface SectionInfo {
+  trigger: string;
+  description: string;
+  points: string[];
+}
+
 export interface SectionEntry {
   id: string;
   label: string;
   dirty: boolean;
+  info?: SectionInfo;
 }
 
 export interface RowBaseProps {

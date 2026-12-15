@@ -17,6 +17,10 @@ export function revealAcross(target: HTMLElement, scroller: HTMLElement): void {
   else if (targetBox.left < scrollerBox.left) scroller.scrollLeft -= scrollerBox.left - targetBox.left;
 }
 
+export function revealNearest(target: HTMLElement): void {
+  target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: readMotionReduced() ? "auto" : "smooth" });
+}
+
 export function alignTopWithin(target: HTMLElement, scroller: HTMLElement): void {
   scroller.scrollTo({
     top: Math.max(0, documentTop(target) - documentTop(scroller)),

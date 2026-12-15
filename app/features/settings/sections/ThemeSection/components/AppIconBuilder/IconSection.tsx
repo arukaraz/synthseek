@@ -15,6 +15,7 @@ import {
   sectionCard,
   sectionChevron,
   sectionHeader,
+  sectionHeading,
   sectionName,
   sectionNote,
   sectionPanel,
@@ -49,27 +50,29 @@ export function IconSection({
       ref={(element) => sectionRef(section.id, element)}
       className={sectionCard({ selected })}
     >
-      <button
-        type="button"
-        className={sectionHeader({ open })}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => onToggle(section.id)}
-      >
-        <span className={sectionBadge({ selected })}>{index + 1}</span>
-        <span className={sectionTitle()}>
-          <span className={sectionName()}>{name}</span>
-          {sub !== "" ? <span className={sectionSub()}>{sub}</span> : null}
-        </span>
-        {dirty ? (
-          <span className={changeDot()} title={t("bar.unsaved")}>
-            <span className="sr-only">{t("bar.unsaved")}</span>
+      <h3 className={sectionHeading()}>
+        <button
+          type="button"
+          className={sectionHeader({ open })}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => onToggle(section.id)}
+        >
+          <span className={sectionBadge({ selected })}>{index + 1}</span>
+          <span className={sectionTitle()}>
+            <span className={sectionName()}>{name}</span>
+            {sub !== "" ? <span className={sectionSub()}>{sub}</span> : null}
           </span>
-        ) : null}
-        <span className={sectionChevron()} aria-hidden>
-          <ChevronDown className={chevronGlyph({ open })} />
-        </span>
-      </button>
+          {dirty ? (
+            <span className={changeDot()} title={t("bar.unsaved")}>
+              <span className="sr-only">{t("bar.unsaved")}</span>
+            </span>
+          ) : null}
+          <span className={sectionChevron()} aria-hidden>
+            <ChevronDown className={chevronGlyph({ open })} />
+          </span>
+        </button>
+      </h3>
       {open ? (
         <div id={panelId} className={sectionPanel()}>
           {section.groups.map((group) => (

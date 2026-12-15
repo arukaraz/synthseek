@@ -222,6 +222,12 @@
   },
   "appIcon": {
     "nav": "App Icon",
+    "info": {
+      "trigger": "About the app icon",
+      "description": "Designs the icon Synthseek uses when you install it as an app on your phone.",
+      "install": "To install it, open Synthseek in Chrome at an https:// address, then choose Install app or Add to Home screen in Chrome's menu.",
+      "reinstall": "Your changes apply when you press Save theme, but an app already installed can keep its old icon: uninstall it and install it again to get the new one."
+    },
     "previewAlt": "Preview of the app icon",
     "formPreview": "Form Preview",
     "showSpots": "Show spots",

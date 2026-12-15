@@ -67,13 +67,20 @@ export function defaultIconValue(field: AppIconField): string {
   }
 }
 
+function alphaByte(alpha: number): string {
+  return Math.round(Math.min(1, Math.max(0, alpha)) * 255)
+    .toString(16)
+    .padStart(2, "0");
+}
+
+export function pickedIconColor(hex: string, alpha: number): string {
+  return alpha < 1 ? `${hex}${alphaByte(alpha)}` : hex;
+}
+
 function rgbaOf(value: string): string | null {
   const color = parseColor(value);
   if (color === null) return null;
-  const alpha = Math.round(Math.min(1, Math.max(0, color.alpha)) * 255)
-    .toString(16)
-    .padStart(2, "0");
-  return `${toHex(color)}${alpha}`;
+  return `${toHex(color)}${alphaByte(color.alpha)}`;
 }
 
 function resolvedColor(
