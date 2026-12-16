@@ -31,6 +31,7 @@ import type { AlbumCardProps } from "./types";
 export function AlbumCard({
   item,
   showLibraryPaths = false,
+  showEditionSongs = false,
   onOpen,
   onPlay,
   menu,
@@ -44,7 +45,8 @@ export function AlbumCard({
   const meta = albumMetaLine(
     item.year,
     item.quality,
-    showLibraryPaths ? item.libraryPaths.map((path) => path.label) : []
+    showLibraryPaths ? item.libraryPaths.map((path) => path.label) : [],
+    showEditionSongs ? t("library:page.counts.editionSongs", { count: item.total_tracks }) : null
   );
   const selecting = selection?.selecting === true;
   const activates = onOpen !== undefined || selecting;

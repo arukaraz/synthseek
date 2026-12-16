@@ -248,3 +248,37 @@ export const analysisFactValue = cva("text-fg text-sm font-medium tabular-nums")
 export const analysisRow = cva("flex flex-wrap items-center gap-3");
 
 export const coverArtNote = cva("text-fg/60 text-sm tabular-nums");
+
+export const editionToggle = cva(
+  "text-fg/50 hover:text-fg hover:bg-fg/10 focus-visible:ring-primary-400 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full focus-visible:ring-2 focus-visible:outline-none [&_svg]:size-4"
+);
+
+export const editionName = cva("text-fg block truncate text-sm font-medium");
+
+export const editionFrom = cva("text-fg/70 block truncate text-sm");
+
+export const editionTo = cva("text-fg block truncate text-sm");
+
+export const editionCount = cva("text-fg/80 text-sm tabular-nums");
+
+export const editionWhy = cva("text-fg/70 block truncate text-sm");
+
+export const editionSongs = cva("text-fg/60 flex flex-col gap-1 text-xs");
+
+export const editionSongList = cva("flex list-disc flex-col gap-0.5 pl-4");
+
+export const editionExtraMark = cva("text-fg/50");
+
+export const editionPhoneList = cva("flex flex-col");
+
+export const editionPhoneRow = cva("border-fg/10 flex items-start gap-3 border-b py-3 last:border-b-0");
+
+export const editionPhoneBody = cva("flex min-w-0 flex-1 flex-col gap-0.5");
+
+export const editionPhoneToggle = cva(
+  "text-fg/50 hover:text-fg focus-visible:ring-primary-400 -ml-1 flex min-h-7 items-center gap-1 self-start rounded-md px-1 text-left text-xs tabular-nums focus-visible:ring-2 focus-visible:outline-none [&_svg]:size-3.5 [&_svg]:shrink-0"
+);
+
+export const editionStatus = cva("flex justify-center py-6");
+
+export const editionActions = cva("flex justify-end");

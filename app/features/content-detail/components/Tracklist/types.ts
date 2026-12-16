@@ -22,6 +22,7 @@ export interface TracklistTrack {
   slskd_request_id: string | null;
   status: RequestStatus | null;
   failureReason: FailureReason | null;
+  extra: boolean;
 }
 
 export interface TracklistProps {

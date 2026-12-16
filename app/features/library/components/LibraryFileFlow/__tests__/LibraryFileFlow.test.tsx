@@ -21,6 +21,11 @@ const status = vi.hoisted(() => ({
   refresh: vi.fn(),
 }));
 const toasts = vi.hoisted(() => ({ success: vi.fn(), warning: vi.fn(), error: vi.fn() }));
+const preview = vi.hoisted(() => ({
+  data: undefined as { staying: number; leaving: number } | undefined,
+  loading: false,
+  asked: [] as (string[] | null)[],
+}));
 
 vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ isAdmin: auth.isAdmin, currentUser: null, isLoading: false }),
@@ -34,6 +39,17 @@ vi.mock("@hooks/api/mutations/library/useLibraryFiles", () => ({
 vi.mock("@hooks/api/queries/useLibraryFiles", () => ({
   useLibraryFilesStatus: () => ({ data: status.data, dataUpdatedAt: status.dataUpdatedAt }),
   useRefreshLibraryAfterFileJob: () => status.refresh,
+  useLibraryDeletePreview: (albumIds: string[] | null) => {
+    preview.asked.push(albumIds);
+    return {
+      data: albumIds === null ? undefined : preview.data,
+      isLoading: albumIds !== null && preview.loading,
+    };
+  },
+}));
+
+vi.mock("../../ChangeEditionDialog", () => ({
+  ChangeEditionDialog: ({ albumId }: { albumId: string }) => <div>edition-dialog-{albumId}</div>,
 }));
 
 vi.mock("sonner", () => ({ toast: toasts }));
@@ -93,6 +109,71 @@ describe("LibraryFileFlow", () => {
     auth.isAdmin = true;
     status.data = undefined;
     status.dataUpdatedAt = 0;
+    preview.data = undefined;
+    preview.loading = false;
+    preview.asked = [];
+  });
+
+  it("does not let an album be deleted before it is known which songs stay", async () => {
+    preview.loading = true;
+    const { user } = renderFlow({
+      kind: "delete",
+      target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
+    });
+
+    const confirm = screen.getByRole("button", { name: "Delete files" });
+    await user.click(confirm);
+
+    expect(confirm).toBeDisabled();
+    expect(mutations.remove).not.toHaveBeenCalled();
+  });
+
+  it("lets a track be deleted at once, since no album question is asked", () => {
+    preview.loading = true;
+    renderFlow(TRACK_REQUEST);
+
+    expect(screen.getByRole("button", { name: "Delete file" })).toBeEnabled();
+  });
+
+  it("asks what stays before deleting an album, and says so when its songs live on another album", () => {
+    preview.data = { staying: 2, leaving: 9 };
+    renderFlow({
+      kind: "delete",
+      target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
+    });
+
+    expect(preview.asked).toContainEqual(["alb-1"]);
+    expect(
+      screen.getByText(
+        "2 songs are also on another album in your library and stay, with their files. 9 files move to the recycle bin."
+      )
+    ).toBeInTheDocument();
+  });
+
+  it("offers to remove the album when no file would be deleted", () => {
+    preview.data = { staying: 11, leaving: 0 };
+    renderFlow({
+      kind: "delete",
+      target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
+    });
+
+    expect(screen.getByText("Remove “Talk That Talk” from your library?")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove album" })).toBeInTheDocument();
+  });
+
+  it("does not ask the server about albums when deleting a track", () => {
+    renderFlow(TRACK_REQUEST);
+
+    expect(preview.asked.every((ids) => ids === null)).toBe(true);
+  });
+
+  it("opens the edition dialog for an album", () => {
+    renderFlow({
+      kind: "edition",
+      target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
+    });
+
+    expect(screen.getByText("edition-dialog-alb-1")).toBeInTheDocument();
   });
 
   it("renders nothing for a member", () => {

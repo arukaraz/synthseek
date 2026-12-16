@@ -54,7 +54,7 @@ function track(overrides?: Partial<LibraryTrackItem>): LibraryTrackItem {
 
 const onEnqueue = vi.fn(async () => true);
 const onSearchBetterQuality = vi.fn();
-const fileActions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn() };
+const fileActions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() };
 const localActions = { openFind: vi.fn(), openTags: vi.fn() };
 
 function renderCell(item: LibraryTrackItem = track()) {

@@ -1,0 +1,1 @@
+export { ChangeEditionDialog } from "./ChangeEditionDialog";

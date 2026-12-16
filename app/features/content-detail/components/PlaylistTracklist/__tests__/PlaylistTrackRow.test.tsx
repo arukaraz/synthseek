@@ -38,6 +38,7 @@ function createTrack(overrides?: Partial<TracklistTrack>): TracklistTrack {
     slskd_request_id: null,
     status: null,
     failureReason: null,
+    extra: false,
     ...overrides,
   };
 }

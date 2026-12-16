@@ -77,6 +77,7 @@ export type CardCoverTone = "none" | "selected" | "select" | "clear";
 export interface AlbumCardProps {
   item: LibraryAlbumItem;
   showLibraryPaths?: boolean;
+  showEditionSongs?: boolean;
   onOpen?: () => void;
   onPlay?: () => Promise<unknown>;
   menu?: ReactNode;

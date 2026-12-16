@@ -37,6 +37,18 @@ describe("AlbumCard", () => {
     expect(screen.getByText("Discovery")).toBeInTheDocument();
   });
 
+  it("puts the song count first in the data line when another edition shares its name", () => {
+    renderWithProviders(<AlbumCard item={createLibraryAlbum()} showEditionSongs />);
+
+    expect(screen.getByText("14 songs · 2001 · FLAC")).toBeInTheDocument();
+  });
+
+  it("keeps the data line as it was for an album with a name of its own", () => {
+    renderWithProviders(<AlbumCard item={createLibraryAlbum()} />);
+
+    expect(screen.getByText("2001 · FLAC")).toBeInTheDocument();
+  });
+
   it("opens the detail flow on click when onOpen is provided", async () => {
     const onOpen = vi.fn();
     const { user } = renderWithProviders(<AlbumCard item={createLibraryAlbum()} onOpen={onOpen} />);

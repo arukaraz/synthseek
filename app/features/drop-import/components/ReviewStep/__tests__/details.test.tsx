@@ -710,13 +710,13 @@ describe("the files of one album", () => {
     queries.albumGroup = { data: albumGroup(1), isError: false };
     const view = renderReview(reviewOf(...albumFiles()));
 
-    expect(screen.queryByText("Which version of the album")).not.toBeInTheDocument();
+    expect(screen.queryByText("Which edition of the album")).not.toBeInTheDocument();
     expect(screen.getByText("Goes to Music / Radiohead / OK Computer")).toBeInTheDocument();
 
     queries.albumGroup = { data: albumGroup(2), isError: false };
     view.show(reviewOf(...albumFiles().map((file) => ({ ...file, tag_album: "OK Computer" }))));
 
-    expect(screen.getByText("Which version of the album")).toBeInTheDocument();
+    expect(screen.getByText("Which edition of the album")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /OK Computer \(Deluxe\)/ })).toHaveAttribute("aria-pressed", "false");
 
     await user.click(screen.getByRole("button", { name: /^OK Computer.*3 songs/ }));
@@ -728,7 +728,7 @@ describe("the files of one album", () => {
       { batchId: "batch-1", albumId: "alb-1", editionId: "alb-2" },
       expect.anything()
     );
-    expect(screen.getByText("Album version changed")).toBeInTheDocument();
+    expect(screen.getByText("Album edition changed")).toBeInTheDocument();
   });
 
   it("assigns a file to another song of the album, or to none", async () => {
@@ -837,7 +837,7 @@ describe("the files of one album", () => {
 
     expect(screen.getByText("Added to your library")).toBeInTheDocument();
     expect(within(row(/OK Computer/)).getByText("Added")).toBeInTheDocument();
-    expect(screen.queryByText("Which version of the album")).not.toBeInTheDocument();
+    expect(screen.queryByText("Which edition of the album")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "Song for 01.mp3" })).not.toBeInTheDocument();
   });
 });

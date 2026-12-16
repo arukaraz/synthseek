@@ -134,7 +134,7 @@ function makeProps(
   return {
     controller: createLibraryController(overrides),
     shell: createLibraryShell(shell),
-    fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn() },
+    fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
     localActions: { openFind: vi.fn(), openTags: vi.fn() },
   };
 }

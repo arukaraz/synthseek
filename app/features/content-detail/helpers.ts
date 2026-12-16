@@ -77,18 +77,41 @@ export interface TrackStatusCounts {
   completeCount: number;
   failedCount: number;
   requestedCount: number;
+  listedCount: number;
+  extraCount: number;
+  playableCount: number;
 }
 
 export function deriveTrackStatusCounts(tracks: TracklistTrack[]): TrackStatusCounts {
   let completeCount = 0;
   let failedCount = 0;
   let requestedCount = 0;
+  let listedCount = 0;
+  let extraCount = 0;
+  let playableCount = 0;
   for (const track of tracks) {
-    if (track.status === RequestStatus.enum.complete) completeCount += 1;
+    const complete = track.status === RequestStatus.enum.complete;
+    if (complete) playableCount += 1;
+    if (track.extra) {
+      extraCount += 1;
+      continue;
+    }
+    listedCount += 1;
+    if (complete) completeCount += 1;
     if (track.status === RequestStatus.enum.failed) failedCount += 1;
     if (isRequestedStatus(track.status)) requestedCount += 1;
   }
-  return { completeCount, failedCount, requestedCount };
+  return { completeCount, failedCount, requestedCount, listedCount, extraCount, playableCount };
+}
+
+export function tracklistCountLabel(counts: TrackStatusCounts, t: TFunction<"contentDetail">): string {
+  const base = t("tracklistCount", { inLibrary: counts.completeCount, total: counts.listedCount });
+  if (counts.extraCount === 0) return base;
+  return t("tracklistCountWithExtra", {
+    inLibrary: counts.completeCount,
+    total: counts.listedCount,
+    count: counts.extraCount,
+  });
 }
 
 export function computeRequestState({
@@ -259,6 +282,7 @@ export function preloadedTrack(track: MusicTrack): TracklistTrack {
     slskd_request_id: null,
     status: null,
     failureReason: null,
+    extra: false,
   };
 }
 

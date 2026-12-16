@@ -414,7 +414,9 @@
       "playlists_one": "{{count}} playlist",
       "playlists_other": "{{count}} playlists",
       "stations_one": "{{count}} emisora",
-      "stations_other": "{{count}} emisoras"
+      "stations_other": "{{count}} emisoras",
+      "editionSongs_one": "{{count}} canción",
+      "editionSongs_other": "{{count}} canciones"
     },
     "shelf": {
       "title": "Biblioteca",
@@ -529,6 +531,7 @@
       "addToQueue": "Añadir a la cola",
       "removeFromQueue": "Quitar de la cola",
       "moveToPath": "Mover a otra ruta…",
+      "changeEdition": "Cambiar la edición del álbum…",
       "deleteFile": "Eliminar archivo",
       "deleteFiles": "Eliminar archivos",
       "findInCatalog": "Buscarla en el catálogo",
@@ -695,7 +698,17 @@
       "messageOne": "El archivo va a la papelera y la canción sale de la biblioteca y de las playlists donde esté.",
       "messageMany": "Los archivos van a la papelera y las canciones salen de la biblioteca y de las playlists donde estén.",
       "confirmOne": "Eliminar archivo",
-      "confirmMany": "Eliminar archivos"
+      "confirmMany": "Eliminar archivos",
+      "stays_one": "{{count}} canción también está en otro álbum de tu biblioteca y se queda, con su archivo.",
+      "stays_other": "{{count}} canciones también están en otro álbum de tu biblioteca y se quedan, con sus archivos.",
+      "leaves_one": "{{count}} archivo va a la papelera.",
+      "leaves_other": "{{count}} archivos van a la papelera.",
+      "leavesNone": "No se elimina ningún archivo: solo este álbum sale de la biblioteca.",
+      "removeTitleAlbum": "¿Quitar «{{name}}» de tu biblioteca?",
+      "removeTitleAlbums_one": "¿Quitar {{count}} álbum de tu biblioteca?",
+      "removeTitleAlbums_other": "¿Quitar {{count}} álbumes de tu biblioteca?",
+      "confirmRemove_one": "Quitar álbum",
+      "confirmRemove_other": "Quitar álbumes"
     },
     "progress": {
       "move": "Moviendo a {{label}}",
@@ -709,7 +722,9 @@
       "busy": "Hay otra tarea de la biblioteca en marcha. Inténtalo de nuevo cuando termine.",
       "nothingToDo": "No hay nada que hacer: ninguna de estas canciones tiene un archivo en la biblioteca.",
       "notFound": "Esa ruta de biblioteca ya no existe.",
-      "targetUnavailable": "Esa ruta de biblioteca no está disponible ahora mismo."
+      "targetUnavailable": "Esa ruta de biblioteca no está disponible ahora mismo.",
+      "albumRemoved": "Álbum quitado. Sus canciones se quedan en tu biblioteca.",
+      "songsKept": "Las canciones que este álbum comparte con otro se quedan allí, con sus archivos."
     },
     "result": {
       "moved_one": "{{count}} canción movida a {{label}}",
@@ -733,6 +748,25 @@
       "RECYCLE_FAILED": "el archivo no pudo ir a la papelera",
       "LIBRARY_NOT_UPDATED": "el archivo está en la papelera, pero no se pudo actualizar la biblioteca"
     }
+  },
+  "editionDialog": {
+    "title": "Cambiar la edición del álbum",
+    "description": "Elige la edición a la que pertenecen tus archivos. Tus archivos se quedan donde están.",
+    "current": "Donde están ahora",
+    "explicit": "Explícita",
+    "loading": "Cargando las ediciones de este álbum",
+    "empty": "El catálogo no lista ninguna edición de este álbum por ahora.",
+    "failed": "No se pudieron cargar las ediciones",
+    "failedHint": "Inténtalo de nuevo en un momento.",
+    "retry": "Reintentar",
+    "notOnEdition_one": "{{count}} archivo no está en esta edición",
+    "notOnEdition_other": "{{count}} archivos no están en esta edición",
+    "staysAsExtra_one": "Se queda en la lista de canciones del álbum, marcado como extra. No se mueve ni se renombra ningún archivo.",
+    "staysAsExtra_other": "Se quedan en la lista de canciones del álbum, marcados como extra. No se mueve ni se renombra ningún archivo.",
+    "staysWithAlbum": "Se queda con el álbum",
+    "extra": "extra",
+    "sameSong": "misma canción",
+    "confirm": "Usar esta edición"
   },
   "playlists": {
     "smartOrigin": "Inteligente · {{origin}}",
@@ -1064,7 +1098,7 @@
       "haveFile": "{{fits}} de {{total}} canciones tienen archivo",
       "haveFileComplete": "{{fits}} de {{total}} canciones tienen archivo, completo",
       "loadError": "No se pudo cargar este álbum.",
-      "whichVersion": "Qué versión del álbum",
+      "whichEdition": "Qué edición del álbum",
       "editionFit": "{{matched}} de {{total}} coinciden",
       "misfit": "Dura {{length}} y no encaja con ninguna canción de este álbum. Elige su canción abajo o trátalo como una canción aparte.",
       "misfitPlain": "No encaja con ninguna canción de este álbum. Elige su canción abajo o trátalo como una canción aparte.",
@@ -1124,7 +1158,8 @@
       "adding": "Añadiendo {{name}}",
       "replacesCopy": "Sustituirá la copia que tenías",
       "keptCopy": "Se conservó la copia que tenías",
-      "editionChanged": "Se cambió la versión del álbum",
+      "editionChanged": "Se cambió la edición del álbum",
+      "editionUnchanged": "No se movió nada: esa edición ya tiene estas canciones",
       "leftAlbum": "Se sacó del álbum",
       "albumDissolved": "Ya no son un álbum",
       "numbered": "Numerados",

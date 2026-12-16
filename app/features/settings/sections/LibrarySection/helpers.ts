@@ -343,6 +343,14 @@ export function coveragePercent(coverage: { analyzed: number; total: number }): 
   return coverage.total === 0 ? 0 : Math.round((coverage.analyzed / coverage.total) * PERCENT);
 }
 
+export function editionLabel(edition: { name: string; tracks: number }, t: TFunction<"settings">): string {
+  return t("editionChanges.edition", { name: edition.name, count: edition.tracks });
+}
+
+export function toggledIds(ids: readonly string[], id: string): string[] {
+  return ids.includes(id) ? ids.filter((known) => known !== id) : [...ids, id];
+}
+
 export function movedIds(ids: readonly string[], index: number, offset: -1 | 1): string[] {
   const target = index + offset;
   if (target < 0 || target >= ids.length) return [...ids];

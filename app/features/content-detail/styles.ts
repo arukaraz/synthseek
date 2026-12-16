@@ -243,6 +243,8 @@ export const trackInfo = cva("flex min-w-0 flex-1 flex-col");
 
 export const trackTitle = cva("text-fg truncate text-sm font-medium");
 
+export const trackTitleRow = cva("flex min-w-0 items-center gap-1.5");
+
 export const trackArtist = cva("text-fg/50 truncate text-xs");
 
 export const trackArtistLink = cva(

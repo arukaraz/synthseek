@@ -414,7 +414,9 @@
       "playlists_one": "{{count}} playlist",
       "playlists_other": "{{count}} playlists",
       "stations_one": "{{count}} station",
-      "stations_other": "{{count}} stations"
+      "stations_other": "{{count}} stations",
+      "editionSongs_one": "{{count}} song",
+      "editionSongs_other": "{{count}} songs"
     },
     "shelf": {
       "title": "Library",
@@ -529,6 +531,7 @@
       "addToQueue": "Add to queue",
       "removeFromQueue": "Remove from queue",
       "moveToPath": "Move to path…",
+      "changeEdition": "Change album edition…",
       "deleteFile": "Delete file",
       "deleteFiles": "Delete files",
       "findInCatalog": "Find it in the catalog",
@@ -695,7 +698,17 @@
       "messageOne": "The file moves to the recycle bin and the song leaves the library and any playlist it is in.",
       "messageMany": "The files move to the recycle bin and the songs leave the library and any playlist they are in.",
       "confirmOne": "Delete file",
-      "confirmMany": "Delete files"
+      "confirmMany": "Delete files",
+      "stays_one": "{{count}} song is also on another album in your library and stays, with its file.",
+      "stays_other": "{{count}} songs are also on another album in your library and stay, with their files.",
+      "leaves_one": "{{count}} file moves to the recycle bin.",
+      "leaves_other": "{{count}} files move to the recycle bin.",
+      "leavesNone": "No file is deleted: only this album leaves the library.",
+      "removeTitleAlbum": "Remove “{{name}}” from your library?",
+      "removeTitleAlbums_one": "Remove {{count}} album from your library?",
+      "removeTitleAlbums_other": "Remove {{count}} albums from your library?",
+      "confirmRemove_one": "Remove album",
+      "confirmRemove_other": "Remove albums"
     },
     "progress": {
       "move": "Moving to {{label}}",
@@ -709,7 +722,9 @@
       "busy": "Another library job is running. Try again when it finishes.",
       "nothingToDo": "Nothing to do: none of these songs has a file in the library.",
       "notFound": "That library path no longer exists.",
-      "targetUnavailable": "That library path is not available right now."
+      "targetUnavailable": "That library path is not available right now.",
+      "albumRemoved": "Album removed. Its songs stay in your library.",
+      "songsKept": "The songs this album shares with another one stay there, with their files."
     },
     "result": {
       "moved_one": "Moved {{count}} song to {{label}}",
@@ -733,6 +748,25 @@
       "RECYCLE_FAILED": "the file could not go to the recycle bin",
       "LIBRARY_NOT_UPDATED": "the file is in the recycle bin, but the library could not be updated"
     }
+  },
+  "editionDialog": {
+    "title": "Change album edition",
+    "description": "Pick the edition your files belong to. Your files stay where they are.",
+    "current": "Where they are now",
+    "explicit": "Explicit",
+    "loading": "Loading the editions of this album",
+    "empty": "The catalog lists no edition of this album right now.",
+    "failed": "The editions could not be loaded",
+    "failedHint": "Try again in a moment.",
+    "retry": "Try again",
+    "notOnEdition_one": "{{count}} file is not on this edition",
+    "notOnEdition_other": "{{count}} files are not on this edition",
+    "staysAsExtra_one": "It stays in the album’s song list, marked as an extra. No file is moved or renamed.",
+    "staysAsExtra_other": "They stay in the album’s song list, marked as an extra. No file is moved or renamed.",
+    "staysWithAlbum": "Stays with the album",
+    "extra": "extra",
+    "sameSong": "same song",
+    "confirm": "Use this edition"
   },
   "playlists": {
     "smartOrigin": "Smart · {{origin}}",
@@ -1064,7 +1098,7 @@
       "haveFile": "{{fits}} of {{total}} songs have a file",
       "haveFileComplete": "{{fits}} of {{total}} songs have a file, complete",
       "loadError": "This album could not be loaded.",
-      "whichVersion": "Which version of the album",
+      "whichEdition": "Which edition of the album",
       "editionFit": "{{matched}} of {{total}} match",
       "misfit": "It lasts {{length}} and does not fit a song on this album. Pick its song below, or treat it as its own song.",
       "misfitPlain": "It does not fit a song on this album. Pick its song below, or treat it as its own song.",
@@ -1124,7 +1158,8 @@
       "adding": "Adding {{name}}",
       "replacesCopy": "It will replace the copy you had",
       "keptCopy": "Kept the copy you had",
-      "editionChanged": "Album version changed",
+      "editionChanged": "Album edition changed",
+      "editionUnchanged": "Nothing moved: that edition already has these songs",
       "leftAlbum": "Taken out of the album",
       "albumDissolved": "They aren't an album any more",
       "numbered": "Numbered",

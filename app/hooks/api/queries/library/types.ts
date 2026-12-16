@@ -42,6 +42,11 @@ export type LocalJoinKeep = LibraryInputs["local"]["join"]["keep"];
 
 export type LibraryFileSelection = LibraryInputs["files"]["previewMove"]["selection"];
 export type LibraryMovePreview = LibraryOutputs["files"]["previewMove"];
+export type AlbumEditionOption = LibraryOutputs["scan"]["editionOptions"][number];
+export type AlbumEditionFile = AlbumEditionOption["files"][number];
+export type EditionChange = LibraryOutputs["scan"]["editionChanges"][number];
+export type EditionChangeMove = EditionChange["moves"][number];
+export type LibraryDeletePreview = LibraryOutputs["files"]["previewDelete"];
 export type LibraryFilesStatus = LibraryOutputs["files"]["status"];
 export type LibraryFileFailure = LibraryFilesStatus["failures"][number];
 export type LibraryPathRecord = LibraryOutputs["paths"]["list"][number];

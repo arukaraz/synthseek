@@ -252,6 +252,12 @@
   "playlistTrackCount_one": "{{count}} pista",
   "playlistTrackCount_other": "{{count}} pistas",
   "tracklistCount": "{{inLibrary}} / {{total}}",
+  "tracklistCountWithExtra_one": "{{inLibrary}} / {{total}} · {{count}} extra",
+  "tracklistCountWithExtra_other": "{{inLibrary}} / {{total}} · {{count}} extras",
+  "extraSong": {
+    "trigger": "Canción extra, más información",
+    "description": "Extra: un archivo de la carpeta de este álbum que la lista de canciones de esta edición no incluye, como una canción adicional o un remix. Se reproduce como cualquier otra canción."
+  },
   "trackPlays_one": "{{plays}} reproducción",
   "trackPlays_other": "{{plays}} reproducciones",
   "libraryTrackCount": "{{count}} / {{total}}",

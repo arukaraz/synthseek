@@ -1,4 +1,5 @@
 import type {
+  LibraryDeletePreview,
   LibraryFileSelection,
   LibraryFilesStatus,
   LibraryMovePreview,
@@ -7,7 +8,7 @@ import type {
 import type { BulkAction } from "@components/ui/BulkActionBar";
 import i18n from "@locale";
 import { formatBytes } from "@utils/formatters";
-import { FolderInput, Trash2 } from "lucide-react";
+import { ArrowLeftRight, FolderInput, Trash2 } from "lucide-react";
 
 import type { LibraryFileActions, LibraryFileJob, LibraryFileTarget, LibraryMenuAction } from "../../types";
 import { PATH_STATE_KEYS } from "./constants";
@@ -33,6 +34,19 @@ export function fileMenuActions(
 ): LibraryMenuAction[] {
   if (!isAdmin) return [];
   const inLibrary = target.pathIds.length > 0;
+  const changesEdition = target.scope === "album";
+  const edition: LibraryMenuAction[] = changesEdition
+    ? [
+        {
+          key: "edition",
+          icon: ArrowLeftRight,
+          label: i18n.t("library:page.actions.changeEdition"),
+          onSelect: () => actions.openEdition(target),
+          disabled: !inLibrary,
+          separated: true,
+        },
+      ]
+    : [];
   const remove: LibraryMenuAction = {
     key: "delete",
     icon: Trash2,
@@ -41,17 +55,18 @@ export function fileMenuActions(
     onSelect: () => actions.openDelete(target),
     disabled: !inLibrary,
     tone: "danger",
-    separated: !actions.canMove,
+    separated: !actions.canMove && !changesEdition,
   };
-  if (!actions.canMove) return [remove];
+  if (!actions.canMove) return [...edition, remove];
   return [
+    ...edition,
     {
       key: "move",
       icon: FolderInput,
       label: i18n.t("library:page.actions.moveToPath"),
       onSelect: () => actions.openMove(target),
       disabled: !inLibrary,
-      separated: true,
+      separated: !changesEdition,
     },
     remove,
   ];
@@ -112,6 +127,35 @@ export function moveTitle(target: LibraryFileTarget): string {
     case "albums":
       return i18n.t("library:files.move.titleAlbums", { count: target.albumIds.length });
   }
+}
+
+function sharedSongsMessage(preview: LibraryDeletePreview): string {
+  const stays = i18n.t("library:files.delete.stays", { count: preview.staying });
+  const leaves =
+    preview.leaving > 0
+      ? i18n.t("library:files.delete.leaves", { count: preview.leaving })
+      : i18n.t("library:files.delete.leavesNone");
+  return `${stays} ${leaves}`;
+}
+
+function sharedSongsCopy(target: LibraryFileTarget, preview: LibraryDeletePreview | undefined): DeleteCopy | null {
+  if (preview === undefined || preview.staying === 0) return null;
+  if (target.scope !== "album" && target.scope !== "albums") return null;
+  const message = sharedSongsMessage(preview);
+  if (preview.leaving > 0) return { ...deleteCopy(target), message };
+  const count = target.scope === "album" ? 1 : target.albumIds.length;
+  return {
+    title:
+      target.scope === "album"
+        ? i18n.t("library:files.delete.removeTitleAlbum", { name: target.name })
+        : i18n.t("library:files.delete.removeTitleAlbums", { count }),
+    message,
+    confirm: i18n.t("library:files.delete.confirmRemove", { count }),
+  };
+}
+
+export function deleteCopyFor(target: LibraryFileTarget, preview: LibraryDeletePreview | undefined): DeleteCopy {
+  return sharedSongsCopy(target, preview) ?? deleteCopy(target);
 }
 
 export function deleteCopy(target: LibraryFileTarget): DeleteCopy {

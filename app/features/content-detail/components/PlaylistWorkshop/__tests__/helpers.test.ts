@@ -29,6 +29,7 @@ function track(requestId: string, overrides?: Partial<WorkshopTrack>): WorkshopT
     slskd_request_id: null,
     status: "complete",
     failureReason: null,
+    extra: false,
     ...overrides,
   };
 }

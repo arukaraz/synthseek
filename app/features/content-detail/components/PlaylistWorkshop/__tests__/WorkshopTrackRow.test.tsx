@@ -22,6 +22,7 @@ const TRACK: WorkshopTrack = {
   slskd_request_id: null,
   status: "complete",
   failureReason: null,
+  extra: false,
 };
 
 function row(overrides: Partial<WorkshopTrackRowProps>) {

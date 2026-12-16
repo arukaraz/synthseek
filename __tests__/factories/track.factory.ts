@@ -23,6 +23,7 @@ const defaultTrackRequest: Omit<TrackRequest, "id"> = {
   format_matching: RequestMatchingMode.enum.flexible,
   bitrate_matching: RequestMatchingMode.enum.flexible,
   album_id: "album-001",
+  outside_tracklist: false,
   error: null,
   explicit: false,
   source: "provider",

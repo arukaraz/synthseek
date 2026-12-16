@@ -13,6 +13,7 @@ export interface ConfirmationModalProps {
   cancelText?: string;
   variant?: ConfirmationVariant;
   showCancel?: boolean;
+  confirmDisabled?: boolean;
   className?: string;
   overlayClassName?: string;
 }

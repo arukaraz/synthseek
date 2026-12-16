@@ -1017,6 +1017,13 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     keywordsKey: "shell.search.keywords.editions",
   },
   {
+    labelKey: "editionChanges.title",
+    page: "library",
+    href: "/settings/library/scan",
+    anchor: "library-edition-changes",
+    placeKey: "shell.tabs.library.scan",
+  },
+  {
     labelKey: "coverArt.title",
     page: "library",
     href: "/settings/library/scan",

@@ -16,7 +16,9 @@ import {
   trackStatusCell,
   trackTime,
   trackTitle,
+  trackTitleRow,
 } from "../../styles";
+import { ExtraSongInfo } from "./ExtraSongInfo";
 import { TrackPlaybackActions } from "./TrackPlaybackActions";
 import { TrackStatusMark } from "./TrackStatusMark";
 import type { TrackRowProps } from "./types";
@@ -50,7 +52,14 @@ export function TrackRow({
       />
 
       <div className={trackInfo()}>
-        <span className={trackTitle()}>{track.title}</span>
+        {track.extra ? (
+          <span className={trackTitleRow()}>
+            <span className={trackTitle()}>{track.title}</span>
+            <ExtraSongInfo />
+          </span>
+        ) : (
+          <span className={trackTitle()}>{track.title}</span>
+        )}
         {showArtist && onArtistNavigate ? (
           <button
             type="button"

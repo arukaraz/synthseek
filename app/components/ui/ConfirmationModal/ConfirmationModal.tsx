@@ -35,6 +35,7 @@ export function ConfirmationModal({
   cancelText,
   variant = "danger",
   showCancel = true,
+  confirmDisabled = false,
   className,
   overlayClassName,
   children,
@@ -88,6 +89,8 @@ export function ConfirmationModal({
             ref={showCancel ? undefined : safeActionRef}
             size="sm"
             onClick={handleConfirm}
+            disabled={confirmDisabled}
+            aria-busy={confirmDisabled}
             className={cn(confirmActionButton({ variant }), confirmFooterButton({ paired: showCancel }))}
           >
             {resolvedConfirmText}

@@ -14,11 +14,12 @@ export function useLibraryFileRequest() {
   const canMove = (paths.data?.length ?? 0) > 1;
   const openMove = useCallback((target: LibraryFileTarget) => setRequest({ kind: "move", target }), []);
   const openDelete = useCallback((target: LibraryFileTarget) => setRequest({ kind: "delete", target }), []);
+  const openEdition = useCallback((target: LibraryFileTarget) => setRequest({ kind: "edition", target }), []);
   const close = useCallback(() => setRequest(null), []);
 
   const actions = useMemo<LibraryFileActions>(
-    () => ({ canMove, openMove, openDelete }),
-    [canMove, openMove, openDelete]
+    () => ({ canMove, openMove, openDelete, openEdition }),
+    [canMove, openMove, openDelete, openEdition]
   );
 
   return { actions, flowProps: { request, onClose: close } };

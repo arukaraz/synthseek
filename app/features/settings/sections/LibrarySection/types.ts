@@ -2,6 +2,7 @@ import type { inferRouterOutputs } from "@trpc/server";
 import type { TFunction } from "i18next";
 
 import type { AppRouter } from "@api/__generated__/types";
+import type { EditionChange } from "@hooks/api/queries/library/types";
 
 type LibraryOutputs = inferRouterOutputs<AppRouter>["library"];
 
@@ -227,6 +228,25 @@ export interface ScanPathColumnsArgs {
   t: TFunction<"settings">;
   busy: boolean;
   onScan: (path: LibraryScanPath) => void;
+}
+
+export interface EditionChangeColumnsArgs {
+  t: TFunction<"settings">;
+  expanded: readonly string[];
+  onToggle: (id: string) => void;
+  onChange: (albumId: string) => void;
+}
+
+export interface EditionChangeListProps {
+  changes: EditionChange[];
+  expanded: readonly string[];
+  onToggle: (id: string) => void;
+  onChange: (albumId: string) => void;
+}
+
+export interface EditionChangeSongsProps {
+  change: EditionChange;
+  showWhen: boolean;
 }
 
 export interface LastScanText {

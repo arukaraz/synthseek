@@ -4,15 +4,17 @@ import { ConfirmationModal } from "@components/ui/ConfirmationModal";
 import { TOAST_DETAIL_DURATION_MS } from "@components/ui/Toaster/constants";
 import { useDeleteLibraryFiles, useMoveLibraryFiles } from "@hooks/api/mutations/library/useLibraryFiles";
 import type { LibraryFilesStatus } from "@hooks/api/queries/library/types";
+import { useLibraryDeletePreview } from "@hooks/api/queries/useLibraryFiles";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 import { useCallback } from "react";
 import { toast } from "sonner";
 
 import { useLibraryFileJob } from "../../hooks/useLibraryFileJob";
 import type { LibraryFileJob } from "../../types";
+import { ChangeEditionDialog } from "../ChangeEditionDialog";
 import { FileFailureList } from "./FileFailureList";
 import { FileJobDialog } from "./FileJobDialog";
-import { deleteCopy, fileJobSummary, fileSelectionOf } from "./helpers";
+import { deleteCopyFor, fileJobSummary, fileSelectionOf } from "./helpers";
 import { MoveFilesDialog } from "./MoveFilesDialog";
 import type { LibraryFileFlowProps } from "./types";
 
@@ -36,10 +38,12 @@ export function LibraryFileFlow({ request, onClose, onStarted }: LibraryFileFlow
   }, []);
 
   const job = useLibraryFileJob(isAdmin, handleSettled);
+  const deletedAlbumIds = isAdmin && request?.kind === "delete" ? fileSelectionOf(request.target).albumIds : [];
+  const deletePreview = useLibraryDeletePreview(deletedAlbumIds.length > 0 ? deletedAlbumIds : null);
 
   if (!isAdmin) return null;
 
-  const deleting = request?.kind === "delete" ? deleteCopy(request.target) : null;
+  const deleting = request?.kind === "delete" ? deleteCopyFor(request.target, deletePreview.data) : null;
 
   return (
     <>
@@ -64,6 +68,10 @@ export function LibraryFileFlow({ request, onClose, onStarted }: LibraryFileFlow
         />
       ) : null}
 
+      {request?.kind === "edition" && request.target.scope === "album" ? (
+        <ChangeEditionDialog albumId={request.target.albumId} onClose={onClose} />
+      ) : null}
+
       <ConfirmationModal
         isOpen={request?.kind === "delete"}
         onClose={onClose}
@@ -84,6 +92,7 @@ export function LibraryFileFlow({ request, onClose, onStarted }: LibraryFileFlow
         title={deleting?.title ?? ""}
         message={deleting?.message ?? ""}
         confirmText={deleting?.confirm}
+        confirmDisabled={deletePreview.isLoading}
         variant="danger"
       />
 

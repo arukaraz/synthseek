@@ -87,7 +87,7 @@ function createAlbum(overrides?: Partial<LibraryAlbumItem>): LibraryAlbumItem {
   };
 }
 
-const fileActions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn() };
+const fileActions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() };
 
 function makeProps(shell?: Partial<LibraryViewShell>): Omit<AlbumsViewModeProps, "selection"> {
   return {

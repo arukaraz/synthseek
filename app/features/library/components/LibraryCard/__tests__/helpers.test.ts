@@ -44,6 +44,10 @@ describe("albumMetaLine", () => {
     expect(albumMetaLine(null, "", ["Music"])).toBe("Music");
     expect(albumMetaLine(null, null, [])).toBeNull();
   });
+
+  it("puts the edition's song count first when given one", () => {
+    expect(albumMetaLine(2006, "FLAC", [], "14 songs")).toBe("14 songs · 2006 · FLAC");
+  });
 });
 
 describe("mosaicTiles", () => {

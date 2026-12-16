@@ -4,7 +4,7 @@ import { useAlbumDetail } from "@hooks/api/queries/content-detail";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { deriveTrackStatusCounts, failedToLoad } from "../helpers";
+import { deriveTrackStatusCounts, failedToLoad, tracklistCountLabel } from "../helpers";
 import { DetailEmpty, DetailSection } from "../components/DetailSection";
 import { Tracklist } from "../components/Tracklist";
 import type { AlbumDetailWidgetProps } from "../types";
@@ -15,10 +15,9 @@ function AlbumDetailWidgetComponent({ catalogAlbumId }: AlbumDetailWidgetProps) 
   const { data, isLoading } = query;
 
   const tracks = data?.tracks ?? [];
-  const { completeCount } = deriveTrackStatusCounts(tracks);
+  const counts = deriveTrackStatusCounts(tracks);
 
-  const count =
-    data && tracks.length > 0 ? t("tracklistCount", { inLibrary: completeCount, total: tracks.length }) : undefined;
+  const count = data && tracks.length > 0 ? tracklistCountLabel(counts, t) : undefined;
 
   return (
     <DetailSection

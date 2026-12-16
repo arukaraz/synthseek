@@ -24,6 +24,7 @@ const defaultAlbum: Omit<Album, "id"> = {
   auto_imported: false,
   destination_path_id: null,
   requested: true,
+  edition_pinned: false,
   requested_at: new Date("2024-01-01T00:00:00Z"),
   created_at: new Date("2024-01-01T00:00:00Z"),
   updated_at: new Date("2024-01-01T00:00:00Z"),

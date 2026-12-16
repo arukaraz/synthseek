@@ -15,11 +15,22 @@ const spies = vi.hoisted(() => {
     toastWarning: vi.fn(),
     toastInfo: vi.fn(),
     toastError: vi.fn(),
+    toastSuccess: vi.fn(),
+    refreshLibrary: vi.fn(),
   };
 });
 
 vi.mock("sonner", () => ({
-  toast: { warning: spies.toastWarning, info: spies.toastInfo, error: spies.toastError },
+  toast: {
+    warning: spies.toastWarning,
+    info: spies.toastInfo,
+    error: spies.toastError,
+    success: spies.toastSuccess,
+  },
+}));
+
+vi.mock("@hooks/api/queries/useLibraryFiles", () => ({
+  useRefreshLibraryAfterFileJob: () => spies.refreshLibrary,
 }));
 
 vi.mock("@modules/errors", () => ({ errorToast: spies.errorToast }));
@@ -90,11 +101,39 @@ describe.each([
     expect(spies.toastWarning).toHaveBeenCalledWith("That library path is not available right now.");
   });
 
+  it("says the album was removed, and refreshes the library, when only the album left", () => {
+    renderHook(() => useHook());
+    optionsOf(name).onSuccess?.({ outcome: "album_removed" });
+
+    expect(spies.toastSuccess).toHaveBeenCalledWith("Album removed. Its songs stay in your library.");
+    expect(spies.refreshLibrary).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateStatus).not.toHaveBeenCalled();
+  });
+
+  it("does not refresh the library when the job only started", () => {
+    renderHook(() => useHook());
+    optionsOf(name).onSuccess?.({ outcome: "started" });
+
+    expect(spies.refreshLibrary).not.toHaveBeenCalled();
+  });
+
   it("hands a transport failure to the shared error toast", () => {
     renderHook(() => useHook());
     const error = new Error("boom");
     optionsOf(name).onError?.(error);
 
     expect(spies.errorToast).toHaveBeenCalledWith(error);
+  });
+});
+
+describe("the delete mutation when only shared songs moved", () => {
+  it("says the shared songs stay on the other album and refreshes the library", () => {
+    renderHook(() => useDeleteLibraryFiles());
+    optionsOf("delete").onSuccess?.({ outcome: "songs_kept" });
+
+    expect(spies.toastSuccess).toHaveBeenCalledWith(
+      "The songs this album shares with another one stay there, with their files."
+    );
+    expect(spies.refreshLibrary).toHaveBeenCalledTimes(1);
   });
 });

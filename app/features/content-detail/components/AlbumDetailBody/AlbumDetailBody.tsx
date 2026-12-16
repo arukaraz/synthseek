@@ -36,7 +36,7 @@ function AlbumDetailBodyComponent({ target, onClose, onNavigate, showInLibraryPi
     requestedTrackCount: counts.requestedCount,
     failedTrackCount: counts.failedCount,
     libraryTrackCount: counts.completeCount,
-    totalTracks: tracks.length,
+    totalTracks: counts.listedCount,
   });
 
   const requestWith = useCallback(
@@ -85,10 +85,10 @@ function AlbumDetailBodyComponent({ target, onClose, onNavigate, showInLibraryPi
         showRequest={!failedToLoad(albumQuery)}
         onRequest={handleRequest}
         onCustomizeRequest={handleCustomizeRequest}
-        onPlay={counts.completeCount > 0 ? handlePlay : undefined}
-        onShuffle={counts.completeCount > 0 ? handleShuffle : undefined}
-        onStartRadio={counts.completeCount > 0 ? handleStartRadio : undefined}
-        onEnqueue={counts.completeCount > 0 ? handleEnqueue : undefined}
+        onPlay={counts.playableCount > 0 ? handlePlay : undefined}
+        onShuffle={counts.playableCount > 0 ? handleShuffle : undefined}
+        onStartRadio={counts.playableCount > 0 ? handleStartRadio : undefined}
+        onEnqueue={counts.playableCount > 0 ? handleEnqueue : undefined}
         onSubtitleClick={handleArtistNavigate}
         socials={EMPTY_SOCIALS}
         statsSlot={statsSlot}

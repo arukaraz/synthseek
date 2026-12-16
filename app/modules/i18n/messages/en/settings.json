@@ -2844,6 +2844,40 @@
       "options": { "shortest": "Shortest", "longest": "Longest" }
     }
   },
+  "editionChanges": {
+    "title": "Edition changes",
+    "description": "Albums whose songs moved to another edition.",
+    "note": "Your files stay where they are. Only the album they show under changes.",
+    "empty": "No album has changed edition.",
+    "loading": "Loading the edition changes",
+    "failed": "The edition changes could not be loaded.",
+    "columns": {
+      "toggle": "Songs moved",
+      "album": "Album",
+      "was": "Was on",
+      "now": "Now on",
+      "songs": "Songs",
+      "why": "Why",
+      "actions": "Actions"
+    },
+    "why": {
+      "arrival": "A new file arrived",
+      "library_check": "Library check",
+      "chosen": "Chosen by you"
+    },
+    "edition_one": "{{name}} ({{count}} song)",
+    "edition_other": "{{name}} ({{count}} songs)",
+    "fromTo": "From {{from}} to {{to}}",
+    "summary_one": "{{count}} song · {{why}} · {{when}}",
+    "summary_other": "{{count}} songs · {{why}} · {{when}}",
+    "songsMoved": "Songs moved to {{name}}",
+    "extra": "(extra)",
+    "show": "Show the songs of {{name}}",
+    "hide": "Hide the songs of {{name}}",
+    "change": "Change…",
+    "changeShort": "Change",
+    "changeLabel": "Change the edition of {{name}}"
+  },
   "coverArt": {
     "title": "Cover art",
     "description": "A song Synthseek downloads gets its album cover written inside the file. A song that was already in your library may carry none. This writes the album cover into the linked songs that have none, and never replaces a cover a file already carries.",

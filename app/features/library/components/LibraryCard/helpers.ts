@@ -54,9 +54,11 @@ export function cardInitials(name: string): string {
 export function albumMetaLine(
   year: number | null,
   quality: string | null,
-  pathLabels: readonly string[]
+  pathLabels: readonly string[],
+  editionSongs: string | null = null
 ): string | null {
   const parts: string[] = [];
+  if (editionSongs !== null) parts.push(editionSongs);
   if (year !== null) parts.push(String(year));
   if (quality) parts.push(quality);
   parts.push(...pathLabels);

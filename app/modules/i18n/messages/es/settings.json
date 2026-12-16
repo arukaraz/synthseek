@@ -2847,6 +2847,40 @@
       "options": { "shortest": "Más corta", "longest": "Más larga" }
     }
   },
+  "editionChanges": {
+    "title": "Cambios de edición",
+    "description": "Álbumes cuyas canciones pasaron a otra edición.",
+    "note": "Tus archivos se quedan donde están. Solo cambia el álbum bajo el que aparecen.",
+    "empty": "Ningún álbum ha cambiado de edición.",
+    "loading": "Cargando los cambios de edición",
+    "failed": "No se pudieron cargar los cambios de edición.",
+    "columns": {
+      "toggle": "Canciones movidas",
+      "album": "Álbum",
+      "was": "Estaba en",
+      "now": "Ahora en",
+      "songs": "Canciones",
+      "why": "Motivo",
+      "actions": "Acciones"
+    },
+    "why": {
+      "arrival": "Llegó un archivo nuevo",
+      "library_check": "Revisión de la biblioteca",
+      "chosen": "Elegido por ti"
+    },
+    "edition_one": "{{name}} ({{count}} canción)",
+    "edition_other": "{{name}} ({{count}} canciones)",
+    "fromTo": "De {{from}} a {{to}}",
+    "summary_one": "{{count}} canción · {{why}} · {{when}}",
+    "summary_other": "{{count}} canciones · {{why}} · {{when}}",
+    "songsMoved": "Canciones movidas a {{name}}",
+    "extra": "(extra)",
+    "show": "Mostrar las canciones de {{name}}",
+    "hide": "Ocultar las canciones de {{name}}",
+    "change": "Cambiar…",
+    "changeShort": "Cambiar",
+    "changeLabel": "Cambiar la edición de {{name}}"
+  },
   "coverArt": {
     "title": "Carátulas",
     "description": "Una canción que Synthseek descarga recibe la carátula de su álbum dentro del archivo. Una que ya estaba en tu biblioteca puede no traer ninguna. Esto escribe la carátula del álbum en las canciones enlazadas que no tienen, y nunca reemplaza la que un archivo ya trae.",

@@ -395,6 +395,23 @@ export function trackFileTarget(item: LibraryTrackItem): LibraryFileTarget {
   };
 }
 
+function albumNameKey(item: LibraryAlbumItem): string {
+  return `${item.artist.trim().toLowerCase()}\u0000${item.name.trim().toLowerCase()}`;
+}
+
+export function sameNameAlbumIds(items: readonly LibraryAlbumItem[]): Set<string> {
+  const byName = new Map<string, string[]>();
+  for (const item of items) {
+    const key = albumNameKey(item);
+    byName.set(key, [...(byName.get(key) ?? []), item.id]);
+  }
+  const shared = new Set<string>();
+  for (const ids of byName.values()) {
+    if (ids.length > 1) for (const id of ids) shared.add(id);
+  }
+  return shared;
+}
+
 export function albumFileTarget(item: LibraryAlbumItem): LibraryFileTarget {
   return { scope: "album", albumId: item.id, name: item.name, pathIds: item.libraryPaths.map((path) => path.id) };
 }

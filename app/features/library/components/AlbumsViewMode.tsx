@@ -13,6 +13,7 @@ import {
   applySelectionShortcut,
   buildAlbumsInput,
   rangePreviewTone,
+  sameNameAlbumIds,
   shellCardChrome,
   shellListsRows,
 } from "../helpers";
@@ -44,6 +45,7 @@ export function AlbumsViewMode({ controller, shell, selection, fileActions }: Al
 
   const items = useMemo(() => query.items ?? [], [query.items]);
   const orderedIds = useMemo(() => items.map((item) => item.id), [items]);
+  const sameName = useMemo(() => sameNameAlbumIds(items), [items]);
   const preview = previewId ? selection.rangeTo(orderedIds, previewId) : null;
   const previewTone = rangePreviewTone(preview);
   const selecting = selection.selectedCount > 0 || shell.selectMode;
@@ -101,7 +103,11 @@ export function AlbumsViewMode({ controller, shell, selection, fileActions }: Al
         return (
           <LibraryListRow
             title={item.name}
-            subtitle={joinMeta([item.artist, item.year])}
+            subtitle={joinMeta([
+              item.artist,
+              sameName.has(item.id) ? t("library:page.counts.editionSongs", { count: item.total_tracks }) : null,
+              item.year,
+            ])}
             openLabel={t("contentDetail:openDetail", { name: item.name })}
             selectLabel={t("library:page.selection.selectAlbum", { name: item.name })}
             artwork={<CardArtwork src={item.album_art} name={item.name} sizes="56px" />}
@@ -117,6 +123,7 @@ export function AlbumsViewMode({ controller, shell, selection, fileActions }: Al
         <AlbumCard
           item={item}
           showLibraryPaths={showLibraryPaths}
+          showEditionSongs={sameName.has(item.id)}
           chrome={chrome}
           onPlay={
             chrome === "bare" ? undefined : () => playEntity({ kind: "album", albumExternalId: item.external_id })
@@ -142,6 +149,7 @@ export function AlbumsViewMode({ controller, shell, selection, fileActions }: Al
       orderedIds,
       trackRow,
       showLibraryPaths,
+      sameName,
       chrome,
       asRows,
       shell,

@@ -17,6 +17,10 @@ vi.mock("../EditionsCard", () => ({
   EditionsCard: () => <section data-testid="editions" />,
 }));
 
+vi.mock("../EditionChangesCard", () => ({
+  EditionChangesCard: () => <section data-testid="edition-changes" />,
+}));
+
 vi.mock("../AudioAnalysisCard", () => ({
   AudioAnalysisCard: () => <section data-testid="audio-analysis" />,
 }));
@@ -54,10 +58,10 @@ describe("LibrarySection", () => {
 });
 
 describe("LibraryScanSection", () => {
-  it("shows the scan first, then cover art and album editions, and audio analysis last", () => {
+  it("shows the scan first, then cover art, album editions and their changes, and audio analysis last", () => {
     render(<LibraryScanSection />);
 
-    expect(sectionIds()).toEqual(["library-scan", "cover-art", "editions", "audio-analysis"]);
+    expect(sectionIds()).toEqual(["library-scan", "cover-art", "editions", "edition-changes", "audio-analysis"]);
   });
 
   it("leaves the page heading to the library tabs", () => {

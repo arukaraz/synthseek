@@ -13,6 +13,10 @@ export function useLibraryMovePreview(input: MovePreviewInput | null) {
   return trpc.library.files.previewMove.useQuery(input ?? skipToken, { staleTime: 0 });
 }
 
+export function useLibraryDeletePreview(albumIds: string[] | null) {
+  return trpc.library.files.previewDelete.useQuery(albumIds === null ? skipToken : { albumIds }, { staleTime: 0 });
+}
+
 export function useLibraryFilesStatus(enabled: boolean, watching: boolean) {
   return trpc.library.files.status.useQuery(undefined, {
     enabled,

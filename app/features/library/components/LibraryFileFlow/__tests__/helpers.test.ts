@@ -5,6 +5,7 @@ import type { LibraryFilesStatus, LibraryPathRecord } from "@hooks/api/queries/l
 import type { LibraryFileJob, LibraryFileTarget } from "../../../types";
 import {
   deleteCopy,
+  deleteCopyFor,
   fileBulkActions,
   fileJobSummary,
   fileMenuActions,
@@ -127,11 +128,13 @@ describe("fileMenuActions", () => {
   const track: LibraryFileTarget = { scope: "track", trackId: "t1", title: "Song", pathIds: ["music"] };
 
   it("offers a member nothing", () => {
-    expect(fileMenuActions(track, { canMove: true, openMove: vi.fn(), openDelete: vi.fn() }, false)).toEqual([]);
+    expect(
+      fileMenuActions(track, { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() }, false)
+    ).toEqual([]);
   });
 
   it("offers an admin move then a danger delete, each opening the shared flow with the target", () => {
-    const actions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn() };
+    const actions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() };
     const [move, remove] = fileMenuActions(track, actions, true);
 
     expect(move?.label).toBe("Move to path…");
@@ -148,7 +151,11 @@ describe("fileMenuActions", () => {
 
   it("drops move when moving is unavailable and disables both for an item with nothing in the library", () => {
     const outside: LibraryFileTarget = { ...track, pathIds: [] };
-    const actions = fileMenuActions(outside, { canMove: false, openMove: vi.fn(), openDelete: vi.fn() }, true);
+    const actions = fileMenuActions(
+      outside,
+      { canMove: false, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
+      true
+    );
 
     expect(actions.map((action) => action.key)).toEqual(["delete"]);
     expect(actions[0]?.disabled).toBe(true);
@@ -156,11 +163,60 @@ describe("fileMenuActions", () => {
   });
 });
 
+describe("fileMenuActions for an album", () => {
+  const album: LibraryFileTarget = { scope: "album", albumId: "a1", name: "Talk That Talk", pathIds: ["music"] };
+
+  it("puts Change album edition first in the separated group, ahead of move and delete", () => {
+    const actions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() };
+    const [edition, move, remove] = fileMenuActions(album, actions, true);
+
+    expect([edition?.key, move?.key, remove?.key]).toEqual(["edition", "move", "delete"]);
+    expect(edition?.label).toBe("Change album edition…");
+    expect([edition?.separated, move?.separated, remove?.separated]).toEqual([true, false, false]);
+
+    edition?.onSelect();
+
+    expect(actions.openEdition).toHaveBeenCalledWith(album);
+  });
+
+  it("keeps the edition action when moving is unavailable and still separates only once", () => {
+    const actions = fileMenuActions(
+      album,
+      { canMove: false, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
+      true
+    );
+
+    expect(actions.map((action) => action.key)).toEqual(["edition", "delete"]);
+    expect(actions.map((action) => action.separated)).toEqual([true, false]);
+  });
+
+  it("offers a member no edition action", () => {
+    const actions = fileMenuActions(
+      album,
+      { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
+      false
+    );
+
+    expect(actions).toEqual([]);
+  });
+
+  it("does not offer it for a track", () => {
+    const track: LibraryFileTarget = { scope: "track", trackId: "t1", title: "Song", pathIds: ["music"] };
+    const actions = fileMenuActions(
+      track,
+      { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
+      true
+    );
+
+    expect(actions.map((action) => action.key)).toEqual(["move", "delete"]);
+  });
+});
+
 describe("fileBulkActions", () => {
   const target: LibraryFileTarget = { scope: "albums", albumIds: ["a", "b"], pathIds: ["music"] };
 
   it("offers move then delete with the eligible count, each opening the shared flow with the target", () => {
-    const actions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn() };
+    const actions = { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() };
     const [move, remove] = fileBulkActions(target, 2, actions);
 
     expect(move?.label).toBe("Move to path…");
@@ -175,11 +231,18 @@ describe("fileBulkActions", () => {
   });
 
   it("offers nothing when no selected item is in the library", () => {
-    expect(fileBulkActions(target, 0, { canMove: true, openMove: vi.fn(), openDelete: vi.fn() })).toEqual([]);
+    expect(
+      fileBulkActions(target, 0, { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() })
+    ).toEqual([]);
   });
 
   it("leaves move out when the library has nowhere else to move to", () => {
-    const actions = fileBulkActions(target, 2, { canMove: false, openMove: vi.fn(), openDelete: vi.fn() });
+    const actions = fileBulkActions(target, 2, {
+      canMove: false,
+      openMove: vi.fn(),
+      openDelete: vi.fn(),
+      openEdition: vi.fn(),
+    });
 
     expect(actions.map((action) => action.label)).toEqual(["Delete files"]);
   });
@@ -216,6 +279,54 @@ describe("deleteCopy", () => {
 
     expect(copy.title).toBe("Delete the files of 2 albums?");
     expect(copy.confirm).toBe("Delete files");
+  });
+});
+
+describe("deleteCopyFor", () => {
+  const album: LibraryFileTarget = { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: [] };
+
+  it("keeps today's text while the preview is unknown or nothing stays", () => {
+    expect(deleteCopyFor(album, undefined)).toEqual(deleteCopy(album));
+    expect(deleteCopyFor(album, { staying: 0, leaving: 4 })).toEqual(deleteCopy(album));
+  });
+
+  it("says which songs stay and how many files go to the recycle bin", () => {
+    const copy = deleteCopyFor(album, { staying: 2, leaving: 9 });
+
+    expect(copy.title).toBe("Delete the files of “Talk That Talk”?");
+    expect(copy.message).toBe(
+      "2 songs are also on another album in your library and stay, with their files. 9 files move to the recycle bin."
+    );
+    expect(copy.confirm).toBe("Delete files");
+  });
+
+  it("speaks of one song and one file in the singular", () => {
+    expect(deleteCopyFor(album, { staying: 1, leaving: 1 }).message).toBe(
+      "1 song is also on another album in your library and stays, with its file. 1 file moves to the recycle bin."
+    );
+  });
+
+  it("turns into removing the album when no file is deleted", () => {
+    const copy = deleteCopyFor(album, { staying: 11, leaving: 0 });
+
+    expect(copy.title).toBe("Remove “Talk That Talk” from your library?");
+    expect(copy.message).toBe(
+      "11 songs are also on another album in your library and stay, with their files. No file is deleted: only this album leaves the library."
+    );
+    expect(copy.confirm).toBe("Remove album");
+  });
+
+  it("counts the albums of a bulk selection when none of their files is deleted", () => {
+    const copy = deleteCopyFor({ scope: "albums", albumIds: ["a", "b"], pathIds: [] }, { staying: 5, leaving: 0 });
+
+    expect(copy.title).toBe("Remove 2 albums from your library?");
+    expect(copy.confirm).toBe("Remove albums");
+  });
+
+  it("does not speak of albums when deleting tracks", () => {
+    const tracks: LibraryFileTarget = { scope: "tracks", trackIds: ["a", "b"], pathIds: [] };
+
+    expect(deleteCopyFor(tracks, { staying: 2, leaving: 0 })).toEqual(deleteCopy(tracks));
   });
 });
 

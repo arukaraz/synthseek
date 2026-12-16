@@ -159,7 +159,7 @@ export type LibraryFileTarget =
   | { scope: "albums"; albumIds: string[]; pathIds: string[] };
 
 export interface LibraryFileRequest {
-  kind: "move" | "delete";
+  kind: "move" | "delete" | "edition";
   target: LibraryFileTarget;
 }
 
@@ -175,6 +175,7 @@ export interface LibraryFileActions {
   canMove: boolean;
   openMove: (target: LibraryFileTarget) => void;
   openDelete: (target: LibraryFileTarget) => void;
+  openEdition: (target: LibraryFileTarget) => void;
 }
 
 export interface OriginChipProps {

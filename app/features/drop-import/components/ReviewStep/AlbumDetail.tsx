@@ -84,7 +84,7 @@ export function AlbumDetail({ album, desk }: AlbumDetailProps) {
       {head}
       {data.editions.length > 1 ? (
         <>
-          <div className={sectionHeader()}>{t("dropImport.album.whichVersion")}</div>
+          <div className={sectionHeader()}>{t("dropImport.album.whichEdition")}</div>
           <div className={resultList()}>
             {data.editions.map((edition) => (
               <AlbumEditionRow

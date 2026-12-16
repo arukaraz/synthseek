@@ -28,6 +28,7 @@ import {
   preloadedTrack,
   showsInLibraryPill,
   trackRequestItem,
+  tracklistCountLabel,
   unrequestedTracks,
   visibleFacts,
 } from "../helpers";
@@ -79,6 +80,7 @@ function createTracklistTrack(overrides?: Partial<TracklistTrack>): TracklistTra
     slskd_request_id: null,
     status: null,
     failureReason: null,
+    extra: false,
     ...overrides,
   };
 }
@@ -338,7 +340,14 @@ describe("content-detail helpers", () => {
         createTracklistTrack({ status: "failed" }),
       ];
       const counts = deriveTrackStatusCounts(tracks);
-      expect(counts).toEqual({ completeCount: 21, failedCount: 1, requestedCount: 21 });
+      expect(counts).toEqual({
+        completeCount: 21,
+        failedCount: 1,
+        requestedCount: 21,
+        listedCount: 22,
+        extraCount: 0,
+        playableCount: 21,
+      });
       expect(
         computeRequestState({
           requestedTrackCount: counts.requestedCount,
@@ -352,7 +361,14 @@ describe("content-detail helpers", () => {
     it("counts an all-complete album and feeds inLibrary", () => {
       const tracks = Array.from({ length: 12 }, () => createTracklistTrack({ status: "complete" }));
       const counts = deriveTrackStatusCounts(tracks);
-      expect(counts).toEqual({ completeCount: 12, failedCount: 0, requestedCount: 12 });
+      expect(counts).toEqual({
+        completeCount: 12,
+        failedCount: 0,
+        requestedCount: 12,
+        listedCount: 12,
+        extraCount: 0,
+        playableCount: 12,
+      });
       expect(
         computeRequestState({
           requestedTrackCount: counts.requestedCount,
@@ -366,7 +382,14 @@ describe("content-detail helpers", () => {
     it("counts a catalog tracklist with null statuses and feeds request", () => {
       const tracks = Array.from({ length: 10 }, () => createTracklistTrack({ status: null }));
       const counts = deriveTrackStatusCounts(tracks);
-      expect(counts).toEqual({ completeCount: 0, failedCount: 0, requestedCount: 0 });
+      expect(counts).toEqual({
+        completeCount: 0,
+        failedCount: 0,
+        requestedCount: 0,
+        listedCount: 10,
+        extraCount: 0,
+        playableCount: 0,
+      });
       expect(
         computeRequestState({
           requestedTrackCount: counts.requestedCount,
@@ -388,6 +411,27 @@ describe("content-detail helpers", () => {
         completeCount: 1,
         failedCount: 1,
         requestedCount: 3,
+        listedCount: 4,
+        extraCount: 0,
+        playableCount: 1,
+      });
+    });
+
+    it("keeps an extra song out of the album's counts but lets it play", () => {
+      const tracks = [
+        createTracklistTrack({ status: "complete" }),
+        createTracklistTrack({ status: "complete" }),
+        ...Array.from({ length: 11 }, () => createTracklistTrack({ status: null })),
+        createTracklistTrack({ status: "complete", extra: true }),
+      ];
+      const counts = deriveTrackStatusCounts(tracks);
+      expect(counts).toEqual({
+        completeCount: 2,
+        failedCount: 0,
+        requestedCount: 2,
+        listedCount: 13,
+        extraCount: 1,
+        playableCount: 3,
       });
     });
 
@@ -397,7 +441,30 @@ describe("content-detail helpers", () => {
         completeCount: 1,
         failedCount: 0,
         requestedCount: 1,
+        listedCount: 2,
+        extraCount: 0,
+        playableCount: 1,
       });
+    });
+  });
+
+  describe("tracklistCountLabel", () => {
+    const labels = (key: string, options?: Record<string, unknown>): string =>
+      `${key}|${options?.inLibrary}|${options?.total}|${options?.count}`;
+    const countT = labels as unknown as TFunction<"contentDetail">;
+
+    it("keeps the plain counter when the album has no extra", () => {
+      const counts = deriveTrackStatusCounts([createTracklistTrack({ status: "complete" })]);
+      expect(tracklistCountLabel(counts, countT)).toBe("tracklistCount|1|1|undefined");
+    });
+
+    it("names the extras apart and leaves them out of the numbers", () => {
+      const counts = deriveTrackStatusCounts([
+        createTracklistTrack({ status: "complete" }),
+        createTracklistTrack({ status: null }),
+        createTracklistTrack({ status: "complete", extra: true }),
+      ]);
+      expect(tracklistCountLabel(counts, countT)).toBe("tracklistCountWithExtra|1|2|1");
     });
   });
 
@@ -561,6 +628,7 @@ describe("content-detail helpers", () => {
         slskd_request_id: null,
         status: null,
         failureReason: null,
+        extra: false,
       });
     });
 

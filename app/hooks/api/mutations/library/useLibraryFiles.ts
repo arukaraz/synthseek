@@ -2,6 +2,7 @@ import type { inferRouterOutputs } from "@trpc/server";
 import { toast } from "sonner";
 
 import type { AppRouter } from "@api/__generated__/types";
+import { useRefreshLibraryAfterFileJob } from "@hooks/api/queries/useLibraryFiles";
 import i18n from "@locale";
 import { errorToast } from "@modules/errors";
 import { trpc } from "@utils/trpc";
@@ -24,14 +25,22 @@ function announceRefusal(result: FileJobStart): void {
     case "target_unavailable":
       toast.warning(i18n.t("library:files.outcome.targetUnavailable"));
       return;
+    case "album_removed":
+      toast.success(i18n.t("library:files.outcome.albumRemoved"));
+      return;
+    case "songs_kept":
+      toast.success(i18n.t("library:files.outcome.songsKept"));
+      return;
   }
 }
 
 export function useMoveLibraryFiles() {
   const utils = trpc.useUtils();
+  const refresh = useRefreshLibraryAfterFileJob();
   return trpc.library.files.move.useMutation({
     onSuccess: (result) => {
       if (result.outcome === "started") void utils.library.files.status.invalidate();
+      if (result.outcome === "album_removed") refresh();
       announceRefusal(result);
     },
     onError: (error) => errorToast(error),
@@ -40,9 +49,11 @@ export function useMoveLibraryFiles() {
 
 export function useDeleteLibraryFiles() {
   const utils = trpc.useUtils();
+  const refresh = useRefreshLibraryAfterFileJob();
   return trpc.library.files.delete.useMutation({
     onSuccess: (result) => {
       if (result.outcome === "started") void utils.library.files.status.invalidate();
+      if (result.outcome === "album_removed" || result.outcome === "songs_kept") refresh();
       announceRefusal(result);
     },
     onError: (error) => errorToast(error),

@@ -1,5 +1,7 @@
 import type { ParseKeys } from "i18next";
 
+import type { EditionChange } from "@hooks/api/queries/library/types";
+
 import type {
   LibraryScanOutcome,
   ConditionValueKind,
@@ -101,6 +103,12 @@ export const FIELD_KIND: Readonly<Record<RuleField, ConditionValueKind>> = {
   year: "number",
   request_type: "requestType",
   track_count: "number",
+};
+
+export const EDITION_CHANGE_WHY_KEYS: Readonly<Record<EditionChange["reason"], ParseKeys<"settings">>> = {
+  arrival: "editionChanges.why.arrival",
+  library_check: "editionChanges.why.library_check",
+  chosen: "editionChanges.why.chosen",
 };
 
 export const RULE_QUALITIES: readonly RuleQuality[] = ["lossless", "lossy"];

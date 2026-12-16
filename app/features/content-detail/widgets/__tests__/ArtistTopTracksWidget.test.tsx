@@ -53,6 +53,7 @@ function track(externalId: string, status: TracklistTrack["status"]): TracklistT
     slskd_request_id: null,
     status,
     failureReason: null,
+    extra: false,
   };
 }
 

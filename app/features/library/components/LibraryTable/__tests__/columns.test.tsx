@@ -51,7 +51,7 @@ function columnsWith(showLibraryPath: boolean) {
     onPlay: vi.fn(),
     onEnqueue: vi.fn(async () => true),
     onSearchBetterQuality: vi.fn(),
-    fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn() },
+    fileActions: { canMove: true, openMove: vi.fn(), openDelete: vi.fn(), openEdition: vi.fn() },
     localActions: { openFind: vi.fn(), openTags: vi.fn() },
     showLibraryPath,
   });

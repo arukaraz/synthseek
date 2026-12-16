@@ -414,7 +414,9 @@
       "playlists_one": "{{count}} Playlist",
       "playlists_other": "{{count}} Playlists",
       "stations_one": "{{count}} Sender",
-      "stations_other": "{{count}} Sender"
+      "stations_other": "{{count}} Sender",
+      "editionSongs_one": "{{count}} Song",
+      "editionSongs_other": "{{count}} Songs"
     },
     "shelf": {
       "title": "Bibliothek",
@@ -529,6 +531,7 @@
       "addToQueue": "Zur Warteschlange hinzufügen",
       "removeFromQueue": "Aus der Warteschlange entfernen",
       "moveToPath": "In anderen Pfad verschieben…",
+      "changeEdition": "Albumedition ändern…",
       "deleteFile": "Datei löschen",
       "deleteFiles": "Dateien löschen",
       "findInCatalog": "Im Katalog finden",
@@ -695,7 +698,17 @@
       "messageOne": "Die Datei kommt in den Papierkorb und der Titel verlässt die Bibliothek und seine Playlists.",
       "messageMany": "Die Dateien kommen in den Papierkorb und die Titel verlassen die Bibliothek und ihre Playlists.",
       "confirmOne": "Datei löschen",
-      "confirmMany": "Dateien löschen"
+      "confirmMany": "Dateien löschen",
+      "stays_one": "{{count}} Titel ist auch auf einem anderen Album deiner Bibliothek und bleibt samt Datei erhalten.",
+      "stays_other": "{{count}} Titel sind auch auf einem anderen Album deiner Bibliothek und bleiben samt Dateien erhalten.",
+      "leaves_one": "{{count}} Datei kommt in den Papierkorb.",
+      "leaves_other": "{{count}} Dateien kommen in den Papierkorb.",
+      "leavesNone": "Es wird keine Datei gelöscht: Nur dieses Album verlässt die Bibliothek.",
+      "removeTitleAlbum": "„{{name}}“ aus deiner Bibliothek entfernen?",
+      "removeTitleAlbums_one": "{{count}} Album aus deiner Bibliothek entfernen?",
+      "removeTitleAlbums_other": "{{count}} Alben aus deiner Bibliothek entfernen?",
+      "confirmRemove_one": "Album entfernen",
+      "confirmRemove_other": "Alben entfernen"
     },
     "progress": {
       "move": "Wird nach {{label}} verschoben",
@@ -709,7 +722,9 @@
       "busy": "Gerade läuft eine andere Bibliotheksaufgabe. Versuche es erneut, wenn sie fertig ist.",
       "nothingToDo": "Nichts zu tun: Keiner dieser Titel hat eine Datei in der Bibliothek.",
       "notFound": "Diesen Bibliothekspfad gibt es nicht mehr.",
-      "targetUnavailable": "Dieser Bibliothekspfad ist gerade nicht verfügbar."
+      "targetUnavailable": "Dieser Bibliothekspfad ist gerade nicht verfügbar.",
+      "albumRemoved": "Album entfernt. Seine Titel bleiben in deiner Bibliothek.",
+      "songsKept": "Die Titel, die dieses Album mit einem anderen teilt, bleiben dort, mit ihren Dateien."
     },
     "result": {
       "moved_one": "{{count}} Titel nach {{label}} verschoben",
@@ -733,6 +748,25 @@
       "RECYCLE_FAILED": "die Datei konnte nicht in den Papierkorb",
       "LIBRARY_NOT_UPDATED": "die Datei liegt im Papierkorb, aber die Bibliothek konnte nicht aktualisiert werden"
     }
+  },
+  "editionDialog": {
+    "title": "Albumedition ändern",
+    "description": "Wähle die Edition, zu der deine Dateien gehören. Deine Dateien bleiben, wo sie sind.",
+    "current": "Dort sind sie jetzt",
+    "explicit": "Explizit",
+    "loading": "Die Editionen dieses Albums werden geladen",
+    "empty": "Der Katalog führt im Moment keine Edition dieses Albums auf.",
+    "failed": "Die Editionen konnten nicht geladen werden",
+    "failedHint": "Versuche es gleich noch einmal.",
+    "retry": "Erneut versuchen",
+    "notOnEdition_one": "{{count}} Datei ist nicht auf dieser Edition",
+    "notOnEdition_other": "{{count}} Dateien sind nicht auf dieser Edition",
+    "staysAsExtra_one": "Sie bleibt in der Songliste des Albums, als Extra markiert. Es wird keine Datei verschoben oder umbenannt.",
+    "staysAsExtra_other": "Sie bleiben in der Songliste des Albums, als Extra markiert. Es wird keine Datei verschoben oder umbenannt.",
+    "staysWithAlbum": "Bleibt beim Album",
+    "extra": "Extra",
+    "sameSong": "gleicher Song",
+    "confirm": "Diese Edition verwenden"
   },
   "playlists": {
     "smartOrigin": "Smart · {{origin}}",
@@ -1064,7 +1098,7 @@
       "haveFile": "{{fits}} von {{total}} Songs haben eine Datei",
       "haveFileComplete": "{{fits}} von {{total}} Songs haben eine Datei, vollständig",
       "loadError": "Dieses Album konnte nicht geladen werden.",
-      "whichVersion": "Welche Version des Albums",
+      "whichEdition": "Welche Edition des Albums",
       "editionFit": "{{matched}} von {{total}} passen",
       "misfit": "Sie dauert {{length}} und passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
       "misfitPlain": "Sie passt zu keinem Song dieses Albums. Wähle unten ihren Song oder behandle sie als eigenen Song.",
@@ -1124,7 +1158,8 @@
       "adding": "{{name}} wird hinzugefügt",
       "replacesCopy": "Sie ersetzt die Kopie, die du hattest",
       "keptCopy": "Die Kopie, die du hattest, bleibt",
-      "editionChanged": "Albumversion geändert",
+      "editionChanged": "Albumedition geändert",
+      "editionUnchanged": "Nichts verschoben: Diese Edition hat diese Songs schon",
       "leftAlbum": "Aus dem Album genommen",
       "albumDissolved": "Sie sind kein Album mehr",
       "numbered": "Nummeriert",

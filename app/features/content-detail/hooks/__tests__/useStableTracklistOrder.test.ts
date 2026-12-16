@@ -23,6 +23,7 @@ function track(externalId: string, status: RequestStatus): TracklistTrack {
     slskd_request_id: null,
     status,
     failureReason: null,
+    extra: false,
   };
 }
 

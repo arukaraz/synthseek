@@ -22,6 +22,7 @@ function createTrack(overrides?: Partial<TracklistTrack>): TracklistTrack {
     slskd_request_id: null,
     status: null,
     failureReason: null,
+    extra: false,
     ...overrides,
   };
 }
@@ -57,6 +58,40 @@ describe("TrackRow status", () => {
     await user.hover(trigger);
 
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Cancelled");
+  });
+});
+
+describe("TrackRow extra", () => {
+  it("explains an extra song with an info control beside its title", async () => {
+    const { user } = renderWithProviders(
+      <TrackRow
+        track={createTrack({ extra: true, status: "complete" })}
+        showArtist={false}
+        onRequest={noop}
+        onCustomizeRequest={noop}
+        onRetry={noop}
+        isRetrying={false}
+      />
+    );
+
+    await user.hover(screen.getByRole("button", { name: "Extra song, more information" }));
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("a file from this album’s folder");
+  });
+
+  it("shows no info control on a song of the edition", () => {
+    renderWithProviders(
+      <TrackRow
+        track={createTrack()}
+        showArtist={false}
+        onRequest={noop}
+        onCustomizeRequest={noop}
+        onRetry={noop}
+        isRetrying={false}
+      />
+    );
+
+    expect(screen.queryByRole("button", { name: "Extra song, more information" })).not.toBeInTheDocument();
   });
 });
 

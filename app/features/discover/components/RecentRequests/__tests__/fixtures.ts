@@ -56,6 +56,7 @@ export function createFlatTrackRow(overrides: Partial<FlatTrackRow> = {}): FlatT
     require_free_slot: false,
     source_chain: null,
     album_id: "album-1",
+    outside_tracklist: false,
     error: null,
     explicit: false,
     source: "deezer",
