@@ -52,7 +52,7 @@ describe("RequestDetail", () => {
 
   it("composes the hero and the body for a selected request", () => {
     const request = makeRequestListItem({ id: "req-1" });
-    detailQuery.data = { ...request, tracks: [makeRequestsTrack({ id: "t1" })] };
+    detailQuery.data = { ...request, tracks: [makeRequestsTrack({ id: "t1" })], linked_tracks: [] };
 
     render(<RequestDetail request={request} onBack={vi.fn()} />);
 
@@ -63,13 +63,28 @@ describe("RequestDetail", () => {
   it("hands the loaded tracks to the hero and the body alike", () => {
     const request = makeRequestListItem({ id: "req-1" });
     const track = makeRequestsTrack({ id: "t1" });
-    detailQuery.data = { ...request, tracks: [track] };
+    detailQuery.data = { ...request, tracks: [track], linked_tracks: [] };
 
     render(<RequestDetail request={request} onBack={vi.fn()} />);
 
     expect(heroSpy).toHaveBeenCalledWith([track]);
     expect(bodySpy).toHaveBeenCalledWith(
       expect.objectContaining({ tracks: [track], isResolving: false, hasFailed: false })
+    );
+  });
+
+  it("lists the songs linked from another album in their place, and keeps the hero to the request's own", () => {
+    const request = makeRequestListItem({ id: "req-1" });
+    const own = makeRequestsTrack({ id: "own", disc_number: 1, track_number: 2 });
+    const linked = makeRequestsTrack({ id: "held", disc_number: 1, track_number: 1 });
+    const home = { id: "alb-home", name: "Standard Edition" };
+    detailQuery.data = { ...request, tracks: [own], linked_tracks: [{ ...linked, home_album: home }] };
+
+    render(<RequestDetail request={request} onBack={vi.fn()} />);
+
+    expect(heroSpy).toHaveBeenCalledWith([own]);
+    expect(bodySpy).toHaveBeenCalledWith(
+      expect.objectContaining({ tracks: [linked, own], homes: new Map([["held", home]]) })
     );
   });
 
@@ -83,7 +98,11 @@ describe("RequestDetail", () => {
   });
 
   it("never hands the previously selected request's tracks to a newly selected one", () => {
-    detailQuery.data = { ...makeRequestListItem({ id: "previous" }), tracks: [makeRequestsTrack({ id: "stale" })] };
+    detailQuery.data = {
+      ...makeRequestListItem({ id: "previous" }),
+      tracks: [makeRequestsTrack({ id: "stale" })],
+      linked_tracks: [],
+    };
 
     render(<RequestDetail request={makeRequestListItem({ id: "current" })} onBack={vi.fn()} />);
 
@@ -94,7 +113,7 @@ describe("RequestDetail", () => {
   it("keeps showing a valid cached detail when a BACKGROUND refetch fails, instead of discarding it", () => {
     const request = makeRequestListItem({ id: "req-1" });
     const track = makeRequestsTrack({ id: "t1" });
-    detailQuery.data = { ...request, tracks: [track] };
+    detailQuery.data = { ...request, tracks: [track], linked_tracks: [] };
     detailQuery.isError = true;
 
     render(<RequestDetail request={request} onBack={vi.fn()} />);

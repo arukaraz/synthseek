@@ -3,7 +3,9 @@
 import { EmptyState } from "@components/ui/EmptyState";
 import { useRequestDetail } from "@hooks/api";
 import { Inbox } from "lucide-react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { detailRows } from "./helpers";
 import { RequestDetailBody } from "./RequestDetailBody";
 import { RequestDetailHero } from "./RequestDetailHero";
 import { detailContainer } from "./styles";
@@ -20,6 +22,11 @@ export function RequestDetail({ request, onBack }: RequestDetailProps) {
     contentType: request?.contentType ?? null,
   });
 
+  const isCurrent = detail?.id === request?.id && detail !== undefined && detail !== null;
+  const current = isCurrent ? detail : null;
+  const own = useMemo(() => current?.tracks ?? [], [current]);
+  const { rows, homes } = useMemo(() => detailRows(current?.tracks ?? [], current?.linked_tracks ?? []), [current]);
+
   if (!request) {
     return (
       <div className="flex h-full items-center justify-center p-8">
@@ -28,18 +35,17 @@ export function RequestDetail({ request, onBack }: RequestDetailProps) {
     );
   }
 
-  const isCurrent = detail?.id === request.id;
-  const tracks = isCurrent ? detail.tracks : [];
   const tracksUnavailable = (isError || detail === null) && !isCurrent;
   const isResolvingTracks = !tracksUnavailable && !isCurrent;
 
   return (
     <div className={detailContainer()} data-cy="request-detail">
-      <RequestDetailHero request={request} tracks={tracks} onBack={onBack} />
+      <RequestDetailHero request={request} tracks={own} onBack={onBack} />
       <RequestDetailBody
         key={request.id}
         request={request}
-        tracks={tracks}
+        tracks={rows}
+        homes={homes}
         isResolving={isResolvingTracks}
         hasFailed={tracksUnavailable}
         onRetryLoad={() => void refetch()}

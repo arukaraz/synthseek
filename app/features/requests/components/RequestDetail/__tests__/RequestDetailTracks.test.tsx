@@ -28,6 +28,7 @@ function renderTracks(tracks: TrackRequest[], overrides: Partial<Props> = {}) {
   const props: Props = {
     request,
     tracks,
+    homes: new Map(),
     visible: tracks,
     sort: null,
     onSort: vi.fn(),
@@ -154,6 +155,24 @@ describe("RequestDetailTracks selection", () => {
 
     await userEvent.click(screen.getByRole("checkbox", { name: "Select every track shown" }));
 
+    expect(props.onSelectionChange).toHaveBeenCalledWith(new Set());
+  });
+
+  it("leaves a song linked from another album out of the selection and its actions", async () => {
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition" }]]);
+    const props = renderTracks(tracks, { homes });
+
+    expect(screen.queryByRole("checkbox", { name: "Select Two" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Actions for Two" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Select every track shown" }));
+    expect(props.onSelectionChange).toHaveBeenCalledWith(new Set(["a"]));
+  });
+
+  it("counts every own song selected once the linked ones are left out", async () => {
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition" }]]);
+    const props = renderTracks(tracks, { homes, selectedIds: new Set(["a"]) });
+
+    await userEvent.click(screen.getByRole("checkbox", { name: "Select every track shown" }));
     expect(props.onSelectionChange).toHaveBeenCalledWith(new Set());
   });
 });

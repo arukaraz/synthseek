@@ -2,6 +2,7 @@ import {
   ContentType,
   RequestStatus,
   type ActiveRelease,
+  type LinkedTrack,
   type RequestContainerType,
   type RequestListItem,
   type TrackRequest,
@@ -20,6 +21,8 @@ import {
 } from "./consts";
 import type {
   BulkActionCounts,
+  DetailRows,
+  LinkedHome,
   ReleaseFigureFormat,
   TrackAction,
   TrackActionId,
@@ -97,6 +100,16 @@ function compareTracksBy(a: TrackRequest, b: TrackRequest, key: TrackSortKey, po
     case "completed":
       return new Date(a.completed_at ?? 0).getTime() - new Date(b.completed_at ?? 0).getTime();
   }
+}
+
+export function detailRows(own: TrackRequest[], linked: LinkedTrack[]): DetailRows {
+  const homes = new Map<string, LinkedHome>();
+  const borrowed = linked.map(({ home_album, ...track }) => {
+    homes.set(track.id, home_album);
+    return track;
+  });
+  const rows = [...own, ...borrowed].sort((a, b) => a.disc_number - b.disc_number || a.track_number - b.track_number);
+  return { rows, homes };
 }
 
 export function canonicalPositions(tracks: TrackRequest[]): Map<string, number> {

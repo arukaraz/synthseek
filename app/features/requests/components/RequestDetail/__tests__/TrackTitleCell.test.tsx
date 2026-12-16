@@ -13,13 +13,29 @@ vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ isAdmin: false, currentUser: { id: "user-1" } }),
 }));
 
-function renderCell(overrides: Parameters<typeof makeRequestsTrack>[0] = {}, expanded = false) {
+function renderCell(
+  overrides: Parameters<typeof makeRequestsTrack>[0] = {},
+  expanded = false,
+  home: { id: string; name: string } | null = null
+) {
   const onToggle = vi.fn();
-  render(<TrackTitleCell track={makeRequestsTrack(overrides)} expanded={expanded} onToggle={onToggle} />);
+  render(<TrackTitleCell track={makeRequestsTrack(overrides)} home={home} expanded={expanded} onToggle={onToggle} />);
   return { onToggle };
 }
 
 describe("TrackTitleCell", () => {
+  it("names the album a linked song lives on", () => {
+    renderCell({ title: "Midnight City" }, false, { id: "alb-home", name: "Hurry Up, We're Dreaming" });
+
+    expect(screen.getByText("On Hurry Up, We're Dreaming")).toBeInTheDocument();
+  });
+
+  it("names no other album for the request's own song", () => {
+    renderCell({ title: "Midnight City" });
+
+    expect(screen.queryByText(/^On /)).not.toBeInTheDocument();
+  });
+
   it("names the track and its artist inside the button that opens its details", () => {
     renderCell({ title: "Midnight City", credited_artist: "M83" });
 

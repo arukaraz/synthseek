@@ -20,6 +20,7 @@ import type { RequestDetailTracksProps } from "./types";
 export function RequestDetailTracks({
   request,
   tracks,
+  homes,
   visible,
   sort,
   onSort,
@@ -37,8 +38,9 @@ export function RequestDetailTracks({
   const showDiscHeaders = multiDisc && canonical;
   const positions = useMemo(() => canonicalPositions(tracks), [tracks]);
   const selectable = permissions.canManage;
-  const selectedVisible = visible.filter((track) => selectedIds.has(track.id)).length;
-  const allSelected = visible.length > 0 && selectedVisible === visible.length;
+  const ownVisible = visible.filter((track) => !homes.has(track.id));
+  const selectedVisible = ownVisible.filter((track) => selectedIds.has(track.id)).length;
+  const allSelected = ownVisible.length > 0 && selectedVisible === ownVisible.length;
 
   const toggleOne = (id: string, checked: boolean) => {
     const next = new Set(selectedIds);
@@ -48,7 +50,7 @@ export function RequestDetailTracks({
   };
 
   const toggleAll = () => {
-    onSelectionChange(allSelected ? new Set() : new Set(visible.map((track) => track.id)));
+    onSelectionChange(allSelected ? new Set() : new Set(ownVisible.map((track) => track.id)));
   };
 
   const columns: ColumnDef<TrackRequest>[] = [
@@ -63,13 +65,14 @@ export function RequestDetailTracks({
                 aria-label={t("bulk.selectVisible")}
               />
             ),
-            cell: (track: TrackRequest) => (
-              <Checkbox
-                checked={selectedIds.has(track.id)}
-                onCheckedChange={(checked) => toggleOne(track.id, checked === true)}
-                aria-label={t("bulk.selectTrack", { title: track.title })}
-              />
-            ),
+            cell: (track: TrackRequest) =>
+              homes.has(track.id) ? null : (
+                <Checkbox
+                  checked={selectedIds.has(track.id)}
+                  onCheckedChange={(checked) => toggleOne(track.id, checked === true)}
+                  aria-label={t("bulk.selectTrack", { title: track.title })}
+                />
+              ),
             className: "w-10",
           },
         ]
@@ -95,7 +98,12 @@ export function RequestDetailTracks({
         </span>
       ),
       cell: (track) => (
-        <TrackTitleCell track={track} expanded={expandedId === track.id} onToggle={() => onToggleExpanded(track.id)} />
+        <TrackTitleCell
+          track={track}
+          home={homes.get(track.id) ?? null}
+          expanded={expandedId === track.id}
+          onToggle={() => onToggleExpanded(track.id)}
+        />
       ),
     },
     {
@@ -129,7 +137,7 @@ export function RequestDetailTracks({
       cell: (track) => (
         <TrackActionsCell
           track={track}
-          actions={trackActionsFor(track, permissions)}
+          actions={homes.has(track.id) ? [] : trackActionsFor(track, permissions)}
           onAction={(id) => onAction(id, track)}
         />
       ),

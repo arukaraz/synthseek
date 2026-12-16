@@ -178,7 +178,9 @@
     "attempt_one": "intento {{count}}",
     "attempt_other": "intento {{count}}",
     "loadFailed": "No se pudieron cargar estas pistas.",
-    "loadRetry": "Reintentar"
+    "loadRetry": "Reintentar",
+    "linkedFrom": "En {{album}}",
+    "linkedInfo": "Ya tenías esta canción en {{album}}, así que este pedido usa esa copia en lugar de descargarla otra vez. Gestiónala desde ese álbum."
   },
   "trackDetail": {
     "requested": "Pedida",

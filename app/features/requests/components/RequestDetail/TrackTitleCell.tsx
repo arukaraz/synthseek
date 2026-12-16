@@ -3,10 +3,14 @@
 import { RequestStatus } from "@api/__generated__/types";
 import { useTranslation } from "react-i18next";
 
+import { InfoTooltip } from "@components/ui/InfoTooltip";
+
 import {
   explicitMark,
   trackArtistLine,
   trackInlineStatus,
+  trackLinkedLabel,
+  trackLinkedLine,
   trackTitleButton,
   trackTitleLabel,
   trackTitleText,
@@ -14,7 +18,7 @@ import {
 import { TrackStatusCell } from "./TrackStatusCell";
 import type { TrackTitleCellProps } from "./types";
 
-export function TrackTitleCell({ track, expanded, onToggle }: TrackTitleCellProps) {
+export function TrackTitleCell({ track, home, expanded, onToggle }: TrackTitleCellProps) {
   const { t } = useTranslation("requests");
   const tone =
     track.status === RequestStatus.enum.complete
@@ -36,6 +40,12 @@ export function TrackTitleCell({ track, expanded, onToggle }: TrackTitleCellProp
         </span>
         <span className={trackArtistLine()}>{track.credited_artist}</span>
       </button>
+      {home === null ? null : (
+        <span className={trackLinkedLine()}>
+          <span className={trackLinkedLabel()}>{t("tracks.linkedFrom", { album: home.name })}</span>
+          <InfoTooltip description={t("tracks.linkedInfo", { album: home.name })} />
+        </span>
+      )}
       <div className={trackInlineStatus()}>
         <TrackStatusCell track={track} />
       </div>

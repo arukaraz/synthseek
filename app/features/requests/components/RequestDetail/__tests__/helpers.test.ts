@@ -1,8 +1,34 @@
 import { ContentType } from "@api/__generated__/types";
 import { describe, it, expect } from "vitest";
 
-import { makeRequestWithTracks } from "../../../__tests__/factories";
-import { formatDelegatedTo, requestDetailTarget } from "../helpers";
+import { makeRequestWithTracks, makeRequestsTrack } from "../../../__tests__/factories";
+import { detailRows, formatDelegatedTo, requestDetailTarget } from "../helpers";
+
+describe("detailRows", () => {
+  it("merges the linked songs among the request's own by disc and track, and remembers where each lives", () => {
+    const own = [
+      makeRequestsTrack({ id: "o2", disc_number: 1, track_number: 2 }),
+      makeRequestsTrack({ id: "o3", disc_number: 2, track_number: 1 }),
+    ];
+    const home = { id: "alb-home", name: "Standard Edition" };
+    const held = makeRequestsTrack({ id: "l1", disc_number: 1, track_number: 1 });
+    const later = makeRequestsTrack({ id: "l4", disc_number: 2, track_number: 2 });
+
+    const { rows, homes } = detailRows(own, [
+      { ...later, home_album: home },
+      { ...held, home_album: home },
+    ]);
+
+    expect(rows.map((row) => row.id)).toEqual(["l1", "o2", "o3", "l4"]);
+    expect(rows[0]).toEqual(held);
+    expect(homes).toEqual(
+      new Map([
+        ["l1", home],
+        ["l4", home],
+      ])
+    );
+  });
+});
 
 describe("formatDelegatedTo", () => {
   it("title-cases a manager key", () => {

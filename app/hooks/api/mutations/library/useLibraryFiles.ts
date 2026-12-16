@@ -7,41 +7,45 @@ import i18n from "@locale";
 import { errorToast } from "@modules/errors";
 import { trpc } from "@utils/trpc";
 
-type FileJobStart = inferRouterOutputs<AppRouter>["library"]["files"]["move"];
+type FileJobs = inferRouterOutputs<AppRouter>["library"]["files"];
 
-function announceRefusal(result: FileJobStart): void {
+function announceSharedOutcome(outcome: "started" | "busy" | "nothing_to_do"): void {
+  if (outcome === "busy") toast.warning(i18n.t("library:files.outcome.busy"));
+  if (outcome === "nothing_to_do") toast.info(i18n.t("library:files.outcome.nothingToDo"));
+}
+
+function announceMove(result: FileJobs["move"]): void {
   switch (result.outcome) {
-    case "started":
-      return;
-    case "busy":
-      toast.warning(i18n.t("library:files.outcome.busy"));
-      return;
-    case "nothing_to_do":
-      toast.info(i18n.t("library:files.outcome.nothingToDo"));
-      return;
     case "not_found":
       toast.error(i18n.t("library:files.outcome.notFound"));
       return;
     case "target_unavailable":
       toast.warning(i18n.t("library:files.outcome.targetUnavailable"));
       return;
+    default:
+      announceSharedOutcome(result.outcome);
+  }
+}
+
+function announceDelete(result: FileJobs["delete"]): void {
+  switch (result.outcome) {
     case "album_removed":
       toast.success(i18n.t("library:files.outcome.albumRemoved"));
       return;
     case "songs_kept":
       toast.success(i18n.t("library:files.outcome.songsKept"));
       return;
+    default:
+      announceSharedOutcome(result.outcome);
   }
 }
 
 export function useMoveLibraryFiles() {
   const utils = trpc.useUtils();
-  const refresh = useRefreshLibraryAfterFileJob();
   return trpc.library.files.move.useMutation({
     onSuccess: (result) => {
       if (result.outcome === "started") void utils.library.files.status.invalidate();
-      if (result.outcome === "album_removed") refresh();
-      announceRefusal(result);
+      announceMove(result);
     },
     onError: (error) => errorToast(error),
   });
@@ -54,7 +58,7 @@ export function useDeleteLibraryFiles() {
     onSuccess: (result) => {
       if (result.outcome === "started") void utils.library.files.status.invalidate();
       if (result.outcome === "album_removed" || result.outcome === "songs_kept") refresh();
-      announceRefusal(result);
+      announceDelete(result);
     },
     onError: (error) => errorToast(error),
   });

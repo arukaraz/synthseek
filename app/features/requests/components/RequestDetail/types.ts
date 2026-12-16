@@ -1,10 +1,17 @@
-import type { ActiveRelease, RequestListItem, TrackRequest } from "@api/__generated__/types";
+import type { ActiveRelease, LinkedTrack, RequestListItem, TrackRequest } from "@api/__generated__/types";
 import type { ParseKeys } from "i18next";
 import type { LucideIcon } from "lucide-react";
 
 import type { useRequestActions } from "../../hooks/useRequestActions";
 
 export type TrackGroup = "done" | "active" | "review" | "failed" | "cancelled";
+
+export type LinkedHome = LinkedTrack["home_album"];
+
+export interface DetailRows {
+  rows: TrackRequest[];
+  homes: ReadonlyMap<string, LinkedHome>;
+}
 
 export type TrackGroupCounts = Record<TrackGroup, number>;
 
@@ -64,6 +71,7 @@ export type BulkActionCounts = Record<BulkActionId, TrackRequest[]>;
 export interface RequestDetailBodyProps {
   request: RequestListItem;
   tracks: TrackRequest[];
+  homes: ReadonlyMap<string, LinkedHome>;
   isResolving: boolean;
   hasFailed: boolean;
   onRetryLoad: () => void;
@@ -154,6 +162,7 @@ export interface TrackActionsCellProps {
 
 export interface TrackTitleCellProps {
   track: TrackRequest;
+  home: LinkedHome | null;
   expanded: boolean;
   onToggle: () => void;
 }
@@ -208,6 +217,7 @@ export interface ReleaseFigureFormat {
 export interface RequestDetailTracksProps {
   request: RequestListItem;
   tracks: TrackRequest[];
+  homes: ReadonlyMap<string, LinkedHome>;
   visible: TrackRequest[];
   sort: TrackSort | null;
   onSort: (key: TrackSortKey) => void;

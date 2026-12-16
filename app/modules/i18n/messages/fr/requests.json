@@ -178,7 +178,9 @@
     "attempt_one": "tentative {{count}}",
     "attempt_other": "tentative {{count}}",
     "loadFailed": "Impossible de charger ces titres.",
-    "loadRetry": "Réessayer"
+    "loadRetry": "Réessayer",
+    "linkedFrom": "Sur {{album}}",
+    "linkedInfo": "Vous aviez déjà ce titre sur {{album}}, donc cette demande utilise cette copie au lieu de le télécharger à nouveau. Gérez-le depuis cet album."
   },
   "trackDetail": {
     "requested": "Demandée",

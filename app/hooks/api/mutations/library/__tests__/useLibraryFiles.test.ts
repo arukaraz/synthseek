@@ -92,24 +92,6 @@ describe.each([
     expect(spies.toastInfo).toHaveBeenCalledWith("Nothing to do: none of these songs has a file in the library.");
   });
 
-  it("names a vanished or unavailable path", () => {
-    renderHook(() => useHook());
-    optionsOf(name).onSuccess?.({ outcome: "not_found" });
-    optionsOf(name).onSuccess?.({ outcome: "target_unavailable" });
-
-    expect(spies.toastError).toHaveBeenCalledWith("That library path no longer exists.");
-    expect(spies.toastWarning).toHaveBeenCalledWith("That library path is not available right now.");
-  });
-
-  it("says the album was removed, and refreshes the library, when only the album left", () => {
-    renderHook(() => useHook());
-    optionsOf(name).onSuccess?.({ outcome: "album_removed" });
-
-    expect(spies.toastSuccess).toHaveBeenCalledWith("Album removed. Its songs stay in your library.");
-    expect(spies.refreshLibrary).toHaveBeenCalledTimes(1);
-    expect(spies.invalidateStatus).not.toHaveBeenCalled();
-  });
-
   it("does not refresh the library when the job only started", () => {
     renderHook(() => useHook());
     optionsOf(name).onSuccess?.({ outcome: "started" });
@@ -126,7 +108,28 @@ describe.each([
   });
 });
 
-describe("the delete mutation when only shared songs moved", () => {
+describe("the move mutation when the target path cannot take the files", () => {
+  it("names a vanished or unavailable path", () => {
+    renderHook(() => useMoveLibraryFiles());
+    optionsOf("move").onSuccess?.({ outcome: "not_found" });
+    optionsOf("move").onSuccess?.({ outcome: "target_unavailable" });
+
+    expect(spies.toastError).toHaveBeenCalledWith("That library path no longer exists.");
+    expect(spies.toastWarning).toHaveBeenCalledWith("That library path is not available right now.");
+    expect(spies.refreshLibrary).not.toHaveBeenCalled();
+  });
+});
+
+describe("the delete mutation when no file had to leave", () => {
+  it("says the album was removed, and refreshes the library, when only the album left", () => {
+    renderHook(() => useDeleteLibraryFiles());
+    optionsOf("delete").onSuccess?.({ outcome: "album_removed" });
+
+    expect(spies.toastSuccess).toHaveBeenCalledWith("Album removed. Its songs stay in your library.");
+    expect(spies.refreshLibrary).toHaveBeenCalledTimes(1);
+    expect(spies.invalidateStatus).not.toHaveBeenCalled();
+  });
+
   it("says the shared songs stay on the other album and refreshes the library", () => {
     renderHook(() => useDeleteLibraryFiles());
     optionsOf("delete").onSuccess?.({ outcome: "songs_kept" });

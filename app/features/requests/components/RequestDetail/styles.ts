@@ -339,6 +339,10 @@ export const explicitMark = cva(
 
 export const trackArtistLine = cva("text-fg/45 w-full truncate text-xs");
 
+export const trackLinkedLine = cva("text-fg/45 flex w-full min-w-0 items-center gap-1 px-1 text-xs");
+
+export const trackLinkedLabel = cva("truncate");
+
 export const trackInlineStatus = cva("w-full pt-0.5 @xl:hidden");
 
 export const trackStatusStack = cva("flex min-w-0 flex-col gap-0.5");

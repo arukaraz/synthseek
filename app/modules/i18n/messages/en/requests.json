@@ -178,7 +178,9 @@
     "attempt_one": "attempt {{count}}",
     "attempt_other": "attempt {{count}}",
     "loadFailed": "Could not load these tracks.",
-    "loadRetry": "Try again"
+    "loadRetry": "Try again",
+    "linkedFrom": "On {{album}}",
+    "linkedInfo": "You already had this song on {{album}}, so this request uses that copy instead of downloading it again. Manage it from that album."
   },
   "trackDetail": {
     "requested": "Requested",

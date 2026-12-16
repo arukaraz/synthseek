@@ -63,6 +63,7 @@ function renderBody(overrides: { isResolving?: boolean; hasFailed?: boolean; tra
     <RequestDetailBody
       request={request}
       tracks={shown}
+      homes={new Map()}
       isResolving={overrides.isResolving ?? false}
       hasFailed={overrides.hasFailed ?? false}
       onRetryLoad={onRetryLoad}

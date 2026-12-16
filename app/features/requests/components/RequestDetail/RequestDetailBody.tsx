@@ -21,7 +21,14 @@ import { tracksLoadFailed } from "./styles";
 import { TrackSortNote } from "./TrackSortNote";
 import type { RequestDetailBodyProps, TrackGroup, TrackSort } from "./types";
 
-export function RequestDetailBody({ request, tracks, isResolving, hasFailed, onRetryLoad }: RequestDetailBodyProps) {
+export function RequestDetailBody({
+  request,
+  tracks,
+  homes,
+  isResolving,
+  hasFailed,
+  onRetryLoad,
+}: RequestDetailBodyProps) {
   const { t } = useTranslation("requests");
   const { currentUser, isAdmin } = useAuthContext();
   const [filter, setFilter] = useState<ReadonlySet<TrackGroup>>(new Set());
@@ -73,6 +80,7 @@ export function RequestDetailBody({ request, tracks, isResolving, hasFailed, onR
       <RequestDetailTracks
         request={request}
         tracks={tracks}
+        homes={homes}
         visible={visible}
         sort={sort}
         onSort={(key) => setSort(nextTrackSort(sort, key))}
