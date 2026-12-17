@@ -25,7 +25,10 @@ export function RequestDetail({ request, onBack }: RequestDetailProps) {
   const isCurrent = detail?.id === request?.id && detail !== undefined && detail !== null;
   const current = isCurrent ? detail : null;
   const own = useMemo(() => current?.tracks ?? [], [current]);
-  const { rows, homes } = useMemo(() => detailRows(current?.tracks ?? [], current?.linked_tracks ?? []), [current]);
+  const { rows, homes } = useMemo(
+    () => detailRows(current?.tracks ?? [], current?.linked_tracks ?? [], current),
+    [current]
+  );
 
   if (!request) {
     return (

@@ -58,13 +58,14 @@ export function RequestDetailTracks({
       ? [
           {
             key: "select",
-            header: () => (
-              <Checkbox
-                checked={allSelected ? true : selectedVisible > 0 ? "indeterminate" : false}
-                onCheckedChange={toggleAll}
-                aria-label={t("bulk.selectVisible")}
-              />
-            ),
+            header: () =>
+              ownVisible.length === 0 ? null : (
+                <Checkbox
+                  checked={allSelected ? true : selectedVisible > 0 ? "indeterminate" : false}
+                  onCheckedChange={toggleAll}
+                  aria-label={t("bulk.selectVisible")}
+                />
+              ),
             cell: (track: TrackRequest) =>
               homes.has(track.id) ? null : (
                 <Checkbox

@@ -180,6 +180,8 @@
     "loadFailed": "Impossible de charger ces titres.",
     "loadRetry": "Réessayer",
     "linkedFrom": "Sur {{album}}",
+    "linkedFromEdition_one": "Sur {{album}} · {{count}} morceau",
+    "linkedFromEdition_other": "Sur {{album}} · {{count}} morceaux",
     "linkedInfo": "Vous aviez déjà ce titre sur {{album}}, donc cette demande utilise cette copie au lieu de le télécharger à nouveau. Gérez-le depuis cet album."
   },
   "trackDetail": {

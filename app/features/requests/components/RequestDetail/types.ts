@@ -6,7 +6,11 @@ import type { useRequestActions } from "../../hooks/useRequestActions";
 
 export type TrackGroup = "done" | "active" | "review" | "failed" | "cancelled";
 
-export type LinkedHome = LinkedTrack["home_album"];
+export interface LinkedHome {
+  id: LinkedTrack["home_album"]["id"];
+  name: LinkedTrack["home_album"]["name"];
+  songs: number | null;
+}
 
 export interface DetailRows {
   rows: TrackRequest[];

@@ -4,6 +4,7 @@ import { RequestStatus } from "@api/__generated__/types";
 import { useTranslation } from "react-i18next";
 
 import { InfoTooltip } from "@components/ui/InfoTooltip";
+import { useTapTrigger } from "@hooks/ui/useTapTrigger";
 
 import {
   explicitMark,
@@ -20,6 +21,7 @@ import type { TrackTitleCellProps } from "./types";
 
 export function TrackTitleCell({ track, home, expanded, onToggle }: TrackTitleCellProps) {
   const { t } = useTranslation("requests");
+  const trigger = useTapTrigger();
   const tone =
     track.status === RequestStatus.enum.complete
       ? "done"
@@ -42,8 +44,17 @@ export function TrackTitleCell({ track, home, expanded, onToggle }: TrackTitleCe
       </button>
       {home === null ? null : (
         <span className={trackLinkedLine()}>
-          <span className={trackLinkedLabel()}>{t("tracks.linkedFrom", { album: home.name })}</span>
-          <InfoTooltip description={t("tracks.linkedInfo", { album: home.name })} />
+          <span className={trackLinkedLabel()}>
+            {home.songs === null
+              ? t("tracks.linkedFrom", { album: home.name })
+              : t("tracks.linkedFromEdition", { album: home.name, count: home.songs })}
+          </span>
+          <InfoTooltip
+            description={t("tracks.linkedInfo", { album: home.name })}
+            trigger={trigger}
+            side="top"
+            align="start"
+          />
         </span>
       )}
       <div className={trackInlineStatus()}>

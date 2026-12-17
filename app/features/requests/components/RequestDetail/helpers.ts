@@ -102,10 +102,32 @@ function compareTracksBy(a: TrackRequest, b: TrackRequest, key: TrackSortKey, po
   }
 }
 
-export function detailRows(own: TrackRequest[], linked: LinkedTrack[]): DetailRows {
+function editionNameKey(name: string): string {
+  return name.trim().toLowerCase();
+}
+
+function namedTwice(albums: ReadonlyArray<{ id: string; name: string }>): Set<string> {
+  const byName = new Map<string, Set<string>>();
+  for (const album of albums) {
+    const key = editionNameKey(album.name);
+    byName.set(key, (byName.get(key) ?? new Set<string>()).add(album.id));
+  }
+  return new Set([...byName.entries()].filter(([, ids]) => ids.size > 1).map(([key]) => key));
+}
+
+export function detailRows(
+  own: TrackRequest[],
+  linked: LinkedTrack[],
+  container: { id: string; name: string } | null
+): DetailRows {
+  const shared = namedTwice([...(container === null ? [] : [container]), ...linked.map((track) => track.home_album)]);
   const homes = new Map<string, LinkedHome>();
   const borrowed = linked.map(({ home_album, ...track }) => {
-    homes.set(track.id, home_album);
+    homes.set(track.id, {
+      id: home_album.id,
+      name: home_album.name,
+      songs: shared.has(editionNameKey(home_album.name)) ? home_album.total_tracks : null,
+    });
     return track;
   });
   const rows = [...own, ...borrowed].sort((a, b) => a.disc_number - b.disc_number || a.track_number - b.track_number);

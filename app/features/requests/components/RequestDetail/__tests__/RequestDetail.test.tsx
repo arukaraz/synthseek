@@ -77,14 +77,17 @@ describe("RequestDetail", () => {
     const request = makeRequestListItem({ id: "req-1" });
     const own = makeRequestsTrack({ id: "own", disc_number: 1, track_number: 2 });
     const linked = makeRequestsTrack({ id: "held", disc_number: 1, track_number: 1 });
-    const home = { id: "alb-home", name: "Standard Edition" };
+    const home = { id: "alb-home", name: "Standard Edition", total_tracks: 12 };
     detailQuery.data = { ...request, tracks: [own], linked_tracks: [{ ...linked, home_album: home }] };
 
     render(<RequestDetail request={request} onBack={vi.fn()} />);
 
     expect(heroSpy).toHaveBeenCalledWith([own]);
     expect(bodySpy).toHaveBeenCalledWith(
-      expect.objectContaining({ tracks: [linked, own], homes: new Map([["held", home]]) })
+      expect.objectContaining({
+        tracks: [linked, own],
+        homes: new Map([["held", { id: "alb-home", name: "Standard Edition", songs: null }]]),
+      })
     );
   });
 

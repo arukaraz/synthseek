@@ -158,8 +158,18 @@ describe("RequestDetailTracks selection", () => {
     expect(props.onSelectionChange).toHaveBeenCalledWith(new Set());
   });
 
+  it("offers no select-all when every song shown is linked from another album", () => {
+    const homes = new Map([
+      ["a", { id: "alb-home", name: "Standard Edition", songs: null }],
+      ["b", { id: "alb-home", name: "Standard Edition", songs: null }],
+    ]);
+    renderTracks(tracks, { homes });
+
+    expect(screen.queryByRole("checkbox", { name: "Select every track shown" })).not.toBeInTheDocument();
+  });
+
   it("leaves a song linked from another album out of the selection and its actions", async () => {
-    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition" }]]);
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
     const props = renderTracks(tracks, { homes });
 
     expect(screen.queryByRole("checkbox", { name: "Select Two" })).not.toBeInTheDocument();
@@ -169,7 +179,7 @@ describe("RequestDetailTracks selection", () => {
   });
 
   it("counts every own song selected once the linked ones are left out", async () => {
-    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition" }]]);
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
     const props = renderTracks(tracks, { homes, selectedIds: new Set(["a"]) });
 
     await userEvent.click(screen.getByRole("checkbox", { name: "Select every track shown" }));

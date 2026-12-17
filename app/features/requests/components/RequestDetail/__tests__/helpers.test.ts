@@ -10,23 +10,45 @@ describe("detailRows", () => {
       makeRequestsTrack({ id: "o2", disc_number: 1, track_number: 2 }),
       makeRequestsTrack({ id: "o3", disc_number: 2, track_number: 1 }),
     ];
-    const home = { id: "alb-home", name: "Standard Edition" };
+    const home = { id: "alb-home", name: "Standard Edition", total_tracks: 10 };
     const held = makeRequestsTrack({ id: "l1", disc_number: 1, track_number: 1 });
     const later = makeRequestsTrack({ id: "l4", disc_number: 2, track_number: 2 });
 
-    const { rows, homes } = detailRows(own, [
-      { ...later, home_album: home },
-      { ...held, home_album: home },
-    ]);
+    const { rows, homes } = detailRows(
+      own,
+      [
+        { ...later, home_album: home },
+        { ...held, home_album: home },
+      ],
+      { id: "req", name: "Deluxe Edition" }
+    );
 
     expect(rows.map((row) => row.id)).toEqual(["l1", "o2", "o3", "l4"]);
     expect(rows[0]).toEqual(held);
+    const shown = { id: "alb-home", name: "Standard Edition", songs: null };
     expect(homes).toEqual(
       new Map([
-        ["l1", home],
-        ["l4", home],
+        ["l1", shown],
+        ["l4", shown],
       ])
     );
+  });
+
+  it("counts the songs of an edition whose name another edition in the detail also carries", () => {
+    const sameAsRequest = { id: "alb-12", name: "After Hours (Deluxe) ", total_tracks: 12 };
+    const other = { id: "alb-comp", name: "Hits", total_tracks: 20 };
+
+    const { homes } = detailRows(
+      [],
+      [
+        { ...makeRequestsTrack({ id: "l1" }), home_album: sameAsRequest },
+        { ...makeRequestsTrack({ id: "l2" }), home_album: other },
+      ],
+      { id: "req", name: "after hours (deluxe)" }
+    );
+
+    expect(homes.get("l1")?.songs).toBe(12);
+    expect(homes.get("l2")?.songs).toBeNull();
   });
 });
 

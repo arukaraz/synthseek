@@ -13,10 +13,16 @@ vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ isAdmin: false, currentUser: { id: "user-1" } }),
 }));
 
+const pointer = vi.hoisted(() => ({ coarse: false }));
+
+vi.mock("@hooks/ui/useMediaQuery", () => ({
+  useMediaQuery: () => pointer.coarse,
+}));
+
 function renderCell(
   overrides: Parameters<typeof makeRequestsTrack>[0] = {},
   expanded = false,
-  home: { id: string; name: string } | null = null
+  home: { id: string; name: string; songs: number | null } | null = null
 ) {
   const onToggle = vi.fn();
   render(<TrackTitleCell track={makeRequestsTrack(overrides)} home={home} expanded={expanded} onToggle={onToggle} />);
@@ -25,9 +31,30 @@ function renderCell(
 
 describe("TrackTitleCell", () => {
   it("names the album a linked song lives on", () => {
-    renderCell({ title: "Midnight City" }, false, { id: "alb-home", name: "Hurry Up, We're Dreaming" });
+    renderCell({ title: "Midnight City" }, false, { id: "alb-home", name: "Hurry Up, We're Dreaming", songs: null });
 
     expect(screen.getByText("On Hurry Up, We're Dreaming")).toBeInTheDocument();
+  });
+
+  it("tells a same-named edition apart by its song count", () => {
+    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", songs: 12 });
+
+    expect(screen.getByText("On After Hours (Deluxe) · 12 songs")).toBeInTheDocument();
+  });
+
+  it("opens the explanation of a linked song with a tap on a touch screen", async () => {
+    pointer.coarse = true;
+    try {
+      renderCell({ title: "Faith" }, false, { id: "alb-home", name: "After Hours", songs: null });
+
+      await userEvent.click(screen.getByRole("button", { name: "More information" }));
+
+      expect(await screen.findByRole("dialog", { name: "More information" })).toHaveTextContent(
+        /already had this song on After Hours/
+      );
+    } finally {
+      pointer.coarse = false;
+    }
   });
 
   it("names no other album for the request's own song", () => {
