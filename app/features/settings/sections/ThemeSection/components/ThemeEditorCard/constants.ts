@@ -6,8 +6,6 @@ export const DARK_SURFACE_LUMINANCE = 0.25;
 
 export const TOOLTIP_DELAY_MS = 150;
 
-export const TOUCH_QUERY = "(hover: none)";
-
 export const PREVIEW_PATH = "/";
 
 export const UNDO_KEY = "z";

@@ -8,6 +8,7 @@ import {
   type TrackRequest,
 } from "@api/__generated__/types";
 import { albumTarget, playlistLibraryTarget, type DetailTarget } from "@features/content-detail";
+import { sameNameEditionIds } from "@utils/editions";
 import { titleCase } from "@utils/formatters";
 import { isCancellableStatus, isReimportableFailure } from "@utils/status-helpers";
 
@@ -102,31 +103,24 @@ function compareTracksBy(a: TrackRequest, b: TrackRequest, key: TrackSortKey, po
   }
 }
 
-function editionNameKey(name: string): string {
-  return name.trim().toLowerCase();
-}
-
-function namedTwice(albums: ReadonlyArray<{ id: string; name: string }>): Set<string> {
-  const byName = new Map<string, Set<string>>();
-  for (const album of albums) {
-    const key = editionNameKey(album.name);
-    byName.set(key, (byName.get(key) ?? new Set<string>()).add(album.id));
-  }
-  return new Set([...byName.entries()].filter(([, ids]) => ids.size > 1).map(([key]) => key));
-}
-
 export function detailRows(
   own: TrackRequest[],
   linked: LinkedTrack[],
-  container: { id: string; name: string } | null
+  container: { id: string; name: string; credited_artist: string } | null
 ): DetailRows {
-  const shared = namedTwice([...(container === null ? [] : [container]), ...linked.map((track) => track.home_album)]);
+  const shared = sameNameEditionIds(
+    [...(container === null ? [] : [container]), ...linked.map((track) => track.home_album)].map((album) => ({
+      id: album.id,
+      artist: album.credited_artist,
+      name: album.name,
+    }))
+  );
   const homes = new Map<string, LinkedHome>();
   const borrowed = linked.map(({ home_album, ...track }) => {
     homes.set(track.id, {
       id: home_album.id,
       name: home_album.name,
-      songs: shared.has(editionNameKey(home_album.name)) ? home_album.total_tracks : null,
+      songs: shared.has(home_album.id) ? home_album.total_tracks : null,
     });
     return track;
   });

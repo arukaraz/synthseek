@@ -20,7 +20,6 @@ import {
   rangePreviewTone,
   nextShelfCollapsed,
   originLabel,
-  sameNameAlbumIds,
   selectedAlbumsFileTarget,
   selectedTracksFileTarget,
   serializeFilterValues,
@@ -442,36 +441,6 @@ const STATUS: LibraryFilesStatus = {
 };
 
 const JOB: LibraryFileJob = { kind: "move", targetLabel: "Archive", baseline: null, since: 1000, visible: true };
-
-describe("sameNameAlbumIds", () => {
-  it("marks every edition of an album that shares its name and artist", () => {
-    const items = [
-      album({ id: "a", name: "A Girl Like Me", artist: "Rihanna", total_tracks: 13 }),
-      album({ id: "b", name: "A Girl Like Me", artist: "Rihanna", total_tracks: 14 }),
-      album({ id: "c", name: "Music of the Sun", artist: "Rihanna" }),
-    ];
-
-    expect([...sameNameAlbumIds(items)].sort()).toEqual(["a", "b"]);
-  });
-
-  it("ignores case and surrounding spaces in the name", () => {
-    const items = [
-      album({ id: "a", name: "Discovery", artist: "Daft Punk" }),
-      album({ id: "b", name: " discovery ", artist: "daft punk" }),
-    ];
-
-    expect(sameNameAlbumIds(items).size).toBe(2);
-  });
-
-  it("does not pair two artists who named an album alike", () => {
-    const items = [
-      album({ id: "a", name: "Greatest Hits", artist: "Queen" }),
-      album({ id: "b", name: "Greatest Hits", artist: "ABBA" }),
-    ];
-
-    expect(sameNameAlbumIds(items).size).toBe(0);
-  });
-});
 
 describe("library path facet", () => {
   it.each(["tracks", "albums"] as const)("is offered on the %s view and read from the URL", (view) => {

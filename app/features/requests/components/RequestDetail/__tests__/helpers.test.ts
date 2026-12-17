@@ -10,7 +10,7 @@ describe("detailRows", () => {
       makeRequestsTrack({ id: "o2", disc_number: 1, track_number: 2 }),
       makeRequestsTrack({ id: "o3", disc_number: 2, track_number: 1 }),
     ];
-    const home = { id: "alb-home", name: "Standard Edition", total_tracks: 10 };
+    const home = { id: "alb-home", name: "Standard Edition", credited_artist: "Artist", total_tracks: 10 };
     const held = makeRequestsTrack({ id: "l1", disc_number: 1, track_number: 1 });
     const later = makeRequestsTrack({ id: "l4", disc_number: 2, track_number: 2 });
 
@@ -20,7 +20,7 @@ describe("detailRows", () => {
         { ...later, home_album: home },
         { ...held, home_album: home },
       ],
-      { id: "req", name: "Deluxe Edition" }
+      { id: "req", name: "Deluxe Edition", credited_artist: "Artist" }
     );
 
     expect(rows.map((row) => row.id)).toEqual(["l1", "o2", "o3", "l4"]);
@@ -35,8 +35,13 @@ describe("detailRows", () => {
   });
 
   it("counts the songs of an edition whose name another edition in the detail also carries", () => {
-    const sameAsRequest = { id: "alb-12", name: "After Hours (Deluxe) ", total_tracks: 12 };
-    const other = { id: "alb-comp", name: "Hits", total_tracks: 20 };
+    const sameAsRequest = {
+      id: "alb-12",
+      name: "After Hours (Deluxe) ",
+      credited_artist: "The Weeknd",
+      total_tracks: 12,
+    };
+    const other = { id: "alb-comp", name: "Hits", credited_artist: "The Weeknd", total_tracks: 20 };
 
     const { homes } = detailRows(
       [],
@@ -44,11 +49,23 @@ describe("detailRows", () => {
         { ...makeRequestsTrack({ id: "l1" }), home_album: sameAsRequest },
         { ...makeRequestsTrack({ id: "l2" }), home_album: other },
       ],
-      { id: "req", name: "after hours (deluxe)" }
+      { id: "req", name: "after hours (deluxe)", credited_artist: "the weeknd" }
     );
 
     expect(homes.get("l1")?.songs).toBe(12);
     expect(homes.get("l2")?.songs).toBeNull();
+  });
+
+  it("does not count the songs of another artist's album that only shares the name", () => {
+    const otherArtist = { id: "alb-hits", name: "Greatest Hits", credited_artist: "ABBA", total_tracks: 19 };
+
+    const { homes } = detailRows([], [{ ...makeRequestsTrack({ id: "l1" }), home_album: otherArtist }], {
+      id: "req",
+      name: "Greatest Hits",
+      credited_artist: "Queen",
+    });
+
+    expect(homes.get("l1")?.songs).toBeNull();
   });
 });
 

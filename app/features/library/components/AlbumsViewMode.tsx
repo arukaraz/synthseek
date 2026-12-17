@@ -5,6 +5,7 @@ import { useContentRequestFlow } from "@features/search/components/ContentReques
 import { useLibraryAlbums } from "@hooks/api";
 import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
 import { useRangePreview } from "@hooks/ui/useRangePreview";
+import { sameNameEditionIds } from "@utils/editions";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,7 +14,6 @@ import {
   applySelectionShortcut,
   buildAlbumsInput,
   rangePreviewTone,
-  sameNameAlbumIds,
   shellCardChrome,
   shellListsRows,
 } from "../helpers";
@@ -45,7 +45,7 @@ export function AlbumsViewMode({ controller, shell, selection, fileActions }: Al
 
   const items = useMemo(() => query.items ?? [], [query.items]);
   const orderedIds = useMemo(() => items.map((item) => item.id), [items]);
-  const sameName = useMemo(() => sameNameAlbumIds(items), [items]);
+  const sameName = useMemo(() => sameNameEditionIds(items), [items]);
   const preview = previewId ? selection.rangeTo(orderedIds, previewId) : null;
   const previewTone = rangePreviewTone(preview);
   const selecting = selection.selectedCount > 0 || shell.selectMode;

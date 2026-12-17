@@ -77,7 +77,7 @@ describe("RequestDetail", () => {
     const request = makeRequestListItem({ id: "req-1" });
     const own = makeRequestsTrack({ id: "own", disc_number: 1, track_number: 2 });
     const linked = makeRequestsTrack({ id: "held", disc_number: 1, track_number: 1 });
-    const home = { id: "alb-home", name: "Standard Edition", total_tracks: 12 };
+    const home = { id: "alb-home", name: "Standard Edition", credited_artist: "Artist", total_tracks: 12 };
     detailQuery.data = { ...request, tracks: [own], linked_tracks: [{ ...linked, home_album: home }] };
 
     render(<RequestDetail request={request} onBack={vi.fn()} />);

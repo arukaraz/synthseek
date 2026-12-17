@@ -3,15 +3,14 @@
 import { useTranslation } from "react-i18next";
 
 import { InfoTooltip } from "@components/ui/InfoTooltip";
-import { useMediaQuery } from "@hooks/ui/useMediaQuery";
+import { useTapTrigger } from "@hooks/ui/useTapTrigger";
 
-import { TOUCH_QUERY } from "./constants";
 import { menuRow, menuRowControl, menuRowLabel } from "./styles";
 import type { MenuRowProps } from "./types";
 
 export function MenuRow({ label, tip, children }: MenuRowProps) {
   const { t } = useTranslation("themeEditor");
-  const touch = useMediaQuery(TOUCH_QUERY);
+  const trigger = useTapTrigger();
 
   return (
     <div className={menuRow()}>
@@ -20,7 +19,7 @@ export function MenuRow({ label, tip, children }: MenuRowProps) {
         <InfoTooltip
           description={tip}
           triggerLabel={t("editor.about", { name: label })}
-          trigger={touch ? "click" : "hover"}
+          trigger={trigger}
           side="bottom"
         />
       </span>
