@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/ui/Tooltip";
+import { useTapTrigger } from "@hooks/ui/useTapTrigger";
 
 import {
   infoTooltipBody,
@@ -30,6 +31,7 @@ export function InfoTooltip({
   trigger = "hover",
 }: InfoTooltipProps) {
   const { t } = useTranslation("components");
+  const mode = useTapTrigger() === "click" ? "click" : trigger;
   const resolvedTriggerLabel = triggerLabel ?? t("infoTooltip.trigger", { defaultValue: "More information" });
   const content = (
     <div className={infoTooltipBody()}>
@@ -46,7 +48,7 @@ export function InfoTooltip({
     </div>
   );
 
-  if (trigger === "click") {
+  if (mode === "click") {
     return (
       <Popover>
         <PopoverTrigger asChild>
