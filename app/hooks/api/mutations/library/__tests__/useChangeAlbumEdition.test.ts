@@ -15,7 +15,6 @@ const spies = vi.hoisted(() => ({
   refreshLibrary: vi.fn(),
   invalidateChanges: vi.fn(),
   invalidateOptions: vi.fn(),
-  invalidateDetail: vi.fn(),
   toastSuccess: vi.fn(),
   toastWarning: vi.fn(),
   toastInfo: vi.fn(),
@@ -41,7 +40,6 @@ vi.mock("@utils/trpc", () => ({
           editionOptions: { invalidate: spies.invalidateOptions },
         },
       },
-      contentDetail: { albumDetail: { invalidate: spies.invalidateDetail } },
     }),
     library: {
       scan: {
@@ -69,7 +67,7 @@ beforeEach(() => {
 });
 
 describe("useChangeAlbumEdition", () => {
-  it("announces the change and refreshes the library, the log, the options and the album page", () => {
+  it("announces the change and refreshes the library, the log and the options", () => {
     renderHook(() => useChangeAlbumEdition());
     wiredOptions().onSuccess?.({ outcome: "changed", moved: 3, albumExternalId: "e14" });
 
@@ -77,7 +75,6 @@ describe("useChangeAlbumEdition", () => {
     expect(spies.refreshLibrary).toHaveBeenCalledTimes(1);
     expect(spies.invalidateChanges).toHaveBeenCalledTimes(1);
     expect(spies.invalidateOptions).toHaveBeenCalledTimes(1);
-    expect(spies.invalidateDetail).toHaveBeenCalledTimes(1);
   });
 
   it("warns that another job is running, and refreshes nothing, when the server is busy", () => {

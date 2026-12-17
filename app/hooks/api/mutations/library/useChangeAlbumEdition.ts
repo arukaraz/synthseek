@@ -22,7 +22,6 @@ export function useChangeAlbumEdition() {
       refreshLibrary();
       void utils.library.scan.editionChanges.invalidate();
       void utils.library.scan.editionOptions.invalidate();
-      void utils.contentDetail.albumDetail.invalidate();
     },
     onError: (error) => errorToast(error),
   });

@@ -287,11 +287,11 @@ describe("deleteCopyFor", () => {
 
   it("keeps today's text while the preview is unknown or nothing stays", () => {
     expect(deleteCopyFor(album, undefined)).toEqual(deleteCopy(album));
-    expect(deleteCopyFor(album, { staying: 0, leaving: 4 })).toEqual(deleteCopy(album));
+    expect(deleteCopyFor(album, { staying: 0, leaving: 4, onSeveralAlbums: 0 })).toEqual(deleteCopy(album));
   });
 
   it("says which songs stay and how many files go to the recycle bin", () => {
-    const copy = deleteCopyFor(album, { staying: 2, leaving: 9 });
+    const copy = deleteCopyFor(album, { staying: 2, leaving: 9, onSeveralAlbums: 0 });
 
     expect(copy.title).toBe("Delete the files of “Talk That Talk”?");
     expect(copy.message).toBe(
@@ -301,13 +301,13 @@ describe("deleteCopyFor", () => {
   });
 
   it("speaks of one song and one file in the singular", () => {
-    expect(deleteCopyFor(album, { staying: 1, leaving: 1 }).message).toBe(
+    expect(deleteCopyFor(album, { staying: 1, leaving: 1, onSeveralAlbums: 0 }).message).toBe(
       "1 song is also on another album in your library and stays, with its file. 1 file moves to the recycle bin."
     );
   });
 
   it("turns into removing the album when no file is deleted", () => {
-    const copy = deleteCopyFor(album, { staying: 11, leaving: 0 });
+    const copy = deleteCopyFor(album, { staying: 11, leaving: 0, onSeveralAlbums: 0 });
 
     expect(copy.title).toBe("Remove “Talk That Talk” from your library?");
     expect(copy.message).toBe(
@@ -317,16 +317,40 @@ describe("deleteCopyFor", () => {
   });
 
   it("counts the albums of a bulk selection when none of their files is deleted", () => {
-    const copy = deleteCopyFor({ scope: "albums", albumIds: ["a", "b"], pathIds: [] }, { staying: 5, leaving: 0 });
+    const copy = deleteCopyFor(
+      { scope: "albums", albumIds: ["a", "b"], pathIds: [] },
+      { staying: 5, leaving: 0, onSeveralAlbums: 0 }
+    );
 
     expect(copy.title).toBe("Remove 2 albums from your library?");
     expect(copy.confirm).toBe("Remove albums");
   });
 
-  it("does not speak of albums when deleting tracks", () => {
+  it("does not speak of albums when the deleted tracks are on one album each", () => {
     const tracks: LibraryFileTarget = { scope: "tracks", trackIds: ["a", "b"], pathIds: [] };
 
-    expect(deleteCopyFor(tracks, { staying: 2, leaving: 0 })).toEqual(deleteCopy(tracks));
+    expect(deleteCopyFor(tracks, { staying: 2, leaving: 0, onSeveralAlbums: 0 })).toEqual(deleteCopy(tracks));
+  });
+
+  it("says a deleted track leaves every album it is on", () => {
+    const track: LibraryFileTarget = { scope: "track", trackId: "t1", title: "Aerodynamic", pathIds: [] };
+    const copy = deleteCopyFor(track, { staying: 0, leaving: 0, onSeveralAlbums: 1 });
+
+    expect(copy.title).toBe("Delete “Aerodynamic”?");
+    expect(copy.message).toBe(
+      "The file moves to the recycle bin and the song leaves the library and any playlist it is in. It is on more than one album in your library and leaves all of them."
+    );
+  });
+
+  it("counts the selected songs that leave more than one album", () => {
+    const tracks: LibraryFileTarget = { scope: "tracks", trackIds: ["a", "b", "c"], pathIds: [] };
+
+    expect(deleteCopyFor(tracks, { staying: 0, leaving: 0, onSeveralAlbums: 1 }).message).toContain(
+      "1 of these songs is on more than one album in your library and leaves all of them."
+    );
+    expect(deleteCopyFor(tracks, { staying: 0, leaving: 0, onSeveralAlbums: 2 }).message).toContain(
+      "2 of these songs are on more than one album in your library and leave all of them."
+    );
   });
 });
 

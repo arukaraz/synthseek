@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TOAST_DETAIL_DURATION_MS } from "@components/ui/Toaster/constants";
-import type { LibraryFilesStatus, LibraryPathRecord } from "@hooks/api/queries/library/types";
+import type {
+  LibraryDeletePreview,
+  LibraryFileSelection,
+  LibraryFilesStatus,
+  LibraryPathRecord,
+} from "@hooks/api/queries/library/types";
 import { act, renderWithProviders, screen } from "@test/test-utils";
 
 import type { LibraryFileRequest } from "../../../types";
@@ -22,9 +27,9 @@ const status = vi.hoisted(() => ({
 }));
 const toasts = vi.hoisted(() => ({ success: vi.fn(), warning: vi.fn(), error: vi.fn() }));
 const preview = vi.hoisted(() => ({
-  data: undefined as { staying: number; leaving: number } | undefined,
+  data: undefined as LibraryDeletePreview | undefined,
   loading: false,
-  asked: [] as (string[] | null)[],
+  asked: [] as (LibraryFileSelection | null)[],
 }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({
@@ -39,11 +44,11 @@ vi.mock("@hooks/api/mutations/library/useLibraryFiles", () => ({
 vi.mock("@hooks/api/queries/useLibraryFiles", () => ({
   useLibraryFilesStatus: () => ({ data: status.data, dataUpdatedAt: status.dataUpdatedAt }),
   useRefreshLibraryAfterFileJob: () => status.refresh,
-  useLibraryDeletePreview: (albumIds: string[] | null) => {
-    preview.asked.push(albumIds);
+  useLibraryDeletePreview: (selection: LibraryFileSelection | null) => {
+    preview.asked.push(selection);
     return {
-      data: albumIds === null ? undefined : preview.data,
-      isLoading: albumIds !== null && preview.loading,
+      data: selection === null ? undefined : preview.data,
+      isLoading: selection !== null && preview.loading,
     };
   },
 }));
@@ -128,21 +133,21 @@ describe("LibraryFileFlow", () => {
     expect(mutations.remove).not.toHaveBeenCalled();
   });
 
-  it("lets a track be deleted at once, since no album question is asked", () => {
+  it("does not let a track be deleted before it is known which albums it leaves", () => {
     preview.loading = true;
     renderFlow(TRACK_REQUEST);
 
-    expect(screen.getByRole("button", { name: "Delete file" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Delete file" })).toBeDisabled();
   });
 
   it("asks what stays before deleting an album, and says so when its songs live on another album", () => {
-    preview.data = { staying: 2, leaving: 9 };
+    preview.data = { staying: 2, leaving: 9, onSeveralAlbums: 0 };
     renderFlow({
       kind: "delete",
       target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
     });
 
-    expect(preview.asked).toContainEqual(["alb-1"]);
+    expect(preview.asked).toContainEqual({ trackIds: [], albumIds: ["alb-1"] });
     expect(
       screen.getByText(
         "2 songs are also on another album in your library and stay, with their files. 9 files move to the recycle bin."
@@ -151,7 +156,7 @@ describe("LibraryFileFlow", () => {
   });
 
   it("offers to remove the album when no file would be deleted", () => {
-    preview.data = { staying: 11, leaving: 0 };
+    preview.data = { staying: 11, leaving: 0, onSeveralAlbums: 0 };
     renderFlow({
       kind: "delete",
       target: { scope: "album", albumId: "alb-1", name: "Talk That Talk", pathIds: ["music"] },
@@ -161,10 +166,20 @@ describe("LibraryFileFlow", () => {
     expect(screen.getByRole("button", { name: "Remove album" })).toBeInTheDocument();
   });
 
-  it("does not ask the server about albums when deleting a track", () => {
+  it("asks about the track being deleted, and says it leaves every album it is on", () => {
+    preview.data = { staying: 0, leaving: 0, onSeveralAlbums: 1 };
     renderFlow(TRACK_REQUEST);
 
-    expect(preview.asked.every((ids) => ids === null)).toBe(true);
+    expect(preview.asked).toContainEqual({ trackIds: ["trk-1"], albumIds: [] });
+    expect(
+      screen.getByText(/It is on more than one album in your library and leaves all of them\./)
+    ).toBeInTheDocument();
+  });
+
+  it("asks nothing when the files are being moved", () => {
+    renderFlow(ALBUM_MOVE);
+
+    expect(preview.asked.every((selection) => selection === null)).toBe(true);
   });
 
   it("opens the edition dialog for an album", () => {

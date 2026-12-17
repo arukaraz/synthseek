@@ -343,6 +343,24 @@ describe("useRequestActions pause and resume", () => {
     expect(result.current.canRequestMissing).toBe(false);
   });
 
+  it("does not count a song kept off the album's list as one of the songs asked for", () => {
+    currentUser = owner;
+    const album = makePlaylist({
+      contentType: ContentType.enum.album,
+      total_tracks: 14,
+      requested_tracks: 14,
+      tracks: [
+        makeTrack({ id: "on-the-list", status: RequestStatus.enum.complete }),
+        makeTrack({ id: "off-the-list", status: RequestStatus.enum.complete, outside_tracklist: true }),
+      ],
+    });
+
+    const { result } = renderHook(() => useRequestActionsFor(album));
+
+    expect(result.current.canRequestMissing).toBe(true);
+    expect(result.current.missingTrackCount).toBe(1);
+  });
+
   it("hides pause and resume for a user who cannot manage the request", () => {
     currentUser = null;
     const request = makePlaylist({ status: RequestStatus.enum.paused });

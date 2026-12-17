@@ -115,7 +115,8 @@ export function useRequestActions(request: RequestListItem, tracks: TrackRequest
   const cancelledTrackIds = idsOfStatus(tracks, RequestStatus.enum.cancelled);
   const canRetry = canManage && failedTrackIds.length > 0;
   const canRequeueCancelled = canManage && cancelledTrackIds.length > 0;
-  const missingTrackCount = Math.max(0, request.total_tracks - request.requested_tracks);
+  const songsOffTheTracklist = tracks.filter((track) => track.outside_tracklist).length;
+  const missingTrackCount = Math.max(0, request.total_tracks - (request.requested_tracks - songsOffTheTracklist));
   const canRequestMissing = canManage && !isPlaylist && missingTrackCount > 0;
   const canCancel = canManage && isCancellableStatus(request.status);
   const isPaused = request.status === RequestStatus.enum.paused;

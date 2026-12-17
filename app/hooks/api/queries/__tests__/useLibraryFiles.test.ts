@@ -10,6 +10,16 @@ const spies = vi.hoisted(() => ({
   statusOptions: undefined as StatusOptions | undefined,
   previewInput: undefined as unknown,
   invalidations: [] as string[],
+  refreshRequests: vi.fn(),
+}));
+
+vi.mock("../../subscriptions/shared/requestListInvalidation", () => ({
+  invalidateRequestListNow: spies.refreshRequests,
+}));
+
+vi.mock("@tanstack/react-query", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-query")>()),
+  useQueryClient: () => ({}),
 }));
 
 function invalidator(name: string) {
@@ -26,6 +36,11 @@ vi.mock("@utils/trpc", () => ({
         getPlaylists: invalidator("getPlaylists"),
         getCounts: invalidator("getCounts"),
         paths: { list: invalidator("paths.list") },
+      },
+      contentDetail: {
+        albumDetail: invalidator("albumDetail"),
+        artistTopTracks: invalidator("artistTopTracks"),
+        playlistDetail: invalidator("playlistDetail"),
       },
     }),
     library: {
@@ -61,6 +76,7 @@ beforeEach(() => {
   spies.statusOptions = undefined;
   spies.previewInput = undefined;
   spies.invalidations = [];
+  spies.refreshRequests.mockClear();
 });
 
 describe("useLibraryFilesStatus", () => {
@@ -106,12 +122,29 @@ describe("useLibraryMovePreview", () => {
 });
 
 describe("useRefreshLibraryAfterFileJob", () => {
-  it("refreshes every library list a move or delete changes, and the paths' file counts", () => {
+  it("refreshes every library list a move or delete changes, the pages that show its songs, and the file counts", () => {
     const { result } = renderHook(() => useRefreshLibraryAfterFileJob());
     result.current();
 
     expect(spies.invalidations.sort()).toEqual(
-      ["getAlbums", "getArtists", "getCounts", "getPlaylists", "getTracks", "paths.list"].sort()
+      [
+        "albumDetail",
+        "artistTopTracks",
+        "getAlbums",
+        "getArtists",
+        "getCounts",
+        "getPlaylists",
+        "getTracks",
+        "paths.list",
+        "playlistDetail",
+      ].sort()
     );
+  });
+
+  it("refreshes the Requests list, which counts the songs a delete just took", () => {
+    const { result } = renderHook(() => useRefreshLibraryAfterFileJob());
+    result.current();
+
+    expect(spies.refreshRequests).toHaveBeenCalledTimes(1);
   });
 });

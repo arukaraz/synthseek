@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@components/ui/Popover"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/ui/Tooltip";
 import { useTapTrigger } from "@hooks/ui/useTapTrigger";
 
+import { INFO_TOOLTIP_EDGE_PX } from "./constants";
 import {
   infoTooltipBody,
   infoTooltipContent,
@@ -67,6 +68,7 @@ export function InfoTooltip({
         <PopoverContent
           side={side}
           align={align}
+          collisionPadding={INFO_TOOLTIP_EDGE_PX}
           className={infoTooltipContent()}
           aria-label={resolvedTriggerLabel}
           onOpenAutoFocus={(e) => e.preventDefault()}
@@ -97,7 +99,12 @@ export function InfoTooltip({
             <Info className="size-3.5" />
           </button>
         </TooltipTrigger>
-        <TooltipContent side={side} align={align} className={infoTooltipContent()}>
+        <TooltipContent
+          side={side}
+          align={align}
+          collisionPadding={INFO_TOOLTIP_EDGE_PX}
+          className={infoTooltipContent()}
+        >
           {content}
         </TooltipContent>
       </Tooltip>

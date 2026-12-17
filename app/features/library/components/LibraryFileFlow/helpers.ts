@@ -154,8 +154,19 @@ function sharedSongsCopy(target: LibraryFileTarget, preview: LibraryDeletePrevie
   };
 }
 
+function leavesEveryAlbumCopy(target: LibraryFileTarget, preview: LibraryDeletePreview | undefined): DeleteCopy | null {
+  if (preview === undefined || preview.onSeveralAlbums === 0) return null;
+  if (target.scope !== "track" && target.scope !== "tracks") return null;
+  const copy = deleteCopy(target);
+  const single = target.scope === "track" || target.trackIds.length === 1;
+  const note = single
+    ? i18n.t("library:files.delete.sharedSong")
+    : i18n.t("library:files.delete.sharedSongs", { count: preview.onSeveralAlbums });
+  return { ...copy, message: `${copy.message} ${note}` };
+}
+
 export function deleteCopyFor(target: LibraryFileTarget, preview: LibraryDeletePreview | undefined): DeleteCopy {
-  return sharedSongsCopy(target, preview) ?? deleteCopy(target);
+  return sharedSongsCopy(target, preview) ?? leavesEveryAlbumCopy(target, preview) ?? deleteCopy(target);
 }
 
 export function deleteCopy(target: LibraryFileTarget): DeleteCopy {

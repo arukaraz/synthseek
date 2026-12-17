@@ -38,8 +38,9 @@ export function LibraryFileFlow({ request, onClose, onStarted }: LibraryFileFlow
   }, []);
 
   const job = useLibraryFileJob(isAdmin, handleSettled);
-  const deletedAlbumIds = isAdmin && request?.kind === "delete" ? fileSelectionOf(request.target).albumIds : [];
-  const deletePreview = useLibraryDeletePreview(deletedAlbumIds.length > 0 ? deletedAlbumIds : null);
+  const deletePreview = useLibraryDeletePreview(
+    isAdmin && request?.kind === "delete" ? fileSelectionOf(request.target) : null
+  );
 
   if (!isAdmin) return null;
 
