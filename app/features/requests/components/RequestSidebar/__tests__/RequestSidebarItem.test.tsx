@@ -133,6 +133,28 @@ describe("RequestSidebarItem", () => {
     expect(screen.getByText(/dj/)).toBeInTheDocument();
   });
 
+  it.each([
+    { holds: "some songs off the album's tracklist", requested: 5, completed: 4, outside: 1, total: 11, figure: "5/5" },
+    { holds: "only songs off the album's tracklist", requested: 1, completed: 0, outside: 1, total: 13, figure: "1/1" },
+    { holds: "a song still missing", requested: 5, completed: 3, outside: 1, total: 11, figure: "4/5" },
+  ])("counts every song the request holds when it holds $holds", ({ requested, completed, outside, total, figure }) => {
+    render(
+      <RequestSidebarItem
+        request={makeRequestWithTracks({
+          contentType: ContentType.enum.album,
+          requested_tracks: requested,
+          completed_tracks: completed,
+          outside_tracks: outside,
+          total_tracks: total,
+        })}
+        isSelected={false}
+        onSelect={() => {}}
+      />
+    );
+
+    expect(screen.getByText(figure)).toBeInTheDocument();
+  });
+
   it("marks the item active when selected", () => {
     render(<RequestSidebarItem request={makeRequestWithTracks()} isSelected onSelect={() => {}} />);
 

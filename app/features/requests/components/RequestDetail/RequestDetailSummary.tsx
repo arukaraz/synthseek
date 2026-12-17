@@ -6,6 +6,7 @@ import { cn } from "@utils/cn";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { requestProgress } from "../../helpers";
 import { TRACK_GROUP_STYLE } from "./consts";
 import { countTrackGroups, formatDelegatedTo, presentTrackGroups } from "./helpers";
 import {
@@ -47,10 +48,11 @@ export function RequestDetailSummary({
 
   const counts = countTrackGroups(tracks);
   const groups = presentTrackGroups(counts);
-  const total = isResolving ? request.requested_tracks || request.total_tracks : tracks.length;
-  const done = isResolving ? request.completed_tracks : counts.done;
+  const progress = requestProgress(request);
+  const total = isResolving ? progress.total : tracks.length;
+  const done = isResolving ? progress.done : counts.done;
   const active = isResolving ? 0 : counts.active;
-  const missing = Math.max(0, request.total_tracks - (request.requested_tracks || request.total_tracks));
+  const missing = Math.max(0, request.total_tracks - progress.total);
   const isPlaylist = request.contentType === ContentType.enum.playlist;
   const meta = [
     missing > 0

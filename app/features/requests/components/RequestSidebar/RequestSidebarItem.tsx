@@ -7,6 +7,7 @@ import { ACTIVE_STATUSES, ContentType } from "@api/__generated__/types";
 import { cn } from "@utils/cn";
 import { getContentTypeLabel } from "@utils/content-type-helpers";
 import { REQUEST_STATUS_CONFIG } from "@utils/statusConfig";
+import { requestProgress } from "../../helpers";
 import { RequestSidebarRelease } from "./RequestSidebarRelease";
 import { sidebarItem } from "./styles";
 import type { RequestSidebarItemProps } from "./types";
@@ -16,8 +17,8 @@ export function RequestSidebarItem({ request, isSelected, onSelect }: RequestSid
   const statusConfig = REQUEST_STATUS_CONFIG[request.status];
   const isActive = ACTIVE_STATUSES.includes(request.status as (typeof ACTIVE_STATUSES)[number]);
   const typeLabel = getContentTypeLabel(request.contentType).toUpperCase();
-  const requestedTracks = request.requested_tracks > 0 ? request.requested_tracks : request.total_tracks;
-  const progressPercent = requestedTracks > 0 ? (request.completed_tracks / requestedTracks) * 100 : 0;
+  const { done, total } = requestProgress(request);
+  const progressPercent = total > 0 ? (done / total) * 100 : 0;
 
   return (
     <button
@@ -45,7 +46,7 @@ export function RequestSidebarItem({ request, isSelected, onSelect }: RequestSid
           />
         </div>
         <span className="text-fg/40 shrink-0 font-mono text-xs">
-          {request.completed_tracks}/{requestedTracks}
+          {done}/{total}
         </span>
       </div>
 
