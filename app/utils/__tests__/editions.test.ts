@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { sameNameEditionIds } from "../editions";
+import { otherArtistNameIds, sameNameEditionIds } from "../editions";
 
 describe("sameNameEditionIds", () => {
   it("marks every edition of an album that shares its name and artist", () => {
@@ -29,6 +29,26 @@ describe("sameNameEditionIds", () => {
     ];
 
     expect(sameNameEditionIds(editions).size).toBe(0);
+  });
+
+  it("finds the albums whose name another artist's album also carries", () => {
+    const editions = [
+      { id: "req", name: "Take Ya Home", artist: "Bow Wow" },
+      { id: "home", name: " take ya home", artist: "Lil Bow Wow" },
+      { id: "other", name: "Wanted", artist: "Bow Wow" },
+    ];
+
+    expect([...otherArtistNameIds(editions)].sort()).toEqual(["home", "req"]);
+    expect(sameNameEditionIds(editions).size).toBe(0);
+  });
+
+  it("finds no other artist when one artist's album is listed twice", () => {
+    const editions = [
+      { id: "a", name: "After Hours", artist: "The Weeknd" },
+      { id: "b", name: "After Hours", artist: " the weeknd" },
+    ];
+
+    expect(otherArtistNameIds(editions).size).toBe(0);
   });
 
   it("does not take one album listed twice for two editions", () => {

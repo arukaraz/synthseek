@@ -160,8 +160,8 @@ describe("RequestDetailTracks selection", () => {
 
   it("offers no select-all when every song shown is linked from another album", () => {
     const homes = new Map([
-      ["a", { id: "alb-home", name: "Standard Edition", songs: null }],
-      ["b", { id: "alb-home", name: "Standard Edition", songs: null }],
+      ["a", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }],
+      ["b", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }],
     ]);
     renderTracks(tracks, { homes });
 
@@ -170,8 +170,8 @@ describe("RequestDetailTracks selection", () => {
 
   it("leaves no column header empty when every song shown is linked from another album", () => {
     const homes = new Map([
-      ["a", { id: "alb-home", name: "Standard Edition", songs: null }],
-      ["b", { id: "alb-home", name: "Standard Edition", songs: null }],
+      ["a", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }],
+      ["b", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }],
     ]);
     renderTracks(tracks, { homes });
 
@@ -182,7 +182,7 @@ describe("RequestDetailTracks selection", () => {
   });
 
   it("drops the checkbox column when a filter leaves only linked songs on screen", () => {
-    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }]]);
     renderTracks(tracks, { homes, visible: tracks.filter((track) => track.id === "b") });
 
     const empty = screen
@@ -193,7 +193,7 @@ describe("RequestDetailTracks selection", () => {
   });
 
   it("leaves a song linked from another album out of the selection and its actions", async () => {
-    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }]]);
     const props = renderTracks(tracks, { homes });
 
     expect(screen.queryByRole("checkbox", { name: "Select Two" })).not.toBeInTheDocument();
@@ -203,7 +203,7 @@ describe("RequestDetailTracks selection", () => {
   });
 
   it("counts every own song selected once the linked ones are left out", async () => {
-    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }]]);
     const props = renderTracks(tracks, { homes, selectedIds: new Set(["a"]) });
 
     await userEvent.click(screen.getByRole("checkbox", { name: "Select every track shown" }));

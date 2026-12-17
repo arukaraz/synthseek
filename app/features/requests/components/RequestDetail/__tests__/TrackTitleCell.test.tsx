@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { makeRequestsTrack } from "../../../__tests__/factories";
 import { TrackTitleCell } from "../TrackTitleCell";
+import type { LinkedHome } from "../types";
 
 vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => null,
@@ -22,7 +23,7 @@ vi.mock("@hooks/ui/useMediaQuery", () => ({
 function renderCell(
   overrides: Parameters<typeof makeRequestsTrack>[0] = {},
   expanded = false,
-  home: { id: string; name: string; songs: number | null } | null = null
+  home: LinkedHome | null = null
 ) {
   const onToggle = vi.fn();
   render(<TrackTitleCell track={makeRequestsTrack(overrides)} home={home} expanded={expanded} onToggle={onToggle} />);
@@ -31,20 +32,37 @@ function renderCell(
 
 describe("TrackTitleCell", () => {
   it("names the album a linked song lives on", () => {
-    renderCell({ title: "Midnight City" }, false, { id: "alb-home", name: "Hurry Up, We're Dreaming", songs: null });
+    renderCell({ title: "Midnight City" }, false, {
+      id: "alb-home",
+      name: "Hurry Up, We're Dreaming",
+      artist: null,
+      songs: null,
+    });
 
     expect(screen.getByText("On Hurry Up, We're Dreaming")).toBeInTheDocument();
   });
 
   it("tells a same-named edition apart by its song count", () => {
-    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", songs: 12 });
+    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", artist: null, songs: 12 });
 
     expect(screen.getByText("On After Hours (Deluxe)")).toBeInTheDocument();
     expect(screen.getByText("· 12 songs")).toBeInTheDocument();
   });
 
+  it("tells apart an album of the same name by another artist by naming that artist", () => {
+    renderCell({ title: "Take Ya Home" }, false, {
+      id: "alb-lbw",
+      name: "Take Ya Home",
+      artist: "Lil Bow Wow",
+      songs: null,
+    });
+
+    expect(screen.getByText("On Take Ya Home")).toBeInTheDocument();
+    expect(screen.getByText("· Lil Bow Wow")).toBeInTheDocument();
+  });
+
   it("keeps a same-named edition's song count out of the part a narrow screen cuts", () => {
-    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", songs: 12 });
+    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", artist: null, songs: 12 });
 
     expect(screen.getByText("· 12 songs").closest(".truncate")).toBeNull();
     expect(screen.getByText("On After Hours (Deluxe)")).toHaveClass("truncate");
@@ -53,7 +71,7 @@ describe("TrackTitleCell", () => {
   it("opens the explanation of a linked song with a tap on a touch screen", async () => {
     pointer.coarse = true;
     try {
-      renderCell({ title: "Faith" }, false, { id: "alb-home", name: "After Hours", songs: null });
+      renderCell({ title: "Faith" }, false, { id: "alb-home", name: "After Hours", artist: null, songs: null });
 
       await userEvent.click(screen.getByRole("button", { name: "More information" }));
 

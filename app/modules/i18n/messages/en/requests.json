@@ -180,6 +180,7 @@
     "loadFailed": "Could not load these tracks.",
     "loadRetry": "Try again",
     "linkedFrom": "On {{album}}",
+    "linkedEditionArtist": "· {{artist}}",
     "linkedEditionSongs_one": "· {{count}} song",
     "linkedEditionSongs_other": "· {{count}} songs",
     "linkedInfo": "You already had this song on {{album}}, so this request uses that copy instead of downloading it again. Manage it from that album."

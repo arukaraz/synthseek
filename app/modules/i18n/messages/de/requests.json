@@ -180,6 +180,7 @@
     "loadFailed": "Diese Titel konnten nicht geladen werden.",
     "loadRetry": "Erneut versuchen",
     "linkedFrom": "Auf {{album}}",
+    "linkedEditionArtist": "· {{artist}}",
     "linkedEditionSongs_one": "· {{count}} Song",
     "linkedEditionSongs_other": "· {{count}} Songs",
     "linkedInfo": "Du hattest diesen Song schon auf {{album}}, deshalb nutzt diese Anfrage diese Kopie, statt ihn erneut herunterzuladen. Verwalte ihn über dieses Album."

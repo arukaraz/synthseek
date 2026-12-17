@@ -86,7 +86,7 @@ describe("RequestDetail", () => {
     expect(bodySpy).toHaveBeenCalledWith(
       expect.objectContaining({
         tracks: [linked, own],
-        homes: new Map([["held", { id: "alb-home", name: "Standard Edition", songs: null }]]),
+        homes: new Map([["held", { id: "alb-home", name: "Standard Edition", artist: null, songs: null }]]),
       })
     );
   });

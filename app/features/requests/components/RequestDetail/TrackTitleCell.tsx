@@ -10,6 +10,7 @@ import {
   explicitMark,
   trackArtistLine,
   trackInlineStatus,
+  trackLinkedArtist,
   trackLinkedCount,
   trackLinkedLabel,
   trackLinkedLine,
@@ -46,6 +47,9 @@ export function TrackTitleCell({ track, home, expanded, onToggle }: TrackTitleCe
       {home === null ? null : (
         <span className={trackLinkedLine()}>
           <span className={trackLinkedLabel()}>{t("tracks.linkedFrom", { album: home.name })}</span>
+          {home.artist === null ? null : (
+            <span className={trackLinkedArtist()}>{t("tracks.linkedEditionArtist", { artist: home.artist })}</span>
+          )}
           {home.songs === null ? null : (
             <span className={trackLinkedCount()}>{t("tracks.linkedEditionSongs", { count: home.songs })}</span>
           )}

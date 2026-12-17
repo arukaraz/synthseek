@@ -25,7 +25,7 @@ describe("detailRows", () => {
 
     expect(rows.map((row) => row.id)).toEqual(["l1", "o2", "o3", "l4"]);
     expect(rows[0]).toEqual(held);
-    const shown = { id: "alb-home", name: "Standard Edition", songs: null };
+    const shown = { id: "alb-home", name: "Standard Edition", artist: null, songs: null };
     expect(homes).toEqual(
       new Map([
         ["l1", shown],
@@ -66,6 +66,19 @@ describe("detailRows", () => {
     });
 
     expect(homes.get("l1")?.songs).toBeNull();
+    expect(homes.get("l1")?.artist).toBe("ABBA");
+  });
+
+  it("names no artist when every album of that name in the detail is by one artist", () => {
+    const sameArtist = { id: "alb-12", name: "After Hours", credited_artist: "The Weeknd", total_tracks: 12 };
+
+    const { homes } = detailRows([], [{ ...makeRequestsTrack({ id: "l1" }), home_album: sameArtist }], {
+      id: "req",
+      name: "After Hours",
+      credited_artist: "The Weeknd",
+    });
+
+    expect(homes.get("l1")).toEqual({ id: "alb-12", name: "After Hours", artist: null, songs: 12 });
   });
 });
 

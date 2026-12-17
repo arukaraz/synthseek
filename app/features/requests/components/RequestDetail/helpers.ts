@@ -8,7 +8,7 @@ import {
   type TrackRequest,
 } from "@api/__generated__/types";
 import { albumTarget, playlistLibraryTarget, type DetailTarget } from "@features/content-detail";
-import { sameNameEditionIds } from "@utils/editions";
+import { otherArtistNameIds, sameNameEditionIds } from "@utils/editions";
 import { titleCase } from "@utils/formatters";
 import { isCancellableStatus, isReimportableFailure } from "@utils/status-helpers";
 
@@ -108,18 +108,17 @@ export function detailRows(
   linked: LinkedTrack[],
   container: { id: string; name: string; credited_artist: string } | null
 ): DetailRows {
-  const shared = sameNameEditionIds(
-    [...(container === null ? [] : [container]), ...linked.map((track) => track.home_album)].map((album) => ({
-      id: album.id,
-      artist: album.credited_artist,
-      name: album.name,
-    }))
+  const editions = [...(container === null ? [] : [container]), ...linked.map((track) => track.home_album)].map(
+    (album) => ({ id: album.id, artist: album.credited_artist, name: album.name })
   );
+  const shared = sameNameEditionIds(editions);
+  const otherArtist = otherArtistNameIds(editions);
   const homes = new Map<string, LinkedHome>();
   const borrowed = linked.map(({ home_album, ...track }) => {
     homes.set(track.id, {
       id: home_album.id,
       name: home_album.name,
+      artist: otherArtist.has(home_album.id) ? home_album.credited_artist : null,
       songs: shared.has(home_album.id) ? home_album.total_tracks : null,
     });
     return track;

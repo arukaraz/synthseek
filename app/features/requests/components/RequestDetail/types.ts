@@ -9,6 +9,7 @@ export type TrackGroup = "done" | "active" | "review" | "failed" | "cancelled";
 export interface LinkedHome {
   id: LinkedTrack["home_album"]["id"];
   name: LinkedTrack["home_album"]["name"];
+  artist: LinkedTrack["home_album"]["credited_artist"] | null;
   songs: number | null;
 }
 

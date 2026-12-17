@@ -180,6 +180,7 @@
     "loadFailed": "No se pudieron cargar estas pistas.",
     "loadRetry": "Reintentar",
     "linkedFrom": "En {{album}}",
+    "linkedEditionArtist": "· {{artist}}",
     "linkedEditionSongs_one": "· {{count}} canción",
     "linkedEditionSongs_other": "· {{count}} canciones",
     "linkedInfo": "Ya tenías esta canción en {{album}}, así que este pedido usa esa copia en lugar de descargarla otra vez. Gestiónala desde ese álbum."
