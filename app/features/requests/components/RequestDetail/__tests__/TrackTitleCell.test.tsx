@@ -39,7 +39,15 @@ describe("TrackTitleCell", () => {
   it("tells a same-named edition apart by its song count", () => {
     renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", songs: 12 });
 
-    expect(screen.getByText("On After Hours (Deluxe) · 12 songs")).toBeInTheDocument();
+    expect(screen.getByText("On After Hours (Deluxe)")).toBeInTheDocument();
+    expect(screen.getByText("· 12 songs")).toBeInTheDocument();
+  });
+
+  it("keeps a same-named edition's song count out of the part a narrow screen cuts", () => {
+    renderCell({ title: "Faith" }, false, { id: "alb-12", name: "After Hours (Deluxe)", songs: 12 });
+
+    expect(screen.getByText("· 12 songs").closest(".truncate")).toBeNull();
+    expect(screen.getByText("On After Hours (Deluxe)")).toHaveClass("truncate");
   });
 
   it("opens the explanation of a linked song with a tap on a touch screen", async () => {

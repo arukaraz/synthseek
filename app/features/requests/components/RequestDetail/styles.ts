@@ -343,6 +343,8 @@ export const trackLinkedLine = cva("text-fg/45 flex w-full min-w-0 items-center 
 
 export const trackLinkedLabel = cva("truncate");
 
+export const trackLinkedCount = cva("shrink-0 whitespace-nowrap");
+
 export const trackInlineStatus = cva("w-full pt-0.5 @xl:hidden");
 
 export const trackStatusStack = cva("flex min-w-0 flex-col gap-0.5");

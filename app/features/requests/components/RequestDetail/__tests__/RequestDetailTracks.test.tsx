@@ -168,6 +168,30 @@ describe("RequestDetailTracks selection", () => {
     expect(screen.queryByRole("checkbox", { name: "Select every track shown" })).not.toBeInTheDocument();
   });
 
+  it("leaves no column header empty when every song shown is linked from another album", () => {
+    const homes = new Map([
+      ["a", { id: "alb-home", name: "Standard Edition", songs: null }],
+      ["b", { id: "alb-home", name: "Standard Edition", songs: null }],
+    ]);
+    renderTracks(tracks, { homes });
+
+    const empty = screen
+      .getAllByRole("columnheader")
+      .filter((header) => (header.textContent ?? "").trim() === "" && header.querySelector("button") === null);
+    expect(empty).toHaveLength(0);
+  });
+
+  it("drops the checkbox column when a filter leaves only linked songs on screen", () => {
+    const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
+    renderTracks(tracks, { homes, visible: tracks.filter((track) => track.id === "b") });
+
+    const empty = screen
+      .getAllByRole("columnheader")
+      .filter((header) => (header.textContent ?? "").trim() === "" && header.querySelector("button") === null);
+    expect(empty).toHaveLength(0);
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+  });
+
   it("leaves a song linked from another album out of the selection and its actions", async () => {
     const homes = new Map([["b", { id: "alb-home", name: "Standard Edition", songs: null }]]);
     const props = renderTracks(tracks, { homes });

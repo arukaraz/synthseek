@@ -37,8 +37,8 @@ export function RequestDetailTracks({
   const canonical = sort === null || sort.key === "number";
   const showDiscHeaders = multiDisc && canonical;
   const positions = useMemo(() => canonicalPositions(tracks), [tracks]);
-  const selectable = permissions.canManage;
   const ownVisible = visible.filter((track) => !homes.has(track.id));
+  const selectable = permissions.canManage && ownVisible.length > 0;
   const selectedVisible = ownVisible.filter((track) => selectedIds.has(track.id)).length;
   const allSelected = ownVisible.length > 0 && selectedVisible === ownVisible.length;
 
@@ -58,14 +58,13 @@ export function RequestDetailTracks({
       ? [
           {
             key: "select",
-            header: () =>
-              ownVisible.length === 0 ? null : (
-                <Checkbox
-                  checked={allSelected ? true : selectedVisible > 0 ? "indeterminate" : false}
-                  onCheckedChange={toggleAll}
-                  aria-label={t("bulk.selectVisible")}
-                />
-              ),
+            header: () => (
+              <Checkbox
+                checked={allSelected ? true : selectedVisible > 0 ? "indeterminate" : false}
+                onCheckedChange={toggleAll}
+                aria-label={t("bulk.selectVisible")}
+              />
+            ),
             cell: (track: TrackRequest) =>
               homes.has(track.id) ? null : (
                 <Checkbox
