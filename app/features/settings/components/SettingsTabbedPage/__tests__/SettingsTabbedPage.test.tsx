@@ -80,15 +80,16 @@ describe("SettingsTabbedPage", () => {
     expect(screen.getByText("tab body")).toBeInTheDocument();
   });
 
-  it("orders the library tabs Sources, Paths & rules, Scan", () => {
+  it("orders the library tabs Sources, Paths & rules, Scan, Editions", () => {
     state.pathname = "/settings/library/sources";
     render(<SettingsTabbedPage pageId="library">{null}</SettingsTabbedPage>);
     const links = tabs("Library");
-    expect(links.map((link) => link.textContent)).toEqual(["Sources", "Paths & rules", "Scan"]);
+    expect(links.map((link) => link.textContent)).toEqual(["Sources", "Paths & rules", "Scan", "Editions"]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/settings/library/sources",
       "/settings/library/paths",
       "/settings/library/scan",
+      "/settings/library/editions",
     ]);
   });
 

@@ -22,9 +22,12 @@ export const HELD_FOR_REVIEW_HREF = "/settings/maintenance/review";
 
 export const DOWNLOADED_ALBUMS_HREF = "/settings/maintenance/downloaded-albums";
 
+export const COVER_ART_LEFT_ALONE = ["anotherAlbum", "withoutCatalogArt", "unwritable", "unreadable"] as const;
+
 export const DISK_ANCHORS = {
   covers: "disk.covers",
   coversLimit: "disk.coversLimit",
+  coverArt: "disk.coverArt",
   recycleBin: "disk.recycleBin",
   database: "disk.database",
   unfinishedUploads: "disk.unfinishedUploads",

@@ -44,7 +44,17 @@ export type LibraryFileSelection = LibraryInputs["files"]["previewMove"]["select
 export type LibraryMovePreview = LibraryOutputs["files"]["previewMove"];
 export type AlbumEditionOption = LibraryOutputs["scan"]["editionOptions"][number];
 export type AlbumEditionFile = AlbumEditionOption["files"][number];
-export type EditionChange = LibraryOutputs["scan"]["editionChanges"][number];
+export type EditionChange = LibraryOutputs["scan"]["editionChanges"]["items"][number];
+export type EditionChangeFilter = NonNullable<LibraryInputs["scan"]["editionChanges"]["filter"]>;
+export interface EditionChangesResult {
+  changes: EditionChange[];
+  isLoading: boolean;
+  isError: boolean;
+  hasNextPage: boolean;
+  isFetchingNextPage: boolean;
+  isFetchNextPageError: boolean;
+  fetchNextPage: () => void;
+}
 export type EditionChangeMove = EditionChange["moves"][number];
 export type LibraryDeletePreview = LibraryOutputs["files"]["previewDelete"];
 export type LibraryFilesStatus = LibraryOutputs["files"]["status"];

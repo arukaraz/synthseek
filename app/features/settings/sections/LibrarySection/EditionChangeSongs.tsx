@@ -2,27 +2,28 @@
 
 import { useTranslation } from "react-i18next";
 
-import { formatRelativeTime } from "@utils/formatters";
-
-import { editionExtraMark, editionSongList, editionSongs } from "./styles";
+import { pill } from "../../styles";
+import { editionExtraNote, editionSong, editionSongList, editionSongNumber, editionSongTitle } from "./styles";
 import type { EditionChangeSongsProps } from "./types";
 
-export function EditionChangeSongs({ change, showWhen }: EditionChangeSongsProps) {
+export function EditionChangeSongs({ change }: EditionChangeSongsProps) {
   const { t } = useTranslation("settings");
+  const anyExtra = change.moves.some((move) => move.toExternalId === null);
 
   return (
-    <div className={editionSongs()}>
-      {showWhen ? <span>{formatRelativeTime(change.at)}</span> : null}
-      <ul className={editionSongList()} aria-label={t("editionChanges.songsMoved", { name: change.to.name })}>
-        {change.moves.map((move) => (
-          <li key={move.trackId}>
-            {move.title}
+    <>
+      <ol className={editionSongList()} aria-label={t("editionChanges.songsMoved", { name: change.to.name })}>
+        {change.moves.map((move, index) => (
+          <li key={move.trackId} className={editionSong()}>
+            <span className={editionSongNumber()}>{index + 1}</span>
+            <span className={editionSongTitle()}>{move.title}</span>
             {move.toExternalId === null ? (
-              <span className={editionExtraMark()}> {t("editionChanges.extra")}</span>
+              <span className={pill({ tone: "muted" })}>{t("editionChanges.extra")}</span>
             ) : null}
           </li>
         ))}
-      </ul>
-    </div>
+      </ol>
+      {anyExtra ? <p className={editionExtraNote()}>{t("editionChanges.extraNote")}</p> : null}
+    </>
   );
 }

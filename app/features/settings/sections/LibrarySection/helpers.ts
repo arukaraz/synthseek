@@ -1,9 +1,12 @@
 import type { TFunction } from "i18next";
 
+import type { EditionChange } from "@hooks/api/queries/library/types";
 import i18n from "@locale";
 import { formatDuration, formatRelativeTime } from "@utils/formatters";
 
+import { DAY_MS } from "../../constants";
 import {
+  EDITION_CHANGE_WEEK_DAYS,
   SKIPPED_SCAN_KEYS,
   ACCESS_TONE,
   EXTENSION_SUFFIX,
@@ -24,6 +27,8 @@ import {
 import type {
   ConditionDraft,
   DefaultHintInput,
+  EditionChangeDay,
+  EditionChangeGroup,
   FieldMessage,
   FolderMessageInput,
   FolderRefusal,
@@ -343,8 +348,35 @@ export function coveragePercent(coverage: { analyzed: number; total: number }): 
   return coverage.total === 0 ? 0 : Math.round((coverage.analyzed / coverage.total) * PERCENT);
 }
 
-export function editionLabel(edition: { name: string; tracks: number }, t: TFunction<"settings">): string {
-  return t("editionChanges.edition", { name: edition.name, count: edition.tracks });
+function editionChangeGroup(at: Date, now: Date): EditionChangeGroup {
+  const days = Math.round((startOfDay(now) - startOfDay(at)) / DAY_MS);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < EDITION_CHANGE_WEEK_DAYS) return "week";
+  return "earlier";
+}
+
+function startOfDay(date: Date): number {
+  const day = new Date(date);
+  day.setHours(0, 0, 0, 0);
+  return day.getTime();
+}
+
+export function editionChangeDays(changes: readonly EditionChange[], now: Date): EditionChangeDay[] {
+  const days: EditionChangeDay[] = [];
+  for (const change of changes) {
+    const group = editionChangeGroup(change.at, now);
+    const current = days.at(-1);
+    if (current !== undefined && current.group === group) current.changes.push(change);
+    else days.push({ group, changes: [change] });
+  }
+  return days;
+}
+
+export function editionMovedFrom(change: EditionChange, t: TFunction<"settings">): string {
+  return change.from.name === change.to.name
+    ? t("editionChanges.sameAlbum", { count: change.from.tracks })
+    : change.from.name;
 }
 
 export function toggledIds(ids: readonly string[], id: string): string[] {

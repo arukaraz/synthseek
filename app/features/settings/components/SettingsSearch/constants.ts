@@ -1011,24 +1011,17 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   {
     labelKey: "editions.title",
     page: "library",
-    href: "/settings/library/scan",
+    href: "/settings/library/editions",
     anchor: "library-editions",
-    placeKey: "shell.tabs.library.scan",
+    placeKey: "shell.tabs.library.editions",
     keywordsKey: "shell.search.keywords.editions",
   },
   {
     labelKey: "editionChanges.title",
     page: "library",
-    href: "/settings/library/scan",
+    href: "/settings/library/editions",
     anchor: "library-edition-changes",
-    placeKey: "shell.tabs.library.scan",
-  },
-  {
-    labelKey: "coverArt.title",
-    page: "library",
-    href: "/settings/library/scan",
-    anchor: "library-cover-art",
-    placeKey: "shell.tabs.library.scan",
+    placeKey: "shell.tabs.library.editions",
   },
   {
     labelKey: "audioAnalysis.title",
@@ -1256,6 +1249,13 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "disk.coversLimit",
     placeKey: "shell.tabs.maintenance.disk",
     keywordsKey: "shell.search.keywords.coversLimit",
+  },
+  {
+    labelKey: "coverArt.title",
+    page: "maintenance",
+    href: "/settings/maintenance/disk",
+    anchor: "disk.coverArt",
+    placeKey: "shell.tabs.maintenance.disk",
   },
   {
     labelKey: "maintenance.disk.catalog.title",

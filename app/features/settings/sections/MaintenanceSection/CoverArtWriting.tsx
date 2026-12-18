@@ -6,17 +6,18 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
+import { InfoTooltip } from "@components/ui/InfoTooltip";
 import { Notice } from "@components/ui/Notice";
 import { useFillCoverArt, useStartCoverArtCount } from "@hooks/api/mutations/settings/useCoverArt";
 import { useCoverArtCount, useCoverArtFillStatus } from "@hooks/api/queries/useCoverArt";
 import { formatCount } from "@utils/formatters";
 
 import { EngineRow } from "../../components/EngineRow";
-import { SettingsCard } from "../../components/SettingsCard";
-import { COVER_ART_LEFT_ALONE } from "./constants";
-import { analysisFactValue, analysisRow, coverArtNote } from "./styles";
+import { cardSectionHeader } from "../../styles";
+import { COVER_ART_LEFT_ALONE, DISK_ANCHORS } from "./constants";
+import { coverArtActions, coverArtHeader, coverArtNote, coverArtSection, quarantineValue } from "./styles";
 
-export function CoverArtCard() {
+export function CoverArtWriting() {
   const { t } = useTranslation("settings");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const count = useCoverArtCount();
@@ -32,7 +33,11 @@ export function CoverArtCard() {
   const missing = counted?.missing ?? 0;
 
   return (
-    <SettingsCard title={t("coverArt.title")} description={t("coverArt.description")} anchor="library-cover-art">
+    <div className={coverArtSection()} data-anchor-target={DISK_ANCHORS.coverArt}>
+      <span className={coverArtHeader()}>
+        <span className={cardSectionHeader()}>{t("coverArt.title")}</span>
+        <InfoTooltip description={t("coverArt.description")} />
+      </span>
       {writing ? (
         <p className={coverArtNote()}>
           {t("coverArt.fill.running", {
@@ -52,18 +57,18 @@ export function CoverArtCard() {
           <EngineRow
             label={t("coverArt.status.missing.label")}
             description={t("coverArt.status.missing.description")}
-            control={<span className={analysisFactValue()}>{formatCount(missing)}</span>}
+            control={<span className={quarantineValue()}>{formatCount(missing)}</span>}
           />
           {COVER_ART_LEFT_ALONE.filter((reason) => counted[reason] > 0).map((reason) => (
             <EngineRow
               key={reason}
               label={t(`coverArt.status.${reason}.label`)}
               description={t(`coverArt.status.${reason}.description`)}
-              control={<span className={analysisFactValue()}>{formatCount(counted[reason])}</span>}
+              control={<span className={quarantineValue()}>{formatCount(counted[reason])}</span>}
             />
           ))}
           {missing > 0 ? (
-            <div className={analysisRow()}>
+            <div className={coverArtActions()}>
               <Button variant="secondary" size="sm" disabled={fill.isPending} onClick={() => setConfirmOpen(true)}>
                 <ImagePlus />
                 {t("coverArt.fill.action")}
@@ -110,6 +115,6 @@ export function CoverArtCard() {
         message={t("coverArt.fill.confirmMessage", { count: missing, formatted: formatCount(missing) })}
         confirmText={t("coverArt.fill.confirm")}
       />
-    </SettingsCard>
+    </div>
   );
 }

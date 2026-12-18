@@ -1,8 +1,10 @@
 import type { ParseKeys } from "i18next";
+import { Download, MousePointerClick, RefreshCw, type LucideIcon } from "lucide-react";
 
-import type { EditionChange } from "@hooks/api/queries/library/types";
+import type { EditionChange, EditionChangeFilter } from "@hooks/api/queries/library/types";
 
 import type {
+  EditionChangeGroup,
   LibraryScanOutcome,
   ConditionValueKind,
   FieldOps,
@@ -83,8 +85,6 @@ export const EDITION_CONTENTS = ["explicit", "clean"] as const;
 
 export const EDITION_LENGTHS = ["shortest", "longest"] as const;
 
-export const COVER_ART_LEFT_ALONE = ["anotherAlbum", "withoutCatalogArt", "unwritable", "unreadable"] as const;
-
 export const FIELD_OPS: FieldOps = {
   requested_by: ["is", "is_not"],
   genre: ["contains", "not_contains"],
@@ -110,6 +110,27 @@ export const EDITION_CHANGE_WHY_KEYS: Readonly<Record<EditionChange["reason"], P
   library_check: "editionChanges.why.library_check",
   chosen: "editionChanges.why.chosen",
 };
+
+export const EDITION_CHANGE_ICONS: Readonly<Record<EditionChange["reason"], LucideIcon>> = {
+  arrival: Download,
+  library_check: RefreshCw,
+  chosen: MousePointerClick,
+};
+
+export const EDITION_CHANGE_FILTERS: ReadonlyArray<{ value: EditionChangeFilter; labelKey: ParseKeys<"settings"> }> = [
+  { value: "all", labelKey: "editionChanges.filter.all" },
+  { value: "automatic", labelKey: "editionChanges.filter.automatic" },
+  { value: "chosen", labelKey: "editionChanges.filter.chosen" },
+];
+
+export const EDITION_CHANGE_GROUP_KEYS: Readonly<Record<EditionChangeGroup, ParseKeys<"settings">>> = {
+  today: "editionChanges.group.today",
+  yesterday: "editionChanges.group.yesterday",
+  week: "editionChanges.group.week",
+  earlier: "editionChanges.group.earlier",
+};
+
+export const EDITION_CHANGE_WEEK_DAYS = 7;
 
 export const RULE_QUALITIES: readonly RuleQuality[] = ["lossless", "lossy"];
 

@@ -2083,6 +2083,7 @@
         "engine": "Motor"
       },
       "library": {
+        "editions": "Ediciones",
         "paths": "Rutas y reglas",
         "scan": "Escaneo",
         "sources": "Fuentes"
@@ -2851,35 +2852,45 @@
     "title": "Cambios de edición",
     "description": "Álbumes cuyas canciones pasaron a otra edición.",
     "note": "Tus archivos se quedan donde están. Solo cambia el álbum bajo el que aparecen.",
-    "empty": "Ningún álbum ha cambiado de edición.",
+    "empty": "Ningún álbum ha cambiado de edición todavía",
+    "emptyHint": "Cuando las canciones de una carpeta pasan a otra edición de su álbum, aparece aquí, con las canciones que se movieron.",
+    "noneOfKind": "Todavía no hay cambios de este tipo.",
     "loading": "Cargando los cambios de edición",
+    "loadingMore": "Cargando…",
+    "showMore": "Mostrar más",
     "failed": "No se pudieron cargar los cambios de edición.",
-    "columns": {
-      "toggle": "Canciones movidas",
-      "album": "Álbum",
-      "was": "Estaba en",
-      "now": "Ahora en",
-      "songs": "Canciones",
-      "why": "Motivo",
-      "actions": "Acciones"
+    "moreFailed": "No se pudieron cargar los siguientes cambios. Mostrar más lo vuelve a intentar.",
+    "filter": {
+      "label": "Qué cambios",
+      "all": "Todos",
+      "automatic": "Automáticos",
+      "chosen": "Por ti"
+    },
+    "group": {
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "week": "Esta semana",
+      "earlier": "Antes"
     },
     "why": {
       "arrival": "Llegó un archivo nuevo",
       "library_check": "Revisión de la biblioteca",
       "chosen": "Elegido por ti"
     },
-    "edition_one": "{{name}} ({{count}} canción)",
-    "edition_other": "{{name}} ({{count}} canciones)",
-    "fromTo": "De {{from}} a {{to}}",
-    "summary_one": "{{count}} canción · {{why}} · {{when}}",
-    "summary_other": "{{count}} canciones · {{why}} · {{when}}",
+    "movedHere_one": "{{count}} canción pasó aquí desde <from>{{from}}</from>",
+    "movedHere_other": "{{count}} canciones pasaron aquí desde <from>{{from}}</from>",
+    "sameAlbum_one": "la edición de {{count}} canción",
+    "sameAlbum_other": "la edición de {{count}} canciones",
+    "songCount_one": "{{count}} canción",
+    "songCount_other": "{{count}} canciones",
+    "tracks": "{{from}} → {{to}}",
     "songsMoved": "Canciones movidas a {{name}}",
-    "extra": "(extra)",
-    "show": "Mostrar las canciones de {{name}}",
-    "hide": "Ocultar las canciones de {{name}}",
-    "change": "Cambiar…",
-    "changeShort": "Cambiar",
-    "changeLabel": "Cambiar la edición de {{name}}"
+    "extra": "Extra",
+    "extraNote": "Un extra es una canción que esta edición no lista. Se queda con el álbum, al final.",
+    "seeSongs": "Ver las canciones",
+    "hideSongs": "Ocultar las canciones",
+    "change": "Cambiar edición…",
+    "changeLabel": "Cambiar edición de {{name}}"
   },
   "coverArt": {
     "title": "Carátulas",

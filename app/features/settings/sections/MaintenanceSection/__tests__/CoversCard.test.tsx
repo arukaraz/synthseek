@@ -42,6 +42,8 @@ vi.mock("@hooks/api/queries/useSettings", () => ({
   useSettings: () => ({ data: { system: { artworkCacheMaxSizeMb: savedMebibytes } } }),
 }));
 
+vi.mock("../CoverArtWriting", () => ({ CoverArtWriting: () => <section data-testid="cover-art-writing" /> }));
+
 import { CoversCard } from "../CoversCard";
 
 const copy = enSettings.maintenance.disk.covers;
@@ -225,5 +227,20 @@ describe("CoversCard", () => {
     render(<CoversCard />);
 
     expect(screen.getByText(copy.loadError)).toBeInTheDocument();
+  });
+
+  it("holds the writing of covers into files below the cache, whatever the cache status", () => {
+    covers();
+    const view = render(<CoversCard />);
+    const card = view.container.firstElementChild;
+    if (!(card instanceof HTMLElement)) throw new Error("expected the card");
+
+    expect(within(card).getByTestId("cover-art-writing")).toBe(card.lastElementChild);
+
+    view.unmount();
+    coversQuery = createErrorQuery<CoversStatus>(new Error("boom"));
+    render(<CoversCard />);
+
+    expect(screen.getByTestId("cover-art-writing")).toBeInTheDocument();
   });
 });

@@ -18,6 +18,7 @@ import { SettingsNumberInput } from "../../components/SettingsNumberInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
 import { cardDivider, cardSectionHeader, fieldWarning, settingsCard } from "../../styles";
 import { COVERS_LIMIT_STEP_GB, COVERS_LIMIT_UNIT, DISK_ANCHORS } from "./constants";
+import { CoverArtWriting } from "./CoverArtWriting";
 import { coversBytesToRemove, formatCoversLimit, gigabytesToMebibytes, mebibytesToGigabytes } from "./helpers";
 import { coversBusy, quarantineListHeader, quarantineValue, statusLoadError, statusLoading } from "./styles";
 import type { CoversLimitDraft } from "./types";
@@ -155,6 +156,8 @@ export function CoversCard() {
           />
         </>
       ) : null}
+      <div role="separator" className={cardDivider()} />
+      <CoverArtWriting />
     </div>
   );
 }

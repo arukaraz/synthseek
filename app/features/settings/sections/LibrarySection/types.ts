@@ -230,23 +230,22 @@ export interface ScanPathColumnsArgs {
   onScan: (path: LibraryScanPath) => void;
 }
 
-export interface EditionChangeColumnsArgs {
-  t: TFunction<"settings">;
-  expanded: readonly string[];
-  onToggle: (id: string) => void;
-  onChange: (albumId: string) => void;
+export type EditionChangeGroup = "today" | "yesterday" | "week" | "earlier";
+
+export interface EditionChangeDay {
+  group: EditionChangeGroup;
+  changes: EditionChange[];
 }
 
-export interface EditionChangeListProps {
-  changes: EditionChange[];
-  expanded: readonly string[];
+export interface EditionChangeRowProps {
+  change: EditionChange;
+  open: boolean;
   onToggle: (id: string) => void;
   onChange: (albumId: string) => void;
 }
 
 export interface EditionChangeSongsProps {
   change: EditionChange;
-  showWhen: boolean;
 }
 
 export interface LastScanText {

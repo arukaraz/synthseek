@@ -40,7 +40,7 @@ vi.mock("@hooks/api/mutations/settings/useCoverArt", () => ({
   useFillCoverArt: () => ({ mutate: state.startFill, isPending: false }),
 }));
 
-import { CoverArtCard } from "../CoverArtCard";
+import { CoverArtWriting } from "../CoverArtWriting";
 
 const copy = enSettings.coverArt;
 
@@ -59,10 +59,10 @@ afterEach(() => {
   cleanup();
 });
 
-describe("CoverArtCard", () => {
+describe("CoverArtWriting", () => {
   it("offers only the check until the library has been read, since nothing is written before a count", async () => {
     const user = userEvent.setup();
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.queryByRole("button", { name: copy.fill.action })).not.toBeInTheDocument();
 
@@ -73,7 +73,7 @@ describe("CoverArtCard", () => {
 
   it("says how far the reading is while it reads", () => {
     state.count = createMockQuery({ ...IDLE_COUNT, counting: true, checked: 120, total: 9586 });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.getByText("Reading your library... 120 of 9,586")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: copy.check.action })).not.toBeInTheDocument();
@@ -92,7 +92,7 @@ describe("CoverArtCard", () => {
       unwritable: 37,
       finishedAt: "2026-11-17T07:00:00.000Z",
     });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.getByText("1,420")).toBeInTheDocument();
     expect(screen.getByText(copy.status.anotherAlbum.label)).toBeInTheDocument();
@@ -117,7 +117,7 @@ describe("CoverArtCard", () => {
 
   it("says the library could not be read when the check ended without a count", () => {
     state.count = createMockQuery({ ...IDLE_COUNT, finishedAt: "2026-11-17T07:00:00.000Z" });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.getByText(copy.status.loadError)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: copy.check.action })).toBeInTheDocument();
@@ -125,7 +125,7 @@ describe("CoverArtCard", () => {
 
   it("has nothing to offer when no song is missing a cover it could give", () => {
     state.count = createMockQuery({ ...IDLE_COUNT, ready: true, checked: 10, total: 10, unwritable: 2 });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.getByText(copy.status.none)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: copy.fill.action })).not.toBeInTheDocument();
@@ -133,7 +133,7 @@ describe("CoverArtCard", () => {
 
   it("shows the writing as it goes, and takes the buttons away meanwhile", () => {
     state.fill = createMockQuery({ ...IDLE_FILL, running: true, total: 1420, processed: 12 });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(screen.getByText("Writing covers... 12 of 1,420")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: copy.check.action })).not.toBeInTheDocument();
@@ -149,7 +149,7 @@ describe("CoverArtCard", () => {
       failed: 5,
       finishedAt: "2026-11-16T20:00:00.000Z",
     });
-    render(<CoverArtCard />);
+    render(<CoverArtWriting />);
 
     expect(
       screen.getByText("Last run: 1,400 covers written, 15 files left as they were, 5 could not be written.")

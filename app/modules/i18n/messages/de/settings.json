@@ -2080,6 +2080,7 @@
         "engine": "Engine"
       },
       "library": {
+        "editions": "Editionen",
         "paths": "Pfade und Regeln",
         "scan": "Scan",
         "sources": "Quellen"
@@ -2848,35 +2849,45 @@
     "title": "Editionswechsel",
     "description": "Alben, deren Songs auf eine andere Edition gewechselt sind.",
     "note": "Deine Dateien bleiben, wo sie sind. Nur das Album, unter dem sie erscheinen, ändert sich.",
-    "empty": "Kein Album hat die Edition gewechselt.",
+    "empty": "Noch kein Album hat die Edition gewechselt",
+    "emptyHint": "Wenn die Songs eines Ordners auf eine andere Edition ihres Albums wechseln, erscheint das hier, mit den verschobenen Songs.",
+    "noneOfKind": "Noch keine Wechsel dieser Art.",
     "loading": "Editionswechsel werden geladen",
+    "loadingMore": "Wird geladen…",
+    "showMore": "Mehr anzeigen",
     "failed": "Die Editionswechsel konnten nicht geladen werden.",
-    "columns": {
-      "toggle": "Verschobene Songs",
-      "album": "Album",
-      "was": "War auf",
-      "now": "Jetzt auf",
-      "songs": "Songs",
-      "why": "Grund",
-      "actions": "Aktionen"
+    "moreFailed": "Die nächsten Wechsel konnten nicht geladen werden. Mehr anzeigen versucht es erneut.",
+    "filter": {
+      "label": "Welche Wechsel",
+      "all": "Alle",
+      "automatic": "Automatisch",
+      "chosen": "Von dir"
+    },
+    "group": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "week": "Diese Woche",
+      "earlier": "Früher"
     },
     "why": {
       "arrival": "Eine neue Datei ist angekommen",
       "library_check": "Bibliotheksprüfung",
       "chosen": "Von dir gewählt"
     },
-    "edition_one": "{{name}} ({{count}} Song)",
-    "edition_other": "{{name}} ({{count}} Songs)",
-    "fromTo": "Von {{from}} auf {{to}}",
-    "summary_one": "{{count}} Song · {{why}} · {{when}}",
-    "summary_other": "{{count}} Songs · {{why}} · {{when}}",
+    "movedHere_one": "{{count}} Song kam hierher von <from>{{from}}</from>",
+    "movedHere_other": "{{count}} Songs kamen hierher von <from>{{from}}</from>",
+    "sameAlbum_one": "der Edition mit {{count}} Song",
+    "sameAlbum_other": "der Edition mit {{count}} Songs",
+    "songCount_one": "{{count}} Song",
+    "songCount_other": "{{count}} Songs",
+    "tracks": "{{from}} → {{to}}",
     "songsMoved": "Auf {{name}} verschobene Songs",
-    "extra": "(Extra)",
-    "show": "Die Songs von {{name}} anzeigen",
-    "hide": "Die Songs von {{name}} ausblenden",
-    "change": "Ändern…",
-    "changeShort": "Ändern",
-    "changeLabel": "Die Edition von {{name}} ändern"
+    "extra": "Extra",
+    "extraNote": "Ein Extra ist ein Song, den diese Edition nicht aufführt. Er bleibt beim Album, am Ende.",
+    "seeSongs": "Songs anzeigen",
+    "hideSongs": "Songs ausblenden",
+    "change": "Edition ändern…",
+    "changeLabel": "Edition ändern: {{name}}"
   },
   "coverArt": {
     "title": "Cover",

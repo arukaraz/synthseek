@@ -1,63 +1,113 @@
 "use client";
 
+import { History } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Button } from "@components/ui/Button";
 import { Notice } from "@components/ui/Notice";
+import { SegmentedControl } from "@components/ui/SegmentedControl";
 import { Spinner } from "@components/ui/Spinner";
-import { DataTable } from "@components/ui/Table";
 import { ChangeEditionDialog } from "@features/library/components/ChangeEditionDialog";
+import type { EditionChangeFilter } from "@hooks/api/queries/library/types";
 import { useEditionChanges } from "@hooks/api/queries/useAlbumEditions";
-import { PHONE_QUERY } from "@hooks/ui/constants";
-import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
 import { SettingsCard } from "../../components/SettingsCard";
-import { buildEditionChangeColumns } from "./editionChangeColumns";
-import { EditionChangeList } from "./EditionChangeList";
-import { EditionChangeSongs } from "./EditionChangeSongs";
-import { toggledIds } from "./helpers";
-import { coverArtNote, editionStatus } from "./styles";
+import { emptyPanel } from "../../styles";
+import { EDITION_CHANGE_FILTERS, EDITION_CHANGE_GROUP_KEYS } from "./constants";
+import { EditionChangeRow } from "./EditionChangeRow";
+import { editionChangeDays, toggledIds } from "./helpers";
+import {
+  editionDays,
+  editionDayTitle,
+  editionEmptyIcon,
+  editionEmptyText,
+  editionEmptyTitle,
+  editionMore,
+  editionNote,
+  editionStatus,
+} from "./styles";
 
 export function EditionChangesCard() {
   const { t } = useTranslation("settings");
-  const changes = useEditionChanges();
-  const phone = useMediaQuery(PHONE_QUERY);
+  const [filter, setFilter] = useState<EditionChangeFilter>("all");
+  const changes = useEditionChanges(filter);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [changingAlbumId, setChangingAlbumId] = useState<string | null>(null);
 
-  const rows = changes.data ?? [];
   const toggle = (id: string) => setExpanded((current) => toggledIds(current, id));
-  const columns = buildEditionChangeColumns({ t, expanded, onToggle: toggle, onChange: setChangingAlbumId });
+  const filtering = filter !== "all" || changes.changes.length > 0;
+  const days = editionChangeDays(changes.changes, new Date());
+
+  const body = () => {
+    if (changes.isLoading) {
+      return (
+        <div className={editionStatus()}>
+          <Spinner size="sm" label={t("editionChanges.loading")} />
+        </div>
+      );
+    }
+    if (changes.isError && changes.changes.length === 0) {
+      return <Notice variant="danger" title={t("editionChanges.failed")} />;
+    }
+    if (changes.changes.length === 0 && filter === "all") {
+      return (
+        <div className={emptyPanel()}>
+          <History aria-hidden className={editionEmptyIcon()} />
+          <span className={editionEmptyTitle()}>{t("editionChanges.empty")}</span>
+          <span className={editionEmptyText()}>{t("editionChanges.emptyHint")}</span>
+        </div>
+      );
+    }
+    if (changes.changes.length === 0) return <p className={editionNote()}>{t("editionChanges.noneOfKind")}</p>;
+    return (
+      <div className={editionDays()}>
+        {days.map((day) => (
+          <section key={day.group} aria-label={t(EDITION_CHANGE_GROUP_KEYS[day.group])}>
+            <h3 className={editionDayTitle()}>{t(EDITION_CHANGE_GROUP_KEYS[day.group])}</h3>
+            <ul>
+              {day.changes.map((change) => (
+                <EditionChangeRow
+                  key={change.id}
+                  change={change}
+                  open={expanded.includes(change.id)}
+                  onToggle={toggle}
+                  onChange={setChangingAlbumId}
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+        {changes.isFetchNextPageError ? <Notice variant="danger" title={t("editionChanges.moreFailed")} /> : null}
+        {changes.hasNextPage ? (
+          <div className={editionMore()}>
+            <Button variant="secondary" size="sm" disabled={changes.isFetchingNextPage} onClick={changes.fetchNextPage}>
+              {changes.isFetchingNextPage ? t("editionChanges.loadingMore") : t("editionChanges.showMore")}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <SettingsCard
       title={t("editionChanges.title")}
       description={t("editionChanges.description")}
       anchor="library-edition-changes"
+      trailing={
+        filtering ? (
+          <SegmentedControl
+            value={filter}
+            onChange={setFilter}
+            ariaLabel={t("editionChanges.filter.label")}
+            options={EDITION_CHANGE_FILTERS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+          />
+        ) : null
+      }
     >
-      {changes.isLoading ? (
-        <div className={editionStatus()}>
-          <Spinner size="sm" label={t("editionChanges.loading")} />
-        </div>
-      ) : changes.isError ? (
-        <Notice variant="danger" title={t("editionChanges.failed")} />
-      ) : rows.length === 0 ? (
-        <p className={coverArtNote()}>{t("editionChanges.empty")}</p>
-      ) : phone ? (
-        <EditionChangeList changes={rows} expanded={expanded} onToggle={toggle} onChange={setChangingAlbumId} />
-      ) : (
-        <DataTable
-          data={rows}
-          columns={columns}
-          getRowId={(change) => change.id}
-          fixedLayout
-          staggerDelay={0}
-          renderExpansion={(change) =>
-            expanded.includes(change.id) ? <EditionChangeSongs change={change} showWhen /> : null
-          }
-        />
-      )}
-      <p className={coverArtNote()}>{t("editionChanges.note")}</p>
+      {body()}
+      <p className={editionNote()}>{t("editionChanges.note")}</p>
       {changingAlbumId === null ? null : (
         <ChangeEditionDialog albumId={changingAlbumId} onClose={() => setChangingAlbumId(null)} />
       )}

@@ -25,10 +25,7 @@ vi.mock("../AudioAnalysisCard", () => ({
   AudioAnalysisCard: () => <section data-testid="audio-analysis" />,
 }));
 
-vi.mock("../CoverArtCard", () => ({
-  CoverArtCard: () => <section data-testid="cover-art" />,
-}));
-
+import { LibraryEditionsSection } from "../LibraryEditionsSection";
 import { LibraryScanSection } from "../LibraryScanSection";
 import { LibrarySection } from "../LibrarySection";
 
@@ -58,15 +55,23 @@ describe("LibrarySection", () => {
 });
 
 describe("LibraryScanSection", () => {
-  it("shows the scan first, then cover art, album editions and their changes, and audio analysis last", () => {
+  it("shows the scan and then the audio analysis, and nothing else", () => {
     render(<LibraryScanSection />);
 
-    expect(sectionIds()).toEqual(["library-scan", "cover-art", "editions", "edition-changes", "audio-analysis"]);
+    expect(sectionIds()).toEqual(["library-scan", "audio-analysis"]);
   });
 
   it("leaves the page heading to the library tabs", () => {
     render(<LibraryScanSection />);
 
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+  });
+});
+
+describe("LibraryEditionsSection", () => {
+  it("shows the edition choices and then the edition changes, and nothing else", () => {
+    render(<LibraryEditionsSection />);
+
+    expect(sectionIds()).toEqual(["editions", "edition-changes"]);
   });
 });

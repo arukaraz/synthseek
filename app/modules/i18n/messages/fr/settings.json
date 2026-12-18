@@ -2080,6 +2080,7 @@
         "engine": "Moteur"
       },
       "library": {
+        "editions": "Éditions",
         "paths": "Chemins et règles",
         "scan": "Analyse",
         "sources": "Sources"
@@ -2848,34 +2849,44 @@
     "title": "Changements d'édition",
     "description": "Albums dont les morceaux sont passés à une autre édition.",
     "note": "Vos fichiers restent où ils sont. Seul l'album sous lequel ils apparaissent change.",
-    "empty": "Aucun album n'a changé d'édition.",
+    "empty": "Aucun album n'a encore changé d'édition",
+    "emptyHint": "Quand les morceaux d'un dossier passent à une autre édition de leur album, cela apparaît ici, avec les morceaux déplacés.",
+    "noneOfKind": "Aucun changement de ce type pour l'instant.",
     "loading": "Chargement des changements d'édition",
+    "loadingMore": "Chargement…",
+    "showMore": "Afficher plus",
     "failed": "Impossible de charger les changements d'édition.",
-    "columns": {
-      "toggle": "Morceaux déplacés",
-      "album": "Album",
-      "was": "Était sur",
-      "now": "Maintenant sur",
-      "songs": "Morceaux",
-      "why": "Raison",
-      "actions": "Actions"
+    "moreFailed": "Impossible de charger les changements suivants. Afficher plus réessaie.",
+    "filter": {
+      "label": "Quels changements",
+      "all": "Tous",
+      "automatic": "Automatiques",
+      "chosen": "Par vous"
+    },
+    "group": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "week": "Cette semaine",
+      "earlier": "Plus tôt"
     },
     "why": {
       "arrival": "Un nouveau fichier est arrivé",
       "library_check": "Vérification de la bibliothèque",
       "chosen": "Choisi par vous"
     },
-    "edition_one": "{{name}} ({{count}} morceau)",
-    "edition_other": "{{name}} ({{count}} morceaux)",
-    "fromTo": "De {{from}} à {{to}}",
-    "summary_one": "{{count}} morceau · {{why}} · {{when}}",
-    "summary_other": "{{count}} morceaux · {{why}} · {{when}}",
+    "movedHere_one": "{{count}} morceau est passé ici depuis <from>{{from}}</from>",
+    "movedHere_other": "{{count}} morceaux sont passés ici depuis <from>{{from}}</from>",
+    "sameAlbum_one": "l'édition à {{count}} morceau",
+    "sameAlbum_other": "l'édition à {{count}} morceaux",
+    "songCount_one": "{{count}} morceau",
+    "songCount_other": "{{count}} morceaux",
+    "tracks": "{{from}} → {{to}}",
     "songsMoved": "Morceaux déplacés vers {{name}}",
-    "extra": "(extra)",
-    "show": "Afficher les morceaux de {{name}}",
-    "hide": "Masquer les morceaux de {{name}}",
-    "change": "Changer…",
-    "changeShort": "Changer",
+    "extra": "Extra",
+    "extraNote": "Un extra est un morceau que cette édition ne liste pas. Il reste avec l'album, à la fin.",
+    "seeSongs": "Voir les morceaux",
+    "hideSongs": "Masquer les morceaux",
+    "change": "Changer l'édition…",
     "changeLabel": "Changer l'édition de {{name}}"
   },
   "coverArt": {

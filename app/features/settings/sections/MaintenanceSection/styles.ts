@@ -41,6 +41,14 @@ export const quarantineTrackList = cva("text-fg/60 flex flex-col gap-0.5 pt-1 te
 
 export const quarantineValue = cva("text-fg text-sm font-medium");
 
+export const coverArtSection = cva("flex flex-col gap-4");
+
+export const coverArtHeader = cva("inline-flex items-center gap-1.5");
+
+export const coverArtActions = cva("flex flex-wrap items-center gap-3");
+
+export const coverArtNote = cva("text-fg/60 text-sm tabular-nums");
+
 export const downloadedAlbumName = cva(
   "text-primary-400 truncate text-sm font-semibold underline-offset-2 hover:underline"
 );

@@ -14,6 +14,7 @@ import {
   Import,
   Inbox,
   KeyRound,
+  Layers,
   LayoutGrid,
   Library,
   Link2,
@@ -202,6 +203,7 @@ export const SETTINGS_TABS: Readonly<Record<SettingsTabbedPageId, readonly Setti
     { href: "/settings/library/sources", labelKey: "shell.tabs.library.sources", icon: Import },
     { href: "/settings/library/paths", labelKey: "shell.tabs.library.paths", icon: FolderTree },
     { href: "/settings/library/scan", labelKey: "shell.tabs.library.scan", icon: ScanSearch },
+    { href: "/settings/library/editions", labelKey: "shell.tabs.library.editions", icon: Layers },
   ],
   releases: [
     { href: "/settings/calendar/calendar", labelKey: "shell.tabs.releases.calendar", icon: CalendarDays },

@@ -2080,6 +2080,7 @@
         "engine": "Engine"
       },
       "library": {
+        "editions": "Editions",
         "paths": "Paths & rules",
         "scan": "Scan",
         "sources": "Sources"
@@ -2848,35 +2849,45 @@
     "title": "Edition changes",
     "description": "Albums whose songs moved to another edition.",
     "note": "Your files stay where they are. Only the album they show under changes.",
-    "empty": "No album has changed edition.",
+    "empty": "No album has changed edition yet",
+    "emptyHint": "When the songs of a folder move to another edition of their album, it shows here, with the songs that moved.",
+    "noneOfKind": "No change of this kind yet.",
     "loading": "Loading the edition changes",
+    "loadingMore": "Loading…",
+    "showMore": "Show more",
     "failed": "The edition changes could not be loaded.",
-    "columns": {
-      "toggle": "Songs moved",
-      "album": "Album",
-      "was": "Was on",
-      "now": "Now on",
-      "songs": "Songs",
-      "why": "Why",
-      "actions": "Actions"
+    "moreFailed": "The next changes could not be loaded. Show more tries again.",
+    "filter": {
+      "label": "Which changes",
+      "all": "All",
+      "automatic": "Automatic",
+      "chosen": "By you"
+    },
+    "group": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "This week",
+      "earlier": "Earlier"
     },
     "why": {
       "arrival": "A new file arrived",
       "library_check": "Library check",
       "chosen": "Chosen by you"
     },
-    "edition_one": "{{name}} ({{count}} song)",
-    "edition_other": "{{name}} ({{count}} songs)",
-    "fromTo": "From {{from}} to {{to}}",
-    "summary_one": "{{count}} song · {{why}} · {{when}}",
-    "summary_other": "{{count}} songs · {{why}} · {{when}}",
+    "movedHere_one": "{{count}} song moved here from <from>{{from}}</from>",
+    "movedHere_other": "{{count}} songs moved here from <from>{{from}}</from>",
+    "sameAlbum_one": "the {{count}} song edition",
+    "sameAlbum_other": "the {{count}} songs edition",
+    "songCount_one": "{{count}} song",
+    "songCount_other": "{{count}} songs",
+    "tracks": "{{from}} → {{to}}",
     "songsMoved": "Songs moved to {{name}}",
-    "extra": "(extra)",
-    "show": "Show the songs of {{name}}",
-    "hide": "Hide the songs of {{name}}",
-    "change": "Change…",
-    "changeShort": "Change",
-    "changeLabel": "Change the edition of {{name}}"
+    "extra": "Extra",
+    "extraNote": "An extra is a song this edition does not list. It stays with the album, at the end.",
+    "seeSongs": "See the songs",
+    "hideSongs": "Hide the songs",
+    "change": "Change edition…",
+    "changeLabel": "Change edition of {{name}}"
   },
   "coverArt": {
     "title": "Cover art",
