@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import i18n from "@modules/i18n";
 
-import { SETTINGS_PALETTE_ACTIONS } from "../constants";
+import { SETTINGS_PALETTE_ACTIONS, SETTINGS_SEARCH_ENTRIES } from "../constants";
 import { distinctPlaces, entryHref, highlightParts, matchingActions, searchSettings } from "../helpers";
 import type { SettingsSearchEntry, SettingsSearchResult } from "../../../types";
 
@@ -58,6 +58,16 @@ function labelsOf(results: readonly SettingsSearchResult[]): string[] {
 }
 
 describe("searchSettings", () => {
+  it.each([
+    ["Cover art", "/settings/maintenance/disk#disk.coverArt"],
+    ["Edition changes", "/settings/library/editions#library-edition-changes"],
+    ["Album editions", "/settings/library/editions#library-editions"],
+  ])("takes %s first to its own card among the real entries", (query, href) => {
+    const [first] = searchSettings(query, SETTINGS_SEARCH_ENTRIES, t, true);
+
+    expect(entryHref(first.entry)).toBe(href);
+  });
+
   it("returns nothing for a blank query", () => {
     expect(searchSettings("   ", [endpoint, assistants], t, true)).toEqual([]);
   });

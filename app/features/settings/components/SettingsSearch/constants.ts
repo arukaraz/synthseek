@@ -1235,6 +1235,13 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     keywordsKey: "shell.search.keywords.recycleBin",
   },
   {
+    labelKey: "coverArt.title",
+    page: "maintenance",
+    href: "/settings/maintenance/disk",
+    anchor: "disk.coverArt",
+    placeKey: "shell.tabs.maintenance.disk",
+  },
+  {
     labelKey: "maintenance.disk.covers.title",
     page: "maintenance",
     href: "/settings/maintenance/disk",
@@ -1249,13 +1256,6 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "disk.coversLimit",
     placeKey: "shell.tabs.maintenance.disk",
     keywordsKey: "shell.search.keywords.coversLimit",
-  },
-  {
-    labelKey: "coverArt.title",
-    page: "maintenance",
-    href: "/settings/maintenance/disk",
-    anchor: "disk.coverArt",
-    placeKey: "shell.tabs.maintenance.disk",
   },
   {
     labelKey: "maintenance.disk.catalog.title",
