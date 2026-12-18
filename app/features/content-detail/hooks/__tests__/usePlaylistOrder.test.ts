@@ -13,6 +13,7 @@ function track(requestId: string): WorkshopTrack {
     artistExternalId: null,
     durationMs: 1000,
     trackNumber: 1,
+    discNumber: 1,
     plays: null,
     hasPreview: false,
     album: null,

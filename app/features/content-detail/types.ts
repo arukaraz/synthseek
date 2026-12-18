@@ -194,6 +194,7 @@ export interface TrackRequestInput {
   artistName: string;
   durationMs: number;
   trackNumber: number;
+  discNumber: number;
   isrc: string | null;
   album: { externalId: string; name: string; cover: string | null } | null;
 }

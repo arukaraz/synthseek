@@ -17,6 +17,7 @@ export interface SuggestedTrackToAdd {
   artist: string;
   durationMs: number;
   trackNumber: number;
+  discNumber: number;
   isrc: string | null;
   album: { externalId: string } | null;
   requestId: string | null;

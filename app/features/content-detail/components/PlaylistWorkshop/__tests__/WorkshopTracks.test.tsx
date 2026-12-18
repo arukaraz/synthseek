@@ -81,6 +81,7 @@ function track(requestId: string): WorkshopTrack {
     artistExternalId: null,
     durationMs: 60_000,
     trackNumber: 1,
+    discNumber: 1,
     plays: null,
     hasPreview: false,
     album: null,

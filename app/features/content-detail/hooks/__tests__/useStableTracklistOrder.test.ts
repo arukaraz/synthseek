@@ -15,6 +15,7 @@ function track(externalId: string, status: RequestStatus): TracklistTrack {
     artistExternalId: null,
     durationMs: 200000,
     trackNumber: 1,
+    discNumber: 1,
     plays: null,
     hasPreview: true,
     album: null,

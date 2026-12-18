@@ -20,6 +20,7 @@ export function SmartSuggestionRow({ suggestion }: SmartSuggestionRowProps) {
     artistName: suggestion.artist,
     durationMs: suggestion.durationMs ?? 0,
     trackNumber: 1,
+    discNumber: 1,
     isrc: suggestion.isrc,
     album: null,
   });

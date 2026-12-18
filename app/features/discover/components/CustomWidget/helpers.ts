@@ -271,6 +271,7 @@ function feedTrackItem(row: FeedTrack, bind: Bind): WidgetItem {
         artistName: row.artist,
         durationMs: row.durationMs ?? 0,
         trackNumber: 0,
+        discNumber: 1,
         isrc: row.isrc,
         album: row.album ? { externalId: "", name: row.album, cover: row.cover } : null,
       })

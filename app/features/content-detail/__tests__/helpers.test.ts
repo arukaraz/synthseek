@@ -27,6 +27,7 @@ import {
   playlistTarget,
   preloadedTrack,
   showsInLibraryPill,
+  trackRequestInput,
   trackRequestItem,
   tracklistCountLabel,
   unrequestedTracks,
@@ -73,6 +74,7 @@ function createTracklistTrack(overrides?: Partial<TracklistTrack>): TracklistTra
     artistExternalId: null,
     durationMs: 369000,
     trackNumber: 8,
+    discNumber: 1,
     plays: null,
     album: { externalId: "al1", name: "RAM", cover: null },
     inLibrary: false,
@@ -612,7 +614,7 @@ describe("content-detail helpers", () => {
 
   describe("preloaded playlist builders", () => {
     it("maps a catalog track to a requestable tracklist row with null status", () => {
-      const row = preloadedTrack(createMusicTrack());
+      const row = preloadedTrack(createMusicTrack({ disc_number: 2 }));
       expect(row).toEqual({
         externalId: "deezer:1",
         title: "Get Lucky",
@@ -620,6 +622,7 @@ describe("content-detail helpers", () => {
         artistExternalId: "ar1",
         durationMs: 369000,
         trackNumber: 8,
+        discNumber: 2,
         plays: null,
         hasPreview: false,
         album: { externalId: "al1", name: "RAM", cover: null },
@@ -759,6 +762,7 @@ describe("content-detail helpers", () => {
         artistName: "Daft Punk",
         durationMs: 369000,
         trackNumber: 8,
+        discNumber: 1,
         isrc: null,
         album: { externalId: "al1", name: "RAM", cover: "c.jpg" },
       });
@@ -774,7 +778,9 @@ describe("content-detail helpers", () => {
         artistName: "Daft Punk",
         durationMs: 369000,
         trackNumber: 8,
+        discNumber: 1,
         isrc: null,
+        album: null,
       });
       expect(item.album.id).toBe("");
       expect(item.album.images).toEqual([]);
@@ -809,6 +815,13 @@ describe("content-detail helpers", () => {
       expect(tracks[0].album.id).toBe("al9");
       expect(tracks[0].album.name).toBe("Homework");
       expect(tracks[0].album.images[0]?.url).toBe("c.jpg");
+    });
+
+    it("requests a song of the second disc as a song of the second disc", () => {
+      const row = createTracklistTrack({ externalId: "a", discNumber: 2 });
+
+      expect(trackRequestItem(trackRequestInput(row)).disc_number).toBe(2);
+      expect(playlistRequestTracks([row])[0].disc_number).toBe(2);
     });
 
     it("leaves the album empty when the row genuinely has none, rather than inventing an id", () => {

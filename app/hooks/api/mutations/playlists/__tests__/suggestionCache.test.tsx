@@ -86,6 +86,7 @@ function suggestion(externalId: string, requestId: string | null) {
     artist: "Artist",
     durationMs: 1000,
     trackNumber: 1,
+    discNumber: 1,
     isrc: null,
     album: { externalId: "album-1" },
     requestId,

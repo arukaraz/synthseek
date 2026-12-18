@@ -14,6 +14,7 @@ export interface TracklistTrack {
   artistExternalId: string | null;
   durationMs: number;
   trackNumber: number;
+  discNumber: number;
   plays: number | null;
   hasPreview: boolean;
   album: TrackAlbumContext | null;

@@ -30,7 +30,7 @@ export function suggestedTrackRequest(track: SuggestedTrackToAdd) {
       title: track.title,
       credited_artist: track.artist,
       track_number: track.trackNumber,
-      disc_number: 1,
+      disc_number: track.discNumber,
       duration_ms: track.durationMs,
       explicit: false,
       isrc: track.isrc,

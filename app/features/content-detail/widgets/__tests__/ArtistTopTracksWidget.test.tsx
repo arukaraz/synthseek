@@ -45,6 +45,7 @@ function track(externalId: string, status: TracklistTrack["status"]): TracklistT
     artistExternalId: "520",
     durationMs: 200000,
     trackNumber: 1,
+    discNumber: 1,
     plays: null,
     hasPreview: true,
     album: { externalId: "alb", name: "No Strings Attached", cover: null },

@@ -48,6 +48,7 @@ function createTrack(overrides?: Partial<TracklistTrack>): TracklistTrack {
     artistExternalId: "27",
     durationMs: 369000,
     trackNumber: 8,
+    discNumber: 1,
     plays: null,
     hasPreview: true,
     album: { externalId: "a1", name: "Discovery", cover: "https://img/a1" },
