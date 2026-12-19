@@ -205,7 +205,11 @@ describe("what the artist page offers", () => {
 
     await user.click(screen.getByRole("button", { name: "play" }));
 
-    expect(playback.playEntity).toHaveBeenCalledWith({ kind: "artist", artist: "Daft Punk" });
+    expect(playback.playEntity).toHaveBeenCalledWith({
+      kind: "artist",
+      artist: "Daft Punk",
+      catalogArtistId: "artist-1",
+    });
   });
 
   it("starts a radio from everything the library holds by the artist", async () => {
@@ -213,7 +217,19 @@ describe("what the artist page offers", () => {
 
     await user.click(screen.getByRole("button", { name: "radio" }));
 
-    expect(playback.startRadio).toHaveBeenCalledWith({ kind: "artist", artist: "Daft Punk" });
+    expect(playback.startRadio).toHaveBeenCalledWith({
+      kind: "artist",
+      artist: "Daft Punk",
+      catalogArtistId: "artist-1",
+    });
+  });
+
+  it("plays by name alone when the artist has no catalog id", async () => {
+    const { user } = renderBody({ id: "" });
+
+    await user.click(screen.getByRole("button", { name: "play" }));
+
+    expect(playback.playEntity).toHaveBeenCalledWith({ kind: "artist", artist: "Daft Punk" });
   });
 
   it.each([

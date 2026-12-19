@@ -32,7 +32,11 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
     catalogArtistId: target.id,
   });
   const { data: lidarr } = useLidarrAvailable();
-  const { data: playable } = useHasPlayableTracks({ kind: "artist", artist: target.name });
+  const source = useMemo(
+    () => ({ kind: "artist" as const, artist: target.name, ...(target.id ? { catalogArtistId: target.id } : {}) }),
+    [target.name, target.id]
+  );
+  const { data: playable } = useHasPlayableTracks(source);
   const { requestArtist } = useContentDetailActions();
   const { play, shuffle, radio, enqueue } = useDetailPlayback(onClose);
 
@@ -41,10 +45,10 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
   const genres = useMemo(() => stats?.genres ?? EMPTY_GENRES, [stats?.genres]);
   const socials = useMemo(() => buildSocialLinks(identity?.socials), [identity?.socials]);
 
-  const handlePlay = useCallback(() => play({ kind: "artist", artist: target.name }), [play, target.name]);
-  const handleShuffle = useCallback(() => shuffle({ kind: "artist", artist: target.name }), [shuffle, target.name]);
-  const handleStartRadio = useCallback(() => radio({ kind: "artist", artist: target.name }), [radio, target.name]);
-  const handleEnqueue = useCallback(() => enqueue({ kind: "artist", artist: target.name }), [enqueue, target.name]);
+  const handlePlay = useCallback(() => play(source), [play, source]);
+  const handleShuffle = useCallback(() => shuffle(source), [shuffle, source]);
+  const handleStartRadio = useCallback(() => radio(source), [radio, source]);
+  const handleEnqueue = useCallback(() => enqueue(source), [enqueue, source]);
 
   const artistInput = useMemo(() => ({ id: target.id, name: target.name, cover }), [target.id, target.name, cover]);
 

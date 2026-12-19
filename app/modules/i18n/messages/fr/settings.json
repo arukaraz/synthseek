@@ -1872,7 +1872,7 @@
   "overview": {
     "tiles": {
       "review": "Fichiers retenus après vérification.",
-      "duplicates": "Pistes avec plus d'une copie sur le disque.",
+      "duplicates": "Pistes avec plus d'une copie sur le disque, et artistes qui pourraient n'en faire qu'un.",
       "quarantine": "Fichiers erronés exclus des nouvelles tentatives.",
       "filesToReviewTitle": "Fichiers à vérifier",
       "filesToReview": "Fichiers que l'analyse de la bibliothèque n'a pas reconnus."
@@ -3134,6 +3134,31 @@
         "ignore": "Ignorer",
         "noSongs": "Nous n’avons pas trouvé ce titre. Essayez une autre recherche ou ignorez le fichier."
       }
+    },
+    "artistPairs": {
+      "title_one": "Une paire d’artistes est peut-être le même artiste",
+      "title_other": "{{count}} paires d’artistes sont peut-être le même artiste",
+      "description": "Ces deux artistes pourraient n’en faire qu’un, mais les indices ne suffisent pas pour les réunir seuls. Réunissez-les sous celui que vous gardez, ou marquez-les comme différents et la question ne reviendra plus.",
+      "reasons": {
+        "mbid_conflict": "Le catalogue les liste comme un seul artiste, MusicBrainz comme deux.",
+        "catalog_overlap": "Le catalogue les liste comme un seul artiste, mais l’un d’eux porte aussi un autre artiste du catalogue.",
+        "same_name": "Ils ont le même nom, mais le catalogue les liste comme deux artistes différents.",
+        "catalog_conflict": "MusicBrainz les liste comme un seul artiste, le catalogue comme deux.",
+        "weak_evidence": "Ils partagent un artiste MusicBrainz, mais la correspondance est faible."
+      },
+      "holds": "{{tracks}}, {{albums}}",
+      "tracks_one": "{{count}} titre",
+      "tracks_other": "{{count}} titres",
+      "albums_one": "{{count}} album",
+      "albums_other": "{{count}} albums",
+      "mbid": "MusicBrainz {{id}}",
+      "catalog": "Catalogue {{ids}}",
+      "mergeInto": "Réunir sous {{name}}",
+      "mergeIntoWithId": "Réunir sous {{name}} ({{id}})",
+      "keepApart": "Ils sont différents",
+      "mergeDone": "Les deux artistes ont été réunis",
+      "keepApartDone": "Ils restent séparés",
+      "stale": "Cette paire avait déjà changé, la liste est à jour"
     },
     "duplicates": {
       "copies_one": "{{count}} copie",

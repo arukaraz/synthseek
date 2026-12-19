@@ -32,6 +32,7 @@ import type {
   DuplicateCopy,
   LeftoverParts,
   DuplicateGroup,
+  PairedArtist,
   SystemProblemCopyParams,
 } from "./types";
 
@@ -261,4 +262,10 @@ export function diskUseScale(groups: DiskUseGroups): number {
     .filter((row) => row.state === "measured")
     .map((row) => row.sizeBytes);
   return Math.max(1, ...sizes);
+}
+
+export function mergeIntoLabel(artist: PairedArtist, other: PairedArtist, t: TFunction<"settings">): string {
+  if (artist.name !== other.name) return t("libraryScan.artistPairs.mergeInto", { name: artist.name });
+  const id = artist.catalogArtistIds[0] ?? artist.mbid ?? artist.id;
+  return t("libraryScan.artistPairs.mergeIntoWithId", { name: artist.name, id });
 }

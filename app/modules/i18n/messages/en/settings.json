@@ -1872,7 +1872,7 @@
   "overview": {
     "tiles": {
       "review": "Files held back after verification.",
-      "duplicates": "Tracks with more than one copy on disk.",
+      "duplicates": "Tracks with more than one copy on disk, and artists that may be one.",
       "quarantine": "Wrong files kept out of retries.",
       "filesToReviewTitle": "Files to review",
       "filesToReview": "Files the library scan could not recognize."
@@ -3134,6 +3134,31 @@
         "ignore": "Ignore",
         "noSongs": "We couldn’t find this song. Try a different search, or ignore the file."
       }
+    },
+    "artistPairs": {
+      "title_one": "One pair of artists may be the same",
+      "title_other": "{{count}} pairs of artists may be the same",
+      "description": "These two artists could be one, but the evidence is not enough to join them on its own. Join them under the one you keep, or mark them as different and they won't be asked about again.",
+      "reasons": {
+        "mbid_conflict": "The catalog lists them as one artist, but MusicBrainz lists them as two.",
+        "catalog_overlap": "The catalog lists them as one artist, but one of them also holds another catalog artist.",
+        "same_name": "They have the same name, but the catalog lists them as two different artists.",
+        "catalog_conflict": "MusicBrainz lists them as one artist, but the catalog lists them as two.",
+        "weak_evidence": "They share a MusicBrainz artist, but the match is weak."
+      },
+      "holds": "{{tracks}}, {{albums}}",
+      "tracks_one": "{{count}} song",
+      "tracks_other": "{{count}} songs",
+      "albums_one": "{{count}} album",
+      "albums_other": "{{count}} albums",
+      "mbid": "MusicBrainz {{id}}",
+      "catalog": "Catalog {{ids}}",
+      "mergeInto": "Join into {{name}}",
+      "mergeIntoWithId": "Join into {{name}} ({{id}})",
+      "keepApart": "They're different",
+      "mergeDone": "Joined the two artists",
+      "keepApartDone": "Kept them apart",
+      "stale": "That pair had already changed, the list is up to date now"
     },
     "duplicates": {
       "copies_one": "{{count}} copy",

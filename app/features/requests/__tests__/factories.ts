@@ -93,6 +93,7 @@ export function makeRequestListItem(overrides: Partial<RequestListItem> = {}): R
     name: "A Playlist",
     credited_artist: "Various Artists",
     artist_id: null,
+    catalog_artist_id: null,
     album_art: null,
     user_id: "user-1",
     release_date: "2026-01-01",

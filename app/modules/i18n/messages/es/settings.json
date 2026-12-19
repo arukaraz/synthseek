@@ -1875,7 +1875,7 @@
   "overview": {
     "tiles": {
       "review": "Archivos retenidos tras la verificación.",
-      "duplicates": "Canciones con más de una copia en disco.",
+      "duplicates": "Canciones con más de una copia en disco, y artistas que podrían ser uno.",
       "quarantine": "Archivos erróneos que no se reintentan.",
       "filesToReviewTitle": "Archivos por revisar",
       "filesToReview": "Archivos que el escaneo de la biblioteca no reconoció."
@@ -3137,6 +3137,31 @@
         "ignore": "Ignorar",
         "noSongs": "No encontramos esta canción. Prueba otra búsqueda o ignora el archivo."
       }
+    },
+    "artistPairs": {
+      "title_one": "Un par de artistas puede ser el mismo",
+      "title_other": "{{count}} pares de artistas pueden ser el mismo",
+      "description": "Estos dos artistas podrían ser uno, pero la evidencia no basta para unirlos solos. Únelos bajo el que conservas, o márcalos como distintos y no se volverá a preguntar por ellos.",
+      "reasons": {
+        "mbid_conflict": "El catálogo los lista como un artista, pero MusicBrainz como dos.",
+        "catalog_overlap": "El catálogo los lista como un artista, pero uno de ellos también tiene otro artista del catálogo.",
+        "same_name": "Tienen el mismo nombre, pero el catálogo los lista como dos artistas distintos.",
+        "catalog_conflict": "MusicBrainz los lista como un artista, pero el catálogo como dos.",
+        "weak_evidence": "Comparten un artista de MusicBrainz, pero la coincidencia es débil."
+      },
+      "holds": "{{tracks}}, {{albums}}",
+      "tracks_one": "{{count}} canción",
+      "tracks_other": "{{count}} canciones",
+      "albums_one": "{{count}} álbum",
+      "albums_other": "{{count}} álbumes",
+      "mbid": "MusicBrainz {{id}}",
+      "catalog": "Catálogo {{ids}}",
+      "mergeInto": "Unir en {{name}}",
+      "mergeIntoWithId": "Unir en {{name}} ({{id}})",
+      "keepApart": "Son distintos",
+      "mergeDone": "Se unieron los dos artistas",
+      "keepApartDone": "Se mantienen separados",
+      "stale": "Ese par ya había cambiado, la lista está al día"
     },
     "duplicates": {
       "copies_one": "{{count}} copia",

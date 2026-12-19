@@ -9,6 +9,7 @@ const defaultAlbum: Omit<Album, "id"> = {
   name: "Test Album",
   credited_artist: "Test Artist",
   artist_id: null,
+  catalog_artist_id: null,
   album_art: "https://example.com/album-art.jpg",
   user_id: "user-1",
   release_date: "2024-01-01",

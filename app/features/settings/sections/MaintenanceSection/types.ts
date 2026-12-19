@@ -13,6 +13,18 @@ export type DownloadedAlbum = inferRouterOutputs<AppRouter>["settings"]["stagedR
 
 export type DownloadedAlbumFilter = "all" | DownloadedAlbum["source"];
 
+export type ArtistPair = inferRouterOutputs<AppRouter>["library"]["scan"]["artistPairs"]["list"]["pairs"][number];
+
+export type PairedArtist = ArtistPair["first"];
+
+export interface PairedArtistColumnProps {
+  artist: PairedArtist;
+}
+
+export interface ArtistPairRowProps {
+  pair: ArtistPair;
+}
+
 export type SystemProblemCopyParams = Partial<
   Record<"path" | "puid" | "pgid" | "name" | "label" | "date" | "code" | "free", string>
 >;

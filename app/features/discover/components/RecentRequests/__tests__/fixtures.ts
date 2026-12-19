@@ -40,6 +40,7 @@ export function createFlatTrackRow(overrides: Partial<FlatTrackRow> = {}): FlatT
     title: "Avril 14th",
     credited_artist: "Aphex Twin",
     artist_id: null,
+    catalog_artist_id: null,
     request_type: ContentType.enum.track,
     isrc: null,
     track_number: 1,

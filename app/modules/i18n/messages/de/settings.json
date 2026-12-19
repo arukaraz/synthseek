@@ -1872,7 +1872,7 @@
   "overview": {
     "tiles": {
       "review": "Dateien, die nach der Prüfung zurückgehalten wurden.",
-      "duplicates": "Titel mit mehr als einer Kopie auf der Platte.",
+      "duplicates": "Titel mit mehr als einer Kopie auf der Platte und Künstler, die einer sein könnten.",
       "quarantine": "Falsche Dateien, die nicht erneut versucht werden.",
       "filesToReviewTitle": "Zu prüfende Dateien",
       "filesToReview": "Dateien, die der Bibliotheksscan nicht erkannt hat."
@@ -3134,6 +3134,31 @@
         "ignore": "Ignorieren",
         "noSongs": "Wir haben diesen Titel nicht gefunden. Versuche eine andere Suche oder ignoriere die Datei."
       }
+    },
+    "artistPairs": {
+      "title_one": "Ein Künstlerpaar ist vielleicht derselbe Künstler",
+      "title_other": "{{count}} Künstlerpaare sind vielleicht jeweils derselbe Künstler",
+      "description": "Diese zwei Künstler könnten einer sein, aber die Belege reichen nicht, um sie selbst zusammenzuführen. Führe sie unter dem zusammen, den du behältst, oder markiere sie als verschieden, dann wird nicht mehr nach ihnen gefragt.",
+      "reasons": {
+        "mbid_conflict": "Der Katalog führt sie als einen Künstler, MusicBrainz als zwei.",
+        "catalog_overlap": "Der Katalog führt sie als einen Künstler, aber einer von ihnen hat noch einen weiteren Katalog-Künstler.",
+        "same_name": "Sie heißen gleich, aber der Katalog führt sie als zwei verschiedene Künstler.",
+        "catalog_conflict": "MusicBrainz führt sie als einen Künstler, der Katalog als zwei.",
+        "weak_evidence": "Sie teilen sich einen MusicBrainz-Künstler, aber die Übereinstimmung ist schwach."
+      },
+      "holds": "{{tracks}}, {{albums}}",
+      "tracks_one": "{{count}} Song",
+      "tracks_other": "{{count}} Songs",
+      "albums_one": "{{count}} Album",
+      "albums_other": "{{count}} Alben",
+      "mbid": "MusicBrainz {{id}}",
+      "catalog": "Katalog {{ids}}",
+      "mergeInto": "Zu {{name}} zusammenführen",
+      "mergeIntoWithId": "Zu {{name}} ({{id}}) zusammenführen",
+      "keepApart": "Sie sind verschieden",
+      "mergeDone": "Die zwei Künstler wurden zusammengeführt",
+      "keepApartDone": "Sie bleiben getrennt",
+      "stale": "Dieses Paar hatte sich schon geändert, die Liste ist jetzt aktuell"
     },
     "duplicates": {
       "copies_one": "{{count}} Kopie",

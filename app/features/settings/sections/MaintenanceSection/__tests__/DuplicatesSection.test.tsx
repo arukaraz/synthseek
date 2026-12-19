@@ -18,6 +18,10 @@ vi.mock("../DuplicateResolutionRow", () => ({
   DuplicateResolutionRow: () => <section data-testid="duplicates-setting" />,
 }));
 
+vi.mock("../ArtistPairsList", () => ({
+  ArtistPairsList: () => <section data-testid="artist-pairs" />,
+}));
+
 import { DuplicatesSection } from "../DuplicatesSection";
 
 afterEach(() => {
@@ -31,5 +35,11 @@ describe("DuplicatesSection", () => {
     const setting = screen.getByTestId("duplicates-setting");
     const list = screen.getByTestId("duplicates-list");
     expect(setting.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("asks about the artists that may be one, on the same page as the duplicate files", () => {
+    render(<DuplicatesSection />);
+
+    expect(screen.getByTestId("artist-pairs")).toBeInTheDocument();
   });
 });

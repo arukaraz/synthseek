@@ -175,3 +175,11 @@ export const leftoverWhen = cva("text-fg/60 hidden text-right whitespace-nowrap 
 export const leftoversNote = cva("text-fg/55 px-3 py-2 text-xs");
 
 export const coversBusy = cva("text-fg/60 mt-1 flex items-center justify-end gap-1.5 text-xs");
+
+export const artistPairsSection = cva("flex flex-col gap-3");
+
+export const artistPairBody = cva("flex flex-col gap-3 p-3 sm:p-4");
+
+export const artistPairColumns = cva("grid grid-cols-1 gap-3 sm:grid-cols-2");
+
+export const artistPairActions = cva("flex flex-wrap items-center justify-end gap-2");
