@@ -105,6 +105,32 @@ describe("EditionChangesCard", () => {
     expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("0 songs moved here from Rated R");
   });
 
+  it("names no song count it does not know", () => {
+    changes.list = [
+      change({ from: { albumId: "alb-0", externalId: "library:abc", name: "A Girl Like Me", tracks: 0 } }),
+    ];
+    renderWithProviders(<EditionChangesCard />);
+
+    const [row] = screen.getAllByRole("listitem");
+    expect(row).toHaveTextContent("2 songs moved here from another edition of this album");
+    expect(row).not.toHaveTextContent("0 songs");
+    expect(within(row).getByText("14 songs")).toBeInTheDocument();
+  });
+
+  it("leaves the song counts out when neither is known", () => {
+    changes.list = [
+      change({
+        from: { albumId: "alb-0", externalId: "library:abc", name: "A Girl Like Me", tracks: 0 },
+        to: { albumId: "alb-1", externalId: "library:def", name: "A Girl Like Me", tracks: 0 },
+      }),
+    ];
+    renderWithProviders(<EditionChangesCard />);
+
+    const [row] = screen.getAllByRole("listitem");
+    expect(row).not.toHaveTextContent("0 songs");
+    expect(row).not.toHaveTextContent("→");
+  });
+
   it.each([
     ["arrival", "A new file arrived"],
     ["library_check", "Library check"],
@@ -222,6 +248,18 @@ describe("EditionChangesCard", () => {
     await user.click(screen.getByRole("radio", { name: "By you" }));
 
     expect(changes.filters.at(-1)).toBe("chosen");
+  });
+
+  it("keeps the filter on a return to all while the log loads again", async () => {
+    const { user } = renderWithProviders(<EditionChangesCard />);
+
+    changes.list = [];
+    await user.click(screen.getByRole("radio", { name: "By you" }));
+    changes.isLoading = true;
+    await user.click(screen.getByRole("radio", { name: "All" }));
+
+    expect(changes.filters.at(-1)).toBe("all");
+    expect(screen.getByRole("radio", { name: "All" })).toHaveAttribute("aria-checked", "true");
   });
 
   it("loads the next page when there is one", async () => {

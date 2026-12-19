@@ -9,7 +9,7 @@ import { formatRelativeTime } from "@utils/formatters";
 
 import { EDITION_CHANGE_ICONS, EDITION_CHANGE_WHY_KEYS } from "./constants";
 import { EditionChangeSongs } from "./EditionChangeSongs";
-import { editionMovedFrom } from "./helpers";
+import { editionMovedFrom, editionTrackCounts } from "./helpers";
 import {
   editionArt,
   editionArtist,
@@ -34,6 +34,7 @@ export function EditionChangeRow({ change, open, onToggle, onChange }: EditionCh
   const ToggleIcon = open ? ChevronUp : ChevronDown;
   const albumId = change.to.albumId;
   const panelId = `edition-change-${change.id}`;
+  const counts = editionTrackCounts(change, t);
 
   return (
     <li className={editionRow()}>
@@ -63,13 +64,12 @@ export function EditionChangeRow({ change, open, onToggle, onChange }: EditionCh
           <span>{why}</span>
           <span aria-hidden>·</span>
           <span>{formatRelativeTime(change.at)}</span>
-          <span aria-hidden>·</span>
-          <span>
-            {t("editionChanges.tracks", {
-              from: t("editionChanges.songCount", { count: change.from.tracks }),
-              to: t("editionChanges.songCount", { count: change.to.tracks }),
-            })}
-          </span>
+          {counts === null ? null : (
+            <>
+              <span aria-hidden>·</span>
+              <span>{counts}</span>
+            </>
+          )}
         </span>
         <div className={editionRowActions()}>
           <Button

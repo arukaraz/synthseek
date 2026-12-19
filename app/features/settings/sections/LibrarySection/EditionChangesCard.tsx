@@ -34,9 +34,12 @@ export function EditionChangesCard() {
   const changes = useEditionChanges(filter);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [changingAlbumId, setChangingAlbumId] = useState<string | null>(null);
+  const [heldChanges, setHeldChanges] = useState(false);
+
+  if (!heldChanges && changes.changes.length > 0) setHeldChanges(true);
 
   const toggle = (id: string) => setExpanded((current) => toggledIds(current, id));
-  const filtering = filter !== "all" || changes.changes.length > 0;
+  const filtering = filter !== "all" || heldChanges;
   const days = editionChangeDays(changes.changes, new Date());
 
   const body = () => {

@@ -374,9 +374,18 @@ export function editionChangeDays(changes: readonly EditionChange[], now: Date):
 }
 
 export function editionMovedFrom(change: EditionChange, t: TFunction<"settings">): string {
-  return change.from.name === change.to.name
+  if (change.from.name !== change.to.name) return change.from.name;
+  return change.from.tracks > 0
     ? t("editionChanges.sameAlbum", { count: change.from.tracks })
-    : change.from.name;
+    : t("editionChanges.otherEdition");
+}
+
+export function editionTrackCounts(change: EditionChange, t: TFunction<"settings">): string | null {
+  const [from, to] = [change.from.tracks, change.to.tracks].map((count) =>
+    count > 0 ? t("editionChanges.songCount", { count }) : null
+  );
+  if (from !== null && to !== null) return t("editionChanges.tracks", { from, to });
+  return to ?? from;
 }
 
 export function toggledIds(ids: readonly string[], id: string): string[] {

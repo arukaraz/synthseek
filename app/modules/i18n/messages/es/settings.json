@@ -2881,6 +2881,7 @@
     "movedHere_other": "{{count}} canciones pasaron aquí desde <from>{{from}}</from>",
     "sameAlbum_one": "la edición de {{count}} canción",
     "sameAlbum_other": "la edición de {{count}} canciones",
+    "otherEdition": "otra edición de este álbum",
     "songCount_one": "{{count}} canción",
     "songCount_other": "{{count}} canciones",
     "tracks": "{{from}} → {{to}}",

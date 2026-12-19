@@ -2878,6 +2878,7 @@
     "movedHere_other": "{{count}} morceaux sont passés ici depuis <from>{{from}}</from>",
     "sameAlbum_one": "l'édition à {{count}} morceau",
     "sameAlbum_other": "l'édition à {{count}} morceaux",
+    "otherEdition": "une autre édition de cet album",
     "songCount_one": "{{count}} morceau",
     "songCount_other": "{{count}} morceaux",
     "tracks": "{{from}} → {{to}}",
