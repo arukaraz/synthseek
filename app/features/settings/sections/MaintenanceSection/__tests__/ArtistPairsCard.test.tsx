@@ -8,6 +8,7 @@ import type { ArtistPair } from "../types";
 
 interface ApiState {
   pairs: ArtistPair[] | undefined;
+  failed: boolean;
   merge: ReturnType<typeof vi.fn>;
   keepApart: ReturnType<typeof vi.fn>;
   mergePending: boolean;
@@ -17,6 +18,7 @@ interface ApiState {
 const api = vi.hoisted(() => {
   const state: ApiState = {
     pairs: undefined,
+    failed: false,
     merge: vi.fn(),
     keepApart: vi.fn(),
     mergePending: false,
@@ -26,7 +28,11 @@ const api = vi.hoisted(() => {
 });
 
 vi.mock("@hooks/api/queries/useArtistPairs", () => ({
-  useArtistPairs: () => ({ data: api.pairs === undefined ? undefined : { pairs: api.pairs } }),
+  useArtistPairs: () => ({
+    data: api.pairs === undefined ? undefined : { pairs: api.pairs },
+    isLoading: api.pairs === undefined && !api.failed,
+    isError: api.failed,
+  }),
 }));
 
 vi.mock("@hooks/api/mutations/library/useArtistPairActions", () => ({
@@ -34,7 +40,7 @@ vi.mock("@hooks/api/mutations/library/useArtistPairActions", () => ({
   useKeepArtistPairApart: () => ({ mutate: api.keepApart, isPending: api.keepApartPending }),
 }));
 
-import { ArtistPairsList } from "../ArtistPairsList";
+import { ArtistPairsCard } from "../ArtistPairsCard";
 
 const copy = enSettings.libraryScan.artistPairs;
 
@@ -58,37 +64,51 @@ function pair(overrides: Partial<ArtistPair> = {}): ArtistPair {
 beforeEach(() => {
   vi.clearAllMocks();
   api.pairs = [pair()];
+  api.failed = false;
   api.mergePending = false;
   api.keepApartPending = false;
 });
 
-describe("ArtistPairsList", () => {
-  it("shows nothing while the list loads", () => {
+describe("ArtistPairsCard", () => {
+  it("says it is loading while the list loads, and nothing else", () => {
     api.pairs = undefined;
 
-    const { container } = render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.queryByText(copy.emptyTitle)).not.toBeInTheDocument();
   });
 
-  it("shows nothing when no pair waits for an answer", () => {
+  it("stays on the page and says so when no pair waits for an answer", () => {
     api.pairs = [];
 
-    const { container } = render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByText(copy.emptyTitle)).toBeInTheDocument();
+    expect(screen.getByText(copy.emptyBody)).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("says the list could not be loaded instead of saying there is nothing to review", () => {
+    api.pairs = undefined;
+    api.failed = true;
+
+    render(<ArtistPairsCard />);
+
+    expect(screen.getByText(copy.loadError)).toBeInTheDocument();
+    expect(screen.queryByText(copy.emptyTitle)).not.toBeInTheDocument();
   });
 
   it("counts the pairs in its title", () => {
     api.pairs = [pair(), pair({ id: "pair-2" })];
 
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     expect(screen.getByRole("heading", { name: "2 pairs of artists may be the same" })).toBeInTheDocument();
   });
 
   it("says why the pair is asked about and what each artist holds", () => {
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     expect(screen.getByText(copy.reasons.weak_evidence)).toBeInTheDocument();
     expect(screen.getByText("12 songs, 2 albums")).toBeInTheDocument();
@@ -104,7 +124,7 @@ describe("ArtistPairsList", () => {
     ["Alex Ubago", "artist-b"],
   ])("joins the pair into %s when that one is picked", async (name, survivorId) => {
     const user = userEvent.setup();
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     await user.click(screen.getByRole("button", { name: `Join into ${name}` }));
 
@@ -121,7 +141,7 @@ describe("ArtistPairsList", () => {
         second: { id: "artist-b", name: "Pluto", mbid: "mbid-9", catalogArtistIds: [], trackCount: 1, albumCount: 1 },
       }),
     ];
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     expect(screen.getByText(copy.reasons.same_name)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Join into Pluto (mbid-9)" }));
@@ -138,7 +158,7 @@ describe("ArtistPairsList", () => {
       }),
     ];
 
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     expect(screen.getByRole("button", { name: "Join into Pluto (artist-a)" })).toBeInTheDocument();
   });
@@ -148,7 +168,7 @@ describe("ArtistPairsList", () => {
     (reason) => {
       api.pairs = [pair({ reason })];
 
-      render(<ArtistPairsList />);
+      render(<ArtistPairsCard />);
 
       expect(screen.getByText(copy.reasons[reason])).toBeInTheDocument();
     }
@@ -156,7 +176,7 @@ describe("ArtistPairsList", () => {
 
   it("keeps the pair apart when the administrator says they are different", async () => {
     const user = userEvent.setup();
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     await user.click(screen.getByRole("button", { name: copy.keepApart }));
 
@@ -170,7 +190,7 @@ describe("ArtistPairsList", () => {
   ] as const)("locks every answer while %s is in flight", (_label, pending) => {
     api[pending] = true;
 
-    render(<ArtistPairsList />);
+    render(<ArtistPairsCard />);
 
     for (const button of screen.getAllByRole("button")) expect(button).toBeDisabled();
   });

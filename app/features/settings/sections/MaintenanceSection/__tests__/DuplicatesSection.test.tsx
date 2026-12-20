@@ -7,7 +7,7 @@ vi.mock("@hooks/api/queries/useLibraryScanStatus", () => ({
 }));
 
 vi.mock("../MaintenancePage", () => ({
-  MaintenancePage: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  MaintenancePage: ({ children }: { children: ReactNode }) => <div data-testid="tracks-card">{children}</div>,
 }));
 
 vi.mock("../DuplicatesContent", () => ({
@@ -18,8 +18,8 @@ vi.mock("../DuplicateResolutionRow", () => ({
   DuplicateResolutionRow: () => <section data-testid="duplicates-setting" />,
 }));
 
-vi.mock("../ArtistPairsList", () => ({
-  ArtistPairsList: () => <section data-testid="artist-pairs" />,
+vi.mock("../ArtistPairsCard", () => ({
+  ArtistPairsCard: () => <section data-testid="artist-pairs" />,
 }));
 
 import { DuplicatesSection } from "../DuplicatesSection";
@@ -37,9 +37,12 @@ describe("DuplicatesSection", () => {
     expect(setting.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("asks about the artists that may be one, on the same page as the duplicate files", () => {
+  it("asks about the artists that may be one in a card of their own, below the card of the duplicate songs", () => {
     render(<DuplicatesSection />);
 
-    expect(screen.getByTestId("artist-pairs")).toBeInTheDocument();
+    const tracksCard = screen.getByTestId("tracks-card");
+    const artists = screen.getByTestId("artist-pairs");
+    expect(tracksCard).not.toContainElement(artists);
+    expect(tracksCard.compareDocumentPosition(artists) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

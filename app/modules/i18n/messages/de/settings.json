@@ -3138,6 +3138,9 @@
     "artistPairs": {
       "title_one": "Ein Künstlerpaar ist vielleicht derselbe Künstler",
       "title_other": "{{count}} Künstlerpaare sind vielleicht jeweils derselbe Künstler",
+      "emptyTitle": "Keine Künstler zu prüfen",
+      "emptyBody": "Kein Künstlerpaar wartet darauf, dass du entscheidest, ob es einer ist.",
+      "loadError": "Die zu prüfenden Künstler konnten nicht geladen werden",
       "description": "Diese zwei Künstler könnten einer sein, aber die Belege reichen nicht, um sie selbst zusammenzuführen. Führe sie unter dem zusammen, den du behältst, oder markiere sie als verschieden, dann wird nicht mehr nach ihnen gefragt.",
       "reasons": {
         "mbid_conflict": "Der Katalog führt sie als einen Künstler, MusicBrainz als zwei.",

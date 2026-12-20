@@ -3138,6 +3138,9 @@
     "artistPairs": {
       "title_one": "Une paire d’artistes est peut-être le même artiste",
       "title_other": "{{count}} paires d’artistes sont peut-être le même artiste",
+      "emptyTitle": "Aucun artiste à vérifier",
+      "emptyBody": "Aucune paire d’artistes n’attend que vous décidiez s’ils n’en font qu’un.",
+      "loadError": "Impossible de charger les artistes à vérifier",
       "description": "Ces deux artistes pourraient n’en faire qu’un, mais les indices ne suffisent pas pour les réunir seuls. Réunissez-les sous celui que vous gardez, ou marquez-les comme différents et la question ne reviendra plus.",
       "reasons": {
         "mbid_conflict": "Le catalogue les liste comme un seul artiste, MusicBrainz comme deux.",

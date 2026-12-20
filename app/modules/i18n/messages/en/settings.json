@@ -3138,6 +3138,9 @@
     "artistPairs": {
       "title_one": "One pair of artists may be the same",
       "title_other": "{{count}} pairs of artists may be the same",
+      "emptyTitle": "No artists to review",
+      "emptyBody": "No pair of artists is waiting for you to decide whether they are one.",
+      "loadError": "Failed to load the artists to review",
       "description": "These two artists could be one, but the evidence is not enough to join them on its own. Join them under the one you keep, or mark them as different and they won't be asked about again.",
       "reasons": {
         "mbid_conflict": "The catalog lists them as one artist, but MusicBrainz lists them as two.",

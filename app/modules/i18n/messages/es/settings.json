@@ -3141,6 +3141,9 @@
     "artistPairs": {
       "title_one": "Un par de artistas puede ser el mismo",
       "title_other": "{{count}} pares de artistas pueden ser el mismo",
+      "emptyTitle": "Sin artistas por revisar",
+      "emptyBody": "Ningún par de artistas espera a que decidas si son uno.",
+      "loadError": "No se pudieron cargar los artistas por revisar",
       "description": "Estos dos artistas podrían ser uno, pero la evidencia no basta para unirlos solos. Únelos bajo el que conservas, o márcalos como distintos y no se volverá a preguntar por ellos.",
       "reasons": {
         "mbid_conflict": "El catálogo los lista como un artista, pero MusicBrainz como dos.",
