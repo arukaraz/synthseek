@@ -177,6 +177,10 @@
     "runFailed": "Échec de l'exécution de la tâche",
     "stopFailed": "Échec de l'arrêt de la tâche"
   },
+  "artistPairs": {
+    "mergeFailed": "Impossible de réunir les deux artistes",
+    "keepApartFailed": "Impossible de garder les deux artistes séparés"
+  },
   "discovery": {
     "lastfmFailed": "Échec de l'enregistrement des réglages Last.fm",
     "listenBrainzFailed": "Échec de l'enregistrement des réglages ListenBrainz",

@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@components/ui/Button";
 import { useKeepArtistPairApart, useMergeArtistPair } from "@hooks/api/mutations/library/useArtistPairActions";
 
-import { dupCard, dupTrackMeta } from "../../styles";
+import { dupCard } from "../../styles";
 import { mergeIntoLabel } from "./helpers";
 import { PairedArtistColumn } from "./PairedArtistColumn";
-import { artistPairActions, artistPairBody, artistPairColumns } from "./styles";
+import { artistPairActions, artistPairBody, artistPairColumns, artistPairReason } from "./styles";
 import type { ArtistPairRowProps } from "./types";
 
 export function ArtistPairRow({ pair }: ArtistPairRowProps) {
@@ -22,7 +22,7 @@ export function ArtistPairRow({ pair }: ArtistPairRowProps) {
   return (
     <div className={dupCard()}>
       <div className={artistPairBody()}>
-        <span className={dupTrackMeta()}>{t(`libraryScan.artistPairs.reasons.${pair.reason}`)}</span>
+        <p className={artistPairReason()}>{t(`libraryScan.artistPairs.reasons.${pair.reason}`)}</p>
         <div className={artistPairColumns()}>
           <PairedArtistColumn artist={pair.first} />
           <PairedArtistColumn artist={pair.second} />

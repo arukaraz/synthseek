@@ -87,7 +87,7 @@ describe("useMergeArtistPair", () => {
 
     options("merge").onError?.(error);
 
-    expect(spies.errorToast).toHaveBeenCalledWith(error, "jobs.runFailed");
+    expect(spies.errorToast).toHaveBeenCalledWith(error, "artistPairs.mergeFailed");
   });
 });
 
@@ -118,6 +118,6 @@ describe("useKeepArtistPairApart", () => {
 
     options("keepApart").onError?.(error);
 
-    expect(spies.errorToast).toHaveBeenCalledWith(error, "jobs.runFailed");
+    expect(spies.errorToast).toHaveBeenCalledWith(error, "artistPairs.keepApartFailed");
   });
 });

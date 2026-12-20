@@ -20,7 +20,7 @@ export function useMergeArtistPair() {
       if (result.kind === "done") void utils.library.invalidate();
       toastFor(result.kind, "settings:libraryScan.artistPairs.mergeDone");
     },
-    onError: (error) => errorToast(error, "jobs.runFailed"),
+    onError: (error) => errorToast(error, "artistPairs.mergeFailed"),
   });
 }
 
@@ -32,6 +32,6 @@ export function useKeepArtistPairApart() {
       void utils.maintenance.counts.invalidate();
       toastFor(result.kind, "settings:libraryScan.artistPairs.keepApartDone");
     },
-    onError: (error) => errorToast(error, "jobs.runFailed"),
+    onError: (error) => errorToast(error, "artistPairs.keepApartFailed"),
   });
 }

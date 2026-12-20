@@ -177,6 +177,10 @@
     "runFailed": "Aufgabe konnte nicht ausgeführt werden",
     "stopFailed": "Aufgabe konnte nicht gestoppt werden"
   },
+  "artistPairs": {
+    "mergeFailed": "Die zwei Künstler konnten nicht zusammengeführt werden",
+    "keepApartFailed": "Die zwei Künstler konnten nicht getrennt gehalten werden"
+  },
   "discovery": {
     "lastfmFailed": "Last.fm-Einstellungen konnten nicht gespeichert werden",
     "listenBrainzFailed": "ListenBrainz-Einstellungen konnten nicht gespeichert werden",

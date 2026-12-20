@@ -6717,7 +6717,7 @@
                     "minLength": 1
                   },
                   "artist": {
-                    "description": "An artist name, exactly as your library credits it.",
+                    "description": "An artist name, exactly as your library lists or credits it.",
                     "type": "string",
                     "minLength": 1
                   },
@@ -7827,7 +7827,7 @@
                     "enum": ["track", "album", "artist"]
                   },
                   "items": {
-                    "description": "Library track ids, library album ids, or artist names as your library credits them.",
+                    "description": "Library track ids, library album ids, or artist names as your library lists or credits them.",
                     "minItems": 1,
                     "maxItems": 200,
                     "type": "array",

@@ -177,6 +177,10 @@
     "runFailed": "Failed to run job",
     "stopFailed": "Failed to stop job"
   },
+  "artistPairs": {
+    "mergeFailed": "Could not join the two artists",
+    "keepApartFailed": "Could not keep the two artists apart"
+  },
   "discovery": {
     "lastfmFailed": "Failed to save Last.fm settings",
     "listenBrainzFailed": "Failed to save ListenBrainz settings",

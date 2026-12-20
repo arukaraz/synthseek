@@ -180,6 +180,8 @@ export const artistPairsSection = cva("flex flex-col gap-3");
 
 export const artistPairBody = cva("flex flex-col gap-3 p-3 sm:p-4");
 
+export const artistPairReason = cva("text-fg/55 text-xs");
+
 export const artistPairColumns = cva("grid grid-cols-1 gap-3 sm:grid-cols-2");
 
 export const artistPairActions = cva("flex flex-wrap items-center justify-end gap-2");
