@@ -78,20 +78,10 @@ vi.mock("../../../widgets", () => ({
   ArtistSupportLinksWidget: ({ catalogArtistId, artistName }: { catalogArtistId: string; artistName: string }) => (
     <div data-testid="support" data-artist={catalogArtistId} data-name={artistName} />
   ),
-  ArtistHoldingsWidget: ({ libraryArtistId }: { libraryArtistId: string }) => (
-    <div data-testid="holdings" data-artist={libraryArtistId} />
-  ),
-  ArtistSimilarWidget: ({
-    onSelectArtist,
-    markedName,
-  }: {
-    onSelectArtist: (target: DetailTarget) => void;
-    markedName?: string;
-  }) => (
+  ArtistSimilarWidget: ({ onSelectArtist }: { onSelectArtist: (target: DetailTarget) => void }) => (
     <button
       type="button"
       data-testid="similar"
-      data-marked={markedName ?? ""}
       onClick={() => onSelectArtist({ mode: "artist", id: "artist-9", name: "Air", artistName: "Air", cover: null })}
     >
       similar
@@ -281,29 +271,4 @@ describe("what the artist page offers", () => {
 
     expect(onNavigate).toHaveBeenCalledWith(expect.objectContaining({ mode: "artist", id: "artist-9" }));
   });
-
-  it("shows no library holdings and marks no similar artist outside a review", () => {
-    renderBody();
-
-    expect(screen.queryByTestId("holdings")).not.toBeInTheDocument();
-    expect(screen.getByTestId("similar")).toHaveAttribute("data-marked", "");
-  });
-
-  it.each([0, 1] as const)(
-    "under review from side %i, shows what that side holds and marks the other one",
-    (current) => {
-      renderBody({
-        review: {
-          sides: [
-            { libraryArtistId: "artist-a", catalogArtistId: "artist-1", name: "Álex Ubago" },
-            { libraryArtistId: "artist-b", catalogArtistId: "artist-1", name: "Alex Ubago" },
-          ],
-          current,
-        },
-      });
-
-      expect(screen.getByTestId("holdings")).toHaveAttribute("data-artist", current === 0 ? "artist-a" : "artist-b");
-      expect(screen.getByTestId("similar")).toHaveAttribute("data-marked", current === 0 ? "Alex Ubago" : "Álex Ubago");
-    }
-  );
 });

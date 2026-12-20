@@ -10,11 +10,9 @@ export {
   playlistOpenItem,
   playlistPreloadedTarget,
   playlistRequestTracks,
-  reviewTarget,
   trackRequestItem,
 } from "./helpers";
 export type {
-  ArtistReview,
   ContentDetailActions,
   ContentDetailModalProps,
   DetailMode,

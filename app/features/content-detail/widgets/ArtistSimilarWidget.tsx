@@ -13,12 +13,7 @@ import { artistTarget, failedToLoad } from "../helpers";
 import { railNav } from "../styles";
 import type { ArtistSimilarWidgetProps } from "../types";
 
-function ArtistSimilarWidgetComponent({
-  catalogArtistId,
-  artistName,
-  onSelectArtist,
-  markedName,
-}: ArtistSimilarWidgetProps) {
+function ArtistSimilarWidgetComponent({ catalogArtistId, artistName, onSelectArtist }: ArtistSimilarWidgetProps) {
   const { t } = useTranslation("contentDetail");
   const trackRef = useRef<HTMLDivElement | null>(null);
   const query = useArtistSimilar({ artistName, catalogArtistId });
@@ -57,7 +52,7 @@ function ArtistSimilarWidgetComponent({
       trailingSlot={trailingSlot}
     >
       {artists.length > 0 ? (
-        <SimilarArtists artists={artists} onSelect={handleSelect} trackRef={trackRef} markedName={markedName} />
+        <SimilarArtists artists={artists} onSelect={handleSelect} trackRef={trackRef} />
       ) : (
         <DetailEmpty message={t("empty.similar")} />
       )}

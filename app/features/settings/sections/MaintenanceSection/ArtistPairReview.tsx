@@ -4,12 +4,13 @@ import { Loader2, SkipForward } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
-import { reviewTarget } from "@features/content-detail";
+import { artistTarget } from "@features/content-detail";
 import { useContentRequestFlow } from "@features/search/components/ContentRequestFlow";
 import { useKeepArtistPairApart, useMergeArtistPair } from "@hooks/api/mutations/library/useArtistPairActions";
+import { useResolveArtistAndOpen } from "@hooks/ui/useResolveArtistAndOpen";
 
 import { ArtistPairPanel } from "./ArtistPairPanel";
-import { artistReviewOf, pairedArtistLabel } from "./helpers";
+import { pairedArtistLabel, pairedCatalogId } from "./helpers";
 import {
   artistPairActions,
   artistPairPanels,
@@ -23,12 +24,13 @@ import type { ArtistPairReviewProps, PairSide } from "./types";
 export function ArtistPairReview({ pair, onSkip }: ArtistPairReviewProps) {
   const { t } = useTranslation("settings");
   const { openForTarget } = useContentRequestFlow();
+  const openArtistByName = useResolveArtistAndOpen();
   const merge = useMergeArtistPair();
   const keepApart = useKeepArtistPairApart();
   const busy = merge.isPending || keepApart.isPending;
   const sides: readonly PairSide[] = [
-    { artist: pair.first, other: pair.second, current: 0 },
-    { artist: pair.second, other: pair.first, current: 1 },
+    { artist: pair.first, other: pair.second },
+    { artist: pair.second, other: pair.first },
   ];
 
   return (
@@ -38,8 +40,9 @@ export function ArtistPairReview({ pair, onSkip }: ArtistPairReviewProps) {
         <span className={artistPairReasonText()}>{t(`libraryScan.artistPairs.reasons.${pair.reason}`)}</span>
       </div>
       <div className={artistPairPanels()}>
-        {sides.map(({ artist, other, current }) => {
+        {sides.map(({ artist, other }) => {
           const label = pairedArtistLabel(artist, other, t);
+          const catalogArtistId = pairedCatalogId(artist);
           return (
             <ArtistPairPanel
               key={artist.id}
@@ -50,7 +53,11 @@ export function ArtistPairReview({ pair, onSkip }: ArtistPairReviewProps) {
                 other: pairedArtistLabel(other, artist, t),
               })}
               busy={busy}
-              onOpen={() => openForTarget(reviewTarget(artistReviewOf(pair, current)))}
+              onOpen={() =>
+                catalogArtistId === null
+                  ? void openArtistByName(artist.name)
+                  : openForTarget(artistTarget({ id: catalogArtistId, name: artist.name, cover: null }))
+              }
               onKeep={() => merge.mutate({ pairId: pair.id, survivorId: artist.id })}
             />
           );

@@ -11,21 +11,19 @@ import { AlbumDetailBody } from "./components/AlbumDetailBody";
 import { ArtistDetailBody } from "./components/ArtistDetailBody";
 import { DetailBackButton } from "./components/DetailBackButton";
 import { DetailMiniHeader } from "./components/DetailMiniHeader";
-import { LibraryArtistBody } from "./components/LibraryArtistBody";
 import { PlaylistDetailBody } from "./components/PlaylistDetailBody";
 import { PlaylistWorkshop, WorkshopSurface } from "./components/PlaylistWorkshop";
 import { ContentDetailActionsProvider } from "./ContentDetailActionsContext";
 import { ContentDetailCloseProvider } from "./ContentDetailCloseContext";
-import { MINI_HEADER_SCROLL_THRESHOLD, MISSING_CATALOG_IDS } from "./constants";
-import { keepEscapeOnRevertingField, reviewTarget, showsInLibraryPill } from "./helpers";
+import { MINI_HEADER_SCROLL_THRESHOLD } from "./constants";
+import { keepEscapeOnRevertingField, showsInLibraryPill } from "./helpers";
 import { useContentDetail } from "./hooks/useContentDetail";
 import { backBar, modalContainer, modalShell } from "./styles";
 import type { ContentDetailModalProps } from "./types";
-import { ArtistReviewSwitchWidget } from "./widgets";
 
 export function ContentDetailModal({ open, session, onClose, target, actions }: ContentDetailModalProps) {
   const { t } = useTranslation("contentDetail");
-  const { current, previous, canGoBack, navigateTo, replaceCurrent, goBack, handleOpenChange } = useContentDetail({
+  const { current, previous, canGoBack, navigateTo, goBack, handleOpenChange } = useContentDetail({
     open,
     target,
     session,
@@ -152,21 +150,7 @@ export function ContentDetailModal({ open, session, onClose, target, actions }: 
               </div>
             ) : null}
 
-            {current.review ? (
-              <ArtistReviewSwitchWidget
-                review={current.review}
-                onSwitch={(next) => replaceCurrent(reviewTarget(next))}
-              />
-            ) : null}
-
-            {current.mode === "artist" && current.review && MISSING_CATALOG_IDS.has(current.id) ? (
-              <LibraryArtistBody
-                key={current.review.sides[current.review.current].libraryArtistId}
-                name={current.name}
-                libraryArtistId={current.review.sides[current.review.current].libraryArtistId}
-                onClose={close}
-              />
-            ) : current.mode === "artist" ? (
+            {current.mode === "artist" ? (
               <ArtistDetailBody key={current.id} target={current} onClose={close} onNavigate={navigateTo} />
             ) : current.mode === "playlist" ? (
               <PlaylistDetailBody

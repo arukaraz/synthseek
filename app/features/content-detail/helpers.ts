@@ -31,12 +31,10 @@ import type { HeroRequestState } from "./components/DetailHero/types";
 import type {
   AlbumRequestInput,
   ArtistRequestInput,
-  ArtistReview,
   ContentCardItem,
   DetailTarget,
   FactItem,
   PlaylistPreloadedTargetInput,
-  ReviewSide,
   TrackRequestInput,
 } from "./types";
 
@@ -231,19 +229,6 @@ export function artistTarget(args: { id: string; name: string; cover: string | n
     artistName: args.name,
     cover: args.cover,
   };
-}
-
-export function reviewTarget(review: ArtistReview): DetailTarget {
-  const side = review.sides[review.current];
-  return { ...artistTarget({ id: side.catalogArtistId ?? "", name: side.name, cover: null }), review };
-}
-
-export function otherReviewSide(review: ArtistReview): ReviewSide {
-  return review.sides[review.current === 0 ? 1 : 0];
-}
-
-export function isSameArtistName(left: string, right: string): boolean {
-  return left.localeCompare(right, undefined, { sensitivity: "accent" }) === 0;
 }
 
 export function playlistTarget(args: { id: string; name: string; cover: string | null }): DetailTarget {

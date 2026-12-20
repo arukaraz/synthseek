@@ -29,7 +29,6 @@ export interface ArtistPairPanelProps {
 export interface PairSide {
   artist: PairedArtist;
   other: PairedArtist;
-  current: 0 | 1;
 }
 
 export interface ArtistPairReviewProps {

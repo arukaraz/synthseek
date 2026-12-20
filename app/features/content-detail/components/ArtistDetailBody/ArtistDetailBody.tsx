@@ -8,10 +8,8 @@ import { memo, useCallback, useMemo } from "react";
 import { useContentDetailActions } from "../../ContentDetailActionsContext";
 import { EMPTY_GENRES } from "../../constants";
 import { useDetailPlayback } from "../../hooks/useDetailPlayback";
-import { otherReviewSide } from "../../helpers";
 import {
   ArtistDiscographyWidget,
-  ArtistHoldingsWidget,
   ArtistIdentityWidget,
   ArtistShowsWidget,
   ArtistSimilarWidget,
@@ -42,7 +40,6 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
   const { requestArtist } = useContentDetailActions();
   const { play, shuffle, radio, enqueue } = useDetailPlayback(onClose);
 
-  const review = target.review;
   const mbid = identity?.mbid ?? null;
   const cover = identity?.image ?? target.cover;
   const genres = useMemo(() => stats?.genres ?? EMPTY_GENRES, [stats?.genres]);
@@ -94,7 +91,6 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
           </div>
 
           <div className={modalSide()}>
-            {review ? <ArtistHoldingsWidget libraryArtistId={review.sides[review.current].libraryArtistId} /> : null}
             <ArtistStatsWidget catalogArtistId={target.id} artistName={target.artistName} mbid={mbid} slot="about" />
             <ArtistIdentityWidget catalogArtistId={target.id} artistName={target.artistName} />
             <ArtistShowsWidget catalogArtistId={target.id} />
@@ -108,12 +104,7 @@ function ArtistDetailBodyComponent({ target, onClose, onNavigate }: ArtistDetail
             artistName={target.artistName}
             onSelectAlbum={onNavigate}
           />
-          <ArtistSimilarWidget
-            catalogArtistId={target.id}
-            artistName={target.artistName}
-            onSelectArtist={onNavigate}
-            markedName={review ? otherReviewSide(review).name : undefined}
-          />
+          <ArtistSimilarWidget catalogArtistId={target.id} artistName={target.artistName} onSelectArtist={onNavigate} />
         </div>
       </div>
     </div>

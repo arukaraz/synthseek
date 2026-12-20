@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/ui/Button";
 import { detailInitials } from "@features/content-detail";
-import { useArtistIdentity } from "@hooks/api/queries/content-detail";
+import { useArtistIdentity, useArtistImage } from "@hooks/api/queries/content-detail";
+import { shownArtistPhoto } from "@utils/artistPhoto";
 import { artworkImage } from "@utils/artworkProxy";
 import { formatCompactCount } from "@utils/formatters";
 
@@ -23,13 +24,19 @@ import {
   artistPairPanel,
   artistPairPanelActions,
 } from "./styles";
+import { pairedCatalogId } from "./helpers";
 import type { ArtistPairPanelProps } from "./types";
 
 export function ArtistPairPanel({ artist, label, keepHint, busy, onOpen, onKeep }: ArtistPairPanelProps) {
   const { t } = useTranslation("settings");
-  const catalogArtistId = artist.catalogArtistIds[0] ?? "";
-  const { data: identity } = useArtistIdentity({ catalogArtistId, artistName: artist.name });
-  const image = identity?.image ?? null;
+  const catalogArtistId = pairedCatalogId(artist);
+  const identityQuery = useArtistIdentity({ catalogArtistId: catalogArtistId ?? "", artistName: artist.name });
+  const identity = identityQuery.data;
+  const byName = useArtistImage(artist.name, catalogArtistId === null);
+  const image = shownArtistPhoto(
+    catalogArtistId === null ? byName : { image: identity?.image, isLoading: identityQuery.isLoading },
+    artist.covers[0]
+  );
   const fans = identity?.catalogFans ?? null;
   const holds = t("libraryScan.artistPairs.holds", {
     tracks: t("libraryScan.artistPairs.tracks", { count: artist.trackCount }),
@@ -55,7 +62,7 @@ export function ArtistPairPanel({ artist, label, keepHint, busy, onOpen, onKeep 
         </button>
         <div className={artistPairNames()}>
           <span className={artistPairName()}>{artist.name}</span>
-          {catalogArtistId === "" ? (
+          {catalogArtistId === null ? (
             <span className={artistPairFans()}>{t("libraryScan.artistPairs.noCatalogPage")}</span>
           ) : fans ? (
             <span className={artistPairFans()}>

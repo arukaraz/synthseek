@@ -18,8 +18,12 @@ interface ApiState {
   merge: ReturnType<typeof vi.fn>;
   keepApart: ReturnType<typeof vi.fn>;
   openForTarget: ReturnType<typeof vi.fn>;
+  openByName: Mock<(name: string) => Promise<void>>;
   identityArgs: Mock<(args: { catalogArtistId: string; artistName: string }) => void>;
   identities: Record<string, Identity>;
+  imageLookups: Mock<(name: string, enabled: boolean) => void>;
+  imagesByName: Record<string, string>;
+  photosLoading: boolean;
   mergePending: boolean;
   keepApartPending: boolean;
 }
@@ -31,8 +35,12 @@ const api = vi.hoisted(() => {
     merge: vi.fn(),
     keepApart: vi.fn(),
     openForTarget: vi.fn(),
+    openByName: vi.fn(() => Promise.resolve()),
     identityArgs: vi.fn(),
     identities: {},
+    imageLookups: vi.fn(),
+    imagesByName: {},
+    photosLoading: false,
     mergePending: false,
     keepApartPending: false,
   };
@@ -54,8 +62,16 @@ vi.mock("@hooks/api/queries/useArtistPairs", () => ({
 vi.mock("@hooks/api/queries/content-detail", () => ({
   useArtistIdentity: (args: { catalogArtistId: string; artistName: string }) => {
     api.identityArgs(args);
-    return { data: api.identities[args.artistName] };
+    return { data: api.identities[args.artistName], isLoading: api.photosLoading };
   },
+  useArtistImage: (name: string, enabled: boolean) => {
+    api.imageLookups(name, enabled);
+    return { image: enabled ? (api.imagesByName[name] ?? null) : null, isLoading: enabled && api.photosLoading };
+  },
+}));
+
+vi.mock("@hooks/ui/useResolveArtistAndOpen", () => ({
+  useResolveArtistAndOpen: () => api.openByName,
 }));
 
 vi.mock("@features/search/components/ContentRequestFlow", () => ({
@@ -108,6 +124,8 @@ beforeEach(() => {
   api.pairs = [pair()];
   api.failed = false;
   api.identities = {};
+  api.imagesByName = {};
+  api.photosLoading = false;
   api.mergePending = false;
   api.keepApartPending = false;
 });
@@ -257,10 +275,54 @@ describe("ArtistPairsCard", () => {
   it("shows the covers each artist holds, and none for an artist without any", () => {
     render(<ArtistPairsCard />);
 
-    const covers = within(panelOf("Álex Ubago")).getAllByTestId("cover");
+    const outsideAvatar = (name: string) =>
+      within(panelOf(name))
+        .queryAllByTestId("cover")
+        .filter((cover) => cover.closest("button") === null);
+    const covers = outsideAvatar("Álex Ubago");
     expect(covers).toHaveLength(2);
     expect(covers[0]?.getAttribute("data-src")).toContain("a1.jpg");
-    expect(within(panelOf("Alex Ubago")).queryAllByTestId("cover")).toHaveLength(0);
+    expect(outsideAvatar("Alex Ubago")).toHaveLength(0);
+  });
+
+  it("takes each photo the way the library does: by catalog id, else by name, else the first cover", () => {
+    const photo = (name: string) =>
+      screen
+        .getByRole("button", { name: `Open ${name}` })
+        .querySelector("[data-testid=cover]")
+        ?.getAttribute("data-src") ?? null;
+
+    api.identities = { "Álex Ubago": { image: "https://cdn.example/alex-photo.jpg", catalogFans: null } };
+    api.imagesByName = {
+      "Alex Ubago": "https://cdn.example/by-name.jpg",
+      "Álex Ubago": "https://cdn.example/wrong.jpg",
+    };
+    const { unmount } = render(<ArtistPairsCard />);
+    expect(photo("Álex Ubago")).toContain("alex-photo.jpg");
+    expect(photo("Alex Ubago")).toContain("by-name.jpg");
+    expect(api.imageLookups).toHaveBeenCalledWith("Álex Ubago", false);
+    unmount();
+
+    api.identities = {};
+    api.imagesByName = {};
+    render(<ArtistPairsCard />);
+    expect(photo("Álex Ubago")).toContain("a1.jpg");
+    expect(photo("Alex Ubago")).toBeNull();
+    expect(within(screen.getByRole("button", { name: "Open Alex Ubago" })).getByText("AU")).toBeInTheDocument();
+  });
+
+  it("shows no cover in place of a photo that is still being looked up, as the library does", () => {
+    api.photosLoading = true;
+    api.pairs = [pair({ second: { ...pair().second, covers: ["https://cdn.example/b1.jpg"] } })];
+
+    render(<ArtistPairsCard />);
+
+    for (const name of ["Álex Ubago", "Alex Ubago"]) {
+      expect(
+        screen.getByRole("button", { name: `Open ${name}` }).querySelector("[data-testid=cover]"),
+        name
+      ).toBeNull();
+    }
   });
 
   it.each([
@@ -315,27 +377,27 @@ describe("ArtistPairsCard", () => {
   it.each([
     [0, "Álex Ubago"],
     [1, "Alex Ubago"],
-  ] as const)("opens the artist modal on side %i, reviewing the pair", async (current, name) => {
+  ] as const)("opens the usual artist modal on side %i", async (current, name) => {
     const user = userEvent.setup();
     render(<ArtistPairsCard />);
 
     await user.click(within(panelOf(name)).getByRole("button", { name: copy.openArtist }));
 
-    expect(api.openForTarget).toHaveBeenCalledTimes(1);
-    expect(api.openForTarget).toHaveBeenCalledWith(
-      expect.objectContaining({
+    if (current === 0) {
+      expect(api.openForTarget).toHaveBeenCalledTimes(1);
+      expect(api.openForTarget).toHaveBeenCalledWith({
         mode: "artist",
-        id: current === 0 ? "123" : "",
+        id: "123",
         name,
-        review: {
-          sides: [
-            { libraryArtistId: "artist-a", catalogArtistId: "123", name: "Álex Ubago" },
-            { libraryArtistId: "artist-b", catalogArtistId: null, name: "Alex Ubago" },
-          ],
-          current,
-        },
-      })
-    );
+        artistName: name,
+        cover: null,
+      });
+      expect(api.openByName).not.toHaveBeenCalled();
+    } else {
+      expect(api.openByName).toHaveBeenCalledTimes(1);
+      expect(api.openByName).toHaveBeenCalledWith(name);
+      expect(api.openForTarget).not.toHaveBeenCalled();
+    }
   });
 
   it("opens the artist modal from the photo as well", async () => {
@@ -344,9 +406,7 @@ describe("ArtistPairsCard", () => {
 
     await user.click(screen.getByRole("button", { name: "Open Alex Ubago" }));
 
-    expect(api.openForTarget).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "Alex Ubago", review: expect.objectContaining({ current: 1 }) })
-    );
+    expect(api.openByName).toHaveBeenCalledWith("Alex Ubago");
   });
 
   it("names every button that shows text by that text first, so voice control can reach it", () => {

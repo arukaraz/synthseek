@@ -1,6 +1,7 @@
 "use client";
 
 import { useArtistImage } from "@hooks/api/queries/content-detail";
+import { shownArtistPhoto } from "@utils/artistPhoto";
 import { useTranslation } from "react-i18next";
 
 import { ArtistCard } from "./ArtistCard";
@@ -27,7 +28,9 @@ export function LibraryArtistCard({
         title={item.artist}
         subtitle={artistSubtitle(item, t("library:page.counts.albums", { count: item.albumCount }))}
         openLabel={t("contentDetail:openDetail", { name: item.artist })}
-        artwork={<CardArtwork src={isLoading ? null : (image ?? item.albumArt)} name={item.artist} sizes="56px" />}
+        artwork={
+          <CardArtwork src={shownArtistPhoto({ image, isLoading }, item.albumArt)} name={item.artist} sizes="56px" />
+        }
         round
         onOpen={onOpen}
         trailing={

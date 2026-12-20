@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
 import { useListPosition } from "@hooks/ui/useListPosition";
+import { shownArtistPhoto } from "@utils/artistPhoto";
 import { artworkImage } from "@utils/artworkProxy";
 import { listPositionAttributes } from "@utils/list-position";
 
@@ -27,7 +28,7 @@ export function ArtistCard({ item, image, isResolving = false, onOpen, onPlay, c
   const { t } = useTranslation(["library", "contentDetail"]);
   const position = useListPosition();
   const subtitle = artistSubtitle(item, t("library:page.counts.albums", { count: item.albumCount }));
-  const cover = isResolving ? null : (image ?? item.albumArt);
+  const cover = shownArtistPhoto({ image, isLoading: isResolving }, item.albumArt);
   const activates = onOpen !== undefined;
 
   return (

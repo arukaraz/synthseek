@@ -1,1 +1,0 @@
-export { ReviewSideAvatar } from "./ReviewSideAvatar";

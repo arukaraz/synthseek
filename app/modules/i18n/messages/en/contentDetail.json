@@ -225,28 +225,7 @@
     "credits": "Credits",
     "whereToBuy": "Where to buy",
     "supportArtist": "Support the artist",
-    "shows": "Shows",
-    "holdings": "In your library"
-  },
-  "holdings": {
-    "count": "{{songs}}, {{albums}}",
-    "songCount_one": "{{count}} song",
-    "songCount_other": "{{count}} songs",
-    "albumCount_one": "{{count}} album",
-    "albumCount_other": "{{count}} albums",
-    "empty": "Nothing in your library.",
-    "albumMeta_one": "{{year}} · {{count}} song",
-    "albumMeta_other": "{{year}} · {{count}} songs",
-    "albumMetaNoYear_one": "{{count}} song",
-    "albumMetaNoYear_other": "{{count}} songs",
-    "songs": "Songs",
-    "more": "and {{count}} more"
-  },
-  "review": {
-    "reviewing": "Reviewing",
-    "switchLabel": "The two artists under review",
-    "noCatalogPage": "No catalog page, only what your library holds",
-    "otherOne": "The other one"
+    "shows": "Shows"
   },
   "details": {
     "type": "Type",

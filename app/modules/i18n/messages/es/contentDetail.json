@@ -225,28 +225,7 @@
     "credits": "Créditos",
     "whereToBuy": "Dónde comprar",
     "supportArtist": "Apoya al artista",
-    "shows": "Conciertos",
-    "holdings": "En tu biblioteca"
-  },
-  "holdings": {
-    "count": "{{songs}}, {{albums}}",
-    "songCount_one": "{{count}} canción",
-    "songCount_other": "{{count}} canciones",
-    "albumCount_one": "{{count}} álbum",
-    "albumCount_other": "{{count}} álbumes",
-    "empty": "Nada en tu biblioteca.",
-    "albumMeta_one": "{{year}} · {{count}} canción",
-    "albumMeta_other": "{{year}} · {{count}} canciones",
-    "albumMetaNoYear_one": "{{count}} canción",
-    "albumMetaNoYear_other": "{{count}} canciones",
-    "songs": "Canciones",
-    "more": "y {{count}} más"
-  },
-  "review": {
-    "reviewing": "Revisando",
-    "switchLabel": "Los dos artistas en revisión",
-    "noCatalogPage": "Sin página en el catálogo, solo lo que tiene tu biblioteca",
-    "otherOne": "El otro"
+    "shows": "Conciertos"
   },
   "details": {
     "type": "Tipo",
