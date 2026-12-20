@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 
+import type { ArtistReview } from "@features/content-detail";
 import type { ComparedCopy, TimelineBounds } from "@hooks/ui/copyComparison";
 import { libraryCopyAudioSrc } from "@hooks/ui/trackPreview";
 import { formatBytes, formatCalendarDate, formatTrackDuration } from "@utils/formatters";
@@ -32,6 +33,7 @@ import type {
   DuplicateCopy,
   LeftoverParts,
   DuplicateGroup,
+  ArtistPair,
   PairedArtist,
   SystemProblemCopyParams,
 } from "./types";
@@ -264,8 +266,17 @@ export function diskUseScale(groups: DiskUseGroups): number {
   return Math.max(1, ...sizes);
 }
 
-export function mergeIntoLabel(artist: PairedArtist, other: PairedArtist, t: TFunction<"settings">): string {
-  if (artist.name !== other.name) return t("libraryScan.artistPairs.mergeInto", { name: artist.name });
+export function pairedArtistLabel(artist: PairedArtist, other: PairedArtist, t: TFunction<"settings">): string {
+  if (artist.name !== other.name) return artist.name;
   const id = artist.catalogArtistIds[0] ?? artist.mbid ?? artist.id;
-  return t("libraryScan.artistPairs.mergeIntoWithId", { name: artist.name, id });
+  return t("libraryScan.artistPairs.nameWithId", { name: artist.name, id });
+}
+
+export function artistReviewOf(pair: ArtistPair, current: 0 | 1): ArtistReview {
+  const side = (artist: PairedArtist) => ({
+    libraryArtistId: artist.id,
+    catalogArtistId: artist.catalogArtistIds[0] ?? null,
+    name: artist.name,
+  });
+  return { sides: [side(pair.first), side(pair.second)], current };
 }

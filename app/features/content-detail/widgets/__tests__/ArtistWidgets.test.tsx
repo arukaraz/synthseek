@@ -416,4 +416,31 @@ describe("the similar artists", () => {
 
     expect(Element.prototype.scrollBy).toHaveBeenCalledTimes(2);
   });
+
+  it("marks the other artist under review, told apart from this one by its accent, and only it", () => {
+    api.similar = [
+      { catalogArtistId: "artist-2", name: "Álex Ubago", image: null },
+      { catalogArtistId: "artist-3", name: "alex ubago", image: null },
+      { catalogArtistId: "artist-4", name: "Air", image: null },
+    ];
+    render(
+      <ArtistSimilarWidget
+        artistName="Daft Punk"
+        catalogArtistId="artist-1"
+        onSelectArtist={vi.fn()}
+        markedName="Alex Ubago"
+      />
+    );
+
+    expect(screen.getAllByText(enContentDetail.review.otherOne)).toHaveLength(1);
+    expect(screen.getByRole("button", { name: /alex ubago/ })).toHaveTextContent(enContentDetail.review.otherOne);
+  });
+
+  it("marks nothing outside a review", () => {
+    api.similar = [{ catalogArtistId: "artist-2", name: "Alex Ubago", image: null }];
+
+    renderSimilar();
+
+    expect(screen.queryByText(enContentDetail.review.otherOne)).not.toBeInTheDocument();
+  });
 });

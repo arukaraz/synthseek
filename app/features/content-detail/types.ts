@@ -9,7 +9,19 @@ export type DetailMode = "artist" | "album" | "playlist";
 
 export type PlaylistSource = "library" | "catalog" | "preloaded";
 
+export interface ReviewSide {
+  libraryArtistId: string;
+  catalogArtistId: string | null;
+  name: string;
+}
+
+export interface ArtistReview {
+  sides: readonly [ReviewSide, ReviewSide];
+  current: 0 | 1;
+}
+
 export interface DetailTarget {
+  review?: ArtistReview;
   mode: DetailMode;
   id: string;
   name: string;
@@ -70,7 +82,17 @@ export interface ArtistTopTracksWidgetProps {
   artist: ArtistRequestInput;
 }
 
+export interface ArtistHoldingsWidgetProps {
+  libraryArtistId: string;
+}
+
+export interface ReviewSwitchProps {
+  review: ArtistReview;
+  onSwitch: (next: ArtistReview) => void;
+}
+
 export interface ArtistSimilarWidgetProps {
+  markedName?: string;
   catalogArtistId: string;
   artistName: string;
   onSelectArtist: (target: DetailTarget) => void;

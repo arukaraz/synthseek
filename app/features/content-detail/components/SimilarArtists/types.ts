@@ -7,6 +7,7 @@ export interface SimilarArtistEntry {
 }
 
 export interface SimilarArtistsProps {
+  markedName?: string;
   artists: SimilarArtistEntry[];
   onSelect: (artist: SimilarArtistEntry) => void;
   trackRef: RefObject<HTMLDivElement | null>;

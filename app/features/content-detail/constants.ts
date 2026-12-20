@@ -32,6 +32,8 @@ export const PLAYLIST_VISIBILITY_OPTIONS: readonly PlaylistVisibility[] = [
 
 export const MISSING_CATALOG_IDS: ReadonlySet<string> = new Set(["", "0"]);
 
+export const HOLDINGS_SHOWN = 8;
+
 export const ARTIST_TYPE_LABEL_KEYS = {
   human: "details.typeValue.soloArtist",
   "musical group": "details.typeValue.band",

@@ -20,12 +20,15 @@ import {
   formatStat,
   humanizeArtistType,
   isRemovableTrack,
+  isSameArtistName,
+  otherReviewSide,
   playlistLibraryTarget,
   playlistOpenItem,
   playlistPreloadedTarget,
   playlistRequestTracks,
   playlistTarget,
   preloadedTrack,
+  reviewTarget,
   showsInLibraryPill,
   trackRequestInput,
   trackRequestItem,
@@ -34,6 +37,7 @@ import {
   visibleFacts,
 } from "../helpers";
 import type { TracklistTrack } from "../components/Tracklist/types";
+import type { ArtistReview } from "../types";
 
 const typeLabels: Record<string, string> = {
   "details.typeValue.soloArtist": "Solo artist",
@@ -906,6 +910,41 @@ describe("content-detail helpers", () => {
     it("returns null when it has neither", () => {
       expect(formatBorn(null, null)).toBeNull();
       expect(formatBorn("1967", null)).toBeNull();
+    });
+  });
+
+  describe("reviewing a pair of artists", () => {
+    const review: ArtistReview = {
+      sides: [
+        { libraryArtistId: "artist-a", catalogArtistId: "123", name: "Álex Ubago" },
+        { libraryArtistId: "artist-b", catalogArtistId: null, name: "Alex Ubago" },
+      ],
+      current: 0,
+    };
+
+    it("opens the side under review by its catalog id, carrying the review", () => {
+      expect(reviewTarget(review)).toEqual(
+        expect.objectContaining({ mode: "artist", id: "123", name: "Álex Ubago", review })
+      );
+    });
+
+    it("opens a side with no catalog page under the empty catalog id", () => {
+      const target = reviewTarget({ ...review, current: 1 });
+
+      expect(target.id).toBe("");
+      expect(target.name).toBe("Alex Ubago");
+      expect(target.review?.current).toBe(1);
+    });
+
+    it("names the other side from either one", () => {
+      expect(otherReviewSide(review).libraryArtistId).toBe("artist-b");
+      expect(otherReviewSide({ ...review, current: 1 }).libraryArtistId).toBe("artist-a");
+    });
+
+    it("reads two names as one artist regardless of case, but not of accent", () => {
+      expect(isSameArtistName("Alex Ubago", "alex UBAGO")).toBe(true);
+      expect(isSameArtistName("Álex Ubago", "Alex Ubago")).toBe(false);
+      expect(isSameArtistName("Coda", "CODA")).toBe(true);
     });
   });
 });

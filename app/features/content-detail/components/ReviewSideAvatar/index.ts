@@ -1,0 +1,1 @@
+export { ReviewSideAvatar } from "./ReviewSideAvatar";

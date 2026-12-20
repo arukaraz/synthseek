@@ -4,14 +4,17 @@ export {
   albumTarget,
   artistRequestItem,
   artistTarget,
+  detailInitials,
   detailTargetFromMusicItem,
   playlistLibraryTarget,
   playlistOpenItem,
   playlistPreloadedTarget,
   playlistRequestTracks,
+  reviewTarget,
   trackRequestItem,
 } from "./helpers";
 export type {
+  ArtistReview,
   ContentDetailActions,
   ContentDetailModalProps,
   DetailMode,

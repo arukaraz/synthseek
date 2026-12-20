@@ -17,12 +17,24 @@ export type ArtistPair = inferRouterOutputs<AppRouter>["library"]["scan"]["artis
 
 export type PairedArtist = ArtistPair["first"];
 
-export interface PairedArtistColumnProps {
+export interface ArtistPairPanelProps {
   artist: PairedArtist;
+  label: string;
+  keepHint: string;
+  busy: boolean;
+  onOpen: () => void;
+  onKeep: () => void;
 }
 
-export interface ArtistPairRowProps {
+export interface PairSide {
+  artist: PairedArtist;
+  other: PairedArtist;
+  current: 0 | 1;
+}
+
+export interface ArtistPairReviewProps {
   pair: ArtistPair;
+  onSkip: () => void;
 }
 
 export type SystemProblemCopyParams = Partial<

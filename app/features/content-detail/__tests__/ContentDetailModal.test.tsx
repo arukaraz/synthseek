@@ -14,7 +14,8 @@ vi.mock("next/image", () => ({
 }));
 
 import { MINI_HEADER_SCROLL_THRESHOLD } from "../constants";
-import type { ContentDetailActions, DetailTarget } from "../types";
+import { reviewTarget } from "../helpers";
+import type { ArtistReview, ContentDetailActions, DetailTarget } from "../types";
 
 const api = vi.hoisted(() => ({
   identity: undefined as { image: string | null } | undefined,
@@ -52,6 +53,14 @@ vi.mock("../components/ArtistDetailBody", () => ({
       </div>
     );
   },
+}));
+
+vi.mock("../components/LibraryArtistBody", () => ({
+  LibraryArtistBody: ({ name, libraryArtistId }: { name: string; libraryArtistId: string }) => (
+    <div data-testid="library-artist-body" data-artist={libraryArtistId}>
+      {name}
+    </div>
+  ),
 }));
 
 vi.mock("../components/AlbumDetailBody", () => ({
@@ -259,6 +268,84 @@ describe("moving between entries", () => {
     await user.click(screen.getByRole("button", { name: enContentDetail.back.replace("{{name}}", "Discovery") }));
 
     expect(screen.getByTestId("album-body")).toBeInTheDocument();
+  });
+});
+
+describe("reviewing a pair of artists", () => {
+  const review: ArtistReview = {
+    sides: [
+      { libraryArtistId: "artist-a", catalogArtistId: "123", name: "Álex Ubago" },
+      { libraryArtistId: "artist-b", catalogArtistId: null, name: "Alex Ubago" },
+    ],
+    current: 0,
+  };
+
+  function renderReview(current: 0 | 1) {
+    const user = userEvent.setup();
+    render(
+      <ContentDetailModal open onClose={vi.fn()} target={reviewTarget({ ...review, current })} actions={actions()} />
+    );
+    return user;
+  }
+
+  it("offers no switch for an artist opened outside a review", () => {
+    renderModal({ mode: "artist", id: "artist-1", name: "Daft Punk" });
+
+    expect(screen.queryByText(enContentDetail.review.reviewing)).not.toBeInTheDocument();
+  });
+
+  it("shows the catalog page of the side with a catalog id, under the switch", () => {
+    renderReview(0);
+
+    expect(screen.getByText(enContentDetail.review.reviewing)).toBeInTheDocument();
+    expect(screen.getByTestId("artist-body")).toHaveTextContent("Álex Ubago");
+    expect(screen.queryByTestId("library-artist-body")).not.toBeInTheDocument();
+  });
+
+  it("shows only what the library holds for the side with no catalog page", () => {
+    renderReview(1);
+
+    expect(screen.getByTestId("library-artist-body")).toHaveAttribute("data-artist", "artist-b");
+    expect(screen.queryByTestId("artist-body")).not.toBeInTheDocument();
+  });
+
+  it("swaps to the other artist in place, leaving no step to go back to", async () => {
+    const user = renderReview(0);
+
+    await user.click(screen.getByRole("button", { name: /^Alex Ubago/ }));
+
+    expect(screen.getByTestId("library-artist-body")).toHaveAttribute("data-artist", "artist-b");
+    expect(screen.queryByTestId("artist-body")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Alex Ubago/ })).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.queryByRole("button", { name: enContentDetail.back.replace("{{name}}", "Álex Ubago") })
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^Álex Ubago/ }));
+
+    expect(screen.getByTestId("artist-body")).toHaveTextContent("Álex Ubago");
+  });
+
+  it("drops the switch on an album reached from the artist under review, and goes back to the review", async () => {
+    const user = renderReview(0);
+
+    act(() =>
+      bodies.navigate?.({
+        mode: "album",
+        id: "album-9",
+        name: "Sin miedo a nada",
+        artistName: "Álex Ubago",
+        cover: null,
+      })
+    );
+
+    expect(screen.getByTestId("album-body")).toBeInTheDocument();
+    expect(screen.queryByText(enContentDetail.review.reviewing)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: enContentDetail.back.replace("{{name}}", "Álex Ubago") }));
+
+    expect(screen.getByText(enContentDetail.review.reviewing)).toBeInTheDocument();
+    expect(screen.getByTestId("artist-body")).toHaveTextContent("Álex Ubago");
   });
 });
 

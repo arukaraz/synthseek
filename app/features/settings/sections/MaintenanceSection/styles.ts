@@ -11,6 +11,10 @@ export function atStyle(at: number): CSSProperties {
   return { left: percent(at) };
 }
 
+export function progressStyle(fraction: number): CSSProperties {
+  return { width: percent(fraction) };
+}
+
 export function insetSpanStyle(from: number, width: number): CSSProperties {
   return { marginLeft: percent(from), width: percent(width) };
 }
@@ -176,12 +180,60 @@ export const leftoversNote = cva("text-fg/55 px-3 py-2 text-xs");
 
 export const coversBusy = cva("text-fg/60 mt-1 flex items-center justify-end gap-1.5 text-xs");
 
-export const artistPairsSection = cva("flex flex-col gap-3");
+export const artistPairsSection = cva("flex flex-col gap-4");
 
-export const artistPairBody = cva("flex flex-col gap-3 p-3 sm:p-4");
+export const artistPairsHeader = cva("flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap");
 
-export const artistPairReason = cva("text-fg/55 text-xs");
+export const artistPairsHeading = cva("flex min-w-0 flex-1 flex-col gap-1");
 
-export const artistPairColumns = cva("grid grid-cols-1 gap-3 sm:grid-cols-2");
+export const artistPairsPager = cva("flex w-full shrink-0 items-center justify-end gap-1.5 sm:w-auto");
 
-export const artistPairActions = cva("flex flex-wrap items-center justify-end gap-2");
+export const artistPairsPosition = cva("text-fg/60 text-sm tabular-nums");
+
+export const artistPairsProgress = cva("bg-fg/10 h-1 overflow-hidden rounded-full");
+
+export const artistPairsProgressFill = cva("bg-primary-500 block h-full rounded-full transition-[width]");
+
+export const artistPairReview = cva("flex flex-col gap-4");
+
+export const artistPairReason = cva("flex flex-wrap items-center justify-center gap-2 text-center");
+
+export const artistPairReasonPill = cva(
+  "border-warning-vivid/30 bg-warning-vivid/10 text-warning-vivid inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
+);
+
+export const artistPairReasonText = cva("text-fg/60 text-sm");
+
+export const artistPairPanels = cva("grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4");
+
+export const artistPairPanel = cva(
+  "border-fg/10 bg-fg/[0.03] flex min-w-0 flex-col gap-3 rounded-2xl border p-3 sm:items-center sm:p-5 sm:text-center"
+);
+
+export const artistPairIdentity = cva("flex min-w-0 items-center gap-3 sm:flex-col");
+
+export const artistPairAvatarButton = cva(
+  "focus-visible:ring-primary-400 shrink-0 rounded-full focus-visible:ring-2 focus-visible:outline-none"
+);
+
+export const artistPairAvatar = cva(
+  "from-primary-500/20 to-accent-500/20 ring-fg/10 text-fg/70 relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-linear-to-br text-lg font-bold ring-1 sm:size-24 sm:text-2xl"
+);
+
+export const artistPairNames = cva("flex min-w-0 max-w-full flex-col gap-0.5");
+
+export const artistPairName = cva("text-fg truncate text-lg font-bold tracking-tight sm:text-xl");
+
+export const artistPairFans = cva("text-fg/55 text-xs");
+
+export const artistPairHolds = cva("text-fg/70 text-sm");
+
+export const artistPairCovers = cva("flex items-center gap-1.5 sm:justify-center");
+
+export const artistPairCover = cva(
+  "from-primary-500/20 to-accent-500/20 ring-fg/10 relative size-12 shrink-0 overflow-hidden rounded-md bg-linear-to-br ring-1"
+);
+
+export const artistPairPanelActions = cva("mt-auto grid w-full grid-cols-2 gap-2 pt-1 sm:grid-cols-1");
+
+export const artistPairActions = cva("flex flex-wrap items-center justify-end gap-2 max-sm:justify-between");

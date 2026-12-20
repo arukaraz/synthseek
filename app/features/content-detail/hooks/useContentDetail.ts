@@ -44,6 +44,10 @@ export function useContentDetail({ open, target, session }: UseContentDetailArgs
     setStack((prev) => ({ ...prev, items: [...prev.items, next] }));
   }, []);
 
+  const replaceCurrent = useCallback((next: DetailTarget) => {
+    setStack((prev) => (prev.items.length > 0 ? { ...prev, items: [...prev.items.slice(0, -1), next] } : prev));
+  }, []);
+
   const goBack = useCallback(() => {
     setStack((prev) => (prev.items.length > 1 ? { ...prev, items: prev.items.slice(0, -1) } : prev));
   }, []);
@@ -59,6 +63,7 @@ export function useContentDetail({ open, target, session }: UseContentDetailArgs
     previous,
     canGoBack,
     navigateTo,
+    replaceCurrent,
     goBack,
     handleOpenChange,
   };
