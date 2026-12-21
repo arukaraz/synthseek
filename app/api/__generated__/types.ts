@@ -447,6 +447,7 @@ export const TrackRequestSchema = z.object({
   next_retry_at: z.coerce.date().nullable(),
   watch_enabled: z.boolean(),
   watch_empty_streak: z.number().int(),
+  watch_retry_after_update: z.boolean(),
   source_peer: z.string().nullable(),
   acquisition_source: z.string().nullable(),
   acquisition_ref: z.string().nullable(),
@@ -2805,6 +2806,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
 						next_retry_at: Date | null;
 						watch_enabled: boolean;
 						watch_empty_streak: number;
+						watch_retry_after_update: boolean;
 						source_peer: string | null;
 						acquisition_source: string | null;
 						acquisition_ref: string | null;
@@ -3048,6 +3050,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
 					next_retry_at: Date | null;
 					watch_enabled: boolean;
 					watch_empty_streak: number;
+					watch_retry_after_update: boolean;
 					source_peer: string | null;
 					acquisition_source: string | null;
 					acquisition_ref: string | null;
@@ -3097,6 +3100,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
 					next_retry_at: Date | null;
 					watch_enabled: boolean;
 					watch_empty_streak: number;
+					watch_retry_after_update: boolean;
 					source_peer: string | null;
 					acquisition_source: string | null;
 					acquisition_ref: string | null;
@@ -3160,6 +3164,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
 				next_retry_at: Date | null;
 				watch_enabled: boolean;
 				watch_empty_streak: number;
+				watch_retry_after_update: boolean;
 				source_peer: string | null;
 				acquisition_source: string | null;
 				acquisition_ref: string | null;
@@ -3223,6 +3228,7 @@ export declare const appRouter: import("@trpc/server").TRPCBuiltRouter<{
 				next_retry_at: Date | null;
 				watch_enabled: boolean;
 				watch_empty_streak: number;
+				watch_retry_after_update: boolean;
 				source_peer: string | null;
 				acquisition_source: string | null;
 				acquisition_ref: string | null;

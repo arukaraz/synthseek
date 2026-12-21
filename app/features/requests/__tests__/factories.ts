@@ -74,6 +74,7 @@ export function makeRequestsTrack(overrides: Partial<TrackRequest> = {}): TrackR
     next_retry_at: null,
     watch_enabled: true,
     watch_empty_streak: 0,
+    watch_retry_after_update: false,
     source_peer: null,
     acquisition_source: null,
     acquisition_ref: null,
