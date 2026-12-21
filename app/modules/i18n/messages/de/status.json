@@ -94,6 +94,10 @@
       "label": "Zeitüberschreitung",
       "description": "Ein Schritt hat die ihm zugewiesene Zeit aufgebraucht, sodass zu diesem Titel nichts entschieden wurde. Es wird automatisch erneut versucht, und bei wiederholtem Auftreten kannst du das passende Zeitlimit in den Engine-Einstellungen erhöhen."
     },
+    "source_refused": {
+      "label": "Von der Website abgewiesen",
+      "description": "Die Website hat das Download-Werkzeug abgewiesen, was meist heißt, dass das Werkzeug veraltet ist. Ist der Wanted-Durchlauf aktiv und wird der Titel beobachtet, wird er erneut versucht, nachdem Synthseek das Werkzeug aktualisiert hat. Du kannst den Job yt-dlp-Aktualisierung in den Einstellungen starten, um es sofort zu aktualisieren."
+    },
     "other": {
       "label": "Fehlgeschlagen",
       "description": "Der Download ist aus einem unerwarteten Grund fehlgeschlagen. Ein erneuter Versuch könnte helfen."

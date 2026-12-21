@@ -3636,6 +3636,7 @@
                                   "download_failed",
                                   "environment",
                                   "timeout",
+                                  "source_refused",
                                   "other"
                                 ]
                               },
@@ -4732,6 +4733,7 @@
                                   "download_failed",
                                   "environment",
                                   "timeout",
+                                  "source_refused",
                                   "other"
                                 ]
                               },
@@ -8188,7 +8190,8 @@
                               "smart-playlists",
                               "release-watch",
                               "concert-watch",
-                              "sign-in-background"
+                              "sign-in-background",
+                              "ytdlp-update"
                             ]
                           },
                           "name": {
@@ -8314,7 +8317,8 @@
                       "smart-playlists",
                       "release-watch",
                       "concert-watch",
-                      "sign-in-background"
+                      "sign-in-background",
+                      "ytdlp-update"
                     ]
                   }
                 },
@@ -8348,7 +8352,8 @@
                         "smart-playlists",
                         "release-watch",
                         "concert-watch",
-                        "sign-in-background"
+                        "sign-in-background",
+                        "ytdlp-update"
                       ]
                     },
                     "status": {

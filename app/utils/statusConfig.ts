@@ -13,6 +13,7 @@ import {
   Pause,
   PlayCircle,
   Search,
+  ShieldBan,
   Unplug,
   XCircle,
   type LucideIcon,
@@ -129,6 +130,9 @@ export const REQUEST_STATUS_CONFIG: Record<RequestStatus, StatusConfigItem> = {
       },
       [FailureReason.enum.timeout]: {
         icon: Hourglass,
+      },
+      [FailureReason.enum.source_refused]: {
+        icon: ShieldBan,
       },
       [FailureReason.enum.other]: {
         icon: AlertCircle,

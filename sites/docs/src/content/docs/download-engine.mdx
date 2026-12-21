@@ -122,11 +122,14 @@ Every failure carries a typed reason.
 | Download failed    | The transfer itself failed.                                       | Yes                                  | `download_failed` |
 | Storage problem    | A problem on your own machine, such as a full or unwritable disk. | Yes, without spending retry budget   | `environment`     |
 | Timed out          | A step ran out of the time it was given.                          | Yes                                  | `timeout`         |
+| Site refused       | The site refused the download tool, usually an outdated one.      | Yes, without spending retry budget   | `source_refused`  |
 | Failed             | Anything unclassified.                                            | No                                   | `other`           |
+
+When Synthseek updates yt-dlp while it runs, a watched `source_refused` track is due again on the next Wanted Sweep.
 
 `wrong_file` being both quarantined and retryable is deliberate and is a single mechanism: the quarantine excludes the specific bad candidate, and the retry is what searches again without it.
 
-An `environment` failure is only ever assigned from unambiguous evidence. That means specific filesystem error codes, a direct write test on the downloads folder, or a library path that cannot take the file. A disk error never overrides a verdict about what a peer actually sent. A track that had already downloaded is filed from that file on its retry, while the file is still there.
+An `environment` failure is only ever assigned from unambiguous evidence. That means specific filesystem error codes, a direct write test on the downloads folder, a library path that cannot take the file, or Synthseek's own database not answering in time. A disk error never overrides a verdict about what a peer actually sent. A track that had already downloaded is filed from that file on its retry, while the file is still there.
 
 When tracks are waiting on a storage problem, the requests page says so at the top. It counts them and names the downloads folder, or the library paths those tracks would be filed in, when they cannot be used yet. While one is still missing or unwritable, the retry stays disabled, because retrying before you have fixed the storage only fails the same way. Once they all work the retry becomes available and covers the waiting tracks in one action, in batches if there are many, so running it again picks up the rest.
 

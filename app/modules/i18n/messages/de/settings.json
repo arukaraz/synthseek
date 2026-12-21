@@ -1866,6 +1866,10 @@
       "sign-in-background": {
         "name": "Hintergrund der Anmeldung",
         "description": "Erstellt den Hintergrund der Anmeldeseite aus einer frischen Auswahl der Albumcover dieser Bibliothek. Läuft nur, solange diese Option aktiv ist."
+      },
+      "ytdlp-update": {
+        "name": "yt-dlp-Aktualisierung",
+        "description": "Aktualisiert yt-dlp, das Werkzeug für Downloads von YouTube und SoundCloud, ohne die App neu zu starten. Es wartet, bis laufende Downloads fertig sind, und versucht, die vorherige Version wiederherzustellen, wenn die neue nicht startet."
       }
     }
   },

@@ -1866,6 +1866,10 @@
       "sign-in-background": {
         "name": "Sign-in background",
         "description": "Builds the sign-in screen's background from a fresh sample of this library's album covers. It runs only while that option is on."
+      },
+      "ytdlp-update": {
+        "name": "yt-dlp Update",
+        "description": "Updates yt-dlp, the tool that downloads from YouTube and SoundCloud, without restarting the app. It waits for running downloads to finish, and tries to put the previous version back if the new one does not start."
       }
     }
   },

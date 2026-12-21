@@ -1866,6 +1866,10 @@
       "sign-in-background": {
         "name": "Arrière-plan de connexion",
         "description": "Compose l'arrière-plan de l'écran de connexion à partir d'un échantillon récent des pochettes de cette bibliothèque. Ne s'exécute que lorsque cette option est activée."
+      },
+      "ytdlp-update": {
+        "name": "Mise à jour de yt-dlp",
+        "description": "Met à jour yt-dlp, l'outil qui télécharge depuis YouTube et SoundCloud, sans redémarrer l'application. Attend la fin des téléchargements en cours et tente de remettre la version précédente si la nouvelle ne démarre pas."
       }
     }
   },

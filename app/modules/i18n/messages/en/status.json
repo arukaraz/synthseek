@@ -94,6 +94,10 @@
       "label": "Timed out",
       "description": "A step ran out of the time it was given, so nothing was settled about this track. It is retried automatically, and if it keeps happening you can raise the matching timeout in the engine settings."
     },
+    "source_refused": {
+      "label": "Site refused",
+      "description": "The site refused the download tool, which usually means the tool is out of date. While the Wanted Sweep is on and the track is watched, it is tried again after Synthseek updates the tool. You can run the yt-dlp Update job in Settings to update it now."
+    },
     "other": {
       "label": "Failed",
       "description": "The download failed for an unexpected reason. A retry may help."
