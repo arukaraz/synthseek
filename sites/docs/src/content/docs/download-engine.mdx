@@ -125,7 +125,7 @@ Every failure carries a typed reason.
 | Site refused       | The site refused the download tool, usually an outdated one.      | Yes, without spending retry budget   | `source_refused`  |
 | Failed             | Anything unclassified.                                            | No                                   | `other`           |
 
-When Synthseek updates yt-dlp while it runs, a watched `source_refused` track is due again on the next Wanted Sweep.
+A track keeps `source_refused` when the last source in its chain fails without getting a file to check. When Synthseek updates yt-dlp while it runs, a watched `source_refused` track is due again on the next Wanted Sweep.
 
 `wrong_file` being both quarantined and retryable is deliberate and is a single mechanism: the quarantine excludes the specific bad candidate, and the retry is what searches again without it.
 
