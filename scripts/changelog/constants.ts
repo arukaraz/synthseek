@@ -29,7 +29,7 @@ export const WHATS_NEW_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "webp", "gif"];
 
 export const WHATS_NEW_VIDEO_EXTENSIONS = ["mp4", "webm"];
 
-export const WHATS_NEW_MEDIA_DIR = "changelog-media";
+export const WHATS_NEW_MEDIA_DIR = "sites/changelog-media";
 
 export const BARE_VERSION_MESSAGE = "A version must be three dot-separated numbers without a prefix, such as 3.1.0";
 

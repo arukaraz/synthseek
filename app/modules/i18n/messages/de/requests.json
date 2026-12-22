@@ -211,7 +211,7 @@
   "retryNote": {
     "waiting": "Wir versuchen es erneut, sobald die Quelle wieder antwortet. Das verbraucht keinen Versuch.",
     "next": "Nächster Versuch {{time}}, am {{day}}.",
-    "due": "Nächster Versuch innerhalb der nächsten Stunde.",
+    "due": "Wartet auf seinen Platz für den nächsten Versuch.",
     "used": "{{used}} von {{max}} automatischen Versuchen verbraucht.",
     "stopped": "Nach {{max}} Versuchen haben wir aufgehört. „Wieder beobachten“ im Menü fängt neu an.",
     "notWatched": "Wird nicht automatisch erneut versucht."
@@ -224,6 +224,7 @@
     "showFewer": "Weniger anzeigen",
     "head": {
       "running": "Wird gerade versucht",
+      "paused": "Pausiert",
       "complete": "Heruntergeladen",
       "review": "Wartet auf eine Prüfung",
       "unknown": "Hat nicht geklappt",
@@ -275,7 +276,7 @@
       "waiting": "Warten, bis {{source}} wieder da ist",
       "waitingText": "Wir versuchen es erneut, sobald es wieder da ist. Das verbraucht keinen Versuch.",
       "next": "Nächster Versuch {{time}}, am {{day}}",
-      "due": "Nächster Versuch innerhalb der nächsten Stunde",
+      "due": "Wartet auf seinen Platz für den nächsten Versuch",
       "left_one": "Noch {{count}} automatischer Versuch.",
       "left_other": "Noch {{count}} automatische Versuche.",
       "stopped": "Nach {{max}} Versuchen aufgehört",

@@ -192,6 +192,7 @@
   },
   "trackRetrySchedule": {
     "nextAttempt": "Prochaine tentative {{time}}",
+    "due": "En attente de son tour pour la prochaine tentative",
     "attempts_one": "{{count}} tentative",
     "attempts_other": "{{count}} tentatives",
     "watching": "Le balayage de reprise automatique surveille ce morceau"

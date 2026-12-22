@@ -1,5 +1,6 @@
 "use client";
 
+import { RequestStatus } from "@api/__generated__/types";
 import { useRetryPolicy } from "@hooks/api/queries/useRetryPolicy";
 import { useTrackAttempts } from "@hooks/api/queries/useTrackAttempts";
 import { useState } from "react";
@@ -42,7 +43,12 @@ export function TrackAttemptTimeline({ track }: TrackAttemptTimelineProps) {
       <ol className={attemptList()}>
         {future !== null ? <TrackAttemptFuture future={future} /> : null}
         {shown.map((attempt) => (
-          <TrackAttemptItem key={attempt.id} attempt={attempt} maxAttempts={budget.maxAttempts} />
+          <TrackAttemptItem
+            key={attempt.id}
+            attempt={attempt}
+            maxAttempts={budget.maxAttempts}
+            trackPaused={track.status === RequestStatus.enum.paused}
+          />
         ))}
       </ol>
       {hidden > 0 ? (

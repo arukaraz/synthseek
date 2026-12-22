@@ -192,6 +192,7 @@
   },
   "trackRetrySchedule": {
     "nextAttempt": "Próximo intento {{time}}",
+    "due": "Esperando su turno para el próximo intento",
     "attempts_one": "{{count}} intento",
     "attempts_other": "{{count}} intentos",
     "watching": "El barrido de reintentos automáticos vigila esta canción"

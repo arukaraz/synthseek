@@ -211,7 +211,7 @@
   "retryNote": {
     "waiting": "We'll try again as soon as the source answers. This won't use up a retry.",
     "next": "Next try {{time}}, on {{day}}.",
-    "due": "Next try within the hour.",
+    "due": "Waiting its turn for the next try.",
     "used": "{{used}} of {{max}} automatic retries used.",
     "stopped": "We stopped after {{max}} retries. \"Watch again\" in the menu starts over.",
     "notWatched": "Not being retried automatically."
@@ -224,6 +224,7 @@
     "showFewer": "Show fewer",
     "head": {
       "running": "Trying now",
+      "paused": "Paused",
       "complete": "Downloaded",
       "review": "Waiting for a review",
       "unknown": "It didn't work",
@@ -275,7 +276,7 @@
       "waiting": "Waiting for {{source}} to come back",
       "waitingText": "We'll try again as soon as it's back. This won't use up a retry.",
       "next": "Next try {{time}}, on {{day}}",
-      "due": "Next try within the hour",
+      "due": "Waiting its turn for the next try",
       "left_one": "{{count}} automatic retry left.",
       "left_other": "{{count}} automatic retries left.",
       "stopped": "Stopped trying after {{max}} retries",

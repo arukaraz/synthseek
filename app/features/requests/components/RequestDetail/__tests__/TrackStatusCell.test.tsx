@@ -158,7 +158,7 @@ describe("TrackStatusCell", () => {
 
     await user.click(screen.getByRole("button", { name: "More info: Not found" }));
 
-    expect(await screen.findByText(/Next try within the hour\./)).toBeInTheDocument();
+    expect(await screen.findByText(/Waiting its turn for the next try\./)).toBeInTheDocument();
     expect(screen.queryByText(/Next try in/)).not.toBeInTheDocument();
   });
 

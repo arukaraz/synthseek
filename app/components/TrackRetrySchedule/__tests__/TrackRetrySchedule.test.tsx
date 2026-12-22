@@ -26,6 +26,16 @@ describe("TrackRetrySchedule", () => {
     expect(screen.getByText(/watching this track/i)).toBeInTheDocument();
   });
 
+  it("says a retry whose time has passed is waiting its turn, not that it comes later", async () => {
+    const user = userEvent.setup();
+    render(<TrackRetrySchedule nextRetryAt={inHours(-3)} retryCount={0} />);
+
+    await user.click(screen.getByRole("button", { name: /watching this track/i }));
+
+    expect(await screen.findByText("Waiting its turn for the next attempt")).toBeInTheDocument();
+    expect(screen.queryByText(/Next attempt/)).not.toBeInTheDocument();
+  });
+
   it("names the popover after its own heading", async () => {
     const user = userEvent.setup();
     render(<TrackRetrySchedule nextRetryAt={inHours(2)} retryCount={0} />);

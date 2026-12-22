@@ -285,8 +285,8 @@ export function attemptFutureOf(
   return note.kind === "next" ? { kind: "next", at: note.at, left } : { kind: "due", left };
 }
 
-export function attemptHeadOf(attempt: TrackAttempt): AttemptHead {
-  if (attempt.outcome === null) return { kind: "running" };
+export function attemptHeadOf(attempt: TrackAttempt, trackPaused: boolean): AttemptHead {
+  if (attempt.outcome === null) return trackPaused ? { kind: "paused" } : { kind: "running" };
   if (attempt.outcome === "complete") return { kind: "complete" };
   if (attempt.outcome === "review") return { kind: "review" };
   const reason = attempt.failureReason;
@@ -297,6 +297,7 @@ export function attemptStatusOf(head: AttemptHead): RequestStatus {
   if (head.kind === "complete") return RequestStatus.enum.complete;
   if (head.kind === "review") return RequestStatus.enum.pending_import_review;
   if (head.kind === "running") return RequestStatus.enum.searching;
+  if (head.kind === "paused") return RequestStatus.enum.paused;
   return RequestStatus.enum.failed;
 }
 

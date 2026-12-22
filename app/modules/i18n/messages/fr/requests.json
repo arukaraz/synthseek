@@ -211,7 +211,7 @@
   "retryNote": {
     "waiting": "Nous réessaierons dès que la source répondra. Cela n'utilise pas de nouvelle tentative.",
     "next": "Prochain essai {{time}}, le {{day}}.",
-    "due": "Prochain essai dans l'heure.",
+    "due": "En attente de son tour pour le prochain essai.",
     "used": "{{used}} sur {{max}} nouvelles tentatives automatiques utilisées.",
     "stopped": "Nous avons arrêté après {{max}} nouvelles tentatives. « Suivre à nouveau » dans le menu recommence.",
     "notWatched": "Pas de nouvelle tentative automatique."
@@ -224,6 +224,7 @@
     "showFewer": "Afficher moins",
     "head": {
       "running": "Essai en cours",
+      "paused": "En pause",
       "complete": "Téléchargé",
       "review": "En attente d'une vérification",
       "unknown": "Ça n'a pas marché",
@@ -275,7 +276,7 @@
       "waiting": "En attente du retour de {{source}}",
       "waitingText": "Nous réessaierons dès son retour. Cela n'utilise pas de nouvelle tentative.",
       "next": "Prochain essai {{time}}, le {{day}}",
-      "due": "Prochain essai dans l'heure",
+      "due": "En attente de son tour pour le prochain essai",
       "left_one": "{{count}} nouvelle tentative automatique restante.",
       "left_other": "{{count}} nouvelles tentatives automatiques restantes.",
       "stopped": "Arrêté après {{max}} nouvelles tentatives",

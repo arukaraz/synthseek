@@ -211,7 +211,7 @@
   "retryNote": {
     "waiting": "Lo intentaremos de nuevo en cuanto la fuente responda. Esto no gasta un reintento.",
     "next": "Siguiente intento {{time}}, el {{day}}.",
-    "due": "Siguiente intento dentro de la próxima hora.",
+    "due": "Esperando su turno para el siguiente intento.",
     "used": "{{used}} de {{max}} reintentos automáticos usados.",
     "stopped": "Dejamos de intentarlo tras {{max}} reintentos. \"Vigilar de nuevo\" en el menú vuelve a empezar.",
     "notWatched": "No se reintenta automáticamente."
@@ -224,6 +224,7 @@
     "showFewer": "Mostrar menos",
     "head": {
       "running": "Intentándolo ahora",
+      "paused": "En pausa",
       "complete": "Descargada",
       "review": "Esperando una revisión",
       "unknown": "No funcionó",
@@ -275,7 +276,7 @@
       "waiting": "Esperando a que {{source}} vuelva",
       "waitingText": "Lo intentaremos de nuevo en cuanto vuelva. Esto no gasta un reintento.",
       "next": "Siguiente intento {{time}}, el {{day}}",
-      "due": "Siguiente intento dentro de la próxima hora",
+      "due": "Esperando su turno para el siguiente intento",
       "left_one": "Queda {{count}} reintento automático.",
       "left_other": "Quedan {{count}} reintentos automáticos.",
       "stopped": "Dejamos de intentarlo tras {{max}} reintentos",

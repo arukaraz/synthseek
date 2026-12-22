@@ -192,6 +192,7 @@
   },
   "trackRetrySchedule": {
     "nextAttempt": "Nächster Versuch {{time}}",
+    "due": "Wartet auf seinen Platz für den nächsten Versuch",
     "attempts_one": "{{count}} Versuch",
     "attempts_other": "{{count}} Versuche",
     "watching": "Der automatische Wiederholungslauf beobachtet diesen Titel"

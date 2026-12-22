@@ -99,10 +99,10 @@ describe("missingMediaPaths", () => {
     changelogWith({ type: "video", file: "stage.mp4", alt: "Stage", poster: "stage.webp" })
   );
 
-  it("lists the video and its poster under the version folder beside changelog.json", () => {
+  it("lists the video and its poster under the version folder in the sites folder", () => {
     expect(missingMediaPaths(parsed, () => false)).toEqual([
-      "changelog-media/3.0.0/stage.mp4",
-      "changelog-media/3.0.0/stage.webp",
+      "sites/changelog-media/3.0.0/stage.mp4",
+      "sites/changelog-media/3.0.0/stage.webp",
     ]);
   });
 
@@ -122,7 +122,7 @@ describe("missingMediaPaths", () => {
     );
 
     expect(missingMediaPaths(gallery, (path) => path.endsWith("artist.webp"))).toEqual([
-      "changelog-media/3.0.0/request.png",
+      "sites/changelog-media/3.0.0/request.png",
     ]);
   });
 });

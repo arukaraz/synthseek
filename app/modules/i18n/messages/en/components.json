@@ -192,6 +192,7 @@
   },
   "trackRetrySchedule": {
     "nextAttempt": "Next attempt {{time}}",
+    "due": "Waiting its turn for the next attempt",
     "attempts_one": "{{count}} attempt",
     "attempts_other": "{{count}} attempts",
     "watching": "The automatic retry sweep is watching this track"

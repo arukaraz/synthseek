@@ -31,7 +31,11 @@ export function TrackRetrySchedule({ nextRetryAt, retryCount, compact = false }:
           </PopoverTrigger>
           <PopoverContent side="top" aria-labelledby={titleId}>
             <p id={titleId}>{t("trackRetrySchedule.watching")}</p>
-            <p>{t("trackRetrySchedule.nextAttempt", { time: formatTimeUntil(new Date(nextRetryAt)) })}</p>
+            <p>
+              {new Date(nextRetryAt).getTime() > Date.now()
+                ? t("trackRetrySchedule.nextAttempt", { time: formatTimeUntil(new Date(nextRetryAt)) })
+                : t("trackRetrySchedule.due")}
+            </p>
             {compact && attemptsLabel !== null ? <p>{attemptsLabel}</p> : null}
           </PopoverContent>
         </Popover>

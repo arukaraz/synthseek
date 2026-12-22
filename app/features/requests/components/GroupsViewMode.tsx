@@ -31,7 +31,21 @@ export function GroupsViewMode() {
   const selectedExternalId = values.selected ?? null;
   const loadedSelection = list.items.find((it) => it.external_id === selectedExternalId) ?? null;
   const selectionOutsidePages = selectedExternalId !== null && loadedSelection === null && !list.isLoading;
-  const selectionLookup = useRequestList({ ...listInput, externalId: selectedExternalId }, selectionOutsidePages);
+  const listScope = `${values.filter}\n${sourceKey ?? ""}\n${debouncedSearchQuery}`;
+  const [seenInList, setSeenInList] = useState<{ externalId: string; scope: string } | null>(null);
+  if (
+    loadedSelection !== null &&
+    (seenInList?.externalId !== loadedSelection.external_id || seenInList.scope !== listScope)
+  ) {
+    setSeenInList({ externalId: loadedSelection.external_id, scope: listScope });
+  }
+  const leftByItsOwnStatus = seenInList?.externalId === selectedExternalId && seenInList.scope === listScope;
+  const selectionLookup = useRequestList(
+    leftByItsOwnStatus
+      ? { filter: "all", source: null, q: "", sort: values.sort, direction: values.dir, externalId: selectedExternalId }
+      : { ...listInput, externalId: selectedExternalId },
+    selectionOutsidePages
+  );
   const resolvedSelection = loadedSelection ?? (selectionOutsidePages ? (selectionLookup.items[0] ?? null) : null);
   const awaitingSelection = selectionOutsidePages && selectionLookup.isLoading;
   const [shownSelection, setShownSelection] = useState<RequestListItem | null>(null);

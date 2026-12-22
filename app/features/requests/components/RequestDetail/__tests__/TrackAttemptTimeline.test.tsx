@@ -123,6 +123,15 @@ describe("TrackAttemptTimeline", () => {
     expect(timeline().getByText(/You retried it$/)).toBeInTheDocument();
   });
 
+  it("calls an attempt of a paused track paused, not running", () => {
+    attemptsState.data = [attempt({ outcome: null, failureReason: null, steps: [], finishedAt: null })];
+
+    renderTimeline({ status: RequestStatus.enum.paused, failure_reason: null });
+
+    expect(timeline().getByText("Paused")).toBeInTheDocument();
+    expect(timeline().queryByText("Trying now")).not.toBeInTheDocument();
+  });
+
   it("shows four attempts and folds the earlier ones behind a button", async () => {
     const user = userEvent.setup();
     attemptsState.data = Array.from({ length: 6 }, (_, index) => attempt({ id: `att-${index}` }));

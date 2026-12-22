@@ -68,7 +68,7 @@
   "failureReason": {
     "not_found": {
       "label": "No encontrada",
-      "description": "Esta canción no se encontró en Soulseek ni en YouTube. La disponibilidad cambia con el tiempo, así que reintentar más tarde podría encontrarla."
+      "description": "Ninguna de tus fuentes de descarga tenía esta canción. La disponibilidad cambia con el tiempo, así que reintentar más tarde podría encontrarla."
     },
     "import_rejected": {
       "label": "Importación rechazada",

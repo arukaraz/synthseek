@@ -148,6 +148,7 @@ export type VisibleAttemptStep = TrackAttemptStep & { outcome: Exclude<TrackAtte
 export interface TrackAttemptItemProps {
   attempt: TrackAttempt;
   maxAttempts: number;
+  trackPaused: boolean;
 }
 
 export interface TrackAttemptFutureProps {
@@ -171,6 +172,7 @@ export type AttemptFuture =
 
 export type AttemptHead =
   | { kind: "running" }
+  | { kind: "paused" }
   | { kind: "complete" }
   | { kind: "review" }
   | { kind: "failed"; reason: FailureReason | null; source: TrackAttemptStep["source"] | null };

@@ -121,7 +121,7 @@ https://github.com/user-attachments/assets/6ac65f30-d294-4fc7-9cb9-9619b04de9b7
 <details>
 <summary><b>You and this server</b>, colors, privacy and access</summary>
 
-<img src="changelog-media/3.0.0/custom-theme-poster.webp" alt="Customization with a custom theme" />
+<img src="sites/changelog-media/3.0.0/custom-theme-poster.webp" alt="Customization with a custom theme" />
 
 - A custom theme of your own colors, kept with your account on every device
 - An accessibility mode for motion, contrast, text size and button names

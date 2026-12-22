@@ -11,12 +11,12 @@ VERSION="${2#v}"
 OUT="$3"
 LINE="${VERSION%.*}"
 
-mkdir -p "$OUT/changelog-media"
+mkdir -p "$OUT/sites/changelog-media"
 cp "$WEB_ROOT/changelog.json" "$OUT/changelog.json"
 
-for dir in "$WEB_ROOT/changelog-media/$LINE".*; do
+for dir in "$WEB_ROOT/sites/changelog-media/$LINE".*; do
   if [ -d "$dir" ]; then
-    cp -R "$dir" "$OUT/changelog-media/"
+    cp -R "$dir" "$OUT/sites/changelog-media/"
   fi
 done
 

@@ -68,7 +68,7 @@
   "failureReason": {
     "not_found": {
       "label": "Not found",
-      "description": "This track wasn't found on Soulseek or YouTube. Availability changes over time, so a retry later may find it."
+      "description": "None of your download sources had this track. Availability changes over time, so a retry later may find it."
     },
     "import_rejected": {
       "label": "Import rejected",

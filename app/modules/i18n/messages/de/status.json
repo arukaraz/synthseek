@@ -68,7 +68,7 @@
   "failureReason": {
     "not_found": {
       "label": "Nicht gefunden",
-      "description": "Dieser Titel wurde weder auf Soulseek noch auf YouTube gefunden. Die Verfügbarkeit ändert sich mit der Zeit, ein späterer Versuch könnte ihn finden."
+      "description": "Keine deiner Downloadquellen hatte diesen Titel. Die Verfügbarkeit ändert sich mit der Zeit, ein späterer Versuch könnte ihn finden."
     },
     "import_rejected": {
       "label": "Import abgelehnt",

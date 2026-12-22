@@ -225,6 +225,27 @@ describe("GroupsViewMode", () => {
     expect(detailSpy).not.toHaveBeenCalledWith(null);
   });
 
+  it("keeps the open request when its own status takes it out of the filter, by looking it up across every status", () => {
+    setMatchMedia(true);
+    searchParamsRef.current = new URLSearchParams({ selected: "ext-b", filter: "failed", q: "song" });
+    listState.items = [
+      makeRequestListItem({ id: "a", external_id: "ext-a" }),
+      makeRequestListItem({ id: "b", external_id: "ext-b" }),
+    ];
+    const { rerender } = render(<GroupsViewMode />);
+
+    listState.items = [makeRequestListItem({ id: "a", external_id: "ext-a" })];
+    listState.lookup = [makeRequestListItem({ id: "b", external_id: "ext-b" })];
+    rerender(<GroupsViewMode />);
+
+    expect(lastLookup()).toEqual({
+      input: { filter: "all", source: null, q: "", sort: "recent", direction: "desc", externalId: "ext-b" },
+      enabled: true,
+    });
+    expect(screen.getByText("detail: b")).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
   it("lets go of the open request once the lookup finds it gone", () => {
     searchParamsRef.current = new URLSearchParams({ selected: "ext-b" });
     listState.items = [makeRequestListItem({ id: "b", external_id: "ext-b" })];

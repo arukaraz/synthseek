@@ -59,7 +59,7 @@ describe("TrackDetailPanel head", () => {
     renderPanel({ status: RequestStatus.enum.failed, failure_reason: "not_found" });
 
     expect(screen.getByText("Not found")).toBeInTheDocument();
-    expect(screen.getByText(/wasn't found/)).toBeInTheDocument();
+    expect(screen.getByText(/None of your download sources had this track/)).toBeInTheDocument();
   });
 
   it("shows the raw error to someone allowed to see it", () => {
