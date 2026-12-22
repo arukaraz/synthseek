@@ -1869,7 +1869,7 @@
       },
       "ytdlp-update": {
         "name": "yt-dlp-Aktualisierung",
-        "description": "Aktualisiert yt-dlp, das Werkzeug für Downloads von YouTube und SoundCloud, ohne die App neu zu starten. Es wartet, bis laufende Downloads fertig sind, und versucht, die vorherige Version wiederherzustellen, wenn die neue nicht startet."
+        "description": "Aktualisiert yt-dlp, das Werkzeug für Downloads von YouTube und SoundCloud, beim Start von Synthseek und nach Zeitplan, ohne die App neu zu starten. Es wartet, bis laufende Downloads fertig sind, und versucht, die vorherige Version wiederherzustellen, wenn die neue nicht startet."
       }
     }
   },

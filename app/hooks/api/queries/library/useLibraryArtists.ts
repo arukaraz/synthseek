@@ -11,6 +11,7 @@ export function useLibraryArtists(input: LibraryArtistsQuery, enabled: boolean):
   const utils = trpc.useUtils();
   const queryClient = useQueryClient();
   const throughRef = useRef(0);
+  const loadingRef = useRef<Promise<void> | null>(null);
   const queryKey = getQueryKey(trpc.library.getArtists, input, "infinite");
 
   const query = useInfiniteQuery({
@@ -35,20 +36,24 @@ export function useLibraryArtists(input: LibraryArtistsQuery, enabled: boolean):
   const { hasNextPage, fetchNextPage } = query;
 
   const loadThrough = useCallback(
-    async (offset: number) => {
-      let count = loaded;
-      let more = hasNextPage;
+    (offset: number) => {
       throughRef.current = offset;
-      try {
-        while (more && count <= offset) {
+      if (loadingRef.current) return loadingRef.current;
+      const load = (async () => {
+        let count = loaded;
+        let more = hasNextPage;
+        while (more && count <= throughRef.current) {
           const next = await fetchNextPage();
           if (next.isError) return;
           count = loadedCount(next.data?.pages);
           more = next.hasNextPage;
         }
-      } finally {
+      })().finally(() => {
         throughRef.current = 0;
-      }
+        loadingRef.current = null;
+      });
+      loadingRef.current = load;
+      return load;
     },
     [loaded, hasNextPage, fetchNextPage]
   );

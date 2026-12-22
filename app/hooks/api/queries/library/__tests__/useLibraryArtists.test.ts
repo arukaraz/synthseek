@@ -155,6 +155,28 @@ describe("useLibraryArtists", () => {
     expect(result.current.items).toHaveLength(TOTAL);
   });
 
+  it("runs one load to the last letter of a slide instead of loads that cancel each other forever", async () => {
+    const { result } = renderHookWithProviders(() => useLibraryArtists(INPUT, true));
+    await waitFor(() => expect(result.current.items).toHaveLength(LIBRARY_BATCH_LIMIT));
+    fetchArtists.mockImplementation(async (input: LibraryArtistsInput) => {
+      if (fetchArtists.mock.calls.length > 40) throw new Error("runaway");
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      return pageOf(input);
+    });
+
+    const jumps: Promise<void>[] = [];
+    await act(async () => {
+      for (const offset of [60, 75, 90, 105, 120]) {
+        jumps.push(result.current.loadThrough(offset));
+        await new Promise((resolve) => setTimeout(resolve, 4));
+      }
+      await Promise.all(jumps);
+    });
+
+    expect(fetchArtists.mock.calls.length).toBeLessThanOrEqual(4);
+    await waitFor(() => expect(result.current.items).toHaveLength(TOTAL));
+  });
+
   it("does not fetch for an offset that is already loaded", async () => {
     const { result } = renderHookWithProviders(() => useLibraryArtists(INPUT, true));
     await waitFor(() => expect(result.current.items).toHaveLength(LIBRARY_BATCH_LIMIT));
