@@ -47,6 +47,7 @@ function renderPanel(
 }
 
 const obtained = () => within(screen.getByRole("region", { name: "Obtained" }));
+const history = () => within(screen.getByRole("region", { name: "History" }));
 
 beforeEach(() => {
   releaseState.current = null;
@@ -127,10 +128,21 @@ describe("TrackDetailPanel obtained box", () => {
     expect(obtained().getByText("Artist - Album")).toBeInTheDocument();
   });
 
-  it("says a failed track got no usable file after its attempts", () => {
+  it("says a failed track has no usable file yet and leaves counting its tries to what happened", () => {
     renderPanel({ status: RequestStatus.enum.failed, retry_count: 3 });
 
-    expect(obtained().getByText("3 attempts, none with a usable file")).toBeInTheDocument();
+    expect(obtained().getByText("No usable file yet")).toBeInTheDocument();
+    expect(obtained().queryByText(/3/)).not.toBeInTheDocument();
+  });
+
+  it("leaves the next try to what happened, so the history card never shows a time already gone", () => {
+    renderPanel({
+      status: RequestStatus.enum.failed,
+      watch_enabled: true,
+      next_retry_at: new Date(Date.now() - 86_400_000),
+    });
+
+    expect(history().queryByText("Next try")).not.toBeInTheDocument();
   });
 
   it("shows the file quality of what was imported", () => {
@@ -143,6 +155,18 @@ describe("TrackDetailPanel obtained box", () => {
 
     expect(obtained().getByText("256 kbps")).toBeInTheDocument();
     expect(obtained().getByText("peer-name")).toBeInTheDocument();
+  });
+
+  it("names the count it shows for an imported track as automatic retries, which is all that number counts", () => {
+    renderPanel({
+      status: RequestStatus.enum.complete,
+      file_bitrate: 256,
+      library_path: "Artist/Album/01.mp3",
+      retry_count: 2,
+    });
+
+    expect(obtained().getByText("Automatic retries")).toBeInTheDocument();
+    expect(obtained().getByText("2")).toBeInTheDocument();
   });
 
   it("prefers the library path over the downloaded file and copies it", async () => {

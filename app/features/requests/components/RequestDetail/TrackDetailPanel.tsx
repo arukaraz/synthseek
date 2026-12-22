@@ -90,11 +90,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
         <section className={detailBox()} aria-label={t("trackDetail.obtained")}>
           <h3 className={detailBoxTitle()}>{t("trackDetail.obtained")}</h3>
           {provenance === null && peer === null && filePath === null && track.file_bitrate === null ? (
-            <p className={detailEmpty()}>
-              {isFailed
-                ? t("trackDetail.noFileAfterAttempts", { count: track.retry_count })
-                : t("trackDetail.noSourceYet")}
-            </p>
+            <p className={detailEmpty()}>{isFailed ? t("trackDetail.noFileYet") : t("trackDetail.noSourceYet")}</p>
           ) : (
             <dl className={detailFacts()}>
               {provenance !== null ? (
@@ -164,12 +160,6 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
               <>
                 <dt className={detailFactLabel()}>{t("trackDetail.completedAt")}</dt>
                 <dd className={detailFactValue()}>{formatDateTime(new Date(track.completed_at))}</dd>
-              </>
-            ) : null}
-            {isFailed && track.watch_enabled && track.next_retry_at ? (
-              <>
-                <dt className={detailFactLabel()}>{t("trackDetail.nextTryAt")}</dt>
-                <dd className={detailFactValue()}>{formatDateTime(new Date(track.next_retry_at))}</dd>
               </>
             ) : null}
             <dt className={detailFactLabel()}>{t("trackDetail.updatedAt")}</dt>

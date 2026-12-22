@@ -261,7 +261,8 @@ export function retryNoteOf(track: TrackRequest, budget: RetryPolicy): RetryNote
   }
   if (track.failure_reason === FailureReason.enum.source_unavailable) return { kind: "waiting" };
   const used = track.retry_count;
-  if (track.next_retry_at) return { kind: "next", at: new Date(track.next_retry_at), used, max: budget.maxAttempts };
+  const at = track.next_retry_at === null ? null : new Date(track.next_retry_at);
+  if (at !== null && at.getTime() > Date.now()) return { kind: "next", at, used, max: budget.maxAttempts };
   return { kind: "due", used, max: budget.maxAttempts };
 }
 

@@ -142,6 +142,26 @@ describe("TrackStatusCell", () => {
     expect(screen.getByText(/3 of 12 automatic retries used\./)).toBeInTheDocument();
   });
 
+  it("says a track whose retry time has passed is tried on the next run, not on a day already gone", async () => {
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
+          watch_enabled: true,
+          retry_count: 3,
+          next_retry_at: new Date(Date.now() - 86_400_000),
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText(/Next try within the hour\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Next try in/)).not.toBeInTheDocument();
+  });
+
   it("reads the retry budget from the setting rather than a fixed number", async () => {
     publicConfig.maxAttempts = 5;
     const user = userEvent.setup();
