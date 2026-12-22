@@ -98,6 +98,10 @@
       "label": "Refusé par le site",
       "description": "Le site a refusé l'outil de téléchargement, ce qui signifie généralement que l'outil n'est plus à jour. Si le Balayage de suivi est actif et le titre suivi, une nouvelle tentative a lieu après que Synthseek a mis l'outil à jour. Vous pouvez lancer la tâche Mise à jour de yt-dlp dans les Réglages pour le mettre à jour tout de suite."
     },
+    "source_unavailable": {
+      "label": "Source indisponible",
+      "description": "Une source de téléchargement ne répondait pas, ce titre n'a donc pas encore pu y être cherché."
+    },
     "other": {
       "label": "Échec",
       "description": "Le téléchargement a échoué pour une raison inattendue. Une nouvelle tentative peut aider."

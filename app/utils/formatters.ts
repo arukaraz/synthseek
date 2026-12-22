@@ -25,22 +25,28 @@ export function formatRelativeTime(date: Date): string {
   return i18n.t("common:relativeTime.justNow");
 }
 
-export function formatTimeUntil(date: Date): string {
-  const diff = date.getTime() - Date.now();
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const weeks = Math.floor(days / 7);
-  const months = Math.floor(days / 30);
-  const years = Math.floor(days / 365);
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
 
-  if (years > 0) return i18n.t("common:relativeTime.inYears", { count: years });
-  if (months > 0) return i18n.t("common:relativeTime.inMonths", { count: months });
-  if (weeks > 0) return i18n.t("common:relativeTime.inWeeks", { count: weeks });
-  if (days > 0) return i18n.t("common:relativeTime.inDays", { count: days });
-  if (hours > 0) return i18n.t("common:relativeTime.inHours", { count: hours });
-  if (minutes > 0) return i18n.t("common:relativeTime.inMinutes", { count: minutes });
-  return i18n.t("common:relativeTime.soon");
+type TimeUntilUnit = "inMinutes" | "inHours" | "inDays" | "inWeeks" | "inMonths" | "inYears";
+
+function timeUntilParts(diff: number): { unit: TimeUntilUnit; count: number } | null {
+  if (diff < MINUTE_MS) return null;
+  if (diff < HOUR_MS) return { unit: "inMinutes", count: Math.round(diff / MINUTE_MS) };
+  if (diff < 36 * HOUR_MS) return { unit: "inHours", count: Math.round(diff / HOUR_MS) };
+  const days = Math.round(diff / DAY_MS);
+  if (days < 14) return { unit: "inDays", count: days };
+  if (days < 60) return { unit: "inWeeks", count: Math.round(days / 7) };
+  if (days < 365) return { unit: "inMonths", count: Math.round(days / 30) };
+  return { unit: "inYears", count: Math.round(days / 365) };
+}
+
+export function formatTimeUntil(date: Date, style: "short" | "long" = "short"): string {
+  const parts = timeUntilParts(date.getTime() - Date.now());
+  const group = style === "long" ? "relativeTimeLong" : "relativeTime";
+  if (parts === null) return i18n.t(`common:${group}.soon`);
+  return i18n.t(`common:${group}.${parts.unit}`, { count: parts.count });
 }
 
 export function formatElapsed(seconds: number): string {
@@ -152,6 +158,18 @@ export function formatShortDate(date: Date): string {
     month: "numeric",
     day: "numeric",
   });
+}
+
+export function formatMonthDay(date: Date): string {
+  return date.toLocaleDateString(i18n.language, { month: "short", day: "numeric" });
+}
+
+export function formatMonthDayTime(date: Date): string {
+  return date.toLocaleString(i18n.language, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+export function formatConjunction(items: readonly string[]): string {
+  return new Intl.ListFormat(i18n.language, { style: "long", type: "conjunction" }).format(items);
 }
 
 export function formatMonthYear(date: Date): string {

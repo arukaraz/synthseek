@@ -17,7 +17,7 @@ import {
   trackStatusPercent,
   trackStatusStack,
 } from "./styles";
-import { TrackRetryLine } from "./TrackRetryLine";
+import { TrackRetryNote } from "./TrackRetryNote";
 import type { TrackStatusCellProps } from "./types";
 
 export function TrackStatusCell({ track }: TrackStatusCellProps) {
@@ -33,6 +33,7 @@ export function TrackStatusCell({ track }: TrackStatusCellProps) {
     <TrackStatusIndicator
       status={isWaitingOnClient ? RequestStatus.enum.pending_download : track.status}
       failureReason={opensReview ? null : track.failure_reason}
+      note={track.status === RequestStatus.enum.failed ? <TrackRetryNote track={track} /> : undefined}
       className={trackStatusIndicator()}
     />
   );
@@ -56,7 +57,6 @@ export function TrackStatusCell({ track }: TrackStatusCellProps) {
         {percent !== null ? <span className={trackStatusPercent()}>{percent}%</span> : null}
         {track.status === RequestStatus.enum.queued ? <PriorityCell track={track} /> : null}
       </div>
-      <TrackRetryLine track={track} />
     </div>
   );
 }

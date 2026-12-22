@@ -172,11 +172,6 @@
     "explicit": "Explicite",
     "disc": "Disque {{number}}",
     "actionsFor": "Actions pour {{title}}",
-    "nextTry": "prochain essai {{time}}",
-    "noTrySet": "en attente du prochain balayage",
-    "notWatching": "non suivie",
-    "attempt_one": "tentative {{count}}",
-    "attempt_other": "tentative {{count}}",
     "loadFailed": "Impossible de charger ces titres.",
     "loadRetry": "Réessayer",
     "linkedFrom": "Sur {{album}}",
@@ -214,6 +209,80 @@
     "updatedAt": "Dernière modification",
     "rawError": "Afficher l'erreur technique",
     "cancelledHint": "Ce n'est pas un échec : elle n'est pas relancée toute seule. Vous pouvez la redemander."
+  },
+  "retryNote": {
+    "waiting": "Nous réessaierons dès que la source répondra. Cela n'utilise pas de nouvelle tentative.",
+    "next": "Prochain essai {{time}}, le {{day}}.",
+    "due": "Prochain essai dans l'heure.",
+    "used": "{{used}} sur {{max}} nouvelles tentatives automatiques utilisées.",
+    "stopped": "Nous avons arrêté après {{max}} nouvelles tentatives. « Suivre à nouveau » dans le menu recommence.",
+    "notWatched": "Pas de nouvelle tentative automatique."
+  },
+  "attempts": {
+    "title": "Ce qui s'est passé",
+    "loadFailed": "Impossible de charger ce qui est arrivé à ce titre.",
+    "showEarlier_one": "Afficher {{count}} plus ancienne",
+    "showEarlier_other": "Afficher {{count}} plus anciennes",
+    "showFewer": "Afficher moins",
+    "head": {
+      "running": "Essai en cours",
+      "complete": "Téléchargé",
+      "review": "En attente d'une vérification",
+      "unknown": "Ça n'a pas marché",
+      "not_found": "Introuvable",
+      "source_refused": "{{source}} a bloqué le téléchargement",
+      "source_unavailable": "{{source}} n'était pas disponible",
+      "p2p_failed": "Le téléchargement s'est arrêté en route",
+      "download_failed": "Le téléchargement s'est arrêté en route",
+      "timeout": "Ça a pris trop de temps",
+      "wrong_file": "Ce n'était pas le bon titre",
+      "environment": "Impossible d'enregistrer le fichier",
+      "import_rejected": "Impossible de l'ajouter à votre bibliothèque",
+      "other": "Quelque chose s'est mal passé"
+    },
+    "lookedOn": "Nous avons cherché sur {{sources}}.",
+    "tried": "Nous avons essayé {{source}}.",
+    "step": {
+      "complete": "il est arrivé depuis {{source}}",
+      "not_found": "{{source}} n'avait rien",
+      "source_refused": "{{source}} a bloqué le téléchargement",
+      "source_unavailable": "nous n'avons pas pu joindre {{source}}",
+      "p2p_failed": "la personne qui le partageait sur {{source}} s'est déconnectée en route",
+      "download_failed": "le téléchargement depuis {{source}} ne s'est pas terminé",
+      "timeout": "{{source}} a mis trop de temps à répondre",
+      "wrong_file": "{{source}} avait un fichier qui n'était pas ce titre",
+      "environment": "nous n'avons pas pu enregistrer ce que {{source}} a envoyé",
+      "import_rejected": "ce que {{source}} a envoyé n'a pas pu être ajouté à votre bibliothèque",
+      "other": "quelque chose s'est mal passé avec {{source}}"
+    },
+    "source": {
+      "slskd": "Soulseek",
+      "ytdlp": "YouTube",
+      "usenet": "Usenet",
+      "archive": "l'Internet Archive",
+      "soundcloud": "SoundCloud",
+      "subsonic": "votre serveur de musique",
+      "torrent": "les torrents",
+      "unknown": "une source de téléchargement"
+    },
+    "trigger": {
+      "request": "Premier essai",
+      "sweep": "Nouvelle tentative automatique",
+      "update": "Réessayé après une mise à jour",
+      "manual": "Vous l'avez relancé"
+    },
+    "retryOf": "tentative {{number}} sur {{max}}",
+    "free": "n'a pas utilisé de tentative",
+    "future": {
+      "waiting": "En attente du retour de {{source}}",
+      "waitingText": "Nous réessaierons dès son retour. Cela n'utilise pas de nouvelle tentative.",
+      "next": "Prochain essai {{time}}, le {{day}}",
+      "due": "Prochain essai dans l'heure",
+      "left_one": "{{count}} nouvelle tentative automatique restante.",
+      "left_other": "{{count}} nouvelles tentatives automatiques restantes.",
+      "stopped": "Arrêté après {{max}} nouvelles tentatives",
+      "stoppedText": "« Suivre à nouveau » dans le menu recommence."
+    }
   },
   "trackActions": {
     "approve": "Approuver",

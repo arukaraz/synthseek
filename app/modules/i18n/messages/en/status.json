@@ -98,6 +98,10 @@
       "label": "Site refused",
       "description": "The site refused the download tool, which usually means the tool is out of date. While the Wanted Sweep is on and the track is watched, it is tried again after Synthseek updates the tool. You can run the yt-dlp Update job in Settings to update it now."
     },
+    "source_unavailable": {
+      "label": "Source unavailable",
+      "description": "A download source wasn't answering, so this song couldn't be looked for there yet."
+    },
     "other": {
       "label": "Failed",
       "description": "The download failed for an unexpected reason. A retry may help."

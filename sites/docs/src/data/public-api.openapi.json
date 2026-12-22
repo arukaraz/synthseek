@@ -3637,6 +3637,7 @@
                                   "environment",
                                   "timeout",
                                   "source_refused",
+                                  "source_unavailable",
                                   "other"
                                 ]
                               },
@@ -4734,6 +4735,7 @@
                                   "environment",
                                   "timeout",
                                   "source_refused",
+                                  "source_unavailable",
                                   "other"
                                 ]
                               },

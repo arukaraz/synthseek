@@ -452,7 +452,7 @@
   },
   "wanted": {
     "title": "Wanted sweep",
-    "description": "Watches failed tracks and retries them periodically, spaced out by release age.",
+    "description": "Watches failed tracks and retries them periodically, spaced out by why they failed and by release age.",
     "enabled": {
       "label": "Enable wanted sweep",
       "description": "Periodically retry failed tracks that are being watched."
@@ -1825,7 +1825,7 @@
       },
       "wanted-sweep": {
         "name": "Wanted Sweep",
-        "description": "Retries watched failed tracks on a release-age schedule."
+        "description": "Retries watched failed tracks on a schedule set by why they failed and by release age."
       },
       "usenet-staging-sweep": {
         "name": "Release Staging Sweep",

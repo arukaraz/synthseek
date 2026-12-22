@@ -1,5 +1,6 @@
 import {
   ContentType,
+  FailureReason,
   RequestStatus,
   type ActiveRelease,
   type LinkedTrack,
@@ -9,7 +10,7 @@ import {
 } from "@api/__generated__/types";
 import { albumTarget, playlistLibraryTarget, type DetailTarget } from "@features/content-detail";
 import { otherArtistNameIds, sameNameEditionIds } from "@utils/editions";
-import { titleCase } from "@utils/formatters";
+import { formatConjunction, titleCase } from "@utils/formatters";
 import { isCancellableStatus, isReimportableFailure } from "@utils/status-helpers";
 
 import { compareByStatus } from "../../helpers";
@@ -21,8 +22,16 @@ import {
   TRACK_SORT_KEYS,
 } from "./consts";
 import type {
+  AttemptBudget,
+  AttemptFuture,
+  AttemptHead,
   BulkActionCounts,
   DetailRows,
+  RetryNote,
+  TrackAttempt,
+  TrackAttemptStep,
+  VisibleAttemptStep,
+  RetryPolicy,
   LinkedHome,
   ReleaseFigureFormat,
   TrackAction,
@@ -236,4 +245,75 @@ const DETAIL_TARGET_BY_CONTENT_TYPE: Record<RequestContainerType, (request: Requ
 
 export function requestDetailTarget(request: RequestListItem): DetailTarget | null {
   return DETAIL_TARGET_BY_CONTENT_TYPE[request.contentType](request);
+}
+
+function retriedAutomatically(track: TrackRequest, budget: RetryPolicy): boolean {
+  const reason = track.failure_reason;
+  return budget.enabled && track.watch_enabled && reason !== null && budget.retriedReasons.includes(reason);
+}
+
+export function retryNoteOf(track: TrackRequest, budget: RetryPolicy): RetryNote | null {
+  if (track.status !== RequestStatus.enum.failed) return null;
+  if (!retriedAutomatically(track, budget)) {
+    return !track.watch_enabled && track.retry_count >= budget.maxAttempts
+      ? { kind: "stopped", max: budget.maxAttempts }
+      : { kind: "notWatched" };
+  }
+  if (track.failure_reason === FailureReason.enum.source_unavailable) return { kind: "waiting" };
+  const used = track.retry_count;
+  if (track.next_retry_at) return { kind: "next", at: new Date(track.next_retry_at), used, max: budget.maxAttempts };
+  return { kind: "due", used, max: budget.maxAttempts };
+}
+
+function sourceWith(steps: readonly TrackAttemptStep[], outcome: TrackAttemptStep["outcome"]) {
+  return steps.find((step) => step.outcome === outcome)?.source ?? null;
+}
+
+export function attemptFutureOf(
+  track: TrackRequest,
+  budget: RetryPolicy,
+  latest: TrackAttempt | undefined
+): AttemptFuture | null {
+  const note = retryNoteOf(track, budget);
+  if (note === null || note.kind === "notWatched") return null;
+  if (note.kind === "stopped") return note;
+  if (note.kind === "waiting") {
+    return { kind: "waiting", source: sourceWith(latest?.steps ?? [], FailureReason.enum.source_unavailable) };
+  }
+  const left = Math.max(0, note.max - note.used);
+  return note.kind === "next" ? { kind: "next", at: note.at, left } : { kind: "due", left };
+}
+
+export function attemptHeadOf(attempt: TrackAttempt): AttemptHead {
+  if (attempt.outcome === null) return { kind: "running" };
+  if (attempt.outcome === "complete") return { kind: "complete" };
+  if (attempt.outcome === "review") return { kind: "review" };
+  const reason = attempt.failureReason;
+  return { kind: "failed", reason, source: reason === null ? null : sourceWith(attempt.steps, reason) };
+}
+
+export function attemptStatusOf(head: AttemptHead): RequestStatus {
+  if (head.kind === "complete") return RequestStatus.enum.complete;
+  if (head.kind === "review") return RequestStatus.enum.pending_import_review;
+  if (head.kind === "running") return RequestStatus.enum.searching;
+  return RequestStatus.enum.failed;
+}
+
+export function attemptBudgetOf(attempt: TrackAttempt, maxAttempts: number): AttemptBudget {
+  if (attempt.counted) return { kind: "counted", number: attempt.retryNumber, max: maxAttempts };
+  if (attempt.trigger === "sweep" || attempt.trigger === "update") return { kind: "free" };
+  return null;
+}
+
+function isVisibleStep(step: TrackAttemptStep): step is VisibleAttemptStep {
+  return step.outcome !== "skipped";
+}
+
+export function visibleAttemptSteps(steps: readonly TrackAttemptStep[]): VisibleAttemptStep[] {
+  return steps.filter(isVisibleStep);
+}
+
+export function asSentence(clauses: readonly string[]): string {
+  const joined = formatConjunction(clauses);
+  return `${joined.charAt(0).toLocaleUpperCase()}${joined.slice(1)}.`;
 }

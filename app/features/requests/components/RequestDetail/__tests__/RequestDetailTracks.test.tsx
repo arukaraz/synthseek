@@ -11,6 +11,14 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => null,
 }));
 
+vi.mock("@hooks/api/queries/useTrackAttempts", () => ({
+  useTrackAttempts: () => ({ isPending: false, isError: false, data: [] }),
+}));
+
+vi.mock("@hooks/api/queries/useRetryPolicy", () => ({
+  useRetryPolicy: () => ({ data: { enabled: true, maxAttempts: 8, retriedReasons: ["not_found"] } }),
+}));
+
 const review = vi.hoisted(() => ({ open: vi.fn() }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({

@@ -7,6 +7,7 @@ export interface TrackStatusIndicatorProps {
   failureReason?: FailureReason | null;
   hideLabel?: boolean;
   detail?: ReactNode;
+  note?: ReactNode;
   className?: string;
 }
 

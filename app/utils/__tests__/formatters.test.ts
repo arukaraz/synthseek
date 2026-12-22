@@ -10,6 +10,7 @@ import {
   formatElapsed,
   formatMonthYear,
   formatShortDate,
+  formatTimeUntil,
   formatTimestamp,
   formatTotalDuration,
   formatTrackDuration,
@@ -39,6 +40,48 @@ describe("formatYear", () => {
 
   it("handles date with year and month only", () => {
     expect(formatYear("2024-05")).toBe("2024");
+  });
+});
+
+describe("formatTimeUntil", () => {
+  const NOW = new Date("2026-12-21T12:00:00Z");
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const after = (days: number) => new Date(NOW.getTime() + days * DAY_MS);
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each([
+    [6.9, "in 7d"],
+    [7, "in 7d"],
+    [11.9, "in 12d"],
+    [13.4, "in 13d"],
+    [13.9, "in 2w"],
+    [14, "in 2w"],
+  ])("rounds %s days to the nearest unit instead of cutting it down (%s)", (days, expected) => {
+    expect(formatTimeUntil(after(days))).toBe(expected);
+  });
+
+  it("counts hours up to a day and a half", () => {
+    expect(formatTimeUntil(after(1.4))).toBe("in 34h");
+    expect(formatTimeUntil(after(1.6))).toBe("in 2d");
+  });
+
+  it("says soon for less than a minute and for a time already passed", () => {
+    expect(formatTimeUntil(new Date(NOW.getTime() + 30_000))).toBe("soon");
+    expect(formatTimeUntil(new Date(NOW.getTime() - DAY_MS))).toBe("soon");
+  });
+
+  it("writes the words out in the long style", () => {
+    expect(formatTimeUntil(after(11.2), "long")).toBe("in 11 days");
+    expect(formatTimeUntil(after(1), "long")).toBe("in 24 hours");
+    expect(formatTimeUntil(after(30), "long")).toBe("in 4 weeks");
   });
 });
 

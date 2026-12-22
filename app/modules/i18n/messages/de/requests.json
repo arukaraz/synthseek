@@ -172,11 +172,6 @@
     "explicit": "Explizit",
     "disc": "CD {{number}}",
     "actionsFor": "Aktionen für {{title}}",
-    "nextTry": "nächster Versuch {{time}}",
-    "noTrySet": "wartet auf den nächsten Durchlauf",
-    "notWatching": "nicht beobachtet",
-    "attempt_one": "Versuch {{count}}",
-    "attempt_other": "Versuch {{count}}",
     "loadFailed": "Diese Titel konnten nicht geladen werden.",
     "loadRetry": "Erneut versuchen",
     "linkedFrom": "Auf {{album}}",
@@ -214,6 +209,80 @@
     "updatedAt": "Letzte Änderung",
     "rawError": "Technischen Fehler zeigen",
     "cancelledHint": "Kein Fehler: Er wird nicht von selbst erneut versucht. Du kannst ihn erneut anfordern."
+  },
+  "retryNote": {
+    "waiting": "Wir versuchen es erneut, sobald die Quelle wieder antwortet. Das verbraucht keinen Versuch.",
+    "next": "Nächster Versuch {{time}}, am {{day}}.",
+    "due": "Nächster Versuch innerhalb der nächsten Stunde.",
+    "used": "{{used}} von {{max}} automatischen Versuchen verbraucht.",
+    "stopped": "Nach {{max}} Versuchen haben wir aufgehört. „Wieder beobachten“ im Menü fängt neu an.",
+    "notWatched": "Wird nicht automatisch erneut versucht."
+  },
+  "attempts": {
+    "title": "Was passiert ist",
+    "loadFailed": "Konnte nicht laden, was mit diesem Titel passiert ist.",
+    "showEarlier_one": "{{count}} früheren anzeigen",
+    "showEarlier_other": "{{count}} frühere anzeigen",
+    "showFewer": "Weniger anzeigen",
+    "head": {
+      "running": "Wird gerade versucht",
+      "complete": "Heruntergeladen",
+      "review": "Wartet auf eine Prüfung",
+      "unknown": "Hat nicht geklappt",
+      "not_found": "Nicht gefunden",
+      "source_refused": "{{source}} hat den Download blockiert",
+      "source_unavailable": "{{source}} war nicht erreichbar",
+      "p2p_failed": "Der Download brach mittendrin ab",
+      "download_failed": "Der Download brach mittendrin ab",
+      "timeout": "Es hat zu lange gedauert",
+      "wrong_file": "Falscher Titel bekommen",
+      "environment": "Datei konnte nicht gespeichert werden",
+      "import_rejected": "Konnte nicht zu deiner Bibliothek hinzugefügt werden",
+      "other": "Etwas ist schiefgelaufen"
+    },
+    "lookedOn": "Wir haben auf {{sources}} gesucht.",
+    "tried": "Wir haben {{source}} versucht.",
+    "step": {
+      "complete": "er kam über {{source}}",
+      "not_found": "{{source}} hatte nichts",
+      "source_refused": "{{source}} hat den Download blockiert",
+      "source_unavailable": "wir konnten {{source}} nicht erreichen",
+      "p2p_failed": "die Person, die ihn auf {{source}} teilte, ging mittendrin offline",
+      "download_failed": "der Download von {{source}} wurde nicht fertig",
+      "timeout": "{{source}} hat zu lange gebraucht",
+      "wrong_file": "{{source}} hatte eine Datei, die nicht dieser Titel war",
+      "environment": "wir konnten nicht speichern, was {{source}} geschickt hat",
+      "import_rejected": "was {{source}} geschickt hat, konnte nicht zu deiner Bibliothek hinzugefügt werden",
+      "other": "mit {{source}} ist etwas schiefgelaufen"
+    },
+    "source": {
+      "slskd": "Soulseek",
+      "ytdlp": "YouTube",
+      "usenet": "Usenet",
+      "archive": "dem Internet Archive",
+      "soundcloud": "SoundCloud",
+      "subsonic": "deinem Musikserver",
+      "torrent": "Torrents",
+      "unknown": "einer Download-Quelle"
+    },
+    "trigger": {
+      "request": "Erster Versuch",
+      "sweep": "Automatischer Versuch",
+      "update": "Nach einem Update erneut versucht",
+      "manual": "Von dir erneut versucht"
+    },
+    "retryOf": "Versuch {{number}} von {{max}}",
+    "free": "hat keinen Versuch verbraucht",
+    "future": {
+      "waiting": "Warten, bis {{source}} wieder da ist",
+      "waitingText": "Wir versuchen es erneut, sobald es wieder da ist. Das verbraucht keinen Versuch.",
+      "next": "Nächster Versuch {{time}}, am {{day}}",
+      "due": "Nächster Versuch innerhalb der nächsten Stunde",
+      "left_one": "Noch {{count}} automatischer Versuch.",
+      "left_other": "Noch {{count}} automatische Versuche.",
+      "stopped": "Nach {{max}} Versuchen aufgehört",
+      "stoppedText": "„Wieder beobachten“ im Menü fängt neu an."
+    }
   },
   "trackActions": {
     "approve": "Freigeben",

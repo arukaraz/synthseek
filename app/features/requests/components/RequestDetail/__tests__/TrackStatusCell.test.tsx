@@ -24,6 +24,16 @@ vi.mock("@hooks/ui/useImportReviewLauncher", () => ({
   openImportReview: auth.open,
 }));
 
+const publicConfig = vi.hoisted(() => ({
+  enabled: true,
+  maxAttempts: 12,
+  retriedReasons: ["not_found", "p2p_failed", "source_unavailable"],
+}));
+
+vi.mock("@hooks/api/queries/useRetryPolicy", () => ({
+  useRetryPolicy: () => ({ data: { ...publicConfig } }),
+}));
+
 const inTwoHours = () => new Date(Date.now() + 2 * 60 * 60 * 1000 + 5 * 60 * 1000);
 
 function release(overrides: Partial<ActiveRelease> = {}): ActiveRelease {
@@ -46,6 +56,9 @@ function release(overrides: Partial<ActiveRelease> = {}): ActiveRelease {
 beforeEach(() => {
   releaseState.current = null;
   releaseState.askedFor = [];
+  publicConfig.enabled = true;
+  publicConfig.maxAttempts = 12;
+  publicConfig.retriedReasons = ["not_found", "p2p_failed", "source_unavailable"];
 });
 
 describe("TrackStatusCell, with the album its track is fetched with", () => {
@@ -92,21 +105,12 @@ describe("TrackStatusCell", () => {
     expect(screen.queryByText("Prioritized")).not.toBeInTheDocument();
   });
 
-  it("says a failed watched track waits for the sweep before one is scheduled", () => {
-    render(
-      <TrackStatusCell
-        track={makeRequestsTrack({ status: RequestStatus.enum.failed, watch_enabled: true, next_retry_at: null })}
-      />
-    );
-
-    expect(screen.getByText("waiting for the next sweep")).toBeInTheDocument();
-  });
-
-  it("shows when a failed watched track tries again, with its attempt count", () => {
+  it("keeps the retry schedule off the row, so the status stays on one line", () => {
     render(
       <TrackStatusCell
         track={makeRequestsTrack({
           status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
           watch_enabled: true,
           retry_count: 3,
           next_retry_at: inTwoHours(),
@@ -114,32 +118,57 @@ describe("TrackStatusCell", () => {
       />
     );
 
-    expect(screen.getByText("next try in 2h")).toBeInTheDocument();
-    expect(screen.getByText("attempt 3")).toBeInTheDocument();
+    expect(screen.queryByText(/Next try/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/automatic retries used/)).not.toBeInTheDocument();
   });
 
-  it("says a failed unwatched track is not watched, and still counts its attempts", () => {
+  it("puts when a watched track tries again and how many retries it used inside the question mark", async () => {
+    const user = userEvent.setup();
     render(
       <TrackStatusCell
         track={makeRequestsTrack({
           status: RequestStatus.enum.failed,
-          watch_enabled: false,
-          retry_count: 2,
+          failure_reason: "not_found",
+          watch_enabled: true,
+          retry_count: 3,
           next_retry_at: inTwoHours(),
         })}
       />
     );
 
-    expect(screen.getByText("not watched")).toBeInTheDocument();
-    expect(screen.queryByText(/next try/)).not.toBeInTheDocument();
-    expect(screen.getByText("attempt 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText(/Next try in 2 hours, on/)).toBeInTheDocument();
+    expect(screen.getByText(/3 of 12 automatic retries used\./)).toBeInTheDocument();
   });
 
-  it("shows no schedule on a track that has not failed", () => {
+  it("reads the retry budget from the setting rather than a fixed number", async () => {
+    publicConfig.maxAttempts = 5;
+    const user = userEvent.setup();
     render(
       <TrackStatusCell
         track={makeRequestsTrack({
-          status: RequestStatus.enum.downloading,
+          status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
+          watch_enabled: true,
+          retry_count: 1,
+          next_retry_at: inTwoHours(),
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText(/1 of 5 automatic retries used\./)).toBeInTheDocument();
+  });
+
+  it("says a track waiting on a silent source is tried when it answers, without using a retry", async () => {
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "source_unavailable",
           watch_enabled: true,
           retry_count: 2,
           next_retry_at: inTwoHours(),
@@ -147,8 +176,70 @@ describe("TrackStatusCell", () => {
       />
     );
 
-    expect(screen.queryByText(/next try/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/attempt/)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "More info: Source unavailable" }));
+
+    expect(await screen.findByText(/as soon as the source answers\. This won't use up a retry\./)).toBeInTheDocument();
+    expect(screen.queryByText(/automatic retries used/)).not.toBeInTheDocument();
+  });
+
+  it("says the retries stopped once a track used them all", async () => {
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
+          watch_enabled: false,
+          retry_count: 12,
+          next_retry_at: null,
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText(/We stopped after 12 retries\./)).toBeInTheDocument();
+  });
+
+  it("says nothing retries a track while the Wanted Sweep is off", async () => {
+    publicConfig.enabled = false;
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
+          watch_enabled: true,
+          retry_count: 1,
+          next_retry_at: inTwoHours(),
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText("Not being retried automatically.")).toBeInTheDocument();
+    expect(screen.queryByText(/Next try/)).not.toBeInTheDocument();
+  });
+
+  it("says nothing retries a track whose reason the server does not retry", async () => {
+    publicConfig.retriedReasons = ["p2p_failed"];
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "not_found",
+          watch_enabled: true,
+          retry_count: 1,
+          next_retry_at: inTwoHours(),
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Not found" }));
+
+    expect(await screen.findByText("Not being retried automatically.")).toBeInTheDocument();
   });
 });
 

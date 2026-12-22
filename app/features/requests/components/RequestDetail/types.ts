@@ -1,4 +1,12 @@
-import type { ActiveRelease, LinkedTrack, RequestListItem, TrackRequest } from "@api/__generated__/types";
+import type {
+  ActiveRelease,
+  AppRouter,
+  FailureReason,
+  LinkedTrack,
+  RequestListItem,
+  TrackRequest,
+} from "@api/__generated__/types";
+import type { inferRouterOutputs } from "@trpc/server";
 import type { ParseKeys } from "i18next";
 import type { LucideIcon } from "lucide-react";
 
@@ -123,9 +131,51 @@ export interface TrackDetailHeadProps {
   showRawError: boolean;
 }
 
-export interface TrackRetryLineProps {
+export interface TrackRetryNoteProps {
   track: TrackRequest;
 }
+
+export interface TrackAttemptTimelineProps {
+  track: TrackRequest;
+}
+
+export type TrackAttempt = inferRouterOutputs<AppRouter>["requests"]["getTrackAttempts"][number];
+
+export type TrackAttemptStep = TrackAttempt["steps"][number];
+
+export type VisibleAttemptStep = TrackAttemptStep & { outcome: Exclude<TrackAttemptStep["outcome"], "skipped"> };
+
+export interface TrackAttemptItemProps {
+  attempt: TrackAttempt;
+  maxAttempts: number;
+}
+
+export interface TrackAttemptFutureProps {
+  future: AttemptFuture;
+}
+
+export type RetryPolicy = inferRouterOutputs<AppRouter>["requests"]["getRetryPolicy"];
+
+export type RetryNote =
+  | { kind: "waiting" }
+  | { kind: "next"; at: Date; used: number; max: number }
+  | { kind: "due"; used: number; max: number }
+  | { kind: "stopped"; max: number }
+  | { kind: "notWatched" };
+
+export type AttemptFuture =
+  | { kind: "waiting"; source: TrackAttemptStep["source"] | null }
+  | { kind: "next"; at: Date; left: number }
+  | { kind: "due"; left: number }
+  | { kind: "stopped"; max: number };
+
+export type AttemptHead =
+  | { kind: "running" }
+  | { kind: "complete" }
+  | { kind: "review" }
+  | { kind: "failed"; reason: FailureReason | null; source: TrackAttemptStep["source"] | null };
+
+export type AttemptBudget = { kind: "counted"; number: number; max: number } | { kind: "free" } | null;
 
 export interface RequestDetailBulkBarProps {
   selected: TrackRequest[];

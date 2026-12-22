@@ -74,3 +74,5 @@ export const TRACK_GROUP_STYLE: Record<TrackGroup, TrackGroupStyle> = {
 };
 
 export const TRACK_SORT_KEYS: readonly TrackSortKey[] = ["number", "title", "artist", "status", "source", "completed"];
+
+export const ATTEMPTS_SHOWN_FIRST = 4;

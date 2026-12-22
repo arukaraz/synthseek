@@ -17,7 +17,6 @@ import {
   detailRawErrorSummary,
   trackStatusPercent,
 } from "./styles";
-import { TrackRetryLine } from "./TrackRetryLine";
 import type { TrackDetailHeadProps } from "./types";
 
 export function TrackDetailHead({ track, release, showRawError }: TrackDetailHeadProps) {
@@ -38,7 +37,6 @@ export function TrackDetailHead({ track, release, showRawError }: TrackDetailHea
           <p className={detailHeadText()}>
             {reason ? t(`status:failureReason.${reason}.description`) : t("status:request.failed.description")}
           </p>
-          <TrackRetryLine track={track} />
           {showRawError && track.error ? (
             <details>
               <summary className={detailRawErrorSummary()}>{t("trackDetail.rawError")}</summary>

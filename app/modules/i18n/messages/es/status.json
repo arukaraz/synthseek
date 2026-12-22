@@ -98,6 +98,10 @@
       "label": "El sitio la rechazó",
       "description": "El sitio rechazó la herramienta de descarga, lo que suele indicar que la herramienta está desactualizada. Con el Barrido de seguimiento activo y la pista vigilada, se vuelve a intentar después de que Synthseek actualiza la herramienta. Puedes ejecutar el trabajo Actualización de yt-dlp en Ajustes para actualizarla ya."
     },
+    "source_unavailable": {
+      "label": "Fuente no disponible",
+      "description": "Una fuente de descarga no respondía, así que todavía no se pudo buscar esta canción ahí."
+    },
     "other": {
       "label": "Fallida",
       "description": "La descarga falló por un motivo inesperado. Reintentar podría ayudar."

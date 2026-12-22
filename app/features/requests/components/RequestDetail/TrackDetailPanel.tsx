@@ -25,6 +25,7 @@ import {
   detailPathText,
 } from "./styles";
 import { trackProvenance } from "./helpers";
+import { TrackAttemptTimeline } from "./TrackAttemptTimeline";
 import { TrackDetailHead } from "./TrackDetailHead";
 import type { TrackDetailPanelProps } from "./types";
 
@@ -176,6 +177,8 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
           </dl>
         </section>
       </div>
+
+      <TrackAttemptTimeline track={track} />
     </div>
   );
 }

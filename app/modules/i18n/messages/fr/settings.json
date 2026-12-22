@@ -452,7 +452,7 @@
   },
   "wanted": {
     "title": "Balayage de suivi",
-    "description": "Surveille les pistes en échec et les réessaie périodiquement, espacées selon l'âge de la sortie.",
+    "description": "Surveille les pistes en échec et les réessaie périodiquement, espacées selon la raison de l'échec et l'âge de la sortie.",
     "enabled": {
       "label": "Activer le balayage de suivi",
       "description": "Réessaie périodiquement les pistes en échec qui sont suivies."
@@ -1825,7 +1825,7 @@
       },
       "wanted-sweep": {
         "name": "Balayage de suivi",
-        "description": "Réessaie les pistes en échec suivies selon un calendrier basé sur l'âge de la sortie."
+        "description": "Réessaie les pistes en échec suivies selon un calendrier basé sur la raison de l'échec et l'âge de la sortie."
       },
       "usenet-staging-sweep": {
         "name": "Nettoyage des albums en attente",

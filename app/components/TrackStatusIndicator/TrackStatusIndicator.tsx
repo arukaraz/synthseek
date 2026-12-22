@@ -16,6 +16,7 @@ export function TrackStatusIndicator({
   failureReason,
   hideLabel = false,
   detail,
+  note,
   className,
 }: TrackStatusIndicatorProps) {
   const { t } = useTranslation("components");
@@ -37,7 +38,7 @@ export function TrackStatusIndicator({
     <div className={cn(indicatorRow({ stacked: detail !== undefined }), className)}>
       <TrackStatusIcon status={status} />
       <span className={cn(indicatorLabel({ hidden: hideLabel }), statusConfig.color)}>{label}</span>
-      {reasonConfig && (
+      {reasonConfig || note ? (
         <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
           <PopoverTrigger asChild>
             <button type="button" aria-label={t("trackStatus.moreInfo", { label })} className={reasonButton()}>
@@ -45,10 +46,11 @@ export function TrackStatusIndicator({
             </button>
           </PopoverTrigger>
           <PopoverContent side="top" aria-label={label}>
-            {description}
+            <p>{description}</p>
+            {note}
           </PopoverContent>
         </Popover>
-      )}
+      ) : null}
       {detail !== undefined && <span className={indicatorDetail()}>{detail}</span>}
     </div>
   );

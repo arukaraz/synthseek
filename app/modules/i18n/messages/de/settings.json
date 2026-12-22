@@ -452,7 +452,7 @@
   },
   "wanted": {
     "title": "Wanted-Durchlauf",
-    "description": "Beobachtet fehlgeschlagene Titel und versucht sie regelmäßig erneut, gestaffelt nach dem Alter der Veröffentlichung.",
+    "description": "Beobachtet fehlgeschlagene Titel und versucht sie regelmäßig erneut, gestaffelt nach dem Grund des Fehlschlags und dem Alter der Veröffentlichung.",
     "enabled": {
       "label": "Wanted-Durchlauf aktivieren",
       "description": "Beobachtete fehlgeschlagene Titel regelmäßig erneut versuchen."
@@ -1825,7 +1825,7 @@
       },
       "wanted-sweep": {
         "name": "Wanted-Durchlauf",
-        "description": "Versucht beobachtete fehlgeschlagene Titel nach einem Zeitplan auf Basis des Veröffentlichungsalters erneut."
+        "description": "Versucht beobachtete fehlgeschlagene Titel nach einem Zeitplan auf Basis des Fehlergrunds und des Veröffentlichungsalters erneut."
       },
       "usenet-staging-sweep": {
         "name": "Wartende Alben aufräumen",

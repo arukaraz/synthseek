@@ -17,6 +17,21 @@
     "inMinutes": "in {{count}}m",
     "soon": "soon"
   },
+  "relativeTimeLong": {
+    "inYears_one": "in {{count}} year",
+    "inYears_other": "in {{count}} years",
+    "inMonths_one": "in {{count}} month",
+    "inMonths_other": "in {{count}} months",
+    "inWeeks_one": "in {{count}} week",
+    "inWeeks_other": "in {{count}} weeks",
+    "inDays_one": "in {{count}} day",
+    "inDays_other": "in {{count}} days",
+    "inHours_one": "in {{count}} hour",
+    "inHours_other": "in {{count}} hours",
+    "inMinutes_one": "in {{count}} minute",
+    "inMinutes_other": "in {{count}} minutes",
+    "soon": "in a moment"
+  },
   "elapsed": {
     "seconds": "{{count}}s",
     "minutes": "{{count}}m",

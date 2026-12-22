@@ -17,6 +17,14 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => null,
 }));
 
+vi.mock("@hooks/api/queries/useTrackAttempts", () => ({
+  useTrackAttempts: () => ({ isPending: false, isError: false, data: [] }),
+}));
+
+vi.mock("@hooks/api/queries/useRetryPolicy", () => ({
+  useRetryPolicy: () => ({ data: { enabled: true, maxAttempts: 8, retriedReasons: ["not_found"] } }),
+}));
+
 vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ currentUser: { id: "user-1" }, isAdmin: false }),
 }));
@@ -115,7 +123,7 @@ describe("RequestDetailBody filter", () => {
   it("shows only the tracks of the chip that was pressed, and all again once cleared", async () => {
     renderBody();
 
-    await userEvent.click(screen.getByRole("button", { name: /Failed/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Failed/ }));
     await waitFor(() => expect(titles()).toEqual(["broken"]));
 
     await userEvent.click(screen.getByRole("button", { name: "Show all" }));
@@ -129,7 +137,7 @@ describe("RequestDetailBody filter", () => {
     await userEvent.click(screen.getByRole("checkbox", { name: "Select Broken Song" }));
     expect(bulkBar().getByRole("status")).toHaveTextContent("2selected");
 
-    await userEvent.click(screen.getByRole("button", { name: /Failed/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Failed/ }));
     expect(bulkBar().getByRole("status")).toHaveTextContent("1selected");
 
     await userEvent.click(screen.getByRole("button", { name: "Show all" }));

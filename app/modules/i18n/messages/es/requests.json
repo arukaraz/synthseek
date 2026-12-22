@@ -172,11 +172,6 @@
     "explicit": "Explícita",
     "disc": "Disco {{number}}",
     "actionsFor": "Acciones de {{title}}",
-    "nextTry": "siguiente intento {{time}}",
-    "noTrySet": "esperando el próximo barrido",
-    "notWatching": "sin vigilancia",
-    "attempt_one": "intento {{count}}",
-    "attempt_other": "intento {{count}}",
     "loadFailed": "No se pudieron cargar estas pistas.",
     "loadRetry": "Reintentar",
     "linkedFrom": "En {{album}}",
@@ -214,6 +209,80 @@
     "updatedAt": "Último cambio",
     "rawError": "Ver el error técnico",
     "cancelledHint": "No es un fallo: no se reintenta sola. Puedes volver a pedirla."
+  },
+  "retryNote": {
+    "waiting": "Lo intentaremos de nuevo en cuanto la fuente responda. Esto no gasta un reintento.",
+    "next": "Siguiente intento {{time}}, el {{day}}.",
+    "due": "Siguiente intento dentro de la próxima hora.",
+    "used": "{{used}} de {{max}} reintentos automáticos usados.",
+    "stopped": "Dejamos de intentarlo tras {{max}} reintentos. \"Vigilar de nuevo\" en el menú vuelve a empezar.",
+    "notWatched": "No se reintenta automáticamente."
+  },
+  "attempts": {
+    "title": "Qué pasó",
+    "loadFailed": "No se pudo cargar qué pasó con esta canción.",
+    "showEarlier_one": "Mostrar {{count}} anterior",
+    "showEarlier_other": "Mostrar {{count}} anteriores",
+    "showFewer": "Mostrar menos",
+    "head": {
+      "running": "Intentándolo ahora",
+      "complete": "Descargada",
+      "review": "Esperando una revisión",
+      "unknown": "No funcionó",
+      "not_found": "No encontrada",
+      "source_refused": "{{source}} bloqueó la descarga",
+      "source_unavailable": "{{source}} no estaba disponible",
+      "p2p_failed": "La descarga se cortó a medias",
+      "download_failed": "La descarga se cortó a medias",
+      "timeout": "Tardó demasiado",
+      "wrong_file": "Llegó la canción equivocada",
+      "environment": "No se pudo guardar el archivo",
+      "import_rejected": "No se pudo añadir a tu biblioteca",
+      "other": "Algo salió mal"
+    },
+    "lookedOn": "Buscamos en {{sources}}.",
+    "tried": "Probamos {{source}}.",
+    "step": {
+      "complete": "llegó desde {{source}}",
+      "not_found": "{{source}} no tenía nada",
+      "source_refused": "{{source}} bloqueó la descarga",
+      "source_unavailable": "no pudimos conectar con {{source}}",
+      "p2p_failed": "la persona que la compartía en {{source}} se desconectó a medias",
+      "download_failed": "la descarga desde {{source}} no terminó",
+      "timeout": "{{source}} tardó demasiado en responder",
+      "wrong_file": "{{source}} tenía un archivo que no era esta canción",
+      "environment": "no pudimos guardar lo que envió {{source}}",
+      "import_rejected": "lo que envió {{source}} no se pudo añadir a tu biblioteca",
+      "other": "algo salió mal con {{source}}"
+    },
+    "source": {
+      "slskd": "Soulseek",
+      "ytdlp": "YouTube",
+      "usenet": "Usenet",
+      "archive": "el Internet Archive",
+      "soundcloud": "SoundCloud",
+      "subsonic": "tu servidor de música",
+      "torrent": "torrents",
+      "unknown": "una fuente de descarga"
+    },
+    "trigger": {
+      "request": "Primer intento",
+      "sweep": "Reintento automático",
+      "update": "Reintento tras una actualización",
+      "manual": "Lo reintentaste tú"
+    },
+    "retryOf": "reintento {{number}} de {{max}}",
+    "free": "no gastó un reintento",
+    "future": {
+      "waiting": "Esperando a que {{source}} vuelva",
+      "waitingText": "Lo intentaremos de nuevo en cuanto vuelva. Esto no gasta un reintento.",
+      "next": "Siguiente intento {{time}}, el {{day}}",
+      "due": "Siguiente intento dentro de la próxima hora",
+      "left_one": "Queda {{count}} reintento automático.",
+      "left_other": "Quedan {{count}} reintentos automáticos.",
+      "stopped": "Dejamos de intentarlo tras {{max}} reintentos",
+      "stoppedText": "\"Vigilar de nuevo\" en el menú vuelve a empezar."
+    }
   },
   "trackActions": {
     "approve": "Aprobar",

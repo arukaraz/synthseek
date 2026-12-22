@@ -172,11 +172,6 @@
     "explicit": "Explicit",
     "disc": "Disc {{number}}",
     "actionsFor": "Actions for {{title}}",
-    "nextTry": "next try {{time}}",
-    "noTrySet": "waiting for the next sweep",
-    "notWatching": "not watched",
-    "attempt_one": "attempt {{count}}",
-    "attempt_other": "attempt {{count}}",
     "loadFailed": "Could not load these tracks.",
     "loadRetry": "Try again",
     "linkedFrom": "On {{album}}",
@@ -214,6 +209,80 @@
     "updatedAt": "Last change",
     "rawError": "Show the technical error",
     "cancelledHint": "Not a failure: it is not retried on its own. You can request it again."
+  },
+  "retryNote": {
+    "waiting": "We'll try again as soon as the source answers. This won't use up a retry.",
+    "next": "Next try {{time}}, on {{day}}.",
+    "due": "Next try within the hour.",
+    "used": "{{used}} of {{max}} automatic retries used.",
+    "stopped": "We stopped after {{max}} retries. \"Watch again\" in the menu starts over.",
+    "notWatched": "Not being retried automatically."
+  },
+  "attempts": {
+    "title": "What happened",
+    "loadFailed": "Could not load what happened to this song.",
+    "showEarlier_one": "Show {{count}} earlier",
+    "showEarlier_other": "Show {{count}} earlier",
+    "showFewer": "Show fewer",
+    "head": {
+      "running": "Trying now",
+      "complete": "Downloaded",
+      "review": "Waiting for a review",
+      "unknown": "It didn't work",
+      "not_found": "Not found",
+      "source_refused": "{{source}} blocked the download",
+      "source_unavailable": "{{source}} wasn't available",
+      "p2p_failed": "The download stopped partway",
+      "download_failed": "The download stopped partway",
+      "timeout": "It took too long",
+      "wrong_file": "Got the wrong song",
+      "environment": "Couldn't save the file",
+      "import_rejected": "Couldn't add it to your library",
+      "other": "Something went wrong"
+    },
+    "lookedOn": "We looked on {{sources}}.",
+    "tried": "We tried {{source}}.",
+    "step": {
+      "complete": "it came through from {{source}}",
+      "not_found": "{{source}} had nothing",
+      "source_refused": "{{source}} blocked the download",
+      "source_unavailable": "we couldn't reach {{source}}",
+      "p2p_failed": "the person sharing it on {{source}} went offline partway through",
+      "download_failed": "the download from {{source}} didn't finish",
+      "timeout": "{{source}} took too long to answer",
+      "wrong_file": "{{source}} had a file that wasn't this song",
+      "environment": "we couldn't save what {{source}} sent",
+      "import_rejected": "what {{source}} sent couldn't be added to your library",
+      "other": "something went wrong with {{source}}"
+    },
+    "source": {
+      "slskd": "Soulseek",
+      "ytdlp": "YouTube",
+      "usenet": "Usenet",
+      "archive": "the Internet Archive",
+      "soundcloud": "SoundCloud",
+      "subsonic": "your music server",
+      "torrent": "torrents",
+      "unknown": "a download source"
+    },
+    "trigger": {
+      "request": "First try",
+      "sweep": "Automatic retry",
+      "update": "Tried again after an update",
+      "manual": "You retried it"
+    },
+    "retryOf": "retry {{number}} of {{max}}",
+    "free": "didn't use up a retry",
+    "future": {
+      "waiting": "Waiting for {{source}} to come back",
+      "waitingText": "We'll try again as soon as it's back. This won't use up a retry.",
+      "next": "Next try {{time}}, on {{day}}",
+      "due": "Next try within the hour",
+      "left_one": "{{count}} automatic retry left.",
+      "left_other": "{{count}} automatic retries left.",
+      "stopped": "Stopped trying after {{max}} retries",
+      "stoppedText": "\"Watch again\" in the menu starts over."
+    }
   },
   "trackActions": {
     "approve": "Approve",

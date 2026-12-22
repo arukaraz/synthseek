@@ -113,19 +113,26 @@ Reconciliation only adds. Synthseek takes a track off the server's copy only whe
 
 Every failure carries a typed reason.
 
-| Reason             | Meaning                                                           | Retried automatically                | Code              |
-| ------------------ | ----------------------------------------------------------------- | ------------------------------------ | ----------------- |
-| Not found          | No source had a matching candidate.                               | Yes                                  | `not_found`       |
-| Wrong file         | What arrived was a different recording, or a broken release.      | Yes, with the bad candidate excluded | `wrong_file`      |
-| Import rejected    | The tagging and filing step refused the file.                     | No                                   | `import_rejected` |
-| Connection dropped | Peers errored out or never delivered.                             | Yes                                  | `p2p_failed`      |
-| Download failed    | The transfer itself failed.                                       | Yes                                  | `download_failed` |
-| Storage problem    | A problem on your own machine, such as a full or unwritable disk. | Yes, without spending retry budget   | `environment`     |
-| Timed out          | A step ran out of the time it was given.                          | Yes                                  | `timeout`         |
-| Site refused       | The site refused the download tool, usually an outdated one.      | Yes, free after a yt-dlp update      | `source_refused`  |
-| Failed             | Anything unclassified.                                            | No                                   | `other`           |
+| Reason             | Meaning                                                                     | Retried automatically                | Code                 |
+| ------------------ | --------------------------------------------------------------------------- | ------------------------------------ | -------------------- |
+| Not found          | No source had a matching candidate.                                         | Yes                                  | `not_found`          |
+| Wrong file         | What arrived was a different recording, or a broken release.                | Yes, with the bad candidate excluded | `wrong_file`         |
+| Import rejected    | The tagging and filing step refused the file.                               | No                                   | `import_rejected`    |
+| Connection dropped | Peers errored out or never delivered.                                       | Yes                                  | `p2p_failed`         |
+| Download failed    | The transfer itself failed.                                                 | Yes                                  | `download_failed`    |
+| Storage problem    | A problem on your own machine, such as a full or unwritable disk.           | Yes, without spending retry budget   | `environment`        |
+| Timed out          | A step ran out of the time it was given.                                    | Yes                                  | `timeout`            |
+| Site refused       | The site refused the download tool, usually an outdated one.                | Yes, free after a yt-dlp update      | `source_refused`     |
+| Source unavailable | A download source could not be reached or used, or asked Synthseek to wait. | Yes, free, once the source answers   | `source_unavailable` |
+| Failed             | Anything unclassified.                                                      | No                                   | `other`              |
 
 A track keeps `source_refused` when the last source in its chain fails without getting a file to check. When Synthseek updates yt-dlp, a watched `source_refused` track is due again on the next Wanted Sweep, and that retry spends no retry budget. A retry on the track's usual schedule spends it, so a refusal that no update fixes ends the watch like any other failure.
+
+How soon the Wanted Sweep tries a watched track again depends on why it failed. A track that was not found waits longer the older its release is. A track whose download broke off is tried again sooner at first.
+
+When a download source stops answering, Synthseek pauses it rather than asking it again for every track, and the pause grows while the source stays silent. A track that failed only because its source was down spends no retry budget. It is due again once the source answers.
+
+Open a track on the requests screen to see what happened on its recent tries. The question mark beside a failed track's status says whether and when it is tried again.
 
 `wrong_file` being both quarantined and retryable is deliberate and is a single mechanism: the quarantine excludes the specific bad candidate, and the retry is what searches again without it.
 

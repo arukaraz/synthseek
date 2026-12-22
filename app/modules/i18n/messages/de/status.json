@@ -98,6 +98,10 @@
       "label": "Von der Website abgewiesen",
       "description": "Die Website hat das Download-Werkzeug abgewiesen, was meist heißt, dass das Werkzeug veraltet ist. Ist der Wanted-Durchlauf aktiv und wird der Titel beobachtet, wird er erneut versucht, nachdem Synthseek das Werkzeug aktualisiert hat. Du kannst den Job yt-dlp-Aktualisierung in den Einstellungen starten, um es sofort zu aktualisieren."
     },
+    "source_unavailable": {
+      "label": "Quelle nicht erreichbar",
+      "description": "Eine Download-Quelle hat nicht geantwortet, deshalb konnte dieser Titel dort noch nicht gesucht werden."
+    },
     "other": {
       "label": "Fehlgeschlagen",
       "description": "Der Download ist aus einem unerwarteten Grund fehlgeschlagen. Ein erneuter Versuch könnte helfen."

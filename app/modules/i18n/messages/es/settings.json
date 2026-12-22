@@ -455,7 +455,7 @@
   },
   "wanted": {
     "title": "Barrido de seguimiento",
-    "description": "Vigila las canciones fallidas y las reintenta periódicamente, espaciadas según la antigüedad del lanzamiento.",
+    "description": "Vigila las canciones fallidas y las reintenta periódicamente, espaciadas según por qué fallaron y la antigüedad del lanzamiento.",
     "enabled": {
       "label": "Activar barrido de seguimiento",
       "description": "Reintenta periódicamente las canciones fallidas que están en seguimiento."
@@ -1828,7 +1828,7 @@
       },
       "wanted-sweep": {
         "name": "Barrido de seguimiento",
-        "description": "Reintenta las canciones fallidas en seguimiento según la antigüedad del lanzamiento."
+        "description": "Reintenta las canciones fallidas en seguimiento según por qué fallaron y la antigüedad del lanzamiento."
       },
       "usenet-staging-sweep": {
         "name": "Barrido de discos en espera",

@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle,
   Clock,
+  CloudOff,
   Download,
   ExternalLink,
   FileQuestion,
@@ -133,6 +134,9 @@ export const REQUEST_STATUS_CONFIG: Record<RequestStatus, StatusConfigItem> = {
       },
       [FailureReason.enum.source_refused]: {
         icon: ShieldBan,
+      },
+      [FailureReason.enum.source_unavailable]: {
+        icon: CloudOff,
       },
       [FailureReason.enum.other]: {
         icon: AlertCircle,

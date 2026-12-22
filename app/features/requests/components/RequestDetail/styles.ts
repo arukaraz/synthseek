@@ -351,9 +351,40 @@ export const trackInlineStatus = cva("w-full pt-0.5 @xl:hidden");
 
 export const trackStatusStack = cva("flex min-w-0 flex-col gap-0.5");
 
-export const retryLine = cva("text-fg/45 flex flex-wrap items-center gap-x-1.5 text-xs [&_svg]:size-3");
+export const retryNote = cva("border-fg/10 text-fg/70 mt-1.5 flex flex-col gap-0.5 border-t pt-1.5");
 
-export const retryLinePart = cva("inline-flex items-center gap-1 whitespace-nowrap");
+export const attemptList = cva(
+  "before:bg-fg/10 relative flex flex-col before:absolute before:top-2 before:bottom-2 before:left-[9.5px] before:w-px"
+);
+
+export const attemptItem = cva("relative flex gap-3 pb-4 last:pb-0");
+
+export const attemptDot = cva(
+  "bg-surface relative z-10 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border [&_svg]:size-3",
+  {
+    variants: {
+      future: {
+        true: "border-fg/25 text-fg/50 border-dashed",
+        false: "border-fg/15",
+      },
+    },
+    defaultVariants: { future: false },
+  }
+);
+
+export const attemptBody = cva("flex min-w-0 flex-1 flex-col gap-0.5");
+
+export const attemptHeadText = cva("text-sm font-medium");
+
+export const attemptFutureHead = cva("text-fg/80 text-sm font-medium");
+
+export const attemptText = cva("text-fg/70 text-xs");
+
+export const attemptMeta = cva("text-fg/40 text-xs");
+
+export const attemptFutureText = cva("text-fg/55 text-xs");
+
+export const attemptMore = cva("text-primary-400 self-start text-xs hover:underline");
 
 export const detailPanel = cva("flex flex-col gap-3 pl-0 @xl:pl-10");
 

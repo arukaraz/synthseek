@@ -14,6 +14,14 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
 
 vi.mock("sonner", () => ({ toast: toastMock }));
 
+vi.mock("@hooks/api/queries/useTrackAttempts", () => ({
+  useTrackAttempts: () => ({ isPending: false, isError: false, data: [] }),
+}));
+
+vi.mock("@hooks/api/queries/useRetryPolicy", () => ({
+  useRetryPolicy: () => ({ data: { enabled: true, maxAttempts: 8, retriedReasons: ["not_found"] } }),
+}));
+
 function release(overrides: Partial<ActiveRelease> = {}): ActiveRelease {
   return {
     userId: "user-1",

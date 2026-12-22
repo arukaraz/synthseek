@@ -9,6 +9,7 @@ import { handleTrackUpdate } from "../trackUpdate";
 const spies = vi.hoisted(() => ({
   setQueriesData: vi.fn(),
   invalidateRequestList: vi.fn(),
+  invalidateAttempts: vi.fn(),
 }));
 
 vi.mock("../../../shared/requestListInvalidation", () => ({
@@ -25,7 +26,7 @@ vi.mock("@utils/trpc", () => ({
     requests: {
       getDetail: {},
     },
-    useUtils: () => ({}),
+    useUtils: () => ({ requests: { getTrackAttempts: { invalidate: spies.invalidateAttempts } } }),
   },
 }));
 
@@ -87,6 +88,26 @@ describe("handleTrackUpdate content-detail patches", () => {
   beforeEach(() => {
     spies.setQueriesData.mockReset();
     spies.invalidateRequestList.mockReset();
+    spies.invalidateAttempts.mockReset();
+  });
+
+  it.each([RequestStatus.enum.searching, RequestStatus.enum.failed, RequestStatus.enum.complete])(
+    "refreshes the attempt history when a track turns %s, which opens or closes an attempt",
+    (status) => {
+      handleTrackUpdate(makeEvent({ requestId: "req_1", status }), trpc.useUtils(), queryClient);
+
+      expect(spies.invalidateAttempts).toHaveBeenCalledTimes(1);
+    }
+  );
+
+  it("leaves the attempt history alone on a download's progress ticks", () => {
+    handleTrackUpdate(
+      makeEvent({ requestId: "req_1", status: RequestStatus.enum.downloading, progress: 40 }),
+      trpc.useUtils(),
+      queryClient
+    );
+
+    expect(spies.invalidateAttempts).not.toHaveBeenCalled();
   });
 
   it("patches the matching albumDetail track row by slskd_request_id", () => {
