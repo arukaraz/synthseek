@@ -268,7 +268,7 @@
       "request": "Premier essai",
       "sweep": "Nouvelle tentative automatique",
       "update": "Réessayé après une mise à jour",
-      "manual": "Vous l'avez relancé"
+      "manual": "Nouvelle tentative manuelle"
     },
     "retryOf": "tentative {{number}} sur {{max}}",
     "free": "n'a pas utilisé de tentative",

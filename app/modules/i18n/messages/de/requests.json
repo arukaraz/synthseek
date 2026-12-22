@@ -268,7 +268,7 @@
       "request": "Erster Versuch",
       "sweep": "Automatischer Versuch",
       "update": "Nach einem Update erneut versucht",
-      "manual": "Von dir erneut versucht"
+      "manual": "Manueller Versuch"
     },
     "retryOf": "Versuch {{number}} von {{max}}",
     "free": "hat keinen Versuch verbraucht",

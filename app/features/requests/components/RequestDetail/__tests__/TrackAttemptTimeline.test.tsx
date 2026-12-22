@@ -120,7 +120,7 @@ describe("TrackAttemptTimeline", () => {
 
     expect(timeline().getByText("Downloaded")).toBeInTheDocument();
     expect(timeline().getByText("We tried YouTube. It came through from YouTube.")).toBeInTheDocument();
-    expect(timeline().getByText(/You retried it$/)).toBeInTheDocument();
+    expect(timeline().getByText(/Manual retry$/)).toBeInTheDocument();
   });
 
   it("calls an attempt of a paused track paused, not running", () => {

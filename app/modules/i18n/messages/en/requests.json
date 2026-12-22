@@ -268,7 +268,7 @@
       "request": "First try",
       "sweep": "Automatic retry",
       "update": "Tried again after an update",
-      "manual": "You retried it"
+      "manual": "Manual retry"
     },
     "retryOf": "retry {{number}} of {{max}}",
     "free": "didn't use up a retry",

@@ -268,7 +268,7 @@
       "request": "Primer intento",
       "sweep": "Reintento automático",
       "update": "Reintento tras una actualización",
-      "manual": "Lo reintentaste tú"
+      "manual": "Reintento manual"
     },
     "retryOf": "reintento {{number}} de {{max}}",
     "free": "no gastó un reintento",
