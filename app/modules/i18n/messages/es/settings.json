@@ -1881,7 +1881,7 @@
       },
       "smart-playlists": {
         "name": "Playlists inteligentes",
-        "description": "Renueva las playlists cuyas canciones elige la regla de un widget, según el horario de cada una."
+        "description": "Renueva las playlists cuyas canciones elige una regla, según el horario de cada una."
       },
       "release-watch": {
         "name": "Vigilancia de lanzamientos",

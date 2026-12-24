@@ -1878,7 +1878,7 @@
       },
       "smart-playlists": {
         "name": "Smarte Playlists",
-        "description": "Erneuert die Playlists, deren Titel eine Widget-Regel auswählt, nach dem Zeitplan jeder einzelnen."
+        "description": "Erneuert die Playlists, deren Titel eine Regel auswählt, nach dem Zeitplan jeder einzelnen."
       },
       "release-watch": {
         "name": "Veröffentlichungen im Blick",

@@ -1878,7 +1878,7 @@
       },
       "smart-playlists": {
         "name": "Smart Playlists",
-        "description": "Refreshes the playlists whose tracks a widget rule picks, on the schedule each one sets."
+        "description": "Refreshes the playlists whose tracks a rule picks, on the schedule each one sets."
       },
       "release-watch": {
         "name": "Release Watch",
