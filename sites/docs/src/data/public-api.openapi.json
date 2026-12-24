@@ -4626,7 +4626,7 @@
       "get": {
         "operationId": "get_playlist",
         "summary": "Read a playlist",
-        "description": "Reads one of your playlists with its tracks.",
+        "description": "Reads one of your playlists with its description and its tracks.",
         "tags": ["Playlists"],
         "x-stability-level": "beta",
         "x-required-scope": "playlists:read",
@@ -4819,6 +4819,9 @@
                     "name": {
                       "type": "string"
                     },
+                    "description": {
+                      "type": ["string", "null"]
+                    },
                     "owner": {
                       "type": "string"
                     },
@@ -4875,6 +4878,7 @@
                     "active_releases",
                     "id",
                     "name",
+                    "description",
                     "owner",
                     "status",
                     "source_provider",
@@ -4888,6 +4892,7 @@
                 "example": {
                   "id": "cm4z0a1b20030lq08m5n6b7vc",
                   "name": "Night Drive",
+                  "description": "Late roads, low lights.",
                   "owner": "alex",
                   "status": "complete",
                   "source_provider": null,
@@ -5013,7 +5018,7 @@
       "patch": {
         "operationId": "update_playlist",
         "summary": "Edit a playlist",
-        "description": "Renames a playlist, changes who can see it, or turns its sync on or off.",
+        "description": "Renames a playlist, edits its description, changes who can see it, or turns its sync on or off.",
         "tags": ["Playlists"],
         "x-stability-level": "beta",
         "x-required-scope": "playlists:write",
@@ -5045,6 +5050,18 @@
                     "description": "The new name.",
                     "type": "string",
                     "minLength": 1
+                  },
+                  "description": {
+                    "description": "The new description. null or an empty string clears it.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "sync_enabled": {
                     "description": "Whether an imported playlist keeps in step with its source.",
@@ -5131,6 +5148,9 @@
                         "visibility": {
                           "type": "string",
                           "enum": ["shared", "private"]
+                        },
+                        "description": {
+                          "type": ["string", "null"]
                         }
                       },
                       "required": [
@@ -5160,6 +5180,9 @@
                         "visibility": {
                           "type": "string",
                           "enum": ["shared", "private"]
+                        },
+                        "description": {
+                          "type": ["string", "null"]
                         }
                       },
                       "required": ["id", "updated"],
@@ -5178,7 +5201,8 @@
                   "sync_enabled": false,
                   "mirrored_to": [],
                   "created_at": "2026-11-20T09:41:12.000Z",
-                  "visibility": "shared"
+                  "visibility": "shared",
+                  "description": "Late roads, low lights."
                 }
               }
             }
