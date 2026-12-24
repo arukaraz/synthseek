@@ -190,6 +190,25 @@ describe("PlaylistDetailBody shuffle", () => {
     expect(screen.getByRole("banner")).toHaveTextContent("2Tracks");
   });
 
+  it("shows the description between the name and where the playlist came from", () => {
+    usePlaylistDetailMock.mockReturnValue(playlistDetail({ description: "  Songs for the long drive  " }));
+    renderWithProviders(<PlaylistDetailBody target={libraryTarget()} onClose={vi.fn()} onNavigate={vi.fn()} />);
+
+    const name = screen.getByRole("heading", { name: "Road Trip" });
+    const description = screen.getByText("Songs for the long drive");
+    const origin = screen.getByText(/^Created/);
+    expect(name.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(description.compareDocumentPosition(origin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows no description line when the playlist has none", () => {
+    usePlaylistDetailMock.mockReturnValue(playlistDetail({ description: "   " }));
+    renderWithProviders(<PlaylistDetailBody target={libraryTarget()} onClose={vi.fn()} onNavigate={vi.fn()} />);
+
+    const origin = screen.getByText(/^Created/);
+    expect(screen.getByRole("heading", { name: "Road Trip" }).nextElementSibling).toBe(origin);
+  });
+
   it("offers no way to listen for a catalog playlist it cannot play", () => {
     usePlaylistDetailMock.mockReturnValue({ data: undefined });
     renderWithProviders(<PlaylistDetailBody target={catalogTarget()} onClose={vi.fn()} onNavigate={vi.fn()} />);

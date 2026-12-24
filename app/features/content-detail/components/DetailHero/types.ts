@@ -33,6 +33,7 @@ export interface DetailHeroProps {
   mode: DetailMode;
   name: string;
   subtitle: string | null;
+  description?: string | null;
   cover: string | null;
   genres: string[];
   requestState: HeroRequestState;

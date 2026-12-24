@@ -66,7 +66,7 @@ export function WorkshopTrackRow({
 
   if (!editable) {
     return (
-      <li className={playlistRow({ current })} {...rowMarks(current, false)}>
+      <li className={playlistRow({ current })} {...rowMarks(track.requestId, current, false)}>
         {body}
       </li>
     );
@@ -79,7 +79,7 @@ export function WorkshopTrackRow({
       value={track.requestId}
       as="li"
       className={cn(playlistRow({ current, selected }), dragging && rowDragging())}
-      {...rowMarks(current, dragging)}
+      {...rowMarks(track.requestId, current, dragging)}
       dragListener={false}
       dragControls={controls}
       onDragStart={() => setDragging(true)}

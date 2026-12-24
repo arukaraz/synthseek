@@ -46,13 +46,16 @@ vi.mock("../WorkshopTrackRow", async () => {
       onNudge,
       onPlay,
     }: {
-      track: { title: string };
+      track: { title: string; requestId: string };
       presence: string;
       onRemove: () => void;
       onNudge: (delta: number) => void;
       onPlay?: () => Promise<unknown>;
     }) => (
-      <li data-testid={`row ${track.title}`} {...rowMarks(presence === "playing" || presence === "paused", false)}>
+      <li
+        data-testid={`row ${track.title}`}
+        {...rowMarks(track.requestId, presence === "playing" || presence === "paused", false)}
+      >
         <button type="button" onClick={() => void onPlay?.()}>
           play {track.title}
         </button>
@@ -274,6 +277,34 @@ describe("WorkshopTracks following the playing song", () => {
   it("leaves the list alone when the song playing is not in this playlist", () => {
     playing.id = "elsewhere";
     tracks();
+
+    expect(centerWithin).not.toHaveBeenCalled();
+  });
+});
+
+describe("WorkshopTracks showing a track just added", () => {
+  beforeEach(() => {
+    playing.id = "elsewhere";
+  });
+
+  afterEach(() => {
+    playing.id = "a";
+  });
+
+  it("scrolls to the track that arrives in the list", () => {
+    const view = tracks();
+    expect(centerWithin).not.toHaveBeenCalled();
+
+    view.rerender(<Harness lock={null} stored={[...STORED, track("c")]} />);
+
+    expect(centerWithin).toHaveBeenCalledTimes(1);
+    expect(centerWithin.mock.calls[0]?.[0]).toBe(screen.getByTestId("row Title c"));
+  });
+
+  it("leaves a list whose tracks cannot be edited where it is", () => {
+    const view = tracks("rule");
+
+    view.rerender(<Harness lock="rule" stored={[...STORED, track("c")]} />);
 
     expect(centerWithin).not.toHaveBeenCalled();
   });

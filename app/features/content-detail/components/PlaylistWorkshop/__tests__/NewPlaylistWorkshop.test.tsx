@@ -24,6 +24,8 @@ const catalogTrack = (id: string, title: string) => ({
   album: { id: "al-1", name: "Album", images: [] },
 });
 
+const centerWithin = vi.hoisted(() => vi.fn());
+vi.mock("@utils/scroll-within", () => ({ centerWithin }));
 vi.mock("@hooks/ui/useDebounce", () => ({ useDebounce: <T,>(value: T) => value }));
 vi.mock("@hooks/ui/useMediaQuery", () => ({ useMediaQuery: () => true }));
 vi.mock("@hooks/api/queries/content-detail", () => ({ usePlaylistDetail: () => spies.detail() }));
@@ -90,6 +92,19 @@ describe("a new manual playlist", () => {
     await userEvent.type(screen.getByRole("combobox", { name: "Search tracks to add" }), "a");
 
     expect(screen.queryByRole("option")).not.toBeInTheDocument();
+  });
+
+  it("scrolls the list to each track as it is added", async () => {
+    workshop();
+    centerWithin.mockClear();
+
+    await add(/Owned/);
+    await waitFor(() => expect(centerWithin).toHaveBeenCalledTimes(1));
+    expect(centerWithin.mock.calls[0]?.[0]).toHaveAttribute("data-row-id", "req-owned");
+
+    await add(/Fresh/);
+    await waitFor(() => expect(centerWithin).toHaveBeenCalledTimes(2));
+    expect(centerWithin.mock.calls[1]?.[0]).toHaveAttribute("data-row-id", "req-new");
   });
 
   it("drives the search from the keyboard", async () => {

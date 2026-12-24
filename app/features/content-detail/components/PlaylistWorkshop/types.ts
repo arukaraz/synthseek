@@ -9,6 +9,7 @@ import type {
 } from "@hooks/api/queries/playlists/types";
 import type { SetSlot, WidgetDraft } from "@hooks/api/queries/widgets/types";
 import type { inferRouterOutputs } from "@trpc/server";
+import type { LucideIcon } from "lucide-react";
 import type { PlaylistOrigin } from "@utils/playlist";
 import type { ReactNode } from "react";
 
@@ -31,6 +32,11 @@ export interface SearchCandidate {
 
 export interface SuggestedEmptyProps {
   message?: "workshop.suggestedEmpty" | "workshop.suggestedAfterCreate";
+}
+
+export interface WorkshopEmptyProps {
+  icon: LucideIcon;
+  message: string;
 }
 
 export interface ManualSearchProps {
@@ -282,7 +288,13 @@ export interface WorkshopHeaderProps {
   inLibrary: number;
   playback?: WorkshopPlayback;
   action?: WorkshopActionProps;
+  removal?: WorkshopRemoval;
   onExit: () => void;
+}
+
+export interface WorkshopRemoval {
+  playlistId: string;
+  onDeleted: () => void;
 }
 
 export interface WorkshopCoverProps {

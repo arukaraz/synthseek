@@ -57,6 +57,7 @@ export function ManualPlaylistWorkshop({ target, playlist, onExit, onClose, onNa
           minutes={minutes}
           inLibrary={inLibrary}
           playback={playback}
+          removal={{ playlistId: playlist.id, onDeleted: onClose }}
           onExit={onExit}
         />
       }

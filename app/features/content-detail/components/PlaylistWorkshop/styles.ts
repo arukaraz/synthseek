@@ -50,6 +50,8 @@ export const workshopIconButton = cva(
   "text-fg/60 hover:bg-fg/10 hover:text-fg focus-visible:ring-primary-400 grid size-9 shrink-0 place-items-center rounded-md transition-colors outline-none focus-visible:ring-2"
 );
 
+export const workshopDeleteButton = cva("size-9");
+
 export const workshopTabs = cva("border-fg/10 shrink-0 border-b px-3 pt-1");
 
 export const workshopBody = cva("flex min-h-0 flex-1");
@@ -86,7 +88,15 @@ export const tracksNotice = cva(
 
 export const tracksNoticeIcon = cva("mt-0.5 size-4 shrink-0");
 
-export const tracksEmpty = cva("text-fg/50 p-6 text-center text-sm");
+export const workshopEmpty = cva(
+  "text-fg/55 flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-sm"
+);
+
+export const workshopEmptyMark = cva("bg-fg/5 grid size-14 place-items-center rounded-full");
+
+export const workshopEmptyIcon = cva("text-fg/40 size-6");
+
+export const workshopTrackScroll = cva("flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain");
 
 export const rowGrip = cva(
   "text-fg/40 hover:bg-fg/10 hover:text-fg focus-visible:ring-primary-400 grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-md outline-none focus-visible:ring-2 active:cursor-grabbing"
@@ -229,7 +239,7 @@ export const importButton = cva(
 
 export const actionRowHint = cva("text-fg/45 text-xs font-medium whitespace-nowrap");
 
-export const searchRoot = cva("relative px-3 pt-3");
+export const searchRoot = cva("bg-surface sticky top-0 z-20 shrink-0 px-3 pt-3 pb-2");
 
 export const searchBox = cva("relative");
 
@@ -325,6 +335,10 @@ export const memberBanner = cva("border-primary-500/30 bg-primary-500/10 flex fl
 export const memberBannerTitle = cva("text-fg text-sm font-semibold");
 
 export const memberBannerText = cva("text-fg/70 text-xs");
+
+export const memberSection = cva("flex flex-col gap-3");
+
+export const memberHeading = cva("flex items-center gap-1.5");
 
 export const memberRows = cva("border-fg/10 divide-fg/10 divide-y overflow-hidden rounded-xl border");
 

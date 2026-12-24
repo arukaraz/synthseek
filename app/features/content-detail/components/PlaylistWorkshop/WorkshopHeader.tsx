@@ -1,10 +1,13 @@
 "use client";
 
+import { DeletePlaylistDialog } from "@components/DeletePlaylistDialog";
 import { Button } from "@components/ui/Button";
+import { DeleteButton } from "@components/ui/DeleteButton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/ui/Tooltip";
 import { artworkImage } from "@utils/artworkProxy";
 import { Check, LogOut } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { detailInitials } from "../../helpers";
@@ -15,6 +18,7 @@ import {
   workshopCover,
   workshopCoverImage,
   workshopCoverInitials,
+  workshopDeleteButton,
   workshopDivider,
   workshopHead,
   workshopIconButton,
@@ -34,9 +38,11 @@ export function WorkshopHeader({
   inLibrary,
   playback,
   action,
+  removal,
   onExit,
 }: WorkshopHeaderProps) {
   const { t } = useTranslation("contentDetail");
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   return (
     <header className={workshopHead()}>
@@ -74,9 +80,22 @@ export function WorkshopHeader({
             {action.label}
           </Button>
         ) : null}
-        {playback && trackCount > 0 ? <HeroPlaySplit name={name} {...playback} /> : null}
-        {action || (playback && trackCount > 0) ? <span aria-hidden className={workshopDivider()} /> : null}
         <TooltipProvider delayDuration={150}>
+          {removal ? (
+            <DeleteButton
+              iconOnly
+              shape="ghost"
+              size="lg"
+              className={workshopDeleteButton()}
+              label={t("workshop.details.delete")}
+              title={t("workshop.details.delete")}
+              onClick={() => setDeleteOpen(true)}
+            />
+          ) : null}
+          {playback && trackCount > 0 ? <HeroPlaySplit name={name} {...playback} /> : null}
+          {action || removal || (playback && trackCount > 0) ? (
+            <span aria-hidden className={workshopDivider()} />
+          ) : null}
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -93,6 +112,14 @@ export function WorkshopHeader({
           </Tooltip>
         </TooltipProvider>
       </div>
+      {removal ? (
+        <DeletePlaylistDialog
+          open={deleteOpen}
+          onOpenChange={setDeleteOpen}
+          playlistId={removal.playlistId}
+          onDeleted={removal.onDeleted}
+        />
+      ) : null}
     </header>
   );
 }

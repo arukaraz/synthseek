@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@components/ui/Button";
+import { InfoTooltip } from "@components/ui/InfoTooltip";
 import { EMPTY_NEVER } from "@features/discover/components/NeverInclude/constants";
 import { WidgetsDialog } from "@features/discover/components/WidgetsDialog/WidgetsDialog";
 import { SlotSource } from "@features/discover/components/WidgetWorkshop/PlaylistSteps/SlotSource";
@@ -16,15 +17,16 @@ import {
   memberBanner,
   memberBannerText,
   memberBannerTitle,
+  memberHeading,
   memberRow,
   memberRows,
+  memberSection,
   memberTerm,
   memberValue,
   previewBarActions,
   ruleForm,
   actionButton,
   versionName,
-  versionNote,
   workshopScroll,
 } from "./styles";
 import type { MemberRuleProps } from "./types";
@@ -46,9 +48,11 @@ export function MemberRule({ playlistName, member, slot, onSlotChange }: MemberR
           <p className={memberBannerText()}>{t("workshop.member.bannerHelp", { count })}</p>
         </div>
 
-        <section>
-          <h3 className={versionName()}>{t("workshop.member.thisList")}</h3>
-          <p className={versionNote()}>{t("workshop.member.thisListHelp", { name: playlistName })}</p>
+        <section className={memberSection()}>
+          <div className={memberHeading()}>
+            <h3 className={versionName()}>{t("workshop.member.thisList")}</h3>
+            <InfoTooltip description={t("workshop.member.thisListHelp", { name: playlistName })} />
+          </div>
           {grammar ? (
             <div className={memberRow()}>
               <SlotSource slot={slot} grammar={grammar} onChange={onSlotChange} />
@@ -56,9 +60,11 @@ export function MemberRule({ playlistName, member, slot, onSlotChange }: MemberR
           ) : null}
         </section>
 
-        <section>
-          <h3 className={versionName()}>{t("workshop.member.shared", { count, name })}</h3>
-          <p className={versionNote()}>{t("workshop.member.sharedHelp", { count })}</p>
+        <section className={memberSection()}>
+          <div className={memberHeading()}>
+            <h3 className={versionName()}>{t("workshop.member.shared", { count, name })}</h3>
+            <InfoTooltip description={t("workshop.member.sharedHelp", { count })} />
+          </div>
           <dl className={memberRows()}>
             {memberSummary(member, people ?? [], labelOf).map((row) => (
               <div key={row.label} className={memberRow()}>

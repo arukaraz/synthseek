@@ -8,25 +8,26 @@ import { playerActions, usePlayerResumableHere, useQueuePresence } from "@hooks/
 import { useEntityPlayback } from "@hooks/ui/useEntityPlayback";
 import { useSelection } from "@hooks/ui/useSelection";
 import { motion, Reorder } from "framer-motion";
-import { ArrowDownToLine, ArrowUpToLine, ListPlus, ListStart, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowDownToLine, ArrowUpToLine, ListMusic, ListPlus, ListStart, Trash2, TriangleAlert } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { isRemovableTrack, playableTrackId } from "../../helpers";
 import { useDetailPlayback } from "../../hooks/useDetailPlayback";
 import { useFollowCurrentRow } from "./useFollowCurrentRow";
+import { useRevealAddedRow } from "./useRevealAddedRow";
 import { gathered, nudged, removalsOf } from "./helpers";
 import {
   tracksBulk,
-  tracksEmpty,
   tracksHead,
   tracksHint,
   tracksList,
   tracksNotice,
   tracksNoticeIcon,
   tracksSelectAll,
-  workshopScroll,
+  workshopTrackScroll,
 } from "./styles";
+import { WorkshopEmpty } from "./WorkshopEmpty";
 import { WorkshopTrackRow } from "./WorkshopTrackRow";
 import type { WorkshopTracksProps } from "./types";
 
@@ -111,6 +112,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
   });
   const currentAt = presences.findIndex((presence) => presence === "playing" || presence === "paused");
   const scrollerRef = useFollowCurrentRow(ordered[currentAt]?.requestId ?? null);
+  useRevealAddedRow(orderedIds, scrollerRef, editable);
 
   const rows = ordered.map((track, position) => {
     const playableId = playableTrackId(track);
@@ -146,7 +148,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
   });
 
   return (
-    <motion.div layoutScroll ref={scrollerRef} className={workshopScroll()}>
+    <motion.div layoutScroll ref={scrollerRef} className={workshopTrackScroll()}>
       {search}
       {editable && ordered.length === 0 ? null : editable ? (
         <div className={tracksHead()}>
@@ -180,7 +182,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
       ) : null}
 
       {ordered.length === 0 ? (
-        <p className={tracksEmpty()}>{t("workshop.tracks.empty")}</p>
+        <WorkshopEmpty icon={ListMusic} message={t("workshop.tracks.empty")} />
       ) : editable ? (
         <Reorder.Group axis="y" values={orderedIds} onReorder={order.arrange} as="ul" className={tracksList()}>
           {rows}

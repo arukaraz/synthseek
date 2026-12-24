@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR } from "../constants";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR, ROW_ID_ATTR } from "../constants";
 import {
   arrangeTracks,
   gathered,
+  lastAdded,
   nudged,
   removalsOf,
   rowMarks,
@@ -58,11 +59,20 @@ describe("arrangeTracks", () => {
 });
 
 describe("rowMarks", () => {
-  it("marks the playing row, the dragged row, both, or neither", () => {
-    expect(rowMarks(true, false)).toEqual({ [CURRENT_ROW_ATTR]: "" });
-    expect(rowMarks(false, true)).toEqual({ [DRAGGING_ROW_ATTR]: "" });
-    expect(rowMarks(true, true)).toEqual({ [CURRENT_ROW_ATTR]: "", [DRAGGING_ROW_ATTR]: "" });
-    expect(rowMarks(false, false)).toEqual({});
+  it("names the row and marks the playing row, the dragged row, both, or neither", () => {
+    const id = { [ROW_ID_ATTR]: "r1" };
+    expect(rowMarks("r1", true, false)).toEqual({ ...id, [CURRENT_ROW_ATTR]: "" });
+    expect(rowMarks("r1", false, true)).toEqual({ ...id, [DRAGGING_ROW_ATTR]: "" });
+    expect(rowMarks("r1", true, true)).toEqual({ ...id, [CURRENT_ROW_ATTR]: "", [DRAGGING_ROW_ATTR]: "" });
+    expect(rowMarks("r1", false, false)).toEqual(id);
+  });
+});
+
+describe("lastAdded", () => {
+  it("picks the newest id the list did not hold, or none", () => {
+    expect(lastAdded(new Set(["a"]), ["a", "b", "c"])).toBe("c");
+    expect(lastAdded(new Set(["a", "c"]), ["b", "a", "c"])).toBe("b");
+    expect(lastAdded(new Set(["a", "b"]), ["b", "a"])).toBeNull();
   });
 });
 

@@ -17,6 +17,7 @@ import {
   hero,
   heroActions,
   heroCover,
+  heroDescription,
   heroIdentity,
   heroImage,
   heroInfo,
@@ -50,6 +51,7 @@ function DetailHeroComponent({
   mode,
   name,
   subtitle,
+  description,
   cover,
   genres,
   requestState,
@@ -115,6 +117,8 @@ function DetailHeroComponent({
 
             <h2 className={heroName({ size: isPlaylist ? "compact" : "default" })}>{name}</h2>
 
+            {description ? <p className={heroDescription()}>{description}</p> : null}
+
             {subtitle ? (
               onSubtitleClick ? (
                 <button
@@ -126,7 +130,7 @@ function DetailHeroComponent({
                   {subtitle}
                 </button>
               ) : (
-                <p className={heroSubtitle()}>{subtitle}</p>
+                <p className={heroSubtitle({ tone: isPlaylist ? "strong" : "quiet" })}>{subtitle}</p>
               )
             ) : null}
 

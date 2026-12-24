@@ -26,11 +26,21 @@ export const stageRatingStars = cva("flex", {
 
 export const stageRatingCaption = cva("text-fg-muted text-11");
 
-export const menuRating = cva("flex items-center gap-2 py-0.5 pr-1 pl-3");
+export const menuRating = cva("flex items-center gap-2", {
+  variants: {
+    place: {
+      menu: "py-1 pr-1.5 pl-8",
+      sheet: "py-0.5 pr-1 pl-3",
+    },
+  },
+  defaultVariants: { place: "sheet" },
+});
 
 export const menuRatingLabel = cva("text-fg/70 flex min-w-0 flex-1 items-center gap-2 text-sm");
 
-export const menuRatingStar = cva("grid size-7 shrink-0 cursor-pointer place-items-center px-0 py-0", {
+export const menuRatingStars = cva("bg-fg/5 flex shrink-0 items-center rounded-full px-0.5");
+
+export const menuRatingStar = cva("grid size-6 shrink-0 cursor-pointer place-items-center rounded-full px-0 py-0", {
   variants: {
     lit: {
       true: "text-accent-400 focus:text-accent-400 hover:text-accent-400",
@@ -87,10 +97,10 @@ export const rateNameContent = cva("contents", {
   },
 });
 
-export const rateNamePicker = cva("absolute top-1/2 -left-1.5 z-20 -translate-y-1/2");
+export const rateNamePicker = cva("absolute top-1/2 -left-1.5 z-1 -translate-y-1/2");
 
 export const starBadge = cva(
-  "focus-visible:ring-primary-400 a11y-mode:opacity-100 relative z-10 inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-1.5 text-xs font-semibold tabular-nums opacity-0 transition-opacity outline-none group-focus-within/name:opacity-100 group-hover/name:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 [@media(hover:none)]:opacity-100",
+  "focus-visible:ring-primary-400 a11y-mode:opacity-100 relative inline-flex h-6 shrink-0 items-center gap-1 rounded-full px-1.5 text-xs font-semibold tabular-nums opacity-0 transition-opacity outline-none group-focus-within/name:opacity-100 group-hover/name:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 [@media(hover:none)]:opacity-100",
   {
     variants: {
       rated: {

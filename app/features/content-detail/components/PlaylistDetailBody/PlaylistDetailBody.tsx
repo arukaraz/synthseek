@@ -164,6 +164,7 @@ function PlaylistDetailBodyComponent({
         mode="playlist"
         name={playlistName}
         subtitle={subtitle}
+        description={isLibrary ? playlist?.description?.trim() : null}
         cover={heroCover}
         genres={EMPTY_GENRES}
         requestState={requestState}

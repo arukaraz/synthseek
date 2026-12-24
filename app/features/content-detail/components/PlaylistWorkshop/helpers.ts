@@ -11,16 +11,25 @@ import type { HouseholdMember, PlaylistSetQuery, SetGrammar, SetSlot } from "@ho
 import i18n from "@locale";
 
 import { isRemovableTrack } from "../../helpers";
-import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR, NEW_PLAYLIST_SLOT_ID } from "./constants";
+import { CURRENT_ROW_ATTR, DRAGGING_ROW_ATTR, NEW_PLAYLIST_SLOT_ID, ROW_ID_ATTR } from "./constants";
 import type { MemberRowKey, NewPlaylistInitial, SearchCandidate, WorkshopFact, WorkshopTrack } from "./types";
 
 const MS_PER_MINUTE = 60_000;
 
-export function rowMarks(current: boolean, dragging: boolean): Record<string, string> {
+export function rowMarks(id: string, current: boolean, dragging: boolean): Record<string, string> {
   return {
+    [ROW_ID_ATTR]: id,
     ...(current ? { [CURRENT_ROW_ATTR]: "" } : {}),
     ...(dragging ? { [DRAGGING_ROW_ATTR]: "" } : {}),
   };
+}
+
+export function lastAdded(before: ReadonlySet<string>, ids: readonly string[]): string | null {
+  for (let index = ids.length - 1; index >= 0; index -= 1) {
+    const id = ids[index];
+    if (id !== undefined && !before.has(id)) return id;
+  }
+  return null;
 }
 
 export function arrangeTracks(tracks: readonly WorkshopTrack[], order: readonly string[] | null): WorkshopTrack[] {

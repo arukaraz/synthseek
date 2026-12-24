@@ -5,6 +5,7 @@ import {
   menuRatingLabel,
   menuRatingStar,
   menuRatingStarIcon,
+  menuRatingStars,
   nextRatingOf,
   STAR_VALUES,
 } from "@components/StarRating";
@@ -20,31 +21,33 @@ export function MenuRating({ title, label, rating, onRate }: MenuRatingProps) {
   const { t } = useTranslation(["discover", "player"]);
 
   return (
-    <div className={menuRating()} role="group" aria-label={t("smartList.rateTrack", { title })}>
+    <div className={menuRating({ place: "menu" })} role="group" aria-label={t("smartList.rateTrack", { title })}>
       <span className={menuRatingLabel()}>
         <Star className={moreMenuIcon()} aria-hidden />
         {label}
       </span>
-      {STAR_VALUES.map((value) => {
-        const lit = (rating ?? 0) >= value;
-        return (
-          <DropdownMenuItem
-            key={value}
-            role="menuitemradio"
-            aria-checked={rating === value}
-            aria-label={
-              rating === value ? t("player:rating.clear", { count: value }) : t("smartList.rate", { count: value })
-            }
-            className={menuRatingStar({ lit })}
-            onSelect={(event) => {
-              keepMenuOpen(event);
-              onRate(nextRatingOf(rating, value));
-            }}
-          >
-            <Star className={menuRatingStarIcon({ lit })} aria-hidden />
-          </DropdownMenuItem>
-        );
-      })}
+      <span className={menuRatingStars()}>
+        {STAR_VALUES.map((value) => {
+          const lit = (rating ?? 0) >= value;
+          return (
+            <DropdownMenuItem
+              key={value}
+              role="menuitemradio"
+              aria-checked={rating === value}
+              aria-label={
+                rating === value ? t("player:rating.clear", { count: value }) : t("smartList.rate", { count: value })
+              }
+              className={menuRatingStar({ lit })}
+              onSelect={(event) => {
+                keepMenuOpen(event);
+                onRate(nextRatingOf(rating, value));
+              }}
+            >
+              <Star className={menuRatingStarIcon({ lit })} aria-hidden />
+            </DropdownMenuItem>
+          );
+        })}
+      </span>
     </div>
   );
 }

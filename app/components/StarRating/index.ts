@@ -7,6 +7,7 @@ export {
   menuRatingLabel,
   menuRatingStar,
   menuRatingStarIcon,
+  menuRatingStars,
   ratingCorner,
   ratingPicker,
   stageRating,

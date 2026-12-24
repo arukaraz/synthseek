@@ -25,3 +25,5 @@ export const WORKSHOP_TABS_LAYOUT_ID = "playlist-workshop-tabs";
 export const CURRENT_ROW_ATTR = "data-current-row";
 
 export const DRAGGING_ROW_ATTR = "data-dragging-row";
+
+export const ROW_ID_ATTR = "data-row-id";

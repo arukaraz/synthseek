@@ -103,7 +103,17 @@ export const heroName = cva("text-fg font-bold tracking-tight sm:leading-[1.05]"
   defaultVariants: { size: "default" },
 });
 
-export const heroSubtitle = cva("text-fg/60 text-sm");
+export const heroSubtitle = cva("text-sm", {
+  variants: {
+    tone: {
+      quiet: "text-fg/60",
+      strong: "text-fg",
+    },
+  },
+  defaultVariants: { tone: "quiet" },
+});
+
+export const heroDescription = cva("text-fg/60 line-clamp-3 max-w-prose text-sm break-words");
 
 export const heroSubtitleButton = cva(
   "text-fg/60 hover:text-accent-400 cursor-pointer text-sm underline-offset-2 transition-colors hover:underline"

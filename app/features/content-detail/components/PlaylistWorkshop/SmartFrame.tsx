@@ -41,6 +41,7 @@ export function SmartFrame({
           inLibrary={inLibrary}
           playback={playback}
           action={action}
+          removal={{ playlistId: playlist.id, onDeleted: onClose }}
           onExit={onExit}
         />
       }
