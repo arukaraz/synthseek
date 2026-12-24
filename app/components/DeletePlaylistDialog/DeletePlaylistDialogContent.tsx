@@ -11,14 +11,9 @@ export function DeletePlaylistDialogContent({ onOpenChange, playlistId, onDelete
   const deletePlaylist = useDeletePlaylist();
 
   const handleConfirm = () => {
-    deletePlaylist.mutate(
-      { playlistId },
-      {
-        onSuccess: () => {
-          onOpenChange(false);
-          onDeleted?.();
-        },
-      }
+    deletePlaylist.mutateAsync({ playlistId }).then(
+      () => onDeleted?.(),
+      () => undefined
     );
   };
 
