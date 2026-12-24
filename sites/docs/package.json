@@ -16,7 +16,7 @@
     "@fontsource/courgette": "^5.3.0",
     "@synthseek/sites-shared": "*",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.8",
+    "astro": "^7.4.7",
     "tailwindcss": "^4.3.3",
     "unist-util-visit": "^5.1.0",
     "zod": "^4.4.3"
