@@ -59,10 +59,8 @@ function renderDialog(lists: BoardLists = LISTS) {
   const dialog = (board: BoardLists) => (
     <TooltipProvider>
       <WidgetsDialog
-        lists={board}
         opening={{ target: null }}
-        custom={customWidgetsById(myWidgets.data)}
-        onSave={onSave}
+        board={{ lists: board, custom: customWidgetsById(myWidgets.data), onSave }}
         onClose={onClose}
       />
     </TooltipProvider>

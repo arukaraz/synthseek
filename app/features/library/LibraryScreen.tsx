@@ -14,6 +14,7 @@ import { ImportBatchFromLink } from "./components/ImportBatchFromLink";
 import { LibraryFileFlow } from "./components/LibraryFileFlow";
 import { LibraryToolbar } from "./components/LibraryToolbar/LibraryToolbar";
 import { LocalTrackFlow } from "./components/LocalTrackFlow";
+import { NewPlaylistFlow } from "./components/NewPlaylistFlow";
 import { PlaylistsViewMode } from "./components/PlaylistsViewMode";
 import { AddStationDialog, StationsViewMode } from "./components/StationsViewMode";
 import { TracksViewMode } from "./components/TracksViewMode";
@@ -24,7 +25,7 @@ import { useLibraryLocalRequest } from "./hooks/useLibraryLocalRequest";
 import { useLibrarySelection } from "./hooks/useLibrarySelection";
 import { useLibraryUrlState } from "./hooks/useLibraryUrlState";
 import { libraryBody, libraryScreen, libraryToolbarRow } from "./styles";
-import type { LibraryView, LibraryViewShell } from "./types";
+import type { LibraryView, LibraryViewShell, NewPlaylistRequest } from "./types";
 
 export function LibraryScreen() {
   const controller = useLibraryUrlState();
@@ -39,7 +40,9 @@ export function LibraryScreen() {
   const { isAdmin } = useAuthContext();
   const [selectMode, setSelectMode] = useState(false);
   const [addingStation, setAddingStation] = useState(false);
+  const [newPlaylist, setNewPlaylist] = useState<NewPlaylistRequest | null>(null);
   const onAddStation = controller.view === "stations" ? () => setAddingStation(true) : undefined;
+  const onNewPlaylist = controller.view === "playlists" ? () => setNewPlaylist({ sourceId: null }) : undefined;
 
   const clearSelections = () => {
     trackSelection.clear();
@@ -79,6 +82,8 @@ export function LibraryScreen() {
     selectMode: phone && selectMode,
     onSelectModeChange: handleSelectModeChange,
     onAddStation,
+    onNewPlaylist,
+    onClonePlaylist: (sourceId) => setNewPlaylist({ sourceId }),
   };
   const viewProps = { controller, shell };
 
@@ -96,6 +101,7 @@ export function LibraryScreen() {
           onOpenFilters={() => setFiltersOpen(true)}
           activeFilterCount={activeFilterCount}
           onAddStation={onAddStation}
+          onNewPlaylist={onNewPlaylist}
         />
       </div>
 
@@ -126,6 +132,7 @@ export function LibraryScreen() {
           if (spendsSelection(request)) clearSelections();
         }}
       />
+      <NewPlaylistFlow request={newPlaylist} onClose={() => setNewPlaylist(null)} />
       <LocalTrackFlow {...localRequest.flowProps} />
       <ImportBatchFromLink />
     </div>

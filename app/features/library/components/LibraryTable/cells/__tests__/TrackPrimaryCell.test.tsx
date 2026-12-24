@@ -5,6 +5,8 @@ import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
 
 import { TrackPrimaryCell } from "../TrackPrimaryCell";
 
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
+
 function createTrack(overrides?: Partial<LibraryTrackItem>): LibraryTrackItem {
   return {
     id: "trk-1",

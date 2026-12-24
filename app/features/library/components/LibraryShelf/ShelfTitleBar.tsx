@@ -25,7 +25,7 @@ import {
 } from "./styles";
 import type { ShelfTitleBarProps } from "./types";
 
-export function ShelfTitleBar({ controller, total, collapsed, onAddStation }: ShelfTitleBarProps) {
+export function ShelfTitleBar({ controller, total, collapsed, onAddStation, onNewPlaylist }: ShelfTitleBarProps) {
   const { t } = useTranslation(["library", "common"]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [input, setInput] = useDebouncedDraft(controller.search, controller.setSearch);
@@ -63,6 +63,9 @@ export function ShelfTitleBar({ controller, total, collapsed, onAddStation }: Sh
           </span>
         </div>
         {onAddStation ? <AddStationButton appearance="icon" onClick={onAddStation} /> : null}
+        {onNewPlaylist ? (
+          <AddStationButton appearance="icon" label={t("library:playlists.new")} onClick={onNewPlaylist} />
+        ) : null}
         <ImportLibraryMenu appearance="icon" />
         <button
           type="button"

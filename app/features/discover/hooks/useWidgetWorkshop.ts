@@ -42,18 +42,16 @@ import {
 } from "../components/WidgetWorkshop/helpers";
 import type {
   WorkshopSubject,
-  RuleDraft,
   SmartRefresh,
-  RuleMode,
-  RuleTarget,
   WidgetKind,
-  WidgetRule,
   WidgetWorkshopState,
   WorkshopContext,
   WorkshopOpening,
 } from "../components/WidgetWorkshop/types";
 import { withSlotLabels } from "../components/WidgetWorkshop/PlaylistSteps/helpers";
+import type { RuleWrite } from "../components/WidgetWorkshop/PlaylistSteps/types";
 import { DEFAULT_PLAYLIST_SET, DEFAULT_QUERIES, DEFAULT_RECAP } from "../constants";
+import { useRuleDrafting } from "./useRuleDrafting";
 
 function withLocalClock(set: PlaylistSetQuery): PlaylistSetQuery {
   return { ...set, refresh: { ...set.refresh, timeZone: browserTimeZone() } };
@@ -67,7 +65,6 @@ export function useWidgetWorkshop(
   const [baseline] = useState(() => draftKeyOf(initial));
   const [draft, setDraft] = useState<WidgetDraft>(initial);
   const [stash, setStash] = useState<Partial<Record<WidgetKind, WidgetQuery>>>({});
-  const [ruleDraft, setRuleDraft] = useState<RuleDraft | null>(null);
   const previewDraft = useDebounce(draft, { delay: PREVIEW_DEBOUNCE_MS });
   const { data: setGrammar } = useSetGrammar();
 
@@ -122,9 +119,22 @@ export function useWidgetWorkshop(
     [change]
   );
 
+  const writeRules = useCallback(
+    (write: RuleWrite) =>
+      change((current) => {
+        if (current.query.type === "recap") return current;
+        const { mode, list } = ruleListOf(current.query.rules);
+        const next = write([...list], mode);
+        return { ...current, query: { ...current.query, rules: rulesFrom(next.mode, next.list) } };
+      }),
+    [change]
+  );
+  const drafting = useRuleDrafting(writeRules);
+  const { closeRule } = drafting;
+
   const setRecipeSubject = useCallback(
     (subject: WorkshopSubject) => {
-      setRuleDraft(null);
+      closeRule();
       change((current) => {
         if (subject === PLAYLISTS_SUBJECT) {
           if (current.query.type === "playlists") return current;
@@ -138,7 +148,7 @@ export function useWidgetWorkshop(
         return { ...current, query: withSubject(base, subject, grammar) };
       });
     },
-    [change, grammar, setGrammar]
+    [change, closeRule, grammar, setGrammar]
   );
 
   const setKind = useCallback(
@@ -147,16 +157,16 @@ export function useWidgetWorkshop(
       const leavingKind = kindOf(leaving);
       if (leavingKind === kind) return;
       const restored = stash[kind] ?? DEFAULT_QUERIES[kind];
-      setRuleDraft(null);
+      closeRule();
       setStash((saved) => ({ ...saved, [leavingKind]: leaving }));
       change((current) => ({ ...current, query: restored }));
     },
-    [change, draft.query, stash]
+    [change, closeRule, draft.query, stash]
   );
 
   const applyPreset = useCallback(
     (preset: WidgetPreset) => {
-      setRuleDraft(null);
+      closeRule();
       change((current) => {
         const named = presetDraftOf(preset, current.meta.name);
         const query =
@@ -164,7 +174,7 @@ export function useWidgetWorkshop(
         return { ...named, query, meta: { ...named.meta, description: current.meta.description } };
       });
     },
-    [change, setGrammar]
+    [change, closeRule, setGrammar]
   );
 
   const setView = useCallback(
@@ -176,43 +186,6 @@ export function useWidgetWorkshop(
     (meta: Partial<WidgetDraft["meta"]>) => setDraft((current) => ({ ...current, meta: { ...current.meta, ...meta } })),
     []
   );
-
-  const writeRules = useCallback(
-    (write: (list: WidgetRule[], mode: RuleMode) => { list: WidgetRule[]; mode: RuleMode }) =>
-      change((current) => {
-        if (current.query.type === "recap") return current;
-        const { mode, list } = ruleListOf(current.query.rules);
-        const next = write([...list], mode);
-        return { ...current, query: { ...current.query, rules: rulesFrom(next.mode, next.list) } };
-      }),
-    [change]
-  );
-
-  const commitRule = useCallback(() => {
-    if (!ruleDraft) return;
-    const { target, rule } = ruleDraft;
-    writeRules((list, mode) => ({
-      mode,
-      list:
-        target.kind === "new" ? [...list, rule] : list.map((entry, index) => (index === target.index ? rule : entry)),
-    }));
-    setRuleDraft(null);
-  }, [ruleDraft, writeRules]);
-
-  const removeRule = useCallback(
-    (index: number) => {
-      setRuleDraft(null);
-      writeRules((list, mode) => ({ mode, list: list.filter((_, position) => position !== index) }));
-    },
-    [writeRules]
-  );
-
-  const setRuleMode = useCallback((mode: RuleMode) => writeRules((list) => ({ mode, list })), [writeRules]);
-
-  const clearRules = useCallback(() => {
-    setRuleDraft(null);
-    writeRules((_, mode) => ({ mode, list: [] }));
-  }, [writeRules]);
 
   const fitting = useMemo(() => fittingBlocksOf(draft.query, catalog, grammar), [draft.query, catalog, grammar]);
   const reachable = useMemo(() => reachableBlocksOf(draft.query, catalog, grammar), [draft.query, catalog, grammar]);
@@ -228,7 +201,6 @@ export function useWidgetWorkshop(
     linkPlaylist,
     fitting,
     reachable,
-    ruleDraft,
     previewDraft,
     setKind,
     updateRecipe,
@@ -244,12 +216,6 @@ export function useWidgetWorkshop(
     setDescription: (description: string) => setMeta({ description }),
     setIcon: (icon: WidgetIcon) => setMeta({ icon }),
     setSize: (defaultSize: BoardSize) => change((current) => ({ ...current, defaultSize })),
-    openRule: (target: RuleTarget, rule: WidgetRule) => setRuleDraft({ target, rule }),
-    changeRule: (rule: WidgetRule) => setRuleDraft((current) => (current ? { ...current, rule } : current)),
-    commitRule,
-    closeRule: () => setRuleDraft(null),
-    removeRule,
-    clearRules,
-    setRuleMode,
+    ...drafting,
   };
 }

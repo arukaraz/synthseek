@@ -772,6 +772,7 @@
     "confirm": "Usar esta edición"
   },
   "playlists": {
+    "new": "Nueva playlist",
     "smartOrigin": "Inteligente · {{origin}}",
     "privateOrigin": "Privada · {{origin}}",
     "visibility": {
@@ -784,7 +785,7 @@
       "ownerOnly": "Solo su dueño o un administrador puede cambiar esto",
       "rename": "Renombrar",
       "workshop": "Abrir en el Workshop",
-      "editRule": "Editar regla",
+      "clone": "Clonar",
       "delete": "Eliminar",
       "menu": "Acciones de la lista {{name}}",
       "syncTo": "Sincronizar con...",

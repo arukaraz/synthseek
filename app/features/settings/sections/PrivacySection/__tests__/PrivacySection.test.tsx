@@ -424,6 +424,7 @@ describe("What leaves this server card", () => {
         connected: true,
         externalUsername: null,
         reportEnabled: false,
+        syncRatings: false,
         lastFailure: null,
       },
       {
@@ -432,6 +433,7 @@ describe("What leaves this server card", () => {
         connected: true,
         externalUsername: null,
         reportEnabled: true,
+        syncRatings: false,
         lastFailure: null,
       },
     ];

@@ -268,7 +268,8 @@
     },
     "board": {
       "title": "Board",
-      "description": "Arrange both layouts, set the look of the board and import or export templates. Saved for your account when you press Save."
+      "description": "Arrange both layouts, set the look of the board and import or export templates. Saved for your account when you press Save.",
+      "manageWidgets": "Manage widgets"
     }
   },
   "header": {
@@ -1437,6 +1438,30 @@
         "linkUnreachable": "{{server}} could not be reached",
         "unauthorized": "The server no longer accepts this link. Link it again.",
         "unreachable": "The server could not be reached the last time. It will try again with your next play."
+      },
+      "ratingSync": {
+        "label": "Sync my ratings with {{server}}",
+        "off": "Off. Ratings stay where you give them.",
+        "on": "Ratings you give here show up in {{server}}, and the ones you give in {{server}} show up here.",
+        "preview": {
+          "region": "Before ratings sync with {{server}}",
+          "title": "Before it starts",
+          "theirs_one": "<value>{{count}}</value> track you rated in {{server}} gets that rating here.",
+          "theirs_other": "<value>{{count}}</value> tracks you rated in {{server}} get that rating here.",
+          "ours_one": "<value>{{count}}</value> track you rated here gets that rating in {{server}}.",
+          "ours_other": "<value>{{count}}</value> tracks you rated here get that rating in {{server}}.",
+          "conflicts_one": "<value>{{count}}</value> track has a different rating in each place: the one here stays and goes to {{server}}.",
+          "conflicts_other": "<value>{{count}}</value> tracks have a different rating in each place: the one here stays and goes to {{server}}.",
+          "noConflicts": "No track has a different rating in each place.",
+          "noRemoval": "No rating is removed, here or in {{server}}.",
+          "likes": "{{server}} marks a track as liked when it has 4 stars or more, so those tracks also show as liked there.",
+          "cancel": "Cancel",
+          "turnOn": "Turn on",
+          "notConnected": "Link {{server}} again to sync your ratings.",
+          "unauthorized": "{{server}} no longer accepts this link. Link it again.",
+          "unreachable": "{{server}} could not be reached. Try again later.",
+          "failed": "Could not check your ratings. Try again later."
+        }
       }
     },
     "listening": {
@@ -1870,6 +1895,10 @@
       "ytdlp-update": {
         "name": "yt-dlp Update",
         "description": "Updates yt-dlp, the tool that downloads from YouTube and SoundCloud, when Synthseek starts and on its schedule, without restarting the app. It waits for running downloads to finish, and tries to put the previous version back if the new one does not start."
+      },
+      "rating-sync": {
+        "name": "Rating Sync",
+        "description": "Keeps your star ratings the same here and on the media servers you switched it on for."
       }
     }
   },
@@ -2123,6 +2152,9 @@
       "empty": "No setting matches. Try key, timeout, quota or Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
+        "plexRatingSync": "Sync my ratings with Plex",
+        "navidromeRatingSync": "Sync my ratings with Navidrome",
+        "jellyfinRatingSync": "Sync my ratings with Jellyfin",
         "navidromeAccount": "Navidrome account",
         "jellyfinAccount": "Jellyfin account",
         "signInAccounts": "Sign-in accounts",

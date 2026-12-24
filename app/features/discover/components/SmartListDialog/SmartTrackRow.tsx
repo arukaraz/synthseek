@@ -14,7 +14,7 @@ import { RatingStars } from "./RatingStars";
 import { row, rowActions, rowCopy, rowCover, rowSub, rowTime, rowTitle } from "./styles";
 import type { SmartTrackRowProps } from "./types";
 
-export function SmartTrackRow({ track }: SmartTrackRowProps) {
+export function SmartTrackRow({ widgetId, track }: SmartTrackRowProps) {
   const { t } = useTranslation("discover");
   const favorite = useSetFavoriteTrack();
   const rate = useRateTrack();
@@ -52,7 +52,7 @@ export function SmartTrackRow({ track }: SmartTrackRowProps) {
           animated={false}
           aria-label={t("smartList.banTrack", { name: track.title })}
           title={t("smartList.banTrack", { name: track.title })}
-          onClick={() => banTrack.mutate({ trackId: track.id })}
+          onClick={() => banTrack.mutate({ widgetId, trackId: track.id })}
         />
         <IconButton
           icon={UserX}
@@ -60,7 +60,7 @@ export function SmartTrackRow({ track }: SmartTrackRowProps) {
           animated={false}
           aria-label={t("smartList.banArtist", { name: track.artist })}
           title={t("smartList.banArtist", { name: track.artist })}
-          onClick={() => banArtist.mutate({ artist: track.artist })}
+          onClick={() => banArtist.mutate({ widgetId, artist: track.artist })}
         />
       </span>
     </div>

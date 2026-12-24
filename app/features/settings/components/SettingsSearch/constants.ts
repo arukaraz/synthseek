@@ -221,6 +221,13 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     placeKey: "shell.tabs.customization.board",
     keywordsKey: "shell.search.keywords.board",
   },
+  {
+    labelKey: "general.board.manageWidgets",
+    page: "customization",
+    href: "/settings/customization/board",
+    anchor: "board",
+    placeKey: "shell.tabs.customization.board",
+  },
 
   {
     labelKey: "profile.connected.spotify.name",
@@ -242,6 +249,27 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     href: "/settings/connections/services",
     anchor: "plex",
     placeKey: "profile.connected.plex.name",
+  },
+  {
+    labelKey: "shell.search.entries.plexRatingSync",
+    page: "connections",
+    href: "/settings/connections/services",
+    anchor: "plex",
+    placeKey: "profile.connected.plex.name",
+  },
+  {
+    labelKey: "shell.search.entries.navidromeRatingSync",
+    page: "connections",
+    href: "/settings/connections/services",
+    anchor: "navidrome",
+    placeKey: "shell.tabs.connections.services",
+  },
+  {
+    labelKey: "shell.search.entries.jellyfinRatingSync",
+    page: "connections",
+    href: "/settings/connections/services",
+    anchor: "jellyfin",
+    placeKey: "shell.tabs.connections.services",
   },
   {
     labelKey: "shell.search.entries.navidromeAccount",

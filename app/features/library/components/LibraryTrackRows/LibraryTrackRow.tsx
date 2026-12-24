@@ -1,5 +1,6 @@
 "use client";
 
+import { RateName } from "@components/StarRating";
 import { TrackStatusIndicator } from "@components/TrackStatusIndicator";
 import { Checkbox } from "@components/ui/Checkbox";
 import { ImagePlaceholder } from "@components/ui/ImagePlaceholder";
@@ -14,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { joinMeta, onOwnClick, shieldOwnClick } from "../LibraryCard/helpers";
 import { RowPrimaryButton } from "../LibraryCard/RowPrimaryButton";
 import { LibraryDurationCell } from "../LibraryTable/cells/LibraryDurationCell";
+import { rateableTrackId } from "../LibraryTable/cells/helpers";
 import { TrackActionsCell } from "../LibraryTable/cells/TrackActionsCell";
 import { OriginChip } from "../OriginChip";
 import {
@@ -72,22 +74,24 @@ export function LibraryTrackRow({
         ) : null}
       </div>
       <div className={trackRowText()}>
-        <p className={trackRowTitle()}>
-          {activates ? (
-            <RowPrimaryButton
-              label={
-                selecting
-                  ? t("page.selection.selectTrack", { title: item.title })
-                  : t("page.actions.playTrack", { title: item.title })
-              }
-              pressed={selecting ? selected : undefined}
-            >
-              {item.title}
-            </RowPrimaryButton>
-          ) : (
-            item.title
-          )}
-        </p>
+        <RateName trackId={selecting ? null : rateableTrackId(item)} title={item.title} rating={item.rating}>
+          <p className={trackRowTitle()}>
+            {activates ? (
+              <RowPrimaryButton
+                label={
+                  selecting
+                    ? t("page.selection.selectTrack", { title: item.title })
+                    : t("page.actions.playTrack", { title: item.title })
+                }
+                pressed={selecting ? selected : undefined}
+              >
+                {item.title}
+              </RowPrimaryButton>
+            ) : (
+              item.title
+            )}
+          </p>
+        </RateName>
         <p className={trackRowSubtitle()}>{subtitle}</p>
         {item.status === "complete" ? null : <TrackStatusIndicator status={item.status} className={trackRowStatus()} />}
         {item.local ? (

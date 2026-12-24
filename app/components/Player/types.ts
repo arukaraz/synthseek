@@ -240,6 +240,7 @@ export interface PlayerView {
   chain: PlayerSignalChain;
   sourceOptions: readonly PlayerSourceOption[];
   favorite: boolean;
+  rating: number | null;
   chainVisible: boolean;
   devicesOpen: boolean;
   settingsOpen: boolean;
@@ -314,6 +315,7 @@ export interface PlayerActions {
   searchBetterQuality: () => void;
   toggleFullscreen: () => void;
   toggleFavorite: () => void;
+  setRating: (rating: number | null) => void;
   handOverTo: (deviceId: string) => void;
   playHere: () => void;
 }
@@ -668,6 +670,17 @@ export interface PlayerTrackButtonProps extends PlayerProps {
   className?: string;
 }
 
+export interface StageRatingProps extends PlayerProps {
+  align?: "start" | "center";
+}
+
+export interface MenuRatingProps {
+  title: string;
+  label: string;
+  rating: number | null;
+  onRate: (rating: number | null) => void;
+}
+
 export interface PlayerScrobbleProps {
   state: PlayerScrobbleState;
   actionable: boolean;
@@ -736,7 +749,13 @@ interface MoreMenuEntryBase {
 
 export type MoreMenuEntry =
   | (MoreMenuEntryBase & { kind: "action"; keepOpen: boolean; onSelect: () => void })
-  | (MoreMenuEntryBase & { kind: "toggle"; checked: boolean; onToggle: () => void });
+  | (MoreMenuEntryBase & { kind: "toggle"; checked: boolean; onToggle: () => void })
+  | (MoreMenuEntryBase & {
+      kind: "rating";
+      title: string;
+      rating: number | null;
+      onRate: (rating: number | null) => void;
+    });
 
 export interface MoreMenuGroup {
   key: string;

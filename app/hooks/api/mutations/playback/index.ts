@@ -10,4 +10,7 @@ export { useSavePlaybackSession } from "./useSavePlaybackSession";
 export { useSendPlayerCommand } from "./useSendPlayerCommand";
 export { useSetFavoriteTrack } from "./useSetFavoriteTrack";
 export { useSetSourceReporting } from "./useSetSourceReporting";
+export { useSetRatingSync } from "./useSetRatingSync";
+export { useSetTrackRating } from "./useSetTrackRating";
+export { useShownRating } from "./useShownRating";
 export { useTrackSilenceFetcher } from "./useTrackSilenceFetcher";

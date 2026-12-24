@@ -30,7 +30,7 @@ import {
 import { WorkshopTrackRow } from "./WorkshopTrackRow";
 import type { WorkshopTracksProps } from "./types";
 
-export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onClose }: WorkshopTracksProps) {
+export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onClose, search }: WorkshopTracksProps) {
   const editable = lock === null;
   const { t } = useTranslation("contentDetail");
   const { t: tLibrary } = useTranslation("library");
@@ -147,6 +147,7 @@ export function WorkshopTracks({ playlistId, order, lock, onArtistNavigate, onCl
 
   return (
     <motion.div layoutScroll ref={scrollerRef} className={workshopScroll()}>
+      {search}
       {editable && ordered.length === 0 ? null : editable ? (
         <div className={tracksHead()}>
           <label className={tracksSelectAll()}>

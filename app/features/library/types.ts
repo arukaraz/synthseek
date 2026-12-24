@@ -215,6 +215,17 @@ export interface LibraryViewShell {
   selectMode: boolean;
   onSelectModeChange: (on: boolean) => void;
   onAddStation?: () => void;
+  onNewPlaylist?: () => void;
+  onClonePlaylist?: (playlistId: string) => void;
+}
+
+export interface NewPlaylistRequest {
+  sourceId: string | null;
+}
+
+export interface NewPlaylistFlowProps {
+  request: NewPlaylistRequest | null;
+  onClose: () => void;
 }
 
 export interface LibraryViewModeProps {

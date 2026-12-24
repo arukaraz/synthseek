@@ -284,6 +284,7 @@ export const JOB_NAME_KEYS: Record<JobSummary["id"], ParseKeys<"settings">> = {
   "concert-watch": "jobs.registry.concert-watch.name",
   "sign-in-background": "jobs.registry.sign-in-background.name",
   "ytdlp-update": "jobs.registry.ytdlp-update.name",
+  "rating-sync": "jobs.registry.rating-sync.name",
 };
 
 export const JOB_DESCRIPTION_KEYS: Record<JobSummary["id"], ParseKeys<"settings">> = {
@@ -302,6 +303,7 @@ export const JOB_DESCRIPTION_KEYS: Record<JobSummary["id"], ParseKeys<"settings"
   "concert-watch": "jobs.registry.concert-watch.description",
   "sign-in-background": "jobs.registry.sign-in-background.description",
   "ytdlp-update": "jobs.registry.ytdlp-update.description",
+  "rating-sync": "jobs.registry.rating-sync.description",
 };
 
 export const SOURCE_TITLE_KEYS: Readonly<Record<DownloadSourceKey, ParseKeys<"settings">>> = {

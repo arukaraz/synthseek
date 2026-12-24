@@ -629,7 +629,11 @@
   },
   "SET_VETO_LIMIT_REACHED": {
     "title": "Never include is full",
-    "description": "Remove an entry from the list in Settings before adding another."
+    "description": "Remove an entry before adding another."
+  },
+  "SET_DEFINITION_INVALID": {
+    "title": "This list cannot be built that way",
+    "description": "Check where its tracks come from and try again."
   },
   "WIDGET_LIMIT_REACHED": {
     "title": "Too many widgets",

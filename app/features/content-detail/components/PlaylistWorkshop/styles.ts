@@ -228,3 +228,110 @@ export const importButton = cva(
 );
 
 export const actionRowHint = cva("text-fg/45 text-xs font-medium whitespace-nowrap");
+
+export const searchRoot = cva("relative px-3 pt-3");
+
+export const searchBox = cva("relative");
+
+export const searchIcon = cva("text-fg/45 pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2");
+
+export const searchInput = cva(
+  "border-fg/10 bg-fg/5 text-fg focus:border-primary-500/60 focus:ring-primary-500/30 w-full rounded-xl border py-2 pr-3 pl-9 text-sm outline-none focus:ring-2"
+);
+
+export const searchPanel = cva(
+  "bg-surface-overlay border-fg/10 absolute inset-x-3 top-full z-20 mt-1 max-h-96 overflow-y-auto rounded-2xl border p-2 shadow-2xl"
+);
+
+export const searchList = cva("flex flex-col");
+
+export const searchNote = cva("text-fg/60 px-2.5 py-1.5 text-12");
+
+export const emptyNote = cva("text-fg/50 p-6 text-center text-sm");
+
+export const notice = cva("text-fg/75 bg-primary-500/10 border-primary-500/30 rounded-lg border px-3 py-2 text-xs");
+
+export const actionButton = cva("gap-1.5");
+
+export const previewRoot = cva("flex min-h-0 flex-1 flex-col");
+
+export const previewHead = cva("border-fg/10 flex shrink-0 items-start justify-between gap-2 border-b px-4 py-3");
+
+export const previewTitle = cva("text-fg text-sm font-bold");
+
+export const previewSub = cva("text-fg/55 text-xs");
+
+export const previewTool = cva(
+  "text-fg/60 hover:bg-fg/10 hover:text-fg focus-visible:ring-primary-400 grid size-8 shrink-0 place-items-center rounded-md outline-none focus-visible:ring-2 disabled:opacity-50"
+);
+
+export const previewBar = cva("border-fg/10 flex shrink-0 flex-col gap-2 border-b px-4 py-3");
+
+export const previewBarText = cva("text-fg/70 text-xs");
+
+export const previewBarActions = cva("flex items-center justify-end gap-2");
+
+export const previewNotice = cva("border-fg/10 shrink-0 border-b px-4 py-2.5");
+
+export const versionsHead = cva("flex items-baseline justify-between gap-2");
+
+export const versionsKept = cva("text-fg/50 text-xs");
+
+export const versionsList = cva("border-fg/10 divide-fg/10 flex flex-col divide-y overflow-hidden rounded-xl border");
+
+export const versionRow = cva("flex min-w-0 items-center transition-colors", {
+  variants: {
+    active: {
+      true: "bg-primary-500/10 ring-primary-500/40 ring-1 ring-inset",
+      false: "hover:bg-fg/5",
+    },
+  },
+  defaultVariants: { active: false },
+});
+
+export const versionCurrent = cva("flex min-w-0 items-center gap-3 px-3 py-2.5");
+
+export const versionMain = cva(
+  "focus-visible:ring-primary-400 flex min-w-0 flex-1 items-center gap-3 py-2.5 pr-2 pl-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
+);
+
+export const versionDot = cva("size-2.5 shrink-0 rounded-full", {
+  variants: {
+    state: {
+      current: "bg-primary-500 ring-primary-500/25 ring-4",
+      previewing: "bg-primary-500",
+      idle: "bg-fg/25",
+    },
+  },
+  defaultVariants: { state: "idle" },
+});
+
+export const versionText = cva("flex min-w-0 flex-1 flex-col");
+
+export const versionName = cva("text-fg flex items-center gap-2 text-sm font-medium");
+
+export const versionWhen = cva("text-fg/55 truncate text-xs");
+
+export const versionPlaying = cva(
+  "bg-primary-500/15 text-primary-400 text-10 rounded-full px-2 py-0.5 font-semibold uppercase"
+);
+
+export const versionLabel = cva("text-fg/70 flex items-center gap-1.5 text-xs font-semibold");
+
+export const versionNote = cva("text-fg/50 text-xs");
+
+export const memberBanner = cva("border-primary-500/30 bg-primary-500/10 flex flex-col gap-1 rounded-xl border p-3");
+
+export const memberBannerTitle = cva("text-fg text-sm font-semibold");
+
+export const memberBannerText = cva("text-fg/70 text-xs");
+
+export const memberRows = cva("border-fg/10 divide-fg/10 divide-y overflow-hidden rounded-xl border");
+
+export const memberRow = cva("flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:gap-3");
+
+export const memberTerm = cva("text-fg/50 text-11 tracking-label w-32 shrink-0 font-bold uppercase");
+
+export const memberValue = cva("text-fg/90 min-w-0 text-sm");
+
+export const ruleForm = cva("@container flex min-w-0 flex-col gap-5 p-4.5");

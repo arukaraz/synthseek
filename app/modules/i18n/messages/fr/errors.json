@@ -629,7 +629,11 @@
   },
   "SET_VETO_LIMIT_REACHED": {
     "title": "Ne jamais inclure est plein",
-    "description": "Retirez une entrée de la liste dans les réglages avant d'en ajouter une autre."
+    "description": "Retirez une entrée avant d'en ajouter une autre."
+  },
+  "SET_DEFINITION_INVALID": {
+    "title": "Cette liste ne peut pas être créée ainsi",
+    "description": "Vérifiez d'où viennent ses titres et réessayez."
   },
   "WIDGET_LIMIT_REACHED": {
     "title": "Trop de widgets",

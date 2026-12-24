@@ -22,6 +22,8 @@ import type {
   WidgetResult,
 } from "@hooks/api/queries/widgets/types";
 
+import type { RuleDrafting } from "./PlaylistSteps/types";
+
 export type WidgetKind = "recipe" | "feed";
 export type WorkshopSubject = RecipeQuery["subject"] | "recap" | "playlists";
 export type RecapNamedPeriod = Extract<RecapPeriod, { mode: "named" }>["value"];
@@ -97,10 +99,6 @@ export interface WorkshopOpening {
   customizing?: string;
 }
 
-export interface PlaylistSectionProps {
-  workshop: WidgetWorkshopState;
-}
-
 export interface PlaylistChoiceProps {
   workshop: WidgetWorkshopState;
 }
@@ -116,7 +114,7 @@ export interface WorkshopSave {
   ready: boolean;
 }
 
-export interface WidgetWorkshopState {
+export interface WidgetWorkshopState extends RuleDrafting {
   draft: WidgetDraft;
   widgetId: string | null;
   purpose: WorkshopPurpose;
@@ -127,7 +125,6 @@ export interface WidgetWorkshopState {
   linkPlaylist: (playlistId: string) => void;
   fitting: readonly WidgetBlock[];
   reachable: readonly WidgetBlock[];
-  ruleDraft: RuleDraft | null;
   previewDraft: WidgetDraft;
   setKind: (kind: WidgetKind) => void;
   updateRecipe: (change: (recipe: RecipeQuery) => RecipeQuery) => void;
@@ -143,13 +140,6 @@ export interface WidgetWorkshopState {
   setDescription: (description: string) => void;
   setIcon: (icon: WidgetIcon) => void;
   setSize: (size: BoardSize) => void;
-  openRule: (target: RuleTarget, rule: WidgetRule) => void;
-  changeRule: (rule: WidgetRule) => void;
-  commitRule: () => void;
-  closeRule: () => void;
-  removeRule: (index: number) => void;
-  clearRules: () => void;
-  setRuleMode: (mode: RuleMode) => void;
 }
 
 export interface WidgetWorkshopProps {
@@ -170,6 +160,8 @@ export interface WorkshopSectionProps {
   workshop: WidgetWorkshopState;
   context: WorkshopContext;
   preview?: WidgetResult;
+  heading?: string;
+  note?: string;
 }
 
 export interface StepRowProps {

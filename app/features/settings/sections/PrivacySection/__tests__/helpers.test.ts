@@ -23,6 +23,7 @@ function account(overrides: Partial<SourceAccountView> = {}): SourceAccountView 
     connected: true,
     externalUsername: "nexus",
     reportEnabled: true,
+    syncRatings: false,
     lastFailure: null,
     ...overrides,
   };

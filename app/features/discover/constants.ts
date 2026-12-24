@@ -47,7 +47,6 @@ export const DEFAULT_PLAYLIST_SET: PlaylistSetQuery = {
   refresh: { every: "weekly", days: [0], dayOfMonth: 1, hour: 6, minute: 0, timeZone: "UTC" },
   onRefresh: { mode: "replace", keep: 8 },
   outside: { mode: "library", share: 20, expireWeeks: null },
-  allow: [],
 };
 
 export const NEW_WIDGET_DRAFT: WidgetDraft = {

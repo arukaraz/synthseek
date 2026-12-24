@@ -10,8 +10,9 @@ import { useBoardDevice } from "@hooks/ui/board/useBoardDevice";
 
 import { boardListsOf, customStatusOf, customWidgetsById } from "../ExploreBoard/helpers";
 import { BoardSettingsForm } from "./BoardSettingsForm";
+import type { BoardSettingsEditorProps } from "./types";
 
-export function BoardSettingsEditor() {
+export function BoardSettingsEditor({ managingWidgets, onWidgetsClose }: BoardSettingsEditorProps) {
   const device = useBoardDevice();
   const { data, isLoading } = useBoardLayout();
   const appearance = useBoardAppearance();
@@ -28,6 +29,8 @@ export function BoardSettingsEditor() {
       appearance={appearance.data}
       custom={custom}
       customStatus={customStatusOf(myWidgets)}
+      managingWidgets={managingWidgets}
+      onWidgetsClose={onWidgetsClose}
     />
   );
 }

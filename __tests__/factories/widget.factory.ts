@@ -5,6 +5,7 @@ import type {
   RecipeWidgetResult,
   SetListResult,
   RecapWidgetResult,
+  SetGrammar,
   WidgetCatalog,
   WidgetDocument,
   WidgetGrammar,
@@ -183,6 +184,47 @@ export function createDailySeries(from: string, values: readonly number[]): Reci
     const day = new Date(start.getTime() + index * 86_400_000);
     return { key: day.toISOString().slice(0, 10), value, prev: null };
   });
+}
+
+export function createSetGrammar(): SetGrammar {
+  return {
+    origins: [
+      { key: "onRepeat", param: "none" },
+      { key: "genre", param: "genre" },
+      { key: "playlist", param: "playlist" },
+      { key: "taste", param: "taste" },
+    ],
+    moods: ["energetic", "calm", "aggressive", "party", "danceable", "happy", "sad", "instrumental"],
+    scenarios: ["focus", "workout", "sleep", "dinner"],
+    ruleFields: ["plays", "genre", "rating"],
+    dials: ["safe", "balanced", "deep"],
+    orders: ["shuffle", "plays", "added"],
+    cadences: ["daily", "weekly", "biweekly", "monthly", "manual"],
+    refreshModes: ["replace", "dated", "delete"],
+    outsideModes: ["library", "suggest", "download"],
+    limits: {
+      slotsMax: 6,
+      tracksMin: 5,
+      tracksMax: 60,
+      tracksDefault: 40,
+      minutesMin: 15,
+      minutesMax: 360,
+      minutesDefault: 150,
+      capMax: 20,
+      keepMax: 30,
+      shareMin: 5,
+      shareMax: 60,
+      expireWeeksMax: 52,
+      expireWeeksDefault: 4,
+      windowDaysMax: 3650,
+      dayOfMonthMax: 28,
+      nameMax: 60,
+      tasteGroupsMax: 6,
+      neverMax: 500,
+      neverRatingMax: 4,
+      keepRatingDefault: 1,
+    },
+  };
 }
 
 export function createWidgetPreset(overrides: Partial<WidgetPreset> = {}): WidgetPreset {

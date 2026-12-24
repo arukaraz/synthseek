@@ -56,7 +56,15 @@ import { WidgetGalleryCard } from "../WidgetGallery/WidgetGalleryCard";
 import { neverIncludeSlot } from "./styles";
 import type { WidgetsSectionProps } from "./types";
 
-export function WidgetsSection({ draft, gallery, filters, onFiltersChange, onImport }: WidgetsSectionProps) {
+export function WidgetsSection({
+  draft,
+  gallery,
+  filters,
+  onFiltersChange,
+  onImport,
+  onWidgetDeleted,
+  customAddHidden,
+}: WidgetsSectionProps) {
   const { t } = useTranslation(["discover", "widgets"]);
   const myWidgets = useMyWidgets();
   const lists = draft.draft;
@@ -178,7 +186,7 @@ export function WidgetsSection({ draft, gallery, filters, onFiltersChange, onImp
               <MyWidgetsPanel
                 widgets={myWidgets.data}
                 lists={lists}
-                onAddCustom={draft.addCustom}
+                onAddCustom={customAddHidden ? null : draft.addCustom}
                 onEdit={(widget) => gallery.open(draftOf(widget), widget.id, "mine")}
                 onCreate={(kind) =>
                   gallery.open(
@@ -192,7 +200,10 @@ export function WidgetsSection({ draft, gallery, filters, onFiltersChange, onImp
                   )
                 }
                 onImport={onImport}
-                onDeleted={draft.dropCustom}
+                onDeleted={(widgetId) => {
+                  draft.dropCustom(widgetId);
+                  onWidgetDeleted?.(widgetId);
+                }}
               />
               <div className={neverIncludeSlot()}>
                 <NeverIncludeCard />

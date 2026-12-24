@@ -30,6 +30,7 @@ function createTrack(overrides?: Partial<TracklistTrack>): TracklistTrack {
 
 const auth = vi.hoisted(() => ({ role: "admin" }));
 
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
 vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ currentUser: { role: auth.role } }),
 }));

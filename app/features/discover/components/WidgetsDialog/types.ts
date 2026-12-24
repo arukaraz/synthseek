@@ -7,11 +7,17 @@ import type { BoardBackground, BoardCustomWidgets, BoardSave, WidgetsDialogOpeni
 import type { GalleryFilters, GalleryMode } from "../WidgetGallery/types";
 import type { WorkshopOpening } from "../WidgetWorkshop/types";
 
-export interface WidgetsDialogProps {
+export interface WidgetsDialogBoard {
   lists: BoardLists;
-  opening: WidgetsDialogOpening;
   custom: BoardCustomWidgets;
   onSave: (save: BoardSave) => void;
+  onWidgetDeleted?: (widgetId: string) => void;
+  customAddHidden?: boolean;
+}
+
+export interface WidgetsDialogProps {
+  opening: WidgetsDialogOpening;
+  board: WidgetsDialogBoard | null;
   onClose: () => void;
 }
 
@@ -62,4 +68,6 @@ export interface WidgetsSectionProps {
   filters: GalleryFilters;
   onFiltersChange: (filters: GalleryFilters) => void;
   onImport: () => void;
+  onWidgetDeleted?: (widgetId: string) => void;
+  customAddHidden?: boolean;
 }

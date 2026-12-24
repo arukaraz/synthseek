@@ -53,7 +53,9 @@ export function SmartListDialog({ widgetId, slotId, accent, onClose }: SmartList
                   {noteText(entry)}
                 </p>
               ))}
-              {tab === "tracks" ? detail.tracks.map((track) => <SmartTrackRow key={track.id} track={track} />) : null}
+              {tab === "tracks"
+                ? detail.tracks.map((track) => <SmartTrackRow key={track.id} widgetId={widgetId} track={track} />)
+                : null}
               {tab === "tracks" && detail.suggestions.length > 0 ? (
                 <>
                   <span className={sectionLabel()}>{t("smartList.suggestions")}</span>
@@ -68,7 +70,9 @@ export function SmartListDialog({ widgetId, slotId, accent, onClose }: SmartList
               {tab === "removed" && detail.removed.length > 0 ? (
                 <p className={sub()}>{t("smartList.removedHint")}</p>
               ) : null}
-              {tab === "removed" ? detail.removed.map((track) => <SmartTrackRow key={track.id} track={track} />) : null}
+              {tab === "removed"
+                ? detail.removed.map((track) => <SmartTrackRow key={track.id} widgetId={widgetId} track={track} />)
+                : null}
               {tab === "versions" ? <SmartVersions widgetId={widgetId} detail={detail} /> : null}
             </div>
           </>

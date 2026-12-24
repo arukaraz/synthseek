@@ -1,4 +1,4 @@
-import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
+import type { LibraryTrackPageItem } from "@hooks/api/queries/library/types";
 
 import type { LibrarySelection } from "../../hooks/useLibrarySelection";
 import type { LibraryFileActions, LibraryLocalActions } from "../../types";
@@ -12,7 +12,7 @@ interface TrackRowActions {
 }
 
 export interface LibraryTrackRowsProps extends TrackRowActions {
-  items: LibraryTrackItem[];
+  items: LibraryTrackPageItem[];
   total?: number;
   selection: LibrarySelection;
   selecting: boolean;
@@ -20,7 +20,7 @@ export interface LibraryTrackRowsProps extends TrackRowActions {
 }
 
 export interface LibraryTrackRowProps extends TrackRowActions {
-  item: LibraryTrackItem;
+  item: LibraryTrackPageItem;
   selecting: boolean;
   selected: boolean;
   onToggle: () => void;

@@ -295,6 +295,7 @@ export const LIVE_LOCKED_MENU_ENTRIES: ReadonlySet<string> = new Set([
   "queue",
   "lyrics",
   "radio",
+  "rating",
   "shuffle",
   "repeat",
   "devices",

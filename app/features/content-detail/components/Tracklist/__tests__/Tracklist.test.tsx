@@ -28,6 +28,7 @@ vi.mock("@hooks/ui/player", () => ({
   useQueuePresence: () => () => player.presence,
   usePlayerResumableHere: () => player.resumableHere,
 }));
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
 vi.mock("@hooks/ui/player/stageOnPhone", () => ({
   onPhoneLayout: () => !media.wide,
   revealStageOnPhone: stage.openStage,

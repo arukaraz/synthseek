@@ -268,7 +268,8 @@
     },
     "board": {
       "title": "Tableau",
-      "description": "Organisez les deux dispositions, définissez l'apparence du tableau et importez ou exportez des modèles. Enregistré dans votre compte quand vous appuyez sur Enregistrer."
+      "description": "Organisez les deux dispositions, définissez l'apparence du tableau et importez ou exportez des modèles. Enregistré dans votre compte quand vous appuyez sur Enregistrer.",
+      "manageWidgets": "Gérer les widgets"
     }
   },
   "header": {
@@ -1437,6 +1438,30 @@
         "linkUnreachable": "{{server}} est injoignable",
         "unauthorized": "Le serveur n'accepte plus ce lien. Liez-le à nouveau.",
         "unreachable": "Le serveur était injoignable la dernière fois. Une nouvelle tentative aura lieu à votre prochaine écoute."
+      },
+      "ratingSync": {
+        "label": "Synchroniser mes notes avec {{server}}",
+        "off": "Désactivé. Les notes restent là où vous les donnez.",
+        "on": "Les notes que vous donnez ici apparaissent dans {{server}}, et celles que vous donnez dans {{server}} apparaissent ici.",
+        "preview": {
+          "region": "Avant la synchronisation des notes avec {{server}}",
+          "title": "Avant de commencer",
+          "theirs_one": "<value>{{count}}</value> titre noté dans {{server}} reçoit cette note ici.",
+          "theirs_other": "<value>{{count}}</value> titres notés dans {{server}} reçoivent cette note ici.",
+          "ours_one": "<value>{{count}}</value> titre noté ici reçoit cette note dans {{server}}.",
+          "ours_other": "<value>{{count}}</value> titres notés ici reçoivent cette note dans {{server}}.",
+          "conflicts_one": "<value>{{count}}</value> titre a une note différente de chaque côté : celle d'ici est gardée et envoyée à {{server}}.",
+          "conflicts_other": "<value>{{count}}</value> titres ont une note différente de chaque côté : celle d'ici est gardée et envoyée à {{server}}.",
+          "noConflicts": "Aucun titre n'a une note différente de chaque côté.",
+          "noRemoval": "Aucune note n'est supprimée, ni ici ni dans {{server}}.",
+          "likes": "{{server}} marque comme aimé un titre noté 4 étoiles ou plus : ces titres y apparaîtront donc aussi comme aimés.",
+          "cancel": "Annuler",
+          "turnOn": "Activer",
+          "notConnected": "Liez à nouveau {{server}} pour synchroniser vos notes.",
+          "unauthorized": "{{server}} n'accepte plus ce lien. Liez-le à nouveau.",
+          "unreachable": "{{server}} est injoignable. Réessayez plus tard.",
+          "failed": "Impossible de vérifier vos notes. Réessayez plus tard."
+        }
       }
     },
     "listening": {
@@ -1870,6 +1895,10 @@
       "ytdlp-update": {
         "name": "Mise à jour de yt-dlp",
         "description": "Met à jour yt-dlp, l'outil qui télécharge depuis YouTube et SoundCloud, au démarrage de Synthseek et selon sa planification, sans redémarrer l'application. Attend la fin des téléchargements en cours et tente de remettre la version précédente si la nouvelle ne démarre pas."
+      },
+      "rating-sync": {
+        "name": "Synchronisation des notes",
+        "description": "Garde vos notes identiques ici et sur les serveurs multimédias où vous l'avez activée."
       }
     }
   },
@@ -2123,6 +2152,9 @@
       "empty": "Aucun réglage ne correspond. Essayez clé, délai, quota ou Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
+        "plexRatingSync": "Synchroniser mes notes avec Plex",
+        "navidromeRatingSync": "Synchroniser mes notes avec Navidrome",
+        "jellyfinRatingSync": "Synchroniser mes notes avec Jellyfin",
         "navidromeAccount": "Compte Navidrome",
         "jellyfinAccount": "Compte Jellyfin",
         "signInAccounts": "Comptes de connexion",

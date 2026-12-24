@@ -89,10 +89,8 @@ export function ExploreBoard() {
       </p>
       {editor.widgets ? (
         <WidgetsDialog
-          lists={lists}
           opening={editor.widgets}
-          custom={custom}
-          onSave={editor.saveBoard}
+          board={{ lists, custom, onSave: editor.saveBoard }}
           onClose={editor.closeWidgets}
         />
       ) : null}

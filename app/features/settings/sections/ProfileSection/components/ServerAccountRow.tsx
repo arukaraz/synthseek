@@ -24,6 +24,7 @@ import {
   listeningTokenRow,
 } from "../styles";
 import type { ServerAccountRowProps } from "../types";
+import { RatingSyncRow } from "./RatingSyncRow";
 
 export function ServerAccountRow({ account }: ServerAccountRowProps) {
   const { t } = useTranslation("settings");
@@ -82,6 +83,7 @@ export function ServerAccountRow({ account }: ServerAccountRowProps) {
               aria-label={t("profile.connected.server.reporting", { server: name })}
             />
           </div>
+          <RatingSyncRow server={server} enabled={account.syncRatings} />
         </div>
       ) : (
         <div className={listeningPanel()}>

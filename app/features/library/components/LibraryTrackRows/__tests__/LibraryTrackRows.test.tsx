@@ -1,21 +1,23 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
+import type { LibraryTrackPageItem } from "@hooks/api/queries/library/types";
 import { expectNoAxeViolations } from "@test/a11y/axe";
 import { renderWithProviders, screen, within } from "@test/test-utils";
 
 import { useLibrarySelection } from "../../../hooks/useLibrarySelection";
 import { LibraryTrackRows } from "../LibraryTrackRows";
 
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
+
 vi.mock("../../LibraryTable/cells/TrackActionsCell", () => ({
-  TrackActionsCell: ({ item }: { item: LibraryTrackItem }) => (
+  TrackActionsCell: ({ item }: { item: LibraryTrackPageItem }) => (
     <button type="button" aria-label={`More actions for ${item.title}`}>
       More
     </button>
   ),
 }));
 
-function createTrack(id: string, title: string, playable = true): LibraryTrackItem {
+function createTrack(id: string, title: string, playable = true): LibraryTrackPageItem {
   return {
     id,
     external_id: `ext-${id}`,
@@ -45,6 +47,8 @@ function createTrack(id: string, title: string, playable = true): LibraryTrackIt
     libraryPath: null,
     created_at: new Date("2024-01-01T00:00:00.000Z"),
     completed_at: null,
+    plays: 0,
+    rating: null,
   };
 }
 
@@ -54,7 +58,7 @@ interface HarnessProps {
   total?: number;
   selecting?: boolean;
   onPlay?: (trackId: string) => void;
-  items?: LibraryTrackItem[];
+  items?: LibraryTrackPageItem[];
 }
 
 function Harness({ total, selecting = false, onPlay = vi.fn(), items = ITEMS }: HarnessProps) {
@@ -112,6 +116,7 @@ describe("LibraryTrackRows structure", () => {
 
     expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual([
       "Play Digital Love",
+      "Not rated. Rate Digital Love",
       "More actions for Digital Love",
     ]);
   });

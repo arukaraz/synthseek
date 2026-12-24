@@ -30,7 +30,7 @@ import {
 } from "./styles";
 import type { PlaylistCardProps } from "./types";
 
-export function PlaylistCard({ item, onOpen, onPlay, onOpenWorkshop, chrome = "overlay" }: PlaylistCardProps) {
+export function PlaylistCard({ item, onOpen, onPlay, onOpenWorkshop, onClone, chrome = "overlay" }: PlaylistCardProps) {
   const { t } = useTranslation("library");
   const { t: tDetail } = useTranslation("contentDetail");
   const position = useListPosition();
@@ -92,7 +92,7 @@ export function PlaylistCard({ item, onOpen, onPlay, onOpenWorkshop, chrome = "o
           <p className={cardMeta()}>{t("page.counts.tracks", { count: item.total_tracks })}</p>
         </div>
         <div className={cardSideColumn()}>
-          <PlaylistCardMenu item={item} onOpenWorkshop={onOpenWorkshop} />
+          <PlaylistCardMenu item={item} onOpenWorkshop={onOpenWorkshop} onClone={onClone} />
           <PlaylistVisibilityMark visibility={item.visibility} />
         </div>
       </div>

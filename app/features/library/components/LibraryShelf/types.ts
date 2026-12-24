@@ -18,6 +18,7 @@ export interface ShelfTitleBarProps {
   total: number;
   collapsed: boolean;
   onAddStation?: () => void;
+  onNewPlaylist?: () => void;
 }
 
 export interface ShelfViewPillsProps {

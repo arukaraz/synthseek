@@ -93,6 +93,7 @@ export function liveViewOf({
     },
     sourceOptions: [],
     favorite: false,
+    rating: null,
     chainVisible: session.chainVisible,
     devicesOpen: false,
     settingsOpen: session.settingsOpen,

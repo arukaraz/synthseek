@@ -16,9 +16,12 @@ import { customizedDraftOf, draftOf, presetFor } from "../components/WidgetGalle
 import type { GalleryMode } from "../components/WidgetGallery/types";
 import type { WorkshopOpening } from "../components/WidgetWorkshop/types";
 
-export function useGalleryWorkshop(target: BoardGalleryTarget | null): GalleryWorkshop {
+export function useGalleryWorkshop(
+  target: BoardGalleryTarget | null,
+  initialMode: GalleryMode = "widgets"
+): GalleryWorkshop {
   const { t } = useTranslation("discover");
-  const [mode, setMode] = useState<GalleryMode>("widgets");
+  const [mode, setMode] = useState<GalleryMode>(initialMode);
   const [opening, setOpening] = useState<WorkshopOpening | null>(null);
   const [returnTo, setReturnTo] = useState<GalleryMode>("mine");
   const [pendingTarget, setPendingTarget] = useState(target);

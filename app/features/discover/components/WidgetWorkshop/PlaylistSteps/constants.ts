@@ -17,6 +17,12 @@ export const WEEK_DAYS: readonly number[] = [0, 1, 2, 3, 4, 5, 6];
 
 export const WEEKDAY_REFERENCE_MONDAY = new Date(2024, 0, 1);
 
+export const KEEP_RATING_ANY = 1;
+
+export const KEEP_RATING_CHOICES = [KEEP_RATING_ANY, 2, 3, 4, 5] as const;
+
+export const ONE_LIST_CHIPS = ["onRepeat", "rediscover", "forgotten", "deepCuts", "top", "unplayed", "added"] as const;
+
 export const SCENE_CHOICES = ["focus", "workout", "sleep", "dinner"] as const;
 
 export const MINUTE_CHARS = 2;

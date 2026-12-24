@@ -30,6 +30,13 @@ const saveOrder = vi.fn(
       orderSaves.push(resolve);
     })
 );
+vi.mock("@hooks/api/mutations/playlists/useAddSuggestedTrack", () => ({
+  useAddSuggestedTrack: () => ({ add: vi.fn(), pendingId: null }),
+}));
+vi.mock("../ManualSearch", () => ({ ManualSearch: () => <div>manual-search</div> }));
+vi.mock("../SmartPlaylistWorkshop", () => ({
+  SmartPlaylistWorkshop: ({ smart }: { smart: { kind: string } }) => <div>smart-workshop-{smart.kind}</div>,
+}));
 vi.mock("@hooks/api/mutations/playlists/useReorderPlaylistTracks", () => ({
   useReorderPlaylistTracks: () => saveOrder,
 }));
@@ -108,6 +115,9 @@ function loaded(overrides?: Record<string, unknown>) {
       syncEnabled: false,
       nameLock: null,
       tracksLock: null,
+      smart: null,
+      description: null,
+      editLimits: { nameChars: 200, descriptionChars: 300, coverBytes: 4096, coverTypes: [], fileChars: 64 },
       libraryTrackCount: 2,
       tracks: [track(1, "req-1"), track(2, "req-2"), track(3, null)],
       ...overrides,
@@ -261,6 +271,14 @@ describe("PlaylistWorkshop", () => {
     playlistDetail.mockReturnValue({ isError: false, data: undefined });
     workshop();
     expect(screen.getByRole("heading", { name: "Road Trip" })).toBeInTheDocument();
+    expect(screen.queryByTestId("tracks")).not.toBeInTheDocument();
+  });
+
+  it("opens the smart workshop for a playlist with a rule, and the track list otherwise", () => {
+    playlistDetail.mockReturnValue(loaded({ smart: { kind: "set" }, tracksLock: "rule" }));
+    workshop();
+
+    expect(screen.getByText("smart-workshop-set")).toBeInTheDocument();
     expect(screen.queryByTestId("tracks")).not.toBeInTheDocument();
   });
 

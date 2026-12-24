@@ -2,11 +2,10 @@
 
 import { DeletePlaylistDialog } from "@components/DeletePlaylistDialog";
 import { RenamePlaylistDialog } from "@components/RenamePlaylistDialog";
-import { SmartRuleDialog } from "@features/discover";
 import { useSetPlaylistVisibility } from "@hooks/api/mutations/playlists/useSetPlaylistVisibility";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 import { isOwnerOrAdminFE } from "@utils/authorization";
-import { Lock, Pencil, Trash2, Users, WandSparkles, Wrench } from "lucide-react";
+import { Copy, Lock, Pencil, Trash2, Users, Wrench } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -16,11 +15,10 @@ import { shieldOwnClick } from "./helpers";
 import { cardInlineKebab } from "./styles";
 import type { PlaylistCardMenuProps } from "./types";
 
-export function PlaylistCardMenu({ item, onOpenWorkshop }: PlaylistCardMenuProps) {
+export function PlaylistCardMenu({ item, onOpenWorkshop, onClone }: PlaylistCardMenuProps) {
   const { t } = useTranslation("library");
   const [renameOpen, setRenameOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [ruleOpen, setRuleOpen] = useState(false);
 
   const { currentUser } = useAuthContext();
   const setVisibility = useSetPlaylistVisibility();
@@ -48,16 +46,6 @@ export function PlaylistCardMenu({ item, onOpenWorkshop }: PlaylistCardMenuProps
       onSelect: () => setRenameOpen(true),
       disabled: !canEdit,
     },
-    ...(item.smart
-      ? [
-          {
-            key: "rule",
-            icon: WandSparkles,
-            label: t("playlists.actions.editRule"),
-            onSelect: () => setRuleOpen(true),
-          },
-        ]
-      : []),
     {
       key: "visibility",
       icon: isPrivate ? Users : Lock,
@@ -66,6 +54,7 @@ export function PlaylistCardMenu({ item, onOpenWorkshop }: PlaylistCardMenuProps
       disabled: !canShare,
       hint: canShare ? undefined : t("playlists.actions.ownerOnly"),
     },
+    ...(onClone ? [{ key: "clone", icon: Copy, label: t("playlists.actions.clone"), onSelect: onClone }] : []),
     {
       key: "delete",
       icon: Trash2,
@@ -90,7 +79,6 @@ export function PlaylistCardMenu({ item, onOpenWorkshop }: PlaylistCardMenuProps
         currentName={item.name}
       />
       <DeletePlaylistDialog open={deleteOpen} onOpenChange={setDeleteOpen} playlistId={item.id} />
-      {ruleOpen ? <SmartRuleDialog open={ruleOpen} onOpenChange={setRuleOpen} playlistId={item.id} /> : null}
     </div>
   );
 }

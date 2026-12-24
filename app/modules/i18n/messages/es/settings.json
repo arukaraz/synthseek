@@ -271,7 +271,8 @@
     },
     "board": {
       "title": "Tablero",
-      "description": "Organiza ambas disposiciones, define el aspecto del tablero e importa o exporta plantillas. Se guarda en tu cuenta al pulsar Guardar."
+      "description": "Organiza ambas disposiciones, define el aspecto del tablero e importa o exporta plantillas. Se guarda en tu cuenta al pulsar Guardar.",
+      "manageWidgets": "Administrar widgets"
     }
   },
   "header": {
@@ -1440,6 +1441,30 @@
         "linkUnreachable": "No se pudo contactar con {{server}}",
         "unauthorized": "El servidor ya no acepta este vínculo. Vuelve a vincularlo.",
         "unreachable": "No se pudo contactar con el servidor la última vez. Lo volverá a intentar con tu próxima escucha."
+      },
+      "ratingSync": {
+        "label": "Sincronizar mis calificaciones con {{server}}",
+        "off": "Apagado. Las calificaciones se quedan donde las pones.",
+        "on": "Las calificaciones que pones aquí aparecen en {{server}}, y las que pones en {{server}} aparecen aquí.",
+        "preview": {
+          "region": "Antes de sincronizar calificaciones con {{server}}",
+          "title": "Antes de empezar",
+          "theirs_one": "<value>{{count}}</value> pista que calificaste en {{server}} recibe esa calificación aquí.",
+          "theirs_other": "<value>{{count}}</value> pistas que calificaste en {{server}} reciben esa calificación aquí.",
+          "ours_one": "<value>{{count}}</value> pista que calificaste aquí recibe esa calificación en {{server}}.",
+          "ours_other": "<value>{{count}}</value> pistas que calificaste aquí reciben esa calificación en {{server}}.",
+          "conflicts_one": "<value>{{count}}</value> pista tiene una calificación distinta en cada lado: se queda la de aquí y va a {{server}}.",
+          "conflicts_other": "<value>{{count}}</value> pistas tienen una calificación distinta en cada lado: se queda la de aquí y va a {{server}}.",
+          "noConflicts": "Ninguna pista tiene una calificación distinta en cada lado.",
+          "noRemoval": "No se quita ninguna calificación, ni aquí ni en {{server}}.",
+          "likes": "{{server}} marca como gustada una pista con 4 estrellas o más, así que esas pistas también aparecerán como gustadas allí.",
+          "cancel": "Cancelar",
+          "turnOn": "Activar",
+          "notConnected": "Vuelve a vincular {{server}} para sincronizar tus calificaciones.",
+          "unauthorized": "{{server}} ya no acepta este vínculo. Vuelve a vincularlo.",
+          "unreachable": "No se pudo contactar con {{server}}. Inténtalo más tarde.",
+          "failed": "No se pudieron revisar tus calificaciones. Inténtalo más tarde."
+        }
       }
     },
     "listening": {
@@ -1873,6 +1898,10 @@
       "ytdlp-update": {
         "name": "Actualización de yt-dlp",
         "description": "Actualiza yt-dlp, la herramienta que descarga de YouTube y SoundCloud, al arrancar Synthseek y según su horario, sin reiniciar la app. Espera a que terminen las descargas en curso e intenta volver a poner la versión anterior si la nueva no arranca."
+      },
+      "rating-sync": {
+        "name": "Sincronización de calificaciones",
+        "description": "Mantiene tus estrellas iguales aquí y en los servidores de medios donde la activaste."
       }
     }
   },
@@ -2126,6 +2155,9 @@
       "empty": "Ningún ajuste coincide. Prueba con clave, tiempo, cuota o Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
+        "plexRatingSync": "Sincronizar mis calificaciones con Plex",
+        "navidromeRatingSync": "Sincronizar mis calificaciones con Navidrome",
+        "jellyfinRatingSync": "Sincronizar mis calificaciones con Jellyfin",
         "navidromeAccount": "Cuenta de Navidrome",
         "jellyfinAccount": "Cuenta de Jellyfin",
         "signInAccounts": "Cuentas para entrar",

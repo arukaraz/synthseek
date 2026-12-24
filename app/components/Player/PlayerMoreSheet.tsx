@@ -23,6 +23,7 @@ import {
   panelAnchor,
   panelSurface,
 } from "./styles";
+import { SheetRating } from "./SheetRating";
 import type { PlayerMoreSheetProps } from "./types";
 
 export function PlayerMoreSheet({ title, groups, onClose }: PlayerMoreSheetProps) {
@@ -56,6 +57,17 @@ export function PlayerMoreSheet({ title, groups, onClose }: PlayerMoreSheetProps
                     const state = entry.state ? (
                       <span className={menuState({ tone: entry.state.tone })}>{entry.state.text}</span>
                     ) : null;
+                    if (entry.kind === "rating") {
+                      return (
+                        <SheetRating
+                          key={entry.key}
+                          title={entry.title}
+                          label={entry.label}
+                          rating={entry.rating}
+                          onRate={entry.onRate}
+                        />
+                      );
+                    }
                     return entry.kind === "toggle" ? (
                       <button
                         key={entry.key}

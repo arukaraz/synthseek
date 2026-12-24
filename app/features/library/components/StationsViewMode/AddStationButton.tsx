@@ -9,9 +9,9 @@ import { useTranslation } from "react-i18next";
 import { addStationIconTrigger, addStationTrigger } from "./styles";
 import type { AddStationButtonProps } from "./types";
 
-export function AddStationButton({ appearance = "button", onClick }: AddStationButtonProps) {
+export function AddStationButton({ appearance = "button", label: custom, onClick }: AddStationButtonProps) {
   const { t } = useTranslation("library");
-  const label = t("stations.add.button");
+  const label = custom ?? t("stations.add.button");
 
   if (appearance === "icon") {
     return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { RateName } from "@components/StarRating";
 import { ImagePlaceholder } from "@components/ui/ImagePlaceholder";
 import { artworkImage } from "@utils/artworkProxy";
 import { Music, Play } from "lucide-react";
@@ -15,6 +16,7 @@ import {
   primaryCellText,
   primaryCellTitle,
 } from "../styles";
+import { rateableTrackId } from "./helpers";
 import type { TrackPrimaryCellProps } from "./types";
 
 export function TrackPrimaryCell({ item, onPlay }: TrackPrimaryCellProps) {
@@ -43,7 +45,9 @@ export function TrackPrimaryCell({ item, onPlay }: TrackPrimaryCellProps) {
         ) : null}
       </div>
       <div className={primaryCellText()}>
-        <p className={primaryCellTitle()}>{item.title}</p>
+        <RateName trackId={rateableTrackId(item)} title={item.title} rating={item.rating}>
+          <p className={primaryCellTitle()}>{item.title}</p>
+        </RateName>
         {item.local ? (
           <p className={primaryCellOrigin()}>
             <OriginChip source={item.source} />

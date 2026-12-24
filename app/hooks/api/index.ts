@@ -49,6 +49,8 @@ export {
   useListeningNow,
   usePlaybackSession,
   usePlaybackSourceAccounts,
+  useRatingSyncPreview,
+  useTrackRatings,
 } from "./queries/playback";
 export {
   useDeviceHeartbeat,
@@ -63,6 +65,9 @@ export {
   useSendPlayerCommand,
   useSetFavoriteTrack,
   useSetSourceReporting,
+  useSetRatingSync,
+  useSetTrackRating,
+  useShownRating,
   useTrackSilenceFetcher,
   useUnlinkSourceAccount,
 } from "./mutations/playback";

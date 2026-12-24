@@ -4,24 +4,25 @@ import i18n from "@locale";
 import { errorToast } from "@modules/errors";
 import { trpc } from "@utils/trpc";
 
-function useVetoInvalidation() {
-  const utils = trpc.useUtils();
-  return () => {
-    void utils.widgets.veto.invalidate();
-    void utils.widgets.vetoTracks.invalidate();
-  };
-}
-
 export function useSaveVeto() {
-  const invalidate = useVetoInvalidation();
+  const utils = trpc.useUtils();
   return trpc.widgets.saveVeto.useMutation({
-    onSuccess: invalidate,
+    onSuccess: () => void utils.widgets.veto.invalidate(),
     onError: (error) => errorToast(error, "widgets.vetoFailed"),
   });
 }
 
+function useNeverInvalidation() {
+  const utils = trpc.useUtils();
+  return () => {
+    void utils.widgets.data.invalidate();
+    void utils.widgets.setList.invalidate();
+    void utils.widgets.list.invalidate();
+  };
+}
+
 export function useBanTrack() {
-  const invalidate = useVetoInvalidation();
+  const invalidate = useNeverInvalidation();
   return trpc.widgets.banTrack.useMutation({
     onSuccess: () => {
       invalidate();
@@ -32,7 +33,7 @@ export function useBanTrack() {
 }
 
 export function useBanArtist() {
-  const invalidate = useVetoInvalidation();
+  const invalidate = useNeverInvalidation();
   return trpc.widgets.banArtist.useMutation({
     onSuccess: (_, { artist }) => {
       invalidate();

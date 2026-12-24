@@ -31,6 +31,7 @@ export {
   createFeedEventRow,
   createFeedTrackResult,
   createFeedTrackRow,
+  createSetGrammar,
   createSetList,
   createSetResult,
   createTrackResult,

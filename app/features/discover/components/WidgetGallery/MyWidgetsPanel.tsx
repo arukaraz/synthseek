@@ -38,8 +38,8 @@ export function MyWidgetsPanel({
           <MyWidgetCard
             key={widget.id}
             widget={widget}
-            free={layoutPlacementOf((list) => customTilesOf(lists[list], widget.id) > 0).free}
-            onAdd={(targets) => onAddCustom(widget, targets)}
+            free={onAddCustom ? layoutPlacementOf((list) => customTilesOf(lists[list], widget.id) > 0).free : null}
+            onAdd={(targets) => onAddCustom?.(widget, targets)}
             onEdit={() => onEdit(widget)}
             onDuplicate={() => {
               const name = t("mine.copyName", { name: widget.meta.name });

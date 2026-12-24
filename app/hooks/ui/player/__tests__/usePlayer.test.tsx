@@ -20,6 +20,8 @@ vi.mock("@components/Player", async () => {
 });
 
 const api = vi.hoisted(() => ({
+  ratings: {} as Record<string, number>,
+  rate: vi.fn(),
   favorites: [] as string[],
   connections: [] as ListeningConnectionStatus[],
   lyrics: { data: undefined as unknown, isLoading: false, isError: false, error: null as unknown },
@@ -60,6 +62,9 @@ vi.mock("../useStartRadio", () => ({ useStartRadio: () => api.startStation }));
 vi.mock("@hooks/api", () => ({
   useRadioTracksFetcher: () => api.fetchRadio,
   useTrackSilenceFetcher: () => api.fetchSilence,
+  useTrackRatings: () => ({ data: api.ratings }),
+  useSetTrackRating: () => ({ mutate: api.rate }),
+  useShownRating: (_trackId: string | null, stored: number | null) => stored,
   useFavoriteTracks: () => ({ data: api.favorites }),
   useListeningConnections: () => ({ data: api.connections }),
   useSetFavoriteTrack: () => ({
@@ -342,6 +347,7 @@ beforeEach(() => {
   api.lyrics = { data: undefined, isLoading: false, isError: false, error: null };
   api.favoritePending = false;
   api.favoriteVariables = undefined;
+  api.ratings = {};
   api.scrobblePending = false;
   api.scrobbleVariables = undefined;
   api.upgradePending = false;
@@ -792,6 +798,24 @@ describe("usePlayer favourites", () => {
     result.current.actions.toggleFavorite();
 
     expect(api.setFavorite).not.toHaveBeenCalled();
+  });
+});
+
+describe("usePlayer ratings", () => {
+  it("shows the stored rating of the playing track", () => {
+    api.ratings = { t1: 4 };
+
+    const { result } = renderHook(() => usePlayer());
+
+    expect(result.current.view?.rating).toBe(4);
+  });
+
+  it("sends a rating for the playing track", () => {
+    const { result } = renderHook(() => usePlayer());
+
+    result.current.actions.setRating(3);
+
+    expect(api.rate).toHaveBeenCalledWith({ trackId: "t1", rating: 3 });
   });
 });
 

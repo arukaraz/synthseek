@@ -18,6 +18,7 @@ import { useMediaQuery } from "@hooks/ui/useMediaQuery";
 
 import { STAGE_WIDE_QUERY } from "./constants";
 import { keepMenuOpen, labelled } from "./helpers";
+import { MenuRating } from "./MenuRating";
 import { moreMenuGroups } from "./moreMenu";
 import { PlayerMoreSheet } from "./PlayerMoreSheet";
 import { iconButton, menuState, moreBadge, moreMenuIcon, moreTrigger, moreTriggerIcon } from "./styles";
@@ -68,6 +69,17 @@ export function PlayerMoreMenu({ view, actions, layout = "narrow", compact = fal
               const state = entry.state ? (
                 <span className={menuState({ tone: entry.state.tone })}>{entry.state.text}</span>
               ) : null;
+              if (entry.kind === "rating") {
+                return (
+                  <MenuRating
+                    key={entry.key}
+                    title={entry.title}
+                    label={entry.label}
+                    rating={entry.rating}
+                    onRate={entry.onRate}
+                  />
+                );
+              }
               return entry.kind === "toggle" ? (
                 <DropdownMenuCheckboxItem
                   key={entry.key}

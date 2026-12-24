@@ -4,6 +4,8 @@ import i18n from "@locale";
 import { errorToast } from "@modules/errors";
 import { trpc } from "@utils/trpc";
 
+import { useRefreshRatings } from "../playback/useRefreshRatings";
+
 function useSetInvalidation() {
   const utils = trpc.useUtils();
   return () => {
@@ -35,9 +37,10 @@ export function usePinSetList() {
 export function useRestoreSetVersion() {
   const invalidate = useSetInvalidation();
   return trpc.widgets.restoreSetVersion.useMutation({
-    onSuccess: () => {
+    onSuccess: ({ missing }) => {
       invalidate();
       toast.success(i18n.t("mutations:widgets.setRestored"));
+      if (missing > 0) toast.warning(i18n.t("mutations:widgets.setRestoredMissing", { count: missing }));
     },
     onError: (error) => errorToast(error, "widgets.setRestoreFailed"),
   });
@@ -56,8 +59,12 @@ export function useSaveSetCopy() {
 
 export function useRateTrack() {
   const invalidate = useSetInvalidation();
+  const refreshRatings = useRefreshRatings();
   return trpc.widgets.rateTrack.useMutation({
-    onSuccess: invalidate,
+    onSuccess: () => {
+      invalidate();
+      void refreshRatings();
+    },
     onError: (error) => errorToast(error, "widgets.setRateFailed"),
   });
 }

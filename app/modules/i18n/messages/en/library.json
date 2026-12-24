@@ -772,6 +772,7 @@
     "confirm": "Use this edition"
   },
   "playlists": {
+    "new": "New playlist",
     "smartOrigin": "Smart · {{origin}}",
     "privateOrigin": "Private · {{origin}}",
     "visibility": {
@@ -781,7 +782,7 @@
     "actions": {
       "workshop": "Open in Workshop",
       "rename": "Rename",
-      "editRule": "Edit rule",
+      "clone": "Clone",
       "makePrivate": "Make private",
       "makeShared": "Share with everyone",
       "ownerOnly": "Only its owner or an administrator can change this",

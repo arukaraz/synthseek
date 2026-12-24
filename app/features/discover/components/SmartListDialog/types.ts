@@ -15,6 +15,7 @@ export interface SmartListHeaderProps {
 }
 
 export interface SmartTrackRowProps {
+  widgetId: string;
   track: SetTrackRow;
 }
 

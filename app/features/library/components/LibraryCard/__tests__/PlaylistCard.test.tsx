@@ -148,13 +148,24 @@ describe("PlaylistCard", () => {
     expect(screen.getByRole("menuitem", { name: /Delete/i })).not.toHaveAttribute("aria-disabled", "true");
   });
 
-  it("marks a smart playlist and offers its rule only there", async () => {
+  it("marks a smart playlist, with no separate rule action", async () => {
     const { user } = renderWithProviders(<PlaylistCard item={createLibraryPlaylist({ smart: true })} />);
 
     expect(screen.getByText(/^Smart · /)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Playlist actions for Road Trip/i }));
-    expect(screen.getByRole("menuitem", { name: "Edit rule" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Edit rule" })).not.toBeInTheDocument();
     expect(screen.getByRole("menuitem", { name: /Rename/i })).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("offers Clone right under the visibility action, only where the screen can clone", async () => {
+    const onClone = vi.fn();
+    const { user } = renderWithProviders(<PlaylistCard item={createLibraryPlaylist()} onClone={onClone} />);
+
+    await user.click(screen.getByRole("button", { name: /Playlist actions for Road Trip/i }));
+    const labels = screen.getAllByRole("menuitem").map((entry) => entry.textContent ?? "");
+    expect(labels.indexOf("Clone")).toBe(labels.findIndex((label) => label.startsWith("Make private")) + 1);
+    await user.click(screen.getByRole("menuitem", { name: "Clone" }));
+    expect(onClone).toHaveBeenCalledTimes(1);
   });
 
   it("marks only a private playlist under its name", () => {

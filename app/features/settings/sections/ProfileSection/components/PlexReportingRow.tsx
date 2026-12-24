@@ -9,6 +9,7 @@ import { usePlaybackSourceAccounts, useSetSourceReporting } from "@hooks/api";
 import { PLEX_SOURCE_KEY, REPORT_FAILURE_KEYS } from "../constants";
 import { listeningFailure, listeningPanel, listeningToggleLabel, listeningToggleRow } from "../styles";
 import type { PlexReportingRowProps } from "../types";
+import { RatingSyncRow } from "./RatingSyncRow";
 
 export function PlexReportingRow({ onRelink, relinking }: PlexReportingRowProps) {
   const { t } = useTranslation("settings");
@@ -47,6 +48,7 @@ export function PlexReportingRow({ onRelink, relinking }: PlexReportingRowProps)
           aria-label={t("profile.connected.plex.reporting.label")}
         />
       </div>
+      <RatingSyncRow server={PLEX_SOURCE_KEY} enabled={plex.syncRatings} />
     </div>
   );
 }

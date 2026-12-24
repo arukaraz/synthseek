@@ -31,6 +31,7 @@ export function WorkshopTrackRow({
   onArtistNavigate,
   onRetry,
   isRetrying,
+  selectable = true,
 }: WorkshopTrackRowProps) {
   const { t } = useTranslation("contentDetail");
   const controls = useDragControls();
@@ -100,18 +101,20 @@ export function WorkshopTrackRow({
       >
         <GripVertical className="size-4" aria-hidden />
       </button>
-      <span
-        className={rowSelect()}
-        onMouseDownCapture={(event) => {
-          if (event.shiftKey) event.preventDefault();
-        }}
-        onClickCapture={(event) => {
-          event.preventDefault();
-          onSelect(event.shiftKey);
-        }}
-      >
-        <Checkbox checked={selected} aria-label={t("workshop.tracks.select", { title: track.title })} />
-      </span>
+      {selectable ? (
+        <span
+          className={rowSelect()}
+          onMouseDownCapture={(event) => {
+            if (event.shiftKey) event.preventDefault();
+          }}
+          onClickCapture={(event) => {
+            event.preventDefault();
+            onSelect(event.shiftKey);
+          }}
+        >
+          <Checkbox checked={selected} aria-label={t("workshop.tracks.select", { title: track.title })} />
+        </span>
+      ) : null}
       {body}
       <button
         type="button"

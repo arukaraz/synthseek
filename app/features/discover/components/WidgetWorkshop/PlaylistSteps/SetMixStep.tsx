@@ -13,9 +13,9 @@ import { stepText } from "../styles";
 import { LENGTH_STEP, MINUTES_STEP } from "./constants";
 import { windowChoiceOf, windowFrom } from "./helpers";
 import { lengthSlider, lengthValue, line, stack } from "./styles";
-import type { SetMix, SetStepProps } from "./types";
+import type { SetMix, SetMixStepProps } from "./types";
 
-export function SetMixStep({ set, grammar, onChange }: SetStepProps) {
+export function SetMixStep({ set, grammar, single, onChange }: SetMixStepProps) {
   const { t } = useTranslation("widgets");
   const { mix } = set;
   const { limits } = grammar;
@@ -26,9 +26,9 @@ export function SetMixStep({ set, grammar, onChange }: SetStepProps) {
     <StepRow label={t("set.mix")} flush>
       <div className={stack()}>
         <div className={line()}>
-          <span className={stepText()}>{t("set.eachList")}</span>
+          <span className={stepText()}>{t(single ? "set.theList" : "set.eachList")}</span>
           <SegmentedControl
-            ariaLabel={t("set.eachList")}
+            ariaLabel={t(single ? "set.theList" : "set.eachList")}
             value={length.by}
             options={[
               { value: "tracks", label: t("set.byTracks") },

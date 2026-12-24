@@ -164,6 +164,14 @@ export interface TapToOpenResult {
   triggerProps: TapToOpenTriggerProps;
 }
 
+export interface UseStarPickingResult {
+  open: boolean;
+  show: () => void;
+  close: (byKeyboard: boolean) => void;
+  containerRef: RefObject<HTMLDivElement | null>;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+}
+
 export interface UseDismissableResult<TElement extends HTMLElement> {
   open: boolean;
   toggle: () => void;

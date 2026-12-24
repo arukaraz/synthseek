@@ -11,12 +11,12 @@ import { defaultRuleFor, ruleText } from "../helpers";
 import { RuleEditor } from "../RuleEditor";
 import { StepRow } from "../StepRow";
 import { ruleMatch, ruleTextButton } from "../styles";
-import type { WhereStepProps } from "../types";
 import { ruleItem, ruleItems, stack, whereHead, whereTools } from "./styles";
+import type { SetWhereStepProps } from "./types";
 
-export function SetWhereStep({ workshop, rules, fields, limits, people, playlists }: WhereStepProps) {
+export function SetWhereStep({ drafting, rules, fields, limits, people, playlists, single }: SetWhereStepProps) {
   const { t } = useTranslation("widgets");
-  const { ruleDraft } = workshop;
+  const { ruleDraft } = drafting;
   const editingIndex = ruleDraft?.target.kind === "edit" ? ruleDraft.target.index : null;
   const [firstField] = fields;
   const clearable = rules.list.length > 0 || ruleDraft !== null;
@@ -28,9 +28,9 @@ export function SetWhereStep({ workshop, rules, fields, limits, people, playlist
       limits={limits}
       people={people}
       playlists={playlists}
-      onChange={workshop.changeRule}
-      onCancel={workshop.closeRule}
-      onCommit={workshop.commitRule}
+      onChange={drafting.changeRule}
+      onCancel={drafting.closeRule}
+      onCommit={drafting.commitRule}
     />
   ) : null;
 
@@ -47,16 +47,16 @@ export function SetWhereStep({ workshop, rules, fields, limits, people, playlist
                 { value: "all", label: t("rules.all") },
                 { value: "any", label: t("rules.any") },
               ]}
-              onChange={workshop.setRuleMode}
+              onChange={drafting.setRuleMode}
             />
-            <span>{t("rules.matchSuffixShared")}</span>
+            <span>{t(single ? "rules.matchSuffix" : "rules.matchSuffixShared")}</span>
           </div>
           <span className={whereTools()}>
             {!ruleDraft && firstField ? (
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => workshop.openRule({ kind: "new" }, defaultRuleFor(firstField))}
+                onClick={() => drafting.openRule({ kind: "new" }, defaultRuleFor(firstField))}
               >
                 <Plus />
                 {t("rules.add")}
@@ -69,7 +69,7 @@ export function SetWhereStep({ workshop, rules, fields, limits, people, playlist
                 animated={false}
                 aria-label={clearLabel}
                 title={clearLabel}
-                onClick={workshop.clearRules}
+                onClick={drafting.clearRules}
               />
             ) : null}
           </span>
@@ -85,7 +85,7 @@ export function SetWhereStep({ workshop, rules, fields, limits, people, playlist
                     type="button"
                     className={ruleTextButton()}
                     aria-label={t("rules.edit", { rule: text })}
-                    onClick={() => workshop.openRule({ kind: "edit", index }, rule)}
+                    onClick={() => drafting.openRule({ kind: "edit", index }, rule)}
                   >
                     {text}
                   </button>
@@ -94,7 +94,7 @@ export function SetWhereStep({ workshop, rules, fields, limits, people, playlist
                     size="sm"
                     animated={false}
                     aria-label={t("rules.remove", { rule: text })}
-                    onClick={() => workshop.removeRule(index)}
+                    onClick={() => drafting.removeRule(index)}
                   />
                 </li>
               );

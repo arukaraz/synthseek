@@ -30,6 +30,7 @@ export interface PlaylistRowIdentityProps {
   onTogglePlay?: () => void;
   onArtistNavigate?: () => void;
   previewSlot?: ReactNode;
+  rateable?: boolean;
 }
 
 export interface PlaylistRowFiguresProps {

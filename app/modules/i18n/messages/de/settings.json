@@ -268,7 +268,8 @@
     },
     "board": {
       "title": "Board",
-      "description": "Ordne beide Anordnungen, lege das Aussehen des Boards fest und importiere oder exportiere Vorlagen. Wird beim Speichern in deinem Konto gesichert."
+      "description": "Ordne beide Anordnungen, lege das Aussehen des Boards fest und importiere oder exportiere Vorlagen. Wird beim Speichern in deinem Konto gesichert.",
+      "manageWidgets": "Widgets verwalten"
     }
   },
   "header": {
@@ -1437,6 +1438,30 @@
         "linkUnreachable": "{{server}} ist nicht erreichbar",
         "unauthorized": "Der Server akzeptiert diese Verknüpfung nicht mehr. Verknüpfe ihn erneut.",
         "unreachable": "Der Server war beim letzten Mal nicht erreichbar. Bei deiner nächsten Wiedergabe wird es erneut versucht."
+      },
+      "ratingSync": {
+        "label": "Meine Bewertungen mit {{server}} synchronisieren",
+        "off": "Aus. Bewertungen bleiben dort, wo du sie vergibst.",
+        "on": "Bewertungen, die du hier vergibst, erscheinen in {{server}}, und die aus {{server}} erscheinen hier.",
+        "preview": {
+          "region": "Bevor Bewertungen mit {{server}} synchronisiert werden",
+          "title": "Bevor es losgeht",
+          "theirs_one": "<value>{{count}}</value> in {{server}} bewerteter Titel erhält diese Bewertung hier.",
+          "theirs_other": "<value>{{count}}</value> in {{server}} bewertete Titel erhalten diese Bewertung hier.",
+          "ours_one": "<value>{{count}}</value> hier bewerteter Titel erhält diese Bewertung in {{server}}.",
+          "ours_other": "<value>{{count}}</value> hier bewertete Titel erhalten diese Bewertung in {{server}}.",
+          "conflicts_one": "<value>{{count}}</value> Titel ist an beiden Orten unterschiedlich bewertet: Die Bewertung von hier bleibt und geht an {{server}}.",
+          "conflicts_other": "<value>{{count}}</value> Titel sind an beiden Orten unterschiedlich bewertet: Die Bewertung von hier bleibt und geht an {{server}}.",
+          "noConflicts": "Kein Titel ist an beiden Orten unterschiedlich bewertet.",
+          "noRemoval": "Es wird keine Bewertung entfernt, weder hier noch in {{server}}.",
+          "likes": "{{server}} markiert Titel ab 4 Sternen als gemocht, deshalb erscheinen diese Titel dort auch als gemocht.",
+          "cancel": "Abbrechen",
+          "turnOn": "Einschalten",
+          "notConnected": "Verknüpfe {{server}} erneut, um deine Bewertungen zu synchronisieren.",
+          "unauthorized": "{{server}} akzeptiert diese Verknüpfung nicht mehr. Verknüpfe ihn erneut.",
+          "unreachable": "{{server}} ist nicht erreichbar. Versuche es später erneut.",
+          "failed": "Deine Bewertungen konnten nicht geprüft werden. Versuche es später erneut."
+        }
       }
     },
     "listening": {
@@ -1870,6 +1895,10 @@
       "ytdlp-update": {
         "name": "yt-dlp-Aktualisierung",
         "description": "Aktualisiert yt-dlp, das Werkzeug für Downloads von YouTube und SoundCloud, beim Start von Synthseek und nach Zeitplan, ohne die App neu zu starten. Es wartet, bis laufende Downloads fertig sind, und versucht, die vorherige Version wiederherzustellen, wenn die neue nicht startet."
+      },
+      "rating-sync": {
+        "name": "Bewertungssynchronisierung",
+        "description": "Hält deine Sternebewertungen hier und auf den Medienservern gleich, für die du sie eingeschaltet hast."
       }
     }
   },
@@ -2123,6 +2152,9 @@
       "empty": "Keine Einstellung passt. Versuch es mit Schlüssel, Zeitlimit, Kontingent oder Plex.",
       "place": "{{page}} › {{place}}",
       "entries": {
+        "plexRatingSync": "Meine Bewertungen mit Plex synchronisieren",
+        "navidromeRatingSync": "Meine Bewertungen mit Navidrome synchronisieren",
+        "jellyfinRatingSync": "Meine Bewertungen mit Jellyfin synchronisieren",
         "navidromeAccount": "Navidrome-Konto",
         "jellyfinAccount": "Jellyfin-Konto",
         "signInAccounts": "Anmeldekonten",

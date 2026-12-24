@@ -2,6 +2,9 @@
 
 import { useTranslation } from "react-i18next";
 
+import { RateName } from "@components/StarRating";
+
+import { rateableTrackId } from "../../helpers";
 import { trackArtist, trackArtistLink } from "../../styles";
 import { TrackCoverPlay } from "../TrackCoverPlay";
 import { playlistRowInfo, playlistRowNumber, playlistRowTitle } from "./styles";
@@ -15,6 +18,7 @@ export function PlaylistRowIdentity({
   onTogglePlay,
   onArtistNavigate,
   previewSlot,
+  rateable = false,
 }: PlaylistRowIdentityProps) {
   const { t } = useTranslation("contentDetail");
   const current = presence === "playing" || presence === "paused";
@@ -32,7 +36,9 @@ export function PlaylistRowIdentity({
       />
 
       <div className={playlistRowInfo()}>
-        <span className={playlistRowTitle({ current })}>{track.title}</span>
+        <RateName trackId={rateable ? rateableTrackId(track) : null} title={track.title} rating={track.rating}>
+          <span className={playlistRowTitle({ current })}>{track.title}</span>
+        </RateName>
         {onArtistNavigate ? (
           <button
             type="button"

@@ -10,4 +10,5 @@ export interface LibraryToolbarProps {
   onOpenFilters: () => void;
   activeFilterCount: number;
   onAddStation?: () => void;
+  onNewPlaylist?: () => void;
 }

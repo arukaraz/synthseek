@@ -11,9 +11,9 @@ import { stepText } from "../styles";
 import { WEEK_DAYS } from "./constants";
 import { clockFrom, clockValue, nextRunText, weekdayName, withDayToggled } from "./helpers";
 import { clockInput, dayChip, dayRow, hint, line, stack } from "./styles";
-import type { SetRefresh, SetResultStepProps } from "./types";
+import type { SetRefresh, SetRefreshStepProps } from "./types";
 
-export function SetRefreshStep({ set, grammar, result, onChange }: SetResultStepProps) {
+export function SetRefreshStep({ set, grammar, nextAt, onChange }: SetRefreshStepProps) {
   const { t } = useTranslation("widgets");
   const { refresh } = set;
   const update = (patch: Partial<SetRefresh>) =>
@@ -73,7 +73,9 @@ export function SetRefreshStep({ set, grammar, result, onChange }: SetResultStep
             </>
           )}
         </div>
-        <span className={hint()}>{t("set.refreshHint", { next: nextRunText(result?.nextAt ?? null) })}</span>
+        {nextAt === null && refresh.every !== "manual" ? null : (
+          <span className={hint()}>{t("set.refreshHint", { next: nextRunText(nextAt) })}</span>
+        )}
       </div>
     </StepRow>
   );

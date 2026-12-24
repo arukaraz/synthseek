@@ -1,14 +1,16 @@
 "use client";
 
+import { Button } from "@components/ui/Button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/ui/Tooltip";
 import { artworkImage } from "@utils/artworkProxy";
-import { LogOut } from "lucide-react";
+import { Check, LogOut } from "lucide-react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
 import { detailInitials } from "../../helpers";
 import { HeroPlaySplit } from "../DetailHero";
 import {
+  actionButton,
   workshopBadge,
   workshopCover,
   workshopCoverImage,
@@ -30,9 +32,8 @@ export function WorkshopHeader({
   trackCount,
   minutes,
   inLibrary,
-  onPlay,
-  onShuffle,
-  onEnqueue,
+  playback,
+  action,
   onExit,
 }: WorkshopHeaderProps) {
   const { t } = useTranslation("contentDetail");
@@ -61,12 +62,20 @@ export function WorkshopHeader({
       </div>
 
       <div className={workshopTools()}>
-        {trackCount > 0 ? (
-          <>
-            <HeroPlaySplit name={name} onPlay={onPlay} onShuffle={onShuffle} onEnqueue={onEnqueue} />
-            <span aria-hidden className={workshopDivider()} />
-          </>
+        {action ? (
+          <Button
+            type="button"
+            size="sm"
+            className={actionButton()}
+            disabled={action.disabled || action.pending}
+            onClick={action.onClick}
+          >
+            <Check className="size-4" aria-hidden />
+            {action.label}
+          </Button>
         ) : null}
+        {playback && trackCount > 0 ? <HeroPlaySplit name={name} {...playback} /> : null}
+        {action || (playback && trackCount > 0) ? <span aria-hidden className={workshopDivider()} /> : null}
         <TooltipProvider delayDuration={150}>
           <Tooltip>
             <TooltipTrigger asChild>

@@ -50,15 +50,19 @@ vi.mock("@components/DeletePlaylistDialog", () => ({
 vi.mock("@utils/download", () => ({ downloadText: (...args: unknown[]) => downloadText(...args) }));
 vi.mock("sonner", () => ({ toast: { error: toastError, success: vi.fn(), info: vi.fn() } }));
 
+import { useDescriptionDraft } from "../../../hooks/useDescriptionDraft";
 import { usePlaylistNameDraft } from "../../../hooks/usePlaylistNameDraft";
 import { WorkshopDetails } from "../WorkshopDetails";
 import type { WorkshopDetailsProps } from "../types";
 
-type DetailsProps = Omit<WorkshopDetailsProps, "nameDraft">;
+type DetailsProps = Omit<WorkshopDetailsProps, "nameDraft" | "description">;
+
+const saveDescription = vi.fn(async (_description: string) => undefined);
 
 function DetailsWithDraft(props: DetailsProps) {
   const nameDraft = usePlaylistNameDraft(props.name, saveName);
-  return <WorkshopDetails {...props} nameDraft={nameDraft} />;
+  const description = useDescriptionDraft("", saveDescription);
+  return <WorkshopDetails {...props} nameDraft={nameDraft} description={description} />;
 }
 
 function details(overrides?: Partial<DetailsProps>) {
@@ -68,7 +72,16 @@ function details(overrides?: Partial<DetailsProps>) {
     cover: null,
     hasCustomCover: false,
     canEditTracks: true,
-    limits: { nameChars: 200, coverBytes: 4096, coverTypes: ["image/png", "image/webp"], fileChars: 64 },
+    limits: {
+      nameChars: 200,
+      descriptionChars: 300,
+      coverBytes: 4096,
+      coverTypes: ["image/png", "image/webp"],
+      fileChars: 64,
+    },
+    descriptionMax: 300,
+    type: "manual",
+    facts: [],
     origin: { kind: "created" },
     visibility: "shared",
     sourceProvider: null,
@@ -159,9 +172,45 @@ describe("WorkshopDetails name", () => {
   it("shows the name of a playlist that is kept in sync as text, with why it cannot be changed", () => {
     details({ canRename: false });
 
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Name" })).not.toBeInTheDocument();
     expect(document.querySelector('[data-cy="workshop-name-text"]')).toHaveTextContent("Road Trip");
     expect(screen.getByText("Turn off sync to edit")).toBeInTheDocument();
+  });
+});
+
+describe("WorkshopDetails description and type", () => {
+  it("saves a description when the field loses focus, and not one that did not change", async () => {
+    details();
+    const field = screen.getByLabelText("Description");
+
+    await userEvent.click(field);
+    await userEvent.tab();
+    expect(saveDescription).not.toHaveBeenCalled();
+
+    await userEvent.type(field, "  Night drives  ");
+    await userEvent.tab();
+    expect(saveDescription).toHaveBeenCalledWith("Night drives");
+  });
+
+  it("shows the type of an existing playlist without letting it change", () => {
+    details();
+
+    expect(screen.getByRole("button", { name: /Manual/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Smart/ })).toBeDisabled();
+  });
+
+  it("shows no files or delete actions while the playlist has no tracks", () => {
+    details({ trackCount: 0 });
+
+    expect(screen.queryByRole("button", { name: /Export as M3U/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Delete playlist" })).not.toBeInTheDocument();
+  });
+
+  it("lists the facts of a smart playlist under About", () => {
+    details({ type: "smart", facts: [{ label: "Next refresh", value: "Thu, Dec 24" }] });
+
+    expect(screen.getByText("Next refresh")).toBeInTheDocument();
+    expect(screen.getByText("Thu, Dec 24")).toBeInTheDocument();
   });
 });
 

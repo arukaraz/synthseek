@@ -31,7 +31,7 @@ describe("BoardSettingsEditor", () => {
     layout.isLoading = true;
     layout.data = undefined;
 
-    const { container } = render(<BoardSettingsEditor />);
+    const { container } = render(<BoardSettingsEditor managingWidgets={false} onWidgetsClose={vi.fn()} />);
 
     expect(container.querySelector(".animate-spin")).not.toBeNull();
     expect(screen.queryByTestId("board-settings-form")).toBeNull();
@@ -45,7 +45,7 @@ describe("BoardSettingsEditor", () => {
       mobile: [{ kind: "builtin", id: "m", widget: "requests", size: "S" }],
     };
 
-    render(<BoardSettingsEditor />);
+    render(<BoardSettingsEditor managingWidgets={false} onWidgetsClose={vi.fn()} />);
 
     expect(screen.getByTestId("board-settings-form")).toBeInTheDocument();
     expect(formProps).toHaveBeenCalledWith(

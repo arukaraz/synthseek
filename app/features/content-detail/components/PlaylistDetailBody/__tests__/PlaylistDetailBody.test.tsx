@@ -46,6 +46,7 @@ const PLAY = "Play everything we have of Road Trip";
 const MORE = "More ways to listen to Road Trip";
 
 vi.mock("@hooks/ui/useEntityPlayback", () => ({ useEntityPlayback: () => playback }));
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
 
 import { PlaylistDetailBody } from "../PlaylistDetailBody";
 

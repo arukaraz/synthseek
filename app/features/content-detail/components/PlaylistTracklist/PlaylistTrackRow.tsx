@@ -47,6 +47,7 @@ export function PlaylistTrackRow({
         onPlay={onPlay}
         onTogglePlay={onTogglePlay}
         onArtistNavigate={onArtistNavigate}
+        rateable
         previewSlot={
           onPlay === undefined && track.hasPreview ? (
             <PreviewButton

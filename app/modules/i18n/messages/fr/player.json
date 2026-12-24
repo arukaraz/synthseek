@@ -320,5 +320,16 @@
     "on": "Session privée active",
     "end": "Session privée active. La terminer"
   },
-  "nowPlaying": "{{title}} · {{artist}}"
+  "nowPlaying": "{{title}} · {{artist}}",
+  "rating": {
+    "label": "Note",
+    "badge": "Note {{rating}}",
+    "add": "Non noté. Noter {{title}}",
+    "change": "{{title}} noté {{rating}} sur 5. Modifier la note",
+    "value": "{{rating}} sur 5",
+    "notRated": "Non noté",
+    "yours": "Votre note",
+    "clear_one": "{{count}} étoile, appuyez à nouveau pour effacer",
+    "clear_other": "{{count}} étoiles, appuyez à nouveau pour effacer"
+  }
 }

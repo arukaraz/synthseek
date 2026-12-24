@@ -12,6 +12,7 @@ import {
   Settings2,
   Shuffle,
   Sparkles,
+  Star,
   Users,
 } from "lucide-react";
 
@@ -49,7 +50,23 @@ function trackEntries(view: PlayerView, actions: PlayerActions, t: TFunction<"pl
       onSelect: actions.openLyrics,
     },
     radioEntry(view, actions, t),
+    ...ratingEntries(view, actions, t),
     upgradeEntry(view, actions, t),
+  ];
+}
+
+function ratingEntries(view: PlayerView, actions: PlayerActions, t: TFunction<"player">): MoreMenuEntry[] {
+  if (view.mode !== "compact") return [];
+  return [
+    {
+      kind: "rating",
+      key: "rating",
+      icon: Star,
+      label: t("rating.label"),
+      title: view.track.title,
+      rating: view.rating,
+      onRate: actions.setRating,
+    },
   ];
 }
 

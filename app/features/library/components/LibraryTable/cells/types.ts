@@ -1,9 +1,9 @@
-import type { LibraryTrackItem } from "@hooks/api/queries/library/types";
+import type { LibraryTrackItem, LibraryTrackPageItem } from "@hooks/api/queries/library/types";
 
 import type { LibraryFileActions, LibraryLocalActions } from "../../../types";
 
 export interface TrackPrimaryCellProps {
-  item: LibraryTrackItem;
+  item: LibraryTrackPageItem;
   onPlay: (trackId: string) => void;
 }
 

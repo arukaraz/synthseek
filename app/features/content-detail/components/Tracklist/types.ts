@@ -24,6 +24,7 @@ export interface TracklistTrack {
   status: RequestStatus | null;
   failureReason: FailureReason | null;
   extra: boolean;
+  rating?: number | null;
 }
 
 export interface TracklistProps {

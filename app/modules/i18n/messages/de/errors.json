@@ -629,7 +629,11 @@
   },
   "SET_VETO_LIMIT_REACHED": {
     "title": "Nie aufnehmen ist voll",
-    "description": "Entferne in den Einstellungen einen Eintrag, bevor du einen weiteren hinzufügst."
+    "description": "Entferne einen Eintrag, bevor du einen weiteren hinzufügst."
+  },
+  "SET_DEFINITION_INVALID": {
+    "title": "So lässt sich die Liste nicht erstellen",
+    "description": "Prüfe, woher ihre Titel kommen, und versuche es erneut."
   },
   "WIDGET_LIMIT_REACHED": {
     "title": "Zu viele Widgets",

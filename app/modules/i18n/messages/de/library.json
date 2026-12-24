@@ -772,6 +772,7 @@
     "confirm": "Diese Edition verwenden"
   },
   "playlists": {
+    "new": "Neue Playlist",
     "smartOrigin": "Smart · {{origin}}",
     "privateOrigin": "Privat · {{origin}}",
     "visibility": {
@@ -784,7 +785,7 @@
       "ownerOnly": "Nur der Besitzer oder ein Administrator kann das ändern",
       "rename": "Umbenennen",
       "workshop": "Im Workshop öffnen",
-      "editRule": "Regel bearbeiten",
+      "clone": "Duplizieren",
       "delete": "Löschen",
       "menu": "Playlist-Aktionen für {{name}}",
       "syncTo": "Synchronisieren mit...",

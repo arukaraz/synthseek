@@ -8,7 +8,10 @@ import {
   useSetFavoriteTrack,
   useSetPrivateSession,
   useSetScrobbleEnabled,
+  useSetTrackRating,
+  useShownRating,
   useTrackLyrics,
+  useTrackRatings,
   useUpgradeTracks,
 } from "@hooks/api";
 import { useSetPlaybackProfile } from "@hooks/api/mutations/auth/useSetPlaybackProfile";
@@ -204,6 +207,17 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
     setFavorite({ trackId: track.id, favorite: !favorite });
   }, [favorite, setFavorite, track]);
 
+  const ratings = useTrackRatings(track === null ? [] : [track.id]);
+  const rating = useShownRating(track?.id ?? null, ratings.data?.[track?.id ?? ""] ?? null);
+  const { mutate: rateTrack } = useSetTrackRating();
+  const setRating = useCallback(
+    (next: number | null) => {
+      if (track === null) return;
+      rateTrack({ trackId: track.id, rating: next });
+    },
+    [rateTrack, track]
+  );
+
   useEffect(() => {
     setMessages({
       skipping: (title) => t("notice.skipping", { title }),
@@ -376,6 +390,7 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
     reorderQueue: actions.reorderQueue,
     toggleFullscreen: actions.toggleFullscreen,
     toggleFavorite,
+    setRating,
     handOverTo,
   };
 
@@ -443,6 +458,7 @@ export function usePlayer(): { view: PlayerView | null; actions: PlayerActions }
       equalizerActive: session.equalizer.enabled,
     },
     favorite,
+    rating,
     chainVisible: session.chainVisible,
     devicesOpen: session.devicesOpen,
     settingsOpen: session.settingsOpen,

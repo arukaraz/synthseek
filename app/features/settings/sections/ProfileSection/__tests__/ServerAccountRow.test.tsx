@@ -15,6 +15,8 @@ vi.mock("@hooks/api", () => ({
   useLinkSourceAccount: () => ({ mutateAsync: api.link, isPending: false }),
   useUnlinkSourceAccount: () => ({ mutate: api.unlink, isPending: false }),
   useSetSourceReporting: () => ({ mutate: api.setReporting, isPending: false }),
+  useSetRatingSync: () => ({ mutate: vi.fn(), isPending: false }),
+  useRatingSyncPreview: () => ({ data: undefined, isLoading: false, isError: false }),
 }));
 
 vi.mock("sonner", () => ({
@@ -42,6 +44,7 @@ const NOT_LINKED = {
   connected: false,
   externalUsername: null,
   reportEnabled: false,
+  syncRatings: false,
   lastFailure: null,
 };
 

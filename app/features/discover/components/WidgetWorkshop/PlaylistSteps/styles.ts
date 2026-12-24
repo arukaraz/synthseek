@@ -77,19 +77,16 @@ export const dayChip = cva(
 
 export const clockInput = cva("w-36 tabular-nums");
 
-export const tagList = cva("flex flex-wrap gap-1.5");
+export const outsideShare = cva("flex flex-col gap-1");
 
-export const tag = cva(
-  "inline-flex max-w-full min-w-0 items-center gap-1 rounded-full border py-0.5 pr-1 pl-2.5 text-xs",
-  {
-    variants: {
-      allowed: {
-        true: "border-fg/15 text-fg/60 border-dashed [&>span:first-child]:line-through",
-        false: "border-fg/20 text-fg",
-      },
-    },
-    defaultVariants: { allowed: false },
-  }
+export const expireCard = cva("border-fg/10 bg-fg/5 flex min-w-0 flex-col gap-3 rounded-xl border p-3");
+
+export const expireToggle = cva("text-fg flex cursor-pointer items-center gap-2 text-sm");
+
+export const expireRows = cva(
+  "border-fg/10 grid grid-cols-1 items-center gap-x-4 gap-y-1.5 border-t pt-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-y-3"
 );
 
-export const tagText = cva("min-w-0 truncate");
+export const expireLabel = cva("text-fg/60 mt-2 text-xs font-medium first:mt-0 sm:mt-0");
+
+export const expireHelp = cva("text-fg/50 col-span-full mt-2 text-xs sm:mt-0");

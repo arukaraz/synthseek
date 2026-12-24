@@ -110,7 +110,7 @@ export function PlaylistSteps({ workshop, set, context, preview }: Omit<Playlist
           </div>
         </StepRow>
         <SetWhereStep
-          workshop={workshop}
+          drafting={workshop}
           rules={ruleListOf(set.rules)}
           fields={grammar.ruleFields}
           limits={context.grammar.limits}
@@ -118,10 +118,10 @@ export function PlaylistSteps({ workshop, set, context, preview }: Omit<Playlist
           playlists={playlists}
         />
         <SetMixStep {...step} />
-        <SetRefreshStep result={result} {...step} />
+        <SetRefreshStep nextAt={result?.nextAt ?? null} {...step} />
         <SetOnRefreshStep {...step} />
         <SetOutsideStep {...step} />
-        <SetNeverStep set={set} onChange={onChange} />
+        <SetNeverStep set={set} grammar={grammar} onChange={onChange} excludeSource={workshop.widgetId} />
       </div>
       <p className={readback()} aria-live="polite">
         {playlistReadbackOf(set, context.people, playlists)}

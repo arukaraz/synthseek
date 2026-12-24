@@ -363,18 +363,18 @@ A recipe that lists tracks, without `groupBy`, can also keep a playlist up to da
 
 A `playlists` query builds up to six playlists in one widget, and keeps them up to date on the day and hour you choose. Pick Show playlists in the workshop to build one.
 
-| Field       | Required | Value                                                                                                                      |
-| ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `type`      | Yes      | Always `playlists`.                                                                                                        |
-| `slots`     | Yes      | One entry per list: where its tracks come from, an optional name, and its pin.                                             |
-| `rules`     | No       | Narrows every list.                                                                                                        |
-| `mix`       | Yes      | Length, caps per artist and album, repeat window and order.                                                                |
-| `refresh`   | Yes      | How often, on which days, at what time, and in which time zone.                                                            |
-| `onRefresh` | Yes      | `replace`, `dated` or `delete`, and how many older versions to keep.                                                       |
-| `outside`   | Yes      | `mode`, `share` and `expireWeeks`, for tracks you do not own yet.                                                          |
-| `allow`     | Yes      | What this widget lets through from your Never include list, as `artists\|<name>` or `tracks\|<id>`. An empty list is fine. |
+| Field       | Required | Value                                                                                                    |
+| ----------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `type`      | Yes      | Always `playlists`.                                                                                      |
+| `slots`     | Yes      | One entry per list: where its tracks come from, an optional name, and its pin.                           |
+| `rules`     | No       | Narrows every list.                                                                                      |
+| `mix`       | Yes      | Length, caps per artist and album, repeat window and order.                                              |
+| `refresh`   | Yes      | How often, on which days, at what time, and in which time zone.                                          |
+| `onRefresh` | Yes      | `replace`, `dated` or `delete`, and how many older versions to keep.                                     |
+| `outside`   | Yes      | `mode`, `share`, `expireWeeks` and `keepRating`, for tracks you do not own yet.                          |
+| `never`     | No       | What never gets in: `artists`, `tracks`, `albums` and `genres` lists, and `maxRating`, 1 to 4 or `null`. |
 
-In `outside`, `mode` is `library`, `suggest` or `download`, and `share` is 5 to 60, the percent of a list offered. `expireWeeks` is 1 to 52 or `null`. After that many weeks, a download nothing kept goes to the recycle bin. Favorites, rated tracks, playlists you made and manual requests stay.
+In `outside`, `mode` is `library`, `suggest` or `download`, and `share` is 5 to 60, the percent of a list offered. `expireWeeks` is 1 to 52 or `null`. After that many weeks, a download nothing kept goes to the recycle bin. A download stays while a list of the same widget uses it, or once someone favorited it, added it to a playlist they made or requested it by hand. `keepRating`, 1 to 5 or `null`, is the lowest rating that also keeps one. Left out, any rating does, and with `null` no rating does. In `never`, `maxRating` leaves out the tracks you rated at or below it.
 
 Each slot names an `origin`. These nine take a `param` of `null`: `onRepeat`, `rediscover`, `forgotten`, `deepCuts`, `rewind`, `top`, `favorites`, `unplayed` and `added`. The rest need one:
 
@@ -389,7 +389,7 @@ Each slot names an `origin`. These nine take a `param` of `null`: `onRepeat`, `r
 | `seed`     | An artist. The list sounds like them                                                    |
 | `playlist` | The id of a playlist you can see in your library. The list is that playlist as it is    |
 
-A `playlist` slot shows the playlist itself, in its own order. `rules`, `mix`, `refresh`, `onRefresh`, `outside` and `allow` do not change it, and it has no pin. If the playlist is deleted, made private by another member, or has no tracks, the list stays hidden.
+A `playlist` slot shows the playlist itself, in its own order. `rules`, `mix`, `refresh`, `onRefresh`, `outside` and `never` do not change it, and it has no pin. If the playlist is deleted, made private by another member, or has no tracks, the list stays hidden.
 
 The `mix` keys:
 

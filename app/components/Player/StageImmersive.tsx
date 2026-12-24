@@ -22,6 +22,7 @@ import { QueueBody } from "./QueueBody";
 import { QueueHeader } from "./QueueHeader";
 import { StageChips } from "./StageChips";
 import { StageLines } from "./StageLines";
+import { StageRating } from "./StageRating";
 import { StageScrub } from "./StageScrub";
 import { TrackCover } from "./TrackCover";
 import { labelled, stageSide, viewInitials } from "./helpers";
@@ -138,6 +139,7 @@ export function StageImmersive({ view, actions }: PlayerProps) {
             <motion.div layout="position" className={immersiveMeta({ grow })}>
               <h2 className={stageTitle()}>{view.track.title}</h2>
               <StageLines view={view} />
+              <StageRating view={view} actions={actions} align="center" />
               {view.activeDevice.local ? null : (
                 <p className={stageDeviceLine()}>
                   <MonitorSpeaker className="size-3.5 shrink-0" />

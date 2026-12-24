@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@utils/cn";
+
 import { segmentedControl, segmentedOption } from "./styles";
 import type { SegmentedControlProps } from "./types";
 
@@ -23,6 +25,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={value === opt.value}
+            aria-label={opt.spokenLabel}
             disabled={disabled || opt.disabled}
             onClick={() => onChange(opt.value)}
             className={segmentedOption({
@@ -32,7 +35,7 @@ export function SegmentedControl<T extends string>({
               withIcon: Icon !== undefined,
             })}
           >
-            {Icon ? <Icon className="size-3.5 shrink-0" aria-hidden /> : null}
+            {Icon ? <Icon className={cn("size-3.5 shrink-0", opt.filledIcon && "fill-current")} aria-hidden /> : null}
             {collapses ? <span className="max-sm:sr-only">{opt.label}</span> : opt.label}
           </button>
         );

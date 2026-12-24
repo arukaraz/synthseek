@@ -57,6 +57,7 @@ export interface StationRowsProps {
 
 export interface AddStationButtonProps {
   appearance?: "button" | "icon";
+  label?: string;
   onClick: () => void;
 }
 

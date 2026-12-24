@@ -314,5 +314,16 @@
     "on": "Private session on",
     "end": "Private session on. End it"
   },
-  "nowPlaying": "{{title}} · {{artist}}"
+  "nowPlaying": "{{title}} · {{artist}}",
+  "rating": {
+    "label": "Rating",
+    "badge": "Rating {{rating}}",
+    "add": "Not rated. Rate {{title}}",
+    "change": "{{title}} rated {{rating}} of 5. Change the rating",
+    "value": "{{rating}} of 5",
+    "notRated": "Not rated",
+    "yours": "Your rating",
+    "clear_one": "{{count}} star, press again to clear",
+    "clear_other": "{{count}} stars, press again to clear"
+  }
 }

@@ -314,5 +314,16 @@
     "on": "Private Sitzung aktiv",
     "end": "Private Sitzung aktiv. Beenden"
   },
-  "nowPlaying": "{{title}} · {{artist}}"
+  "nowPlaying": "{{title}} · {{artist}}",
+  "rating": {
+    "label": "Bewertung",
+    "badge": "Bewertung {{rating}}",
+    "add": "Nicht bewertet. {{title}} bewerten",
+    "change": "{{title}} mit {{rating}} von 5 bewertet. Bewertung ändern",
+    "value": "{{rating}} von 5",
+    "notRated": "Nicht bewertet",
+    "yours": "Deine Bewertung",
+    "clear_one": "{{count}} Stern, erneut drücken zum Löschen",
+    "clear_other": "{{count}} Sterne, erneut drücken zum Löschen"
+  }
 }

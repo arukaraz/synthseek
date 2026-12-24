@@ -317,5 +317,16 @@
     "on": "Sesión privada activa",
     "end": "Sesión privada activa. Terminarla"
   },
-  "nowPlaying": "{{title}} · {{artist}}"
+  "nowPlaying": "{{title}} · {{artist}}",
+  "rating": {
+    "label": "Calificación",
+    "badge": "Calificación {{rating}}",
+    "add": "Sin calificar. Calificar {{title}}",
+    "change": "{{title}} con {{rating}} de 5. Cambiar la calificación",
+    "value": "{{rating}} de 5",
+    "notRated": "Sin calificar",
+    "yours": "Tu calificación",
+    "clear_one": "{{count}} estrella, pulsa otra vez para borrar",
+    "clear_other": "{{count}} estrellas, pulsa otra vez para borrar"
+  }
 }

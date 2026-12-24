@@ -83,7 +83,7 @@ export function MyWidgetCard({ widget, free, onAdd, onEdit, onDuplicate, onCopyJ
         </p>
         {widget.basedOn ? <p className={mineBasedOn()}>{t("mine.basedOn", { name: widget.basedOn })}</p> : null}
         <div className={mineActions()}>
-          {free.length === 0 ? (
+          {free === null ? null : free.length === 0 ? (
             <span className={onBoardPill()}>
               <Check className="size-3.5" aria-hidden />
               {t("mine.onBoard")}

@@ -16,7 +16,15 @@ import {
   TOP_PARAM_PREFIX,
   WEEKDAY_REFERENCE_MONDAY,
 } from "./constants";
-import type { SetMix, SetNamingGrammar, SetOrigin, SetOriginGrammar, SetParamKind, SetRefresh } from "./types";
+import type {
+  SetMix,
+  SetNamingGrammar,
+  SetOrigin,
+  SetOriginGrammar,
+  SetOutside,
+  SetParamKind,
+  SetRefresh,
+} from "./types";
 
 export function paramKindOf(grammar: SetOriginGrammar, origin: SetOrigin): SetParamKind {
   return grammar.origins.find((entry) => entry.key === origin)?.param ?? "none";
@@ -132,6 +140,10 @@ export function withParam(slot: SetSlot, grammar: SetNamingGrammar, param: strin
   return { ...slot, param, label: named.trim().slice(0, grammar.limits.nameMax) };
 }
 
+export function keepRatingOf(outside: SetOutside, fallback: number): number | null {
+  return outside.keepRating === undefined ? fallback : outside.keepRating;
+}
+
 export function isLinkedSlot(slot: Pick<SetSlot, "origin">): boolean {
   return slot.origin === SET_LINKED_ORIGIN;
 }
@@ -178,7 +190,7 @@ function clockText(refresh: SetRefresh): string {
   return formatTimeOfDay(date);
 }
 
-function cadenceText(refresh: SetRefresh): string {
+export function cadenceText(refresh: SetRefresh): string {
   const time = clockText(refresh);
   const days = new Intl.ListFormat(i18n.language, { type: "conjunction" }).format(
     refresh.days.map((day) => weekdayName(day, "long"))
@@ -195,6 +207,28 @@ function cadenceText(refresh: SetRefresh): string {
     case "manual":
       return i18n.t("widgets:set.cadenceText.manual");
   }
+}
+
+export function singleReadbackOf(
+  set: PlaylistSetQuery,
+  people: readonly HouseholdMember[],
+  playlists: readonly RuleChoice[]
+): string {
+  const { mode, list } = ruleListOf(set.rules);
+  const joiner = i18n.t(mode === "all" ? "widgets:readback.and" : "widgets:readback.or");
+  const rules = list.map((rule) => ruleText(rule, people, playlists)).join(joiner);
+  return [
+    i18n.t("widgets:readback.single", {
+      length: i18n.t(`widgets:readback.length_${set.mix.length.by}`, { value: set.mix.length.value }),
+      source: set.slots[0]?.label ?? "",
+      order: i18n.t(`widgets:readback.order_${set.mix.order}`),
+      cadence: cadenceText(set.refresh),
+    }),
+    list.length > 0 ? i18n.t("widgets:readback.where", { rules }) : "",
+    i18n.t("widgets:readback.end"),
+    " ",
+    i18n.t(`widgets:readback.onRefresh_${set.onRefresh.mode}`, { count: set.onRefresh.keep }),
+  ].join("");
 }
 
 export function playlistReadbackOf(

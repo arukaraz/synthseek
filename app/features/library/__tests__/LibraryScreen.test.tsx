@@ -27,12 +27,19 @@ vi.mock("../components/LibraryToolbar/LibraryToolbar", () => ({
     onViewChange,
     onSearchChange,
     onOpenFilters,
+    onNewPlaylist,
   }: {
     onViewChange: (view: string) => void;
     onSearchChange: (value: string) => void;
     onOpenFilters: () => void;
+    onNewPlaylist?: () => void;
   }) => (
     <>
+      {onNewPlaylist ? (
+        <button type="button" onClick={onNewPlaylist}>
+          new-playlist
+        </button>
+      ) : null}
       <button type="button" onClick={() => onViewChange("albums")}>
         change-view
       </button>
@@ -57,6 +64,10 @@ vi.mock("../components/ArtistsViewMode", () => ({
 }));
 vi.mock("../components/PlaylistsViewMode", () => ({ PlaylistsViewMode: () => <div>playlists-view</div> }));
 vi.mock("../components/ImportBatchFromLink", () => ({ ImportBatchFromLink: () => null }));
+vi.mock("../components/NewPlaylistFlow", () => ({
+  NewPlaylistFlow: ({ request }: { request: { sourceId: string | null } | null }) =>
+    request ? <div>new-playlist-{request.sourceId ?? "blank"}</div> : null,
+}));
 
 vi.mock("@modules/providers/AuthProvider", () => ({ useAuthContext: () => ({ isAdmin: true }) }));
 vi.mock("@hooks/api/queries/useLibraryPaths", () => ({ useLibraryPaths: () => ({ data: undefined }) }));
@@ -170,6 +181,20 @@ describe("LibraryScreen", () => {
     renderWithProviders(<LibraryScreen />);
 
     expect(screen.getByText("playlists-view")).toBeInTheDocument();
+  });
+
+  it("opens a blank new playlist from the playlists view, and offers it on no other view", async () => {
+    controllerMock.current = makeController("playlists");
+    const { user, unmount } = renderWithProviders(<LibraryScreen />);
+    expect(screen.queryByText("new-playlist-blank")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "new-playlist" }));
+    expect(screen.getByText("new-playlist-blank")).toBeInTheDocument();
+    unmount();
+
+    controllerMock.current = makeController("albums");
+    renderWithProviders(<LibraryScreen />);
+    expect(screen.queryByRole("button", { name: "new-playlist" })).not.toBeInTheDocument();
   });
 
   it("clears the selection and switches the tab when the view changes", async () => {

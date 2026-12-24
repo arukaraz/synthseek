@@ -16,7 +16,6 @@ import { DetailsSection } from "./DetailsSection";
 import { previewableDraft, previewIsRefreshing } from "./helpers";
 import { LookSection } from "./LookSection";
 import { PlaylistChoice } from "./PlaylistChoice";
-import { PlaylistSection } from "./PlaylistSection";
 import { QuerySection } from "./QuerySection";
 import {
   workshopAside,
@@ -38,17 +37,14 @@ export function WidgetWorkshop({ opening, context, onLeave, onDirtyChange, onSav
   const [timeZone] = useState(browserTimeZone);
   const preview = useWidgetPreview(previewableDraft(workshop.previewDraft, t("workshop.newTitle")), timeZone);
   const save = useWorkshopSave(workshop, timeZone, onSaved);
-  const { draft, dirty, widgetId, purpose, playlistable } = workshop;
-  const rule = purpose === "rule";
+  const { draft, dirty, widgetId, playlistable } = workshop;
   const { customizing } = opening;
-  const title = rule
-    ? t("workshop.ruleTitle", { name: draft.meta.name })
-    : widgetId
-      ? t("workshop.editTitle", { name: draft.meta.name })
-      : customizing
-        ? t("workshop.customizeTitle", { name: customizing })
-        : t("workshop.newTitle");
-  const saveLabel = rule ? t("workshop.saveRule") : widgetId ? t("workshop.saveChanges") : t("workshop.saveToMine");
+  const title = widgetId
+    ? t("workshop.editTitle", { name: draft.meta.name })
+    : customizing
+      ? t("workshop.customizeTitle", { name: customizing })
+      : t("workshop.newTitle");
+  const saveLabel = widgetId ? t("workshop.saveChanges") : t("workshop.saveToMine");
 
   useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange]);
 
@@ -85,19 +81,13 @@ export function WidgetWorkshop({ opening, context, onLeave, onDirtyChange, onSav
           </aside>
           <div className={workshopForm()}>
             <QuerySection workshop={workshop} context={context} preview={preview.data} />
-            {rule ? (
-              <PlaylistSection workshop={workshop} />
-            ) : (
-              <>
-                <LookSection workshop={workshop} context={context} />
-                <DetailsSection workshop={workshop} context={context} />
-              </>
-            )}
+            <LookSection workshop={workshop} context={context} />
+            <DetailsSection workshop={workshop} context={context} />
           </div>
         </div>
       </div>
       <ModalActionBar
-        choice={!rule && playlistable ? <PlaylistChoice workshop={workshop} /> : undefined}
+        choice={playlistable ? <PlaylistChoice workshop={workshop} /> : undefined}
         cancel={{ label: t("workshop.cancel"), onClick: onLeave }}
         save={{
           label: save.pending ? t("workshop.saving") : saveLabel,

@@ -22,6 +22,7 @@ import { StageChips } from "./StageChips";
 import { StageController } from "./StageController";
 import { StageDrawer } from "./StageDrawer";
 import { StageLines } from "./StageLines";
+import { StageRating } from "./StageRating";
 import { StageScrub } from "./StageScrub";
 import { TrackCover } from "./TrackCover";
 import { labelled, viewInitials } from "./helpers";
@@ -136,6 +137,7 @@ export function StageClassic({ view, actions, layout }: StageClassicProps) {
                     <div className={stageMeta()}>
                       <h2 className={stageTitle()}>{view.track.title}</h2>
                       <StageLines view={view} />
+                      <StageRating view={view} actions={actions} />
                       {view.activeDevice.local ? null : (
                         <p className={stageDeviceLine()}>
                           <MonitorSpeaker className="size-3.5 shrink-0" />

@@ -158,6 +158,11 @@ export function playableTrackId(track: TracklistTrack): string | null {
   return track.status === RequestStatus.enum.complete ? track.requestId : null;
 }
 
+export function rateableTrackId(track: TracklistTrack): string | null {
+  if (track.requestId === null) return null;
+  return track.inLibrary || track.status === RequestStatus.enum.complete ? track.requestId : null;
+}
+
 export function detailInitials(name: string): string {
   const words = name
     .trim()

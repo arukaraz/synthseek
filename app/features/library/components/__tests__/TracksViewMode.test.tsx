@@ -21,6 +21,7 @@ const useLibraryTracksMock = vi.hoisted(() => vi.fn());
 const libraryPlaybackMock = vi.hoisted(() => vi.fn(() => ({ play: vi.fn(), enqueue: vi.fn() })));
 
 vi.mock("../../hooks/useLibraryPlayback", () => ({ useLibraryPlayback: libraryPlaybackMock }));
+vi.mock("@hooks/api/mutations/playback", async () => await import("@test/mocks/ratings.mock"));
 
 vi.mock("../../hooks/useLibraryTrackActions", () => ({
   useLibraryTrackActions: () => ({
@@ -117,6 +118,7 @@ function createTrack(): LibraryTrackPageItem {
     created_at: new Date("2024-01-01T00:00:00.000Z"),
     completed_at: null,
     plays: 0,
+    rating: null,
   };
 }
 

@@ -19,6 +19,8 @@ const api = vi.hoisted(() => ({
 vi.mock("@hooks/api", () => ({
   usePlaybackSourceAccounts: () => ({ data: api.accounts }),
   useSetSourceReporting: () => ({ mutate: api.mutate, isPending: false }),
+  useSetRatingSync: () => ({ mutate: vi.fn(), isPending: false }),
+  useRatingSyncPreview: () => ({ data: undefined, isLoading: false, isError: false }),
 }));
 
 import { PlexReportingRow } from "../components/PlexReportingRow";
@@ -40,6 +42,7 @@ function plex(overrides: Partial<(typeof api.accounts)[number]> = {}) {
     connected: true,
     externalUsername: "plexer",
     reportEnabled: true,
+    syncRatings: false,
     lastFailure: null,
     ...overrides,
   };

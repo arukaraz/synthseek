@@ -1,12 +1,13 @@
 "use client";
 
 import { RequestSplitButton } from "@components/RequestSplitButton";
+import { RateName } from "@components/StarRating";
 import { PreviewButton, PreviewStateLabel, PreviewTime } from "@components/ui/PreviewButton";
 import { catalogPreviewClip, useTrackPreview } from "@hooks/ui/trackPreview";
 import { formatTrackDuration } from "@utils/formatters";
 import { useTranslation } from "react-i18next";
 
-import { formatPlays } from "../../helpers";
+import { formatPlays, rateableTrackId } from "../../helpers";
 import {
   trackArtist,
   trackArtistLink,
@@ -52,14 +53,16 @@ export function TrackRow({
       />
 
       <div className={trackInfo()}>
-        {track.extra ? (
-          <span className={trackTitleRow()}>
+        <RateName trackId={rateableTrackId(track)} title={track.title} rating={track.rating}>
+          {track.extra ? (
+            <span className={trackTitleRow()}>
+              <span className={trackTitle()}>{track.title}</span>
+              <ExtraSongInfo />
+            </span>
+          ) : (
             <span className={trackTitle()}>{track.title}</span>
-            <ExtraSongInfo />
-          </span>
-        ) : (
-          <span className={trackTitle()}>{track.title}</span>
-        )}
+          )}
+        </RateName>
         {showArtist && onArtistNavigate ? (
           <button
             type="button"

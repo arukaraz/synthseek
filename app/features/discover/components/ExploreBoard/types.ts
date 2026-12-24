@@ -16,6 +16,8 @@ import type {
 } from "@hooks/api/queries/board/types";
 import type { FeedIntegration, WidgetDocument } from "@hooks/api/queries/widgets/types";
 
+import type { GalleryMode } from "../WidgetGallery/types";
+
 export type BoardCategory = "now" | "history" | "discover" | "library";
 
 export type BoardCustomWidgets = ReadonlyMap<string, WidgetDocument>;
@@ -94,6 +96,7 @@ export interface BoardSaver {
 
 export interface WidgetsDialogOpening {
   target: BoardGalleryTarget | null;
+  mode?: GalleryMode;
 }
 
 export type BoardKeyAction =

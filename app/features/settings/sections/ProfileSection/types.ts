@@ -28,6 +28,23 @@ export interface ServerAccountRowProps {
   account: SourceAccountView;
 }
 
+export interface RatingSyncRowProps {
+  server: SourceAccountView["server"];
+  enabled: boolean;
+}
+
+export interface RatingSyncPreviewProps {
+  server: SourceAccountView["server"];
+  busy: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+export type RatingSyncUnavailableReason = Extract<
+  inferRouterOutputs<AppRouter>["playback"]["sources"]["ratingSyncPreview"],
+  { kind: "unavailable" }
+>["reason"];
+
 export type ListeningConnectionView = inferRouterOutputs<AppRouter>["playback"]["scrobble"]["connections"][number];
 
 export type ListeningService = ListeningConnectionView["service"];

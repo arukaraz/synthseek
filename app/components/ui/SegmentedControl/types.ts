@@ -5,6 +5,8 @@ export interface SegmentedOption<T extends string> {
   label: string;
   disabled?: boolean;
   icon?: LucideIcon;
+  filledIcon?: boolean;
+  spokenLabel?: string;
 }
 
 export interface SegmentedControlProps<T extends string> {

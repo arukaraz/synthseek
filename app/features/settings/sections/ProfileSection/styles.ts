@@ -29,6 +29,16 @@ export const listeningToggleRow = cva("flex items-center justify-between gap-3")
 
 export const listeningToggleLabel = cva("text-fg/70 text-xs");
 
+export const ratingPreview = cva("border-primary-500/30 bg-primary-500/8 flex flex-col gap-2.5 rounded-lg border p-3");
+
+export const ratingPreviewTitle = cva("text-fg text-sm font-medium");
+
+export const ratingPreviewList = cva("text-fg/70 flex flex-col gap-1 text-xs");
+
+export const ratingPreviewWarning = cva("text-warning-vivid");
+
+export const ratingPreviewActions = cva("flex flex-wrap justify-end gap-2");
+
 export const listeningClientList = cva("flex flex-wrap gap-x-4 gap-y-2");
 
 export const listeningClientOption = cva("text-fg/70 flex items-center gap-2 text-xs");

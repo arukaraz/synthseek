@@ -9,12 +9,11 @@ import { Popover, PopoverAnchor, PopoverContent } from "@components/ui/Popover";
 import { getFlatResults } from "@features/search/components/SearchResultsWidget/helpers";
 import { useContentRequestFlow } from "@features/search/components/ContentRequestFlow";
 import { settingsHomeFor } from "@features/settings/helpers";
-import { useSearchContent } from "@hooks/api/queries/useSearchContent";
-import { useDebounce } from "@hooks/ui/useDebounce";
+import { useQuickSearch } from "@hooks/api/queries/useQuickSearch";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 
 import { HeaderTab } from "../../HeaderTab";
-import { OMNI_DEBOUNCE_MS, OMNI_DESTINATIONS, OMNI_LIST_ID, OMNI_PANEL_EDGE_PX, OMNI_RESULT_LIMIT } from "../constants";
+import { OMNI_DESTINATIONS, OMNI_LIST_ID, OMNI_PANEL_EDGE_PX, OMNI_RESULT_LIMIT } from "../constants";
 import { gotoHref, omniOptions, optionId, resultOption, scopeTypes } from "../helpers";
 import {
   clearButton,
@@ -38,8 +37,7 @@ export function OmniBar({ omni, navItems }: OmniBarProps) {
   const router = useRouter();
   const { openForResult } = useContentRequestFlow();
   const pillRef = useRef<HTMLDivElement>(null);
-  const query = useDebounce(omni.draft.trim(), { delay: OMNI_DEBOUNCE_MS });
-  const { data } = useSearchContent(query, scopeTypes(omni.scope), { enabled: omni.open, limit: OMNI_RESULT_LIMIT });
+  const { data } = useQuickSearch(omni.draft, scopeTypes(omni.scope), omni.open, OMNI_RESULT_LIMIT);
 
   const results = useMemo(() => getFlatResults(data?.results).slice(0, OMNI_RESULT_LIMIT).map(resultOption), [data]);
   const gotos = useMemo(

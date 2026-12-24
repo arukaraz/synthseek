@@ -37,6 +37,7 @@ function track(libraryPath: LibraryTrackPageItem["libraryPath"], plays = 0): Lib
     created_at: new Date("2024-01-01T00:00:00.000Z"),
     completed_at: null,
     plays,
+    rating: null,
   };
 }
 

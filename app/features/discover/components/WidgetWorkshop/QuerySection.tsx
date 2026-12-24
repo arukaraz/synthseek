@@ -27,7 +27,7 @@ import {
 import type { WorkshopSectionProps } from "./types";
 import { WorkshopKindTabs } from "./WorkshopKindTabs";
 
-export function QuerySection({ workshop, context, preview }: WorkshopSectionProps) {
+export function QuerySection({ workshop, context, preview, heading, note }: WorkshopSectionProps) {
   const { t } = useTranslation("widgets");
   const { query } = workshop.draft;
   const tabbed = workshop.purpose === "widget";
@@ -37,10 +37,11 @@ export function QuerySection({ workshop, context, preview }: WorkshopSectionProp
       <div className={sectionHead()}>
         <span className={sectionNumber()}>1</span>
         <h3 id="workshop-query-title" className={sectionTitle()}>
-          {t(`kinds.${workshop.kind}`)}
+          {heading ?? t(`kinds.${workshop.kind}`)}
         </h3>
       </div>
-      {query.type === "playlists" ? null : (
+      {note ? <p className={sectionHelp()}>{note}</p> : null}
+      {query.type === "playlists" || heading ? null : (
         <p className={sectionHelp()}>
           {workshop.kind === "recipe" ? t("workshop.recipeHelp") : t("workshop.feedHelp")}
         </p>

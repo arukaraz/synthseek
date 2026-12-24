@@ -179,7 +179,7 @@ export interface GalleryFilterMenuProps {
 export interface MyWidgetsPanelProps {
   widgets: readonly WidgetDocument[];
   lists: BoardLists;
-  onAddCustom: (widget: WidgetDocument, lists: readonly BoardList[]) => void;
+  onAddCustom: ((widget: WidgetDocument, lists: readonly BoardList[]) => void) | null;
   onEdit: (widget: WidgetDocument) => void;
   onCreate: (kind: WidgetKind) => void;
   onImport: () => void;
@@ -188,7 +188,7 @@ export interface MyWidgetsPanelProps {
 
 export interface MyWidgetCardProps {
   widget: WidgetDocument;
-  free: readonly BoardList[];
+  free: readonly BoardList[] | null;
   onAdd: PickLayouts;
   onEdit: () => void;
   onDuplicate: () => void;

@@ -20,6 +20,7 @@ export function LibraryToolbar({
   onOpenFilters,
   activeFilterCount,
   onAddStation,
+  onNewPlaylist,
 }: LibraryToolbarProps) {
   const { t } = useTranslation("library");
   const [input, setInput] = useDebouncedDraft(searchValue, onSearchChange);
@@ -41,6 +42,7 @@ export function LibraryToolbar({
       </div>
 
       {onAddStation ? <AddStationButton onClick={onAddStation} /> : null}
+      {onNewPlaylist ? <AddStationButton label={t("playlists.new")} onClick={onNewPlaylist} /> : null}
 
       <ImportLibraryMenu />
 

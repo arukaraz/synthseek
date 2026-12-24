@@ -11,12 +11,21 @@ import type { BoardList } from "@hooks/api/queries/board/types";
 import { useBoardSave } from "../../hooks/useBoardSave";
 import { useCustomizationDraft } from "../../hooks/useCustomizationDraft";
 import { BOARD_DEVICE_OF, BOARD_LIST_OF } from "../ExploreBoard/constants";
+import { WidgetsDialog } from "../WidgetsDialog/WidgetsDialog";
 import { BoardSection } from "./BoardSection";
 import { PREVIEW_BOARD_WIDTH_PX } from "./constants";
 import { BoardNotSavedError } from "./helpers";
 import type { BoardSettingsFormProps, BoardSettingsTab, PendingTemplate, StageTemplate } from "./types";
 
-export function BoardSettingsForm({ lists, device, appearance, custom, customStatus }: BoardSettingsFormProps) {
+export function BoardSettingsForm({
+  lists,
+  device,
+  appearance,
+  custom,
+  customStatus,
+  managingWidgets,
+  onWidgetsClose,
+}: BoardSettingsFormProps) {
   const { t } = useTranslation(["discover", "widgets"]);
   const [list, setList] = useState<BoardList>(BOARD_LIST_OF[device]);
   const [tab, setTab] = useState<BoardSettingsTab>("appearance");
@@ -82,6 +91,25 @@ export function BoardSettingsForm({ lists, device, appearance, custom, customSta
         onSave={save}
         onCancel={draft.unstage}
       />
+      {managingWidgets ? (
+        <WidgetsDialog
+          opening={{ target: null, mode: "mine" }}
+          board={{
+            lists: draft.draft,
+            custom: draft.previewCustom,
+            onSave: ({ lists: next }) => {
+              if (next) {
+                draft.arranges.items.replace(next.items);
+                draft.arranges.mobile.replace(next.mobile);
+              }
+              onWidgetsClose();
+            },
+            onWidgetDeleted: draft.dropCustom,
+            customAddHidden: draft.staged !== null,
+          }}
+          onClose={onWidgetsClose}
+        />
+      ) : null}
       <ConfirmationModal
         isOpen={pendingTemplate !== null}
         onClose={() => setPendingTemplate(null)}

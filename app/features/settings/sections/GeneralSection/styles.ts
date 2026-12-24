@@ -23,6 +23,8 @@ export const scopeLabel = cva("text-fg text-sm font-medium");
 
 export const scopeHint = cva("text-fg/60 text-xs leading-relaxed");
 
+export const manageWidgetsButton = cva("w-full sm:w-auto");
+
 export const connectMethods = cva("grid gap-3 sm:grid-cols-2");
 
 export const connectMethod = cva("border-fg/10 bg-fg/5 flex flex-col items-start gap-2 rounded-lg border p-3");

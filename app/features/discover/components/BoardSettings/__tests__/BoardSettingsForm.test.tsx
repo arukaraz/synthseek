@@ -92,7 +92,15 @@ function renderForm({ lists = LISTS, device = "wide" }: { lists?: BoardLists; de
     <TooltipProvider>
       <SettingsSaveScope>
         <a href="/settings/customization/theme">Theme</a>
-        <BoardSettingsForm lists={board} device={device} appearance={look} custom={NO_CUSTOM} customStatus="ready" />
+        <BoardSettingsForm
+          lists={board}
+          device={device}
+          appearance={look}
+          custom={NO_CUSTOM}
+          customStatus="ready"
+          managingWidgets={false}
+          onWidgetsClose={vi.fn()}
+        />
         <PageSaveBar />
       </SettingsSaveScope>
     </TooltipProvider>

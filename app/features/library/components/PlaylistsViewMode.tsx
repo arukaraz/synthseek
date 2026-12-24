@@ -43,6 +43,8 @@ export function PlaylistsViewMode({ controller, shell }: LibraryViewModeProps) {
       const open = () => openForTarget(playlistLibraryTarget({ id: item.id, name: item.name, cover }));
       const openWorkshop = () =>
         openForTarget({ ...playlistLibraryTarget({ id: item.id, name: item.name, cover }), openWorkshop: true });
+      const { onClonePlaylist } = shell;
+      const clone = onClonePlaylist ? () => onClonePlaylist(item.id) : undefined;
 
       if (asRows) {
         return (
@@ -58,7 +60,7 @@ export function PlaylistsViewMode({ controller, shell }: LibraryViewModeProps) {
             trailing={
               <>
                 <PlaylistVisibilityMark visibility={item.visibility} />
-                <PlaylistCardMenu item={item} onOpenWorkshop={openWorkshop} />
+                <PlaylistCardMenu item={item} onOpenWorkshop={openWorkshop} onClone={clone} />
               </>
             }
           />
@@ -72,10 +74,11 @@ export function PlaylistsViewMode({ controller, shell }: LibraryViewModeProps) {
           onPlay={chrome === "bare" ? undefined : () => playEntity({ kind: "playlist", playlistId: item.id })}
           onOpen={open}
           onOpenWorkshop={openWorkshop}
+          onClone={clone}
         />
       );
     },
-    [openForTarget, playEntity, chrome, asRows, t, tDetail]
+    [openForTarget, playEntity, chrome, asRows, shell, t, tDetail]
   );
 
   return (

@@ -15,6 +15,10 @@ export function trackQueueAction(playable: boolean, presence: QueuePresence): "a
   }
 }
 
+export function rateableTrackId(item: Pick<LibraryTrackItem, "id" | "status" | "libraryPath">): string | null {
+  return item.status === RequestStatus.enum.complete || item.libraryPath !== null ? item.id : null;
+}
+
 export function canSearchBetterQuality(item: Pick<LibraryTrackItem, "status" | "local">): boolean {
   return item.status === RequestStatus.enum.complete && !item.local;
 }

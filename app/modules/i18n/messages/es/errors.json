@@ -629,7 +629,11 @@
   },
   "SET_VETO_LIMIT_REACHED": {
     "title": "Nunca incluir está lleno",
-    "description": "Quita una entrada de la lista en Ajustes antes de añadir otra."
+    "description": "Quita una entrada antes de añadir otra."
+  },
+  "SET_DEFINITION_INVALID": {
+    "title": "La lista no se puede armar así",
+    "description": "Revisa de dónde salen sus pistas y vuelve a intentarlo."
   },
   "WIDGET_LIMIT_REACHED": {
     "title": "Demasiados widgets",

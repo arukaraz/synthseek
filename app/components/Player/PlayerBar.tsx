@@ -12,6 +12,7 @@ import { PlayerExtraControls } from "./PlayerExtraControls";
 import { PlayerMoreMenu } from "./PlayerMoreMenu";
 import { PlayerTransport } from "./PlayerTransport";
 import { PlayerWave } from "./PlayerWave";
+import { RatingButton } from "./RatingButton";
 import { TrackCover } from "./TrackCover";
 import { UpgradeButton } from "./UpgradeButton";
 import { TOUCH_SHORT_LANDSCAPE_QUERY } from "./constants";
@@ -117,11 +118,17 @@ export function PlayerBar({ view, actions, placement = "dock" }: PlayerBarProps)
             </span>
           </span>
           <FavouriteButton view={view} actions={actions} className="@player:grid hidden" />
+          {placement === "dock" ? (
+            <RatingButton key={view.track.id} view={view} actions={actions} className="@player:grid hidden" />
+          ) : null}
           <UpgradeButton view={view} actions={actions} className="@player:grid hidden" />
         </div>
 
         <div className={barTransport()} data-bar-area="transport">
           <FavouriteButton view={view} actions={actions} className="@player:hidden" />
+          {placement === "dock" ? (
+            <RatingButton key={`narrow-${view.track.id}`} view={view} actions={actions} className="@player:hidden" />
+          ) : null}
           <PlayerTransport view={view} actions={actions} size="bar" joined={placement === "dock"} />
         </div>
 

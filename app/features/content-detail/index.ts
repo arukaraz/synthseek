@@ -1,3 +1,4 @@
+export { NewPlaylistWorkshop, WorkshopSurface } from "./components/PlaylistWorkshop";
 export { ContentDetailModal } from "./ContentDetailModal";
 export {
   albumRequestItem,

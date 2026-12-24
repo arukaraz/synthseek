@@ -1,7 +1,7 @@
 import type { RequestPresetOrigin } from "@features/search/components/ConfigRequestModal/types";
 import type { ParseKeys } from "i18next";
 
-import type { LinkCallbackOutcome, SourceLinkOutcome } from "./types";
+import type { LinkCallbackOutcome, RatingSyncUnavailableReason, SourceLinkOutcome } from "./types";
 
 export const PLEX_SOURCE_KEY = "plex";
 
@@ -21,6 +21,12 @@ export const LOCKED_PRESET_KEYS: Readonly<Record<RequestPresetOrigin, ParseKeys<
 export const REPORT_FAILURE_KEYS: Readonly<Record<string, ParseKeys<"settings">>> = {
   unauthorized: "profile.connected.plex.reporting.unauthorized",
   unreachable: "profile.connected.plex.reporting.unreachable",
+};
+
+export const RATING_SYNC_UNAVAILABLE_KEYS: Readonly<Record<RatingSyncUnavailableReason, ParseKeys<"settings">>> = {
+  not_connected: "profile.connected.ratingSync.preview.notConnected",
+  unauthorized: "profile.connected.ratingSync.preview.unauthorized",
+  unreachable: "profile.connected.ratingSync.preview.unreachable",
 };
 
 export const SERVER_REPORT_FAILURE_KEYS: Readonly<Record<string, ParseKeys<"settings">>> = {

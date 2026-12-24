@@ -66,7 +66,12 @@ export interface BoardSectionProps {
   onStage: StageTemplate;
 }
 
-export interface BoardSettingsFormProps {
+export interface BoardSettingsEditorProps {
+  managingWidgets: boolean;
+  onWidgetsClose: () => void;
+}
+
+export interface BoardSettingsFormProps extends BoardSettingsEditorProps {
   lists: BoardLists;
   device: BoardDevice;
   appearance?: BoardAppearance;

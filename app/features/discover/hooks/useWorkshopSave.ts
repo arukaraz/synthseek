@@ -11,9 +11,8 @@ export function useWorkshopSave(
 ): WorkshopSave {
   const saveWidget = useSaveWidget();
   const savePlaylist = useSaveSmartPlaylist();
-  const { draft, widgetId, purpose, playlistable, linkPlaylist } = workshop;
+  const { draft, widgetId, linkPlaylist } = workshop;
   const named = draft.meta.name.trim().length > 0;
-  const ruleReady = purpose === "widget" || (playlistable && draft.playlist !== null);
 
   const storeWidget = (next: WidgetDraft) =>
     saveWidget.mutate(widgetId ? { ...next, id: widgetId } : next, { onSuccess: (saved) => onSaved(saved.meta.name) });
@@ -29,12 +28,11 @@ export function useWorkshopSave(
       {
         onSuccess: (stored) => {
           linkPlaylist(stored.id);
-          if (purpose === "rule") onSaved(stored.name);
-          else storeWidget({ ...draft, playlist: { ...playlist, playlistId: stored.id } });
+          storeWidget({ ...draft, playlist: { ...playlist, playlistId: stored.id } });
         },
       }
     );
   };
 
-  return { save, pending: saveWidget.isPending || savePlaylist.isPending, ready: named && ruleReady };
+  return { save, pending: saveWidget.isPending || savePlaylist.isPending, ready: named };
 }

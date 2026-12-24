@@ -187,10 +187,13 @@ function renderGallery(items: BoardItem[] = ON_BOARD, target: BoardGalleryTarget
   render(
     <TooltipProvider>
       <WidgetsDialog
-        lists={{ items, mobile: items }}
         opening={{ target }}
-        custom={customWidgetsById(myWidgets.data)}
-        {...handlers}
+        board={{
+          lists: { items, mobile: items },
+          custom: customWidgetsById(myWidgets.data),
+          onSave: handlers.onSave,
+        }}
+        onClose={handlers.onClose}
       />
     </TooltipProvider>
   );

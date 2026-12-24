@@ -8,9 +8,14 @@ import { NumberField } from "../NumberField";
 import { StepRow } from "../StepRow";
 import { stepText } from "../styles";
 import { hint, line, stack } from "./styles";
-import type { SetOnRefresh, SetStepProps } from "./types";
+import type { SetOnRefresh, SetOnRefreshStepProps } from "./types";
 
-export function SetOnRefreshStep({ set, grammar, onChange }: SetStepProps) {
+export function SetOnRefreshStep({
+  set,
+  grammar,
+  keepTailKey = "set.keepVersionsTail",
+  onChange,
+}: SetOnRefreshStepProps) {
   const { t } = useTranslation("widgets");
   const { mode, keep } = set.onRefresh;
   const update = (patch: Partial<SetOnRefresh>) =>
@@ -39,7 +44,7 @@ export function SetOnRefreshStep({ set, grammar, onChange }: SetStepProps) {
               max={grammar.limits.keepMax}
               onChange={(value) => update({ keep: value })}
             />
-            <span className={stepText()}>{t(mode === "replace" ? "set.keepVersionsTail" : "set.keepCopiesTail")}</span>
+            <span className={stepText()}>{t(mode === "replace" ? keepTailKey : "set.keepCopiesTail")}</span>
           </div>
         )}
       </div>

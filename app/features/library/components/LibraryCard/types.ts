@@ -122,6 +122,7 @@ export interface PlaylistCardProps {
   onOpen?: () => void;
   onPlay?: () => Promise<unknown>;
   onOpenWorkshop?: () => void;
+  onClone?: () => void;
   chrome?: CardChrome;
 }
 
@@ -132,4 +133,5 @@ export interface PlaylistVisibilityMarkProps {
 export interface PlaylistCardMenuProps {
   item: LibraryPlaylistItem;
   onOpenWorkshop?: () => void;
+  onClone?: () => void;
 }
