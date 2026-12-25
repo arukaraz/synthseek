@@ -374,9 +374,13 @@ A `playlists` query builds up to six playlists in one widget, and keeps them up 
 | `outside`   | Yes      | `mode`, `share`, `expireWeeks` and `keepRating`, for tracks you do not own yet.                          |
 | `never`     | No       | What never gets in: `artists`, `tracks`, `albums` and `genres` lists, and `maxRating`, 1 to 4 or `null`. |
 
-In `outside`, `mode` is `library`, `suggest` or `download`, and `share` is 5 to 60, the percent of a list offered. `expireWeeks` is 1 to 52 or `null`. After that many weeks, a download nothing kept goes to the recycle bin. A download stays while a list of the same widget uses it, or once someone favorited it, added it to a playlist they made or requested it by hand. `keepRating`, 1 to 5 or `null`, is the lowest rating that also keeps one. Left out, any rating does, and with `null` no rating does. In `never`, `maxRating` leaves out the tracks you rated at or below it.
+In `outside`, `mode` is `library`, `suggest` or `download`, and `share` is 5 to 60, the percent of a list offered. `expireWeeks` is 1 to 52 or `null`. After that many weeks, a download nothing kept goes to the recycle bin. A download stays while a list of the same widget uses it. It also stays once someone favorited it, added it to a playlist they made or requested it by hand.
 
-Each slot names an `origin`. These nine take a `param` of `null`: `onRepeat`, `rediscover`, `forgotten`, `deepCuts`, `rewind`, `top`, `favorites`, `unplayed` and `added`. The rest need one:
+`keepRating`, 1 to 5 or `null`, is the lowest rating that also keeps a download. Leave it out and any rating does. With `null`, none does.
+
+In `never`, `maxRating` leaves out the tracks you rated at or below it.
+
+Each slot names an `origin`. These take a `param` of `null`: `onRepeat`, `rediscover`, `forgotten`, `deepCuts`, `rewind`, `top`, `favorites`, `unplayed` and `added`. The rest need one:
 
 | `origin`   | `param`                                                                                 |
 | ---------- | --------------------------------------------------------------------------------------- |

@@ -105,23 +105,21 @@ Some files need an answer first:
 - A file whose place already holds the same recording, filed for another catalog entry. Choose which copy to keep.
 - The same song uploaded twice. The better copy is kept. When their lengths differ, you choose which one to add.
 
-You can leave a file out, put it back, and undo your last step.
-
-A trusted member or an administrator can keep a file the catalog does not have, with the tags and the cover they give it. It shows in the library as an audio file, and can be matched to a catalog song later from its row there. A trusted member or an administrator can also edit its tags there, and the new tags are written into the file.
+A trusted member or an administrator can keep a file the catalog does not have, with the tags and the cover they give it. It shows in the library as an audio file, and can be matched to a catalog song later from its row there. They can also edit its tags there, and the new tags are written into the file.
 
 A file that matched a catalog song is tagged and filed the same way a download would be. If it matches something you had already requested, that request is closed out for you. When the upload is done you can put the songs it added into a playlist you have or a new one.
 
-Uploads are streamed rather than buffered, so large archives work. Archive contents are validated before extraction. Many files are sent in parts of about 90 MiB each, so a reverse proxy has to allow requests of at least 100 MB. A single file larger than that goes in one request of its own.
+Archive contents are validated before extraction. If Synthseek is behind a reverse proxy, let it accept requests of at least 100 MB. A single file larger than that goes in one request, so the proxy has to accept its full size.
 
 ## Your library
 
 A full library section to browse everything you have.
 
-- On a larger screen, **Tracks** is a table, with sorting and per-column filters, showing when each track was requested and how many times you and the members who share their listening played it, and **Albums**, **Artists**, and **Playlists** are card grids with artwork.
+- On a larger screen, **Tracks** is a table with sorting and per-column filters. It shows when each track was requested, and how many times you and the members who share their listening played it. **Albums**, **Artists**, and **Playlists** are card grids with artwork.
 - On a phone, tracks show as a list, the other views can switch between grids and a list, and artists sorted by name can show a letter index.
 - Faceted filtering across all views, with counts that respect the other active filters.
 - Search, sorting, and smooth infinite scrolling.
-- The library opens where you left it in that browser: the last view, each with its own sort and order. The first time, it opens on Artists.
+- The library opens on the last view you used in that browser, and each view keeps its own sort and order. The first time, it opens on **Artists**.
 - Views refresh on their own as downloads finish. No manual reload.
 - Select several tracks at once to retry, upgrade, add them to a playlist, or add them to the queue. Select several albums to add them to the queue. In both views, administrators can also move the selection to another library path or delete its files.
 
@@ -155,7 +153,7 @@ Full playlist management inside your library.
 
 ### Playlist import and export
 
-- Import from **JSPF**, **XSPF**, and **CSV**, either an Exportify export or a YouTube Music library song list with the columns `Song Title`, `Album Title` and its artist columns. Song length is not read from the latter. The flow is a dry run first, showing you exactly what matched and what did not, then a commit of the selection you approve. A song that did not match can be searched for in the catalog and added by hand. A playlist's song the catalog does not have can be added as the file lists it, when the file gives its title and artist.
+- Import from **JSPF**, **XSPF**, and **CSV**, either an Exportify export or a YouTube Music library song list with the columns `Song Title`, `Album Title` and its artist columns. Song length is not read from the latter. The flow is a dry run first, showing you exactly what matched and what did not, then a commit of the selection you approve. A song that did not match can be searched for in the catalog and added by hand. A song the catalog does not have can be added as the file lists it, when the file gives its title and artist.
 - Export to **JSPF**, round-trippable back into Synthseek, or to **M3U**, listing each file by its path on the server.
 - Add the tracks of an **M3U** file to a playlist you already have. It shows what matched before anything is added.
 - Duplicate tracks within an imported playlist are collapsed, with a count of how many were skipped.
@@ -246,7 +244,7 @@ On a server with a Ticketmaster key, the calendar also lists the shows Ticketmas
 
 ### Connect your listening history
 
-- **ListenBrainz** provides discovery mixes: collaborative filtering recommendations, weekly exploration, weekly jams, and daily jams. Choose which mixes you want, name them, and optionally have Synthseek request their tracks automatically as they refresh. A mix can be kept as a single playlist that updates in place, rather than creating a new dated playlist every time.
+- **ListenBrainz** provides discovery mixes: collaborative filtering recommendations, weekly exploration, weekly jams, and daily jams. Choose which mixes you want, name them, and optionally have Synthseek request their tracks automatically as they refresh. With **Keep a single updated playlist** on, a requested mix updates one playlist in place. With it off, each new mix gets its own dated playlist, such as `Weekly Jams (Dec 21 2026)`.
 - **Last.fm** and **ListenBrainz** each surface your recent plays, your top tracks and artists, a chart, and the tracks you loved there that your library lacks.
 
 Discovery integrations are per user. Each member connects their own accounts and gets their own mixes.

@@ -33,7 +33,7 @@ Synthseek still boots and browsing works, and it says so at startup. Imports int
 Check whether the queue is paused first. Pausing is in memory, so a restart clears it, and pending work drains automatically on boot. If it is not paused, check that your download sources are reachable, from their panels under **Download**, then **Sources**.
 
 **A track says "not found".**
-No enabled source had a candidate that passed scoring. Turn on the wanted sweep to have Synthseek keep trying on its own. How often depends on how old the release is and on why the track failed, as the [Download Engine page](/download-engine) explains.
+No enabled source had a candidate that passed scoring. Turn on the wanted sweep to have Synthseek keep trying on its own. How often depends on the release's age and on why the track failed.
 
 **A track says "wrong file".**
 What arrived positively contradicted what you asked for, and Synthseek refused to put it in your library. That exact source and file pairing is excluded from future searches, so the retry looks elsewhere.
@@ -89,7 +89,7 @@ Yes, and not only in the browser. Your queue and your position are kept on the s
 **Can I install it on my phone like an app?**
 On Android, yes. Open Synthseek in Chrome, then install it or add it to your home screen from Chrome's menu. It opens from its own icon, without the address bar or tabs. Installing it as an app needs HTTPS. At a plain `http://` address Chrome adds only a shortcut that opens in a tab. If the server cannot be reached, the app says so and offers to try again.
 
-**Do I need a media server for that?**
+**Do I need a media server to listen?**
 No. The web app and music apps play straight from Synthseek, with or without a media server.
 
 **Can my music app change things in Synthseek, or only play them?**

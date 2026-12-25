@@ -46,18 +46,18 @@ Volume normalization, the extra gain on top of it and autoplay, for your account
 
 **Accessibility mode** makes text and controls easier to see and to use, and shows more of the interface at once. It is the version of Synthseek built to meet WCAG 2.2 level AA, and that describes how it is built, not a certification. With the mode off, the interface keeps its regular design and makes no such claim.
 
-| Setting               | Default                               | What it does                                                                                                                                          |
-| --------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accessibility mode    | Off                                   | Turns the mode on for your account.                                                                                                                   |
-| Reduce motion         | Follow my device                      | Calms animations and movement. Also On or Off.                                                                                                        |
-| Reduce transparency   | Follow my device                      | Swaps see-through, blurred panels for solid ones. Left on Follow my device, it matches Reduce motion.                                                 |
-| More contrast         | Follow my device                      | Makes borders and outlines easier to see. The mode always uses it.                                                                                    |
-| Notification duration | 2 seconds, 4 seconds with the mode on | How long a notification stays on screen: 2, 4 or 8 seconds, or until dismissed. The installed app's "back again to exit" hint always lasts 2 seconds. |
-| Single-key shortcuts  | On                                    | Lets one key on its own, like Space or /, do something. Shortcuts that use Ctrl or Command keep working.                                              |
-| Text size             | Normal                                | Larger text in this browser only. It adds to your browser's own text size and zoom.                                                                   |
-| Show button names     | Off                                   | Writes the name of the icon buttons in the player and in toolbars next to their icon. Buttons repeated on every row or card keep only their icon.     |
-| Mono audio            | Off                                   | Plays the same sound in both ears. It applies to playback in the app, not to short previews.                                                          |
-| Moving wave           | On                                    | Lets the wave on the seek bar swell and fall with the music. Reduce motion is a separate switch.                                                      |
+| Setting               | Default                               | What it does                                                                                                                                             |
+| --------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accessibility mode    | Off                                   | Turns the mode on for your account.                                                                                                                      |
+| Reduce motion         | Follow my device                      | Calms animations and movement. Also On or Off.                                                                                                           |
+| Reduce transparency   | Follow my device                      | Swaps see-through, blurred panels for solid ones. Left on Follow my device, it matches Reduce motion.                                                    |
+| More contrast         | Follow my device                      | Makes borders and outlines easier to see. The mode always uses it.                                                                                       |
+| Notification duration | 2 seconds, 4 seconds with the mode on | How long a notification stays on screen: 2, 4 or 8 seconds, or until dismissed. The installed app's **Press back again to exit** always lasts 2 seconds. |
+| Single-key shortcuts  | On                                    | Lets one key on its own, like Space or /, do something. Shortcuts that use Ctrl or Command keep working.                                                 |
+| Text size             | Normal                                | Larger text in this browser only. It adds to your browser's own text size and zoom.                                                                      |
+| Show button names     | Off                                   | Writes the name of the icon buttons in the player and in toolbars next to their icon. Buttons repeated on every row or card keep only their icon.        |
+| Mono audio            | Off                                   | Plays the same sound in both ears. It applies to playback in the app, not to short previews.                                                             |
+| Moving wave           | On                                    | Lets the wave on the seek bar swell and fall with the music. Reduce motion is a separate switch.                                                         |
 
 Everything except Text size is saved to your account. The sign-in and setup screens carry an **Accessibility** link with a shorter set of these options. What you set there is kept in the browser. When you sign in after changing an option, the options of that panel replace the ones saved to your account.
 
@@ -258,7 +258,7 @@ Administrators only. All optional:
 
 ### Maintenance
 
-Administrators only. Six tabs, each holding the list it is about and, for most, the setting that governs it. Every tab but **Disk** carries a live count; **Disk** shows a warning dot while the data folder or the downloads folder is running out of room. The sidebar shows a dot on **Maintenance** while **Review**, **Duplicates**, **Quarantine** or **System status** has something waiting, or **Disk** shows its dot.
+Administrators only. Six tabs, each holding the list it is about and, for most, the setting that governs it. A tab shows how much it holds, and **Disk** shows a dot when the data folder or the downloads folder is running out of room. A dot on **Maintenance** in the sidebar means one of its tabs needs a look.
 
 **Review**
 
@@ -280,7 +280,9 @@ Below it, the tracks with more than one copy on disk that are waiting for you. L
 | Keep covers up to | 1 GB    | The most room covers may take. The ones shown longest ago go first. |
 | Copies to keep    | 10      | How many database copies saved before updates are kept. 1 to 50.    |
 
-Alongside them, what Synthseek keeps on disk besides your library and how much room each part takes. The recycle bin is here: the files it is keeping, a **Restore** on each one, and a button to empty it. Covers and the catalog answers Synthseek remembers can be cleared, and each is fetched again when it is needed. Files that finished downloads left in the downloads folder are listed for you to delete, once they have sat untouched for a day and while nothing is downloading. Synthseek never deletes those on its own.
+Alongside them, what Synthseek keeps on disk besides your library and how much room each part takes. The recycle bin is here: the files it is keeping, a **Restore** on each one, and a button to empty it. You can clear the covers and the catalog data, and Synthseek fetches them again when they are needed.
+
+It also lists the files in the downloads folder that no request is using, for you to delete. A file appears there after a day untouched, while nothing is downloading. Synthseek never deletes those on its own.
 
 **Downloaded albums**
 
@@ -297,7 +299,7 @@ Below them, the list of current entries with the reason for each, and the **Bann
 
 **System status**
 
-What is limiting Synthseek, or soon will, such as a folder it cannot write to, a disk that is running out of room or a music catalog that is not answering, with the fix for each. A problem clears on its own once it is fixed, and while any remains, admins see a notice at the top of **Settings**.
+What is limiting Synthseek, or soon will, with the fix for each. Examples are a folder it cannot write to, a disk running out of room or a music catalog that is not answering. A problem clears on its own once it is fixed. While any remains, admins see a notice at the top of **Settings**.
 
 ### System
 
