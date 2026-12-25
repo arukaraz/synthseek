@@ -2,6 +2,122 @@
   "schemaVersion": 1,
   "versions": [
     {
+      "version": "3.1.0",
+      "date": "2026-12-25",
+      "type": "minor",
+      "title": "Smart playlists and star ratings in your library, a review before your files are added, Synthseek on Android and more!",
+      "callouts": [
+        {
+          "level": "important",
+          "body": "From January 1, 2027, AcoustID only answers if you have your own user key. If you use AcoustID, copy the key from your account page at acoustid.org into **AcoustID user key** in Settings, Metadata."
+        },
+        {
+          "level": "important",
+          "body": "This update changes your database. Before it does, Synthseek saves a copy in `/data/backups`. To go back to 3.0.0, put that copy back in place of `/data/db/synthseek.db`."
+        },
+        {
+          "level": "note",
+          "body": "After the update, Synthseek goes through your library once in the background. It joins artists that are the same one and corrects which album edition your songs are on, so some counts can change."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Playlists",
+          "category": "feature",
+          "items": [
+            "Create a playlist from the library, manual or smart, with a description.",
+            "Preview a smart playlist's rule, see its older versions, bring one back or save it as a manual playlist."
+          ]
+        },
+        {
+          "heading": "Ratings",
+          "category": "feature",
+          "items": [
+            "Rate tracks from one to five stars.",
+            "Sync your ratings with Navidrome, Plex or Jellyfin. It is off until you turn it on for each server, and it shows what will change first.",
+            "Smart playlists can leave out tracks you rated low, and you choose which rating keeps a download."
+          ]
+        },
+        {
+          "heading": "Import files revamped",
+          "category": "feature",
+          "items": [
+            "Review every file before it is added: change its song, choose which copy to keep, leave it out or undo.",
+            "Admins and trusted members can keep a song the catalog does not have, with their own tags and cover, and match it to a catalog song later.",
+            "A playlist import can keep a song the catalog does not have.",
+            "Large uploads are sent in parts, so they work behind a reverse proxy that limits the size of a request."
+          ]
+        },
+        {
+          "heading": "Library",
+          "category": "feature",
+          "items": [
+            "An artist's page lists the albums in your library, and its discography can be filtered, sorted and searched.",
+            "The library opens on the last view you used, with its own sort and order.",
+            "One song can belong to every edition of an album that carries it, and asking for another edition downloads only the songs you are missing.",
+            "Admins can change an album's edition, and see every edition change in Settings, Library, Editions.",
+            "Admins can review pairs of artists that may be the same one in Settings, Maintenance, Duplicates."
+          ]
+        },
+        {
+          "heading": "Requests",
+          "category": "feature",
+          "items": [
+            "Open a track to see what happened on each recent try and when it is tried again.",
+            "The Wanted Sweep waits according to why a track failed: a broken download is tried again sooner, and a source that is down uses up no retries."
+          ]
+        },
+        {
+          "heading": "App and theme",
+          "category": "feature",
+          "items": [
+            "Install Synthseek on Android from Chrome, over HTTPS.",
+            "Design the installed app's icon in your Custom theme."
+          ]
+        },
+        {
+          "heading": "Settings",
+          "category": "feature",
+          "items": [
+            "A Disk tab in Maintenance shows what Synthseek keeps on disk. Covers have a size limit, and files that downloads left behind are listed for you to delete.",
+            "System status warns when a disk is running out of room.",
+            "The logs have a size limit you can set, and can be cleared.",
+            "yt-dlp updates when Synthseek starts and once a day, without a restart, or whenever you run its job.",
+            "The public API and AI Assistants can read and edit a playlist's description."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "category": "improvement",
+          "items": [
+            "Import files no longer adds songs on its own. Press Add when you are done reviewing.",
+            "Never include now belongs to each widget and smart playlist, instead of one list for your account. Your list was copied to the widgets that make playlists.",
+            "The Recycle bin and Cover art are now in Settings, Maintenance, Disk.",
+            "The library opens on Artists the first time, instead of Tracks."
+          ]
+        },
+        {
+          "heading": "Fixes",
+          "category": "fix",
+          "items": [
+            "Tracks no longer stay queued for hours after the database is slow to answer.",
+            "The Queueing card closes once a playlist's tracks are queued, without restarting Synthseek.",
+            "The songs of one folder no longer end up split across several editions of an album.",
+            "The same artist written in two ways, such as with and without an accent, is no longer two artists.",
+            "An album's count no longer includes songs that are not on it.",
+            "A member sees which songs are already in the library, even when someone else requested them.",
+            "Import files no longer refuses the right song because its track number is missing or its artists are joined with another word.",
+            "Import files shows names with accents and other alphabets correctly.",
+            "A server with a long queue no longer keeps restarting.",
+            "An artist without a photo no longer shows a grey silhouette as one.",
+            "Songs from a second disc are requested with the right disc number.",
+            "Security updates for the libraries Synthseek uses."
+          ]
+        }
+      ],
+      "issues": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    },
+    {
       "version": "3.0.0",
       "date": "2026-12-04",
       "type": "major",
