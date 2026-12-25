@@ -1,19 +1,28 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { anotherDialogOpen, cardTotal, clampCard, segmentState } from "../helpers";
+import { anotherDialogOpen, clampCard, segmentState, shownHighlights } from "../helpers";
 import { makeWhatsNewEntry } from "./fixtures";
 
 afterEach(() => {
   document.body.innerHTML = "";
 });
 
-describe("cardTotal", () => {
-  it("counts one card per highlight plus the summary card", () => {
-    expect(cardTotal(makeWhatsNewEntry())).toBe(3);
+describe("shownHighlights", () => {
+  it("shows every highlight when at least one carries media", () => {
+    expect(shownHighlights(makeWhatsNewEntry()).map((highlight) => highlight.title)).toEqual([
+      "The Stage",
+      "Presets for requests",
+    ]);
   });
 
-  it("leaves only the summary card when the entry has no highlights", () => {
-    expect(cardTotal(makeWhatsNewEntry({ highlights: undefined }))).toBe(1);
+  it("shows none when no highlight carries media", () => {
+    expect(shownHighlights(makeWhatsNewEntry({ highlights: [{ title: "The Stage", body: "Full screen." }] }))).toEqual(
+      []
+    );
+  });
+
+  it("shows none when the entry has no highlights", () => {
+    expect(shownHighlights(makeWhatsNewEntry({ highlights: undefined }))).toEqual([]);
   });
 });
 

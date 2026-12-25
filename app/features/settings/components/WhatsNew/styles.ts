@@ -114,8 +114,6 @@ export const footer = cva(
   "border-fg/10 bg-surface/80 flex flex-none items-center justify-between gap-3 border-t px-5 py-3.5 backdrop-blur-md sm:px-7"
 );
 
-export const footerTitle = cva("text-fg/45 min-w-0 truncate text-sm");
-
 export const footerCount = cva("text-fg/45 shrink-0 font-mono text-xs whitespace-nowrap tabular-nums");
 
 export const primaryButton = cva(

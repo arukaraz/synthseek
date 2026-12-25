@@ -76,19 +76,19 @@ describe("WhatsNewDialog", () => {
     expect(screen.getByRole("heading", { name: "The Stage" })).toBeInTheDocument();
   });
 
-  it("shows a single card titled with the release when there are no highlights", () => {
-    render(
-      <WhatsNewDialog
-        entry={makeWhatsNewEntry({ highlights: undefined })}
-        mediaPath={null}
-        open
-        onOpenChange={vi.fn()}
-      />
-    );
+  it.each([
+    { name: "no highlight carries media", highlights: [{ title: "The Stage", body: "Your music, full screen." }] },
+    { name: "there are no highlights", highlights: undefined },
+  ])("shows only the notes, under a single What's new heading, when $name", ({ highlights }) => {
+    render(<WhatsNewDialog entry={makeWhatsNewEntry({ highlights })} mediaPath={null} open onOpenChange={vi.fn()} />);
 
-    expect(screen.getByRole("heading", { name: "A whole new Synthseek" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: copy.heading })).toHaveLength(1);
+    expect(screen.getByText("The queue keeps its order after a restart.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: copy.summaryTitle })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "The Stage" })).not.toBeInTheDocument();
+    expect(screen.queryByText("A whole new Synthseek")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Go to/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: copy.done })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: copy.done })).toHaveFocus();
   });
 
   it("shows a highlight's media through the server's media path", () => {

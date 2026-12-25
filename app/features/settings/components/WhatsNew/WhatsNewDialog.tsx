@@ -8,13 +8,12 @@ import { Dialog, DialogContent, DialogTitle } from "@components/ui/Dialog";
 import { CardProgress } from "./CardProgress";
 import { HighlightCard } from "./HighlightCard";
 import { SummaryCard } from "./SummaryCard";
-import { cardTotal, clampCard } from "./helpers";
+import { clampCard, shownHighlights } from "./helpers";
 import {
   body,
   dialogRoot,
   footer,
   footerCount,
-  footerTitle,
   ghostButton,
   header,
   heading,
@@ -28,8 +27,8 @@ export function WhatsNewDialog({ entry, mediaPath, open, onOpenChange }: WhatsNe
   const [index, setIndex] = useState(0);
   const primaryRef = useRef<HTMLButtonElement>(null);
 
-  const highlights = entry.highlights ?? [];
-  const total = cardTotal(entry);
+  const highlights = shownHighlights(entry);
+  const total = highlights.length + 1;
   const current = clampCard(index, total);
   const highlight = highlights[current];
   const last = current === total - 1;
@@ -77,7 +76,7 @@ export function WhatsNewDialog({ entry, mediaPath, open, onOpenChange }: WhatsNe
               {t("updates.whatsNew.back")}
             </button>
           ) : (
-            <span className={footerTitle()}>{entry.title}</span>
+            <span aria-hidden />
           )}
           {total > 1 ? (
             <span className={footerCount()}>{t("updates.whatsNew.position", { current: current + 1, total })}</span>

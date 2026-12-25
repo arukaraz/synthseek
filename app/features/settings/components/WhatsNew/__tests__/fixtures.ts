@@ -7,7 +7,12 @@ export function makeWhatsNewEntry(overrides: Partial<WhatsNewEntry> = {}): Whats
     type: "major",
     title: "A whole new Synthseek",
     highlights: [
-      { title: "The Stage", body: "Your music, full screen.", link: "/library" },
+      {
+        title: "The Stage",
+        body: "Your music, full screen.",
+        link: "/library",
+        media: { type: "image", file: "stage.png", alt: "The Stage player" },
+      },
       { title: "Presets for requests", body: "Save how you like to request." },
     ],
     callouts: [{ level: "note", body: "Search rebuilds its index once after updating." }],

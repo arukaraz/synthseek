@@ -14,7 +14,7 @@ export function SummaryCard({ entry, hasHighlights, onNavigate }: SummaryCardPro
 
   return (
     <article className={card()}>
-      <h3 className={cardTitle()}>{hasHighlights ? t("updates.whatsNew.summaryTitle") : entry.title}</h3>
+      {hasHighlights ? <h3 className={cardTitle()}>{t("updates.whatsNew.summaryTitle")}</h3> : null}
       <EntryBody entry={entry} />
       <Link href={FULL_CHANGELOG_HREF} onClick={onNavigate} className={cardLink()}>
         {t("updates.whatsNew.fullChangelog")}

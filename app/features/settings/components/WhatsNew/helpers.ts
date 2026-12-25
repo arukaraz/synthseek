@@ -1,12 +1,12 @@
 import { OPEN_DIALOG_SELECTOR } from "./constants";
-import type { SegmentState, WhatsNewEntry } from "./types";
-
-export function cardTotal(entry: WhatsNewEntry): number {
-  return (entry.highlights?.length ?? 0) + 1;
-}
+import type { SegmentState, WhatsNewEntry, WhatsNewHighlight } from "./types";
 
 export function hasHighlightMedia(entry: WhatsNewEntry): boolean {
   return (entry.highlights ?? []).some((highlight) => highlight.media !== undefined);
+}
+
+export function shownHighlights(entry: WhatsNewEntry): WhatsNewHighlight[] {
+  return hasHighlightMedia(entry) ? (entry.highlights ?? []) : [];
 }
 
 export function clampCard(index: number, total: number): number {
