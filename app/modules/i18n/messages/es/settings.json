@@ -368,7 +368,7 @@
     },
     "maxConcurrentSearches": {
       "label": "Máximo de búsquedas simultáneas",
-      "description": "Cuántas canciones pueden estar en la fase de búsqueda al mismo tiempo.",
+      "description": "Cuántas canciones pueden estar en la fase de búsqueda al mismo tiempo. Soulseek nunca busca más de 2 a la vez.",
       "ariaLabel": "Máximo de búsquedas simultáneas"
     },
     "maxPendingImports": {
@@ -468,8 +468,58 @@
     },
     "maxAttempts": {
       "label": "Intentos máximos de barrido",
-      "description": "Deja de seguir una canción tras esta cantidad de reintentos de barrido sin éxito.",
+      "description": "Deja de seguir una canción tras esta cantidad de reintentos de barrido sin éxito. Las que el sitio rechazó tienen su propio límite abajo.",
       "ariaLabel": "Intentos máximos de barrido"
+    },
+    "timing": {
+      "title": "Tiempos de reintento",
+      "warningTitle": "Cámbialos bajo tu propio riesgo",
+      "warningText": "Reintentar demasiado seguido puede hacer que una fuente te bloquee por un tiempo.",
+      "notFound": {
+        "title": "No encontrada",
+        "description": "Ninguna fuente tenía la canción. Los lanzamientos más antiguos esperan más, nunca menos que los recientes."
+      },
+      "download": {
+        "title": "Problema de descarga",
+        "description": "La conexión se cortó, la descarga falló o se agotó el tiempo, o llegó el archivo equivocado."
+      },
+      "refused": {
+        "title": "El sitio la rechazó",
+        "description": "El sitio bloqueó la descarga."
+      },
+      "age": {
+        "month": "Lanzada en el último mes",
+        "quarter": "Lanzada en los últimos 3 meses",
+        "year": "Lanzada en el último año",
+        "older": "Lanzamientos más antiguos"
+      },
+      "retry": "Reintento {{number}} después de",
+      "remove": "Quitar el reintento {{number}}",
+      "add": "Agregar un reintento",
+      "then": "Después de eso",
+      "always": "Todos los reintentos",
+      "thenEvery": "Después de eso, cada",
+      "every": "Cada",
+      "stopAfter": "Dejar de intentar tras",
+      "retries_one": "reintento",
+      "retries_other": "reintentos",
+      "sameAsNotFound": "Igual que No encontrada",
+      "default": "Predeterminado: {{value}}",
+      "added": "Agregado por ti",
+      "unitFor": "{{label}}, unidad",
+      "unit": {
+        "hours_one": "hora",
+        "hours_other": "horas",
+        "days_one": "día",
+        "days_other": "días"
+      },
+      "span": {
+        "hours_one": "{{count}} hora",
+        "hours_other": "{{count}} horas",
+        "days_one": "{{count}} día",
+        "days_other": "{{count}} días"
+      },
+      "footer": "Las fuentes no disponibles y los problemas de almacenamiento se reintentan solos en cuanto se resuelven."
     }
   },
   "quality": {

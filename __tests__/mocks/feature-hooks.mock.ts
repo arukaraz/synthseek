@@ -74,7 +74,21 @@ export function createMockSettings(overrides: Partial<SettingsOutput> = {}): Set
       plexBehavior: { libraryScan: true, playlistSync: true },
       playbackSources: { order: ["plex", "navidrome", "jellyfin"] },
       smartSearch: { customMoodKeywords: [] },
-      wanted: { enabled: false, perRunCap: 10, maxAttempts: 3 },
+      wanted: {
+        enabled: false,
+        perRunCap: 10,
+        maxAttempts: 3,
+        timing: {
+          notFound: {
+            month: { value: 2, unit: "days" },
+            quarter: { value: 4, unit: "days" },
+            year: { value: 7, unit: "days" },
+            older: { value: 14, unit: "days" },
+          },
+          download: [{ value: 6, unit: "hours" }],
+          refused: { steps: [{ value: 1, unit: "days" }], then: { value: 7, unit: "days" }, stopAfter: 6 },
+        },
+      },
       quality: { upgradeEnabled: false },
       review: { retentionDays: 30 },
     },

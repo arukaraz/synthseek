@@ -163,10 +163,11 @@ describe("TrackDetailPanel obtained box", () => {
       file_bitrate: 256,
       library_path: "Artist/Album/01.mp3",
       retry_count: 2,
+      refused_retry_count: 3,
     });
 
     expect(obtained().getByText("Automatic retries")).toBeInTheDocument();
-    expect(obtained().getByText("2")).toBeInTheDocument();
+    expect(obtained().getByText("5")).toBeInTheDocument();
   });
 
   it("prefers the library path over the downloaded file and copies it", async () => {

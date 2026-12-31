@@ -144,6 +144,8 @@ The preset for everyone without one of their own. Off by default, which leaves e
 | Max concurrent searches | 3       | 1 to 10     |
 | Max pending imports     | 6       | 1 to 20     |
 
+Soulseek searches for two tracks at a time at most, whatever this says.
+
 **Timeouts**
 
 | Setting        | Default    | Range      |
@@ -181,6 +183,16 @@ The [Download Engine page](/download-engine) covers what happens to a file these
 | Enable wanted sweep | Off     |         |
 | Tracks per sweep    | 10      | 1 to 50 |
 | Max sweep attempts  | 8       | 1 to 20 |
+
+**Retry timing**, on the same card, sets how long a failed track waits before its next try. Change it at your own risk. Retrying too often can get you blocked by a source for a while.
+
+| Why it failed                                                                 | Default wait                                                                                                             |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Not found                                                                     | 2 days for a release from the last month, 4 days for the last 3 months, 7 days for the last year, 14 days for older ones |
+| Download problem (connection dropped, download failed, timed out, wrong file) | 6 hours, then 24 hours, then the same as Not found                                                                       |
+| Site refused                                                                  | 1 day, then 3 days, then every 7 days, stopping after 6 retries                                                          |
+
+A wait goes from 1 hour to 365 days, and an older release never waits less than a newer one. Download problem and Site refused take up to 5 waits each. Real waits vary a little around these figures.
 
 **Smart search**
 

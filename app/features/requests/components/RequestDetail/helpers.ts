@@ -254,16 +254,16 @@ function retriedAutomatically(track: TrackRequest, budget: RetryPolicy): boolean
 
 export function retryNoteOf(track: TrackRequest, budget: RetryPolicy): RetryNote | null {
   if (track.status !== RequestStatus.enum.failed) return null;
+  const refused = track.failure_reason === FailureReason.enum.source_refused;
+  const used = refused ? track.refused_retry_count : track.retry_count;
+  const max = refused ? budget.refusedMaxAttempts : budget.maxAttempts;
   if (!retriedAutomatically(track, budget)) {
-    return !track.watch_enabled && track.retry_count >= budget.maxAttempts
-      ? { kind: "stopped", max: budget.maxAttempts }
-      : { kind: "notWatched" };
+    return !track.watch_enabled && used >= max ? { kind: "stopped", max } : { kind: "notWatched" };
   }
   if (track.failure_reason === FailureReason.enum.source_unavailable) return { kind: "waiting" };
-  const used = track.retry_count;
   const at = track.next_retry_at === null ? null : new Date(track.next_retry_at);
-  if (at !== null && at.getTime() > Date.now()) return { kind: "next", at, used, max: budget.maxAttempts };
-  return { kind: "due", used, max: budget.maxAttempts };
+  if (at !== null && at.getTime() > Date.now()) return { kind: "next", at, used, max, orAfterUpdate: refused };
+  return { kind: "due", used, max };
 }
 
 function sourceWith(steps: readonly TrackAttemptStep[], outcome: TrackAttemptStep["outcome"]) {
@@ -301,8 +301,11 @@ export function attemptStatusOf(head: AttemptHead): RequestStatus {
   return RequestStatus.enum.failed;
 }
 
-export function attemptBudgetOf(attempt: TrackAttempt, maxAttempts: number): AttemptBudget {
-  if (attempt.counted) return { kind: "counted", number: attempt.retryNumber, max: maxAttempts };
+export function attemptBudgetOf(attempt: TrackAttempt, budget: RetryPolicy): AttemptBudget {
+  if (attempt.counted) {
+    const max = attempt.afterRefusal ? budget.refusedMaxAttempts : budget.maxAttempts;
+    return { kind: "counted", number: attempt.retryNumber, max };
+  }
   if (attempt.trigger === "sweep" || attempt.trigger === "update") return { kind: "free" };
   return null;
 }

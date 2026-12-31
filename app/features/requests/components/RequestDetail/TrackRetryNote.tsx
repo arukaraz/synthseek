@@ -20,7 +20,10 @@ export function TrackRetryNote({ track }: TrackRetryNoteProps) {
       {note.kind === "waiting" ? <p>{t("retryNote.waiting")}</p> : null}
       {note.kind === "next" ? (
         <p>
-          {t("retryNote.next", { time: formatTimeUntil(note.at, "long"), day: formatMonthDay(note.at) })}{" "}
+          {t(note.orAfterUpdate ? "retryNote.nextOrUpdate" : "retryNote.next", {
+            time: formatTimeUntil(note.at, "long"),
+            day: formatMonthDay(note.at),
+          })}{" "}
           {t("retryNote.used", { used: note.used, max: note.max })}
         </p>
       ) : null}

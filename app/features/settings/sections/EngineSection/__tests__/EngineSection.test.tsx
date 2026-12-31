@@ -103,4 +103,10 @@ describe("EngineSection", () => {
     expect(screen.getByTestId("wanted-card")).toBeInTheDocument();
     expect(screen.getByTestId("quality-card")).toBeInTheDocument();
   });
+
+  it("puts the full-width sweep card last, so it leaves no gap in the two columns", () => {
+    settingsQuery = createMockQuery<SettingsData | undefined>(data);
+    render(<EngineSection />);
+    expect(screen.getAllByTestId(/-card$/).at(-1)).toBe(screen.getByTestId("wanted-card"));
+  });
 });

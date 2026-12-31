@@ -96,7 +96,7 @@
     },
     "source_refused": {
       "label": "El sitio la rechazó",
-      "description": "El sitio rechazó la herramienta de descarga, lo que suele indicar que la herramienta está desactualizada. Con el Barrido de seguimiento activo y la pista vigilada, se vuelve a intentar después de que Synthseek actualiza la herramienta. Puedes ejecutar el trabajo Actualización de yt-dlp en Ajustes para actualizarla ya."
+      "description": "El sitio bloqueó la descarga."
     },
     "source_unavailable": {
       "label": "Fuente no disponible",

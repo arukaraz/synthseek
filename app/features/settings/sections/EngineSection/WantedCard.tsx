@@ -12,8 +12,10 @@ import { SaveBar } from "../../components/SaveBar";
 import { SettingsCard } from "../../components/SettingsCard";
 import { SettingsNumberInput } from "../../components/SettingsNumberInput";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
+import { cardDivider } from "../../styles";
 import { ENGINE_DEFAULTS } from "./defaults";
 import type { WantedCardProps } from "./types";
+import { WantedTimingSection } from "./WantedTiming";
 
 export function WantedCard({ initial }: WantedCardProps) {
   const { t } = useTranslation("settings");
@@ -27,7 +29,10 @@ export function WantedCard({ initial }: WantedCardProps) {
       title={t("wanted.title")}
       anchor="wanted"
       description={t("wanted.description")}
-      trailing={<ResetDefaultsButton onReset={() => setAll({ ...ENGINE_DEFAULTS.wanted })} disabled={isSaving} />}
+      className="lg:col-span-2"
+      trailing={
+        <ResetDefaultsButton onReset={() => setAll(structuredClone(ENGINE_DEFAULTS.wanted))} disabled={isSaving} />
+      }
     >
       <EngineRow
         anchor="engine.wanted.enabled"
@@ -68,6 +73,13 @@ export function WantedCard({ initial }: WantedCardProps) {
             ariaLabel={t("wanted.maxAttempts.ariaLabel")}
           />
         }
+      />
+      <div className={cardDivider()} />
+      <WantedTimingSection
+        timing={draft.timing}
+        onChange={(timing) => setField("timing", timing)}
+        disabled={!draft.enabled}
+        isSaving={isSaving}
       />
       <SaveBar
         isDirty={isDirty}

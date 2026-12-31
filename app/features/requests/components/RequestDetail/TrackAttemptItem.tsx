@@ -9,7 +9,7 @@ import { asSentence, attemptBudgetOf, attemptHeadOf, attemptStatusOf, visibleAtt
 import { attemptBody, attemptDot, attemptHeadText, attemptItem, attemptMeta, attemptText } from "./styles";
 import type { TrackAttemptItemProps } from "./types";
 
-export function TrackAttemptItem({ attempt, maxAttempts, trackPaused }: TrackAttemptItemProps) {
+export function TrackAttemptItem({ attempt, policy, trackPaused }: TrackAttemptItemProps) {
   const { t } = useTranslation("requests");
   const head = attemptHeadOf(attempt, trackPaused);
   const config = REQUEST_STATUS_CONFIG[attemptStatusOf(head)];
@@ -19,7 +19,7 @@ export function TrackAttemptItem({ attempt, maxAttempts, trackPaused }: TrackAtt
   const sourceName = (source: string | null) =>
     source === null ? t("attempts.source.unknown") : t(`attempts.source.${source}`, t("attempts.source.unknown"));
   const names = steps.map((step) => sourceName(step.source));
-  const budget = attemptBudgetOf(attempt, maxAttempts);
+  const budget = attemptBudgetOf(attempt, policy);
 
   const title =
     head.kind === "failed"

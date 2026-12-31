@@ -147,7 +147,7 @@ export type VisibleAttemptStep = TrackAttemptStep & { outcome: Exclude<TrackAtte
 
 export interface TrackAttemptItemProps {
   attempt: TrackAttempt;
-  maxAttempts: number;
+  policy: RetryPolicy;
   trackPaused: boolean;
 }
 
@@ -159,7 +159,7 @@ export type RetryPolicy = inferRouterOutputs<AppRouter>["requests"]["getRetryPol
 
 export type RetryNote =
   | { kind: "waiting" }
-  | { kind: "next"; at: Date; used: number; max: number }
+  | { kind: "next"; at: Date; used: number; max: number; orAfterUpdate: boolean }
   | { kind: "due"; used: number; max: number }
   | { kind: "stopped"; max: number }
   | { kind: "notWatched" };

@@ -211,6 +211,7 @@
   "retryNote": {
     "waiting": "We'll try again as soon as the source answers. This won't use up a retry.",
     "next": "Next try {{time}}, on {{day}}.",
+    "nextOrUpdate": "Next try {{time}}, on {{day}}, or sooner after an update.",
     "due": "Waiting its turn for the next try.",
     "used": "{{used}} of {{max}} automatic retries used.",
     "stopped": "We stopped after {{max}} retries. \"Watch again\" in the menu starts over.",

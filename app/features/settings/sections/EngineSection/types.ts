@@ -1,4 +1,4 @@
-import type { EngineImportSettings } from "../../types";
+import type { EngineImportSettings, WantedTiming } from "../../types";
 
 export interface ImportCardProps {
   initial: EngineImportSettings;
@@ -16,6 +16,7 @@ export interface EngineWantedSettings {
   enabled: boolean;
   perRunCap: number;
   maxAttempts: number;
+  timing: WantedTiming;
 }
 
 export interface WantedCardProps {

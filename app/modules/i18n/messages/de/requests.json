@@ -211,6 +211,7 @@
   "retryNote": {
     "waiting": "Wir versuchen es erneut, sobald die Quelle wieder antwortet. Das verbraucht keinen Versuch.",
     "next": "Nächster Versuch {{time}}, am {{day}}.",
+    "nextOrUpdate": "Nächster Versuch {{time}}, am {{day}}, oder früher nach einer Aktualisierung.",
     "due": "Wartet auf seinen Platz für den nächsten Versuch.",
     "used": "{{used}} von {{max}} automatischen Versuchen verbraucht.",
     "stopped": "Nach {{max}} Versuchen haben wir aufgehört. „Wieder beobachten“ im Menü fängt neu an.",

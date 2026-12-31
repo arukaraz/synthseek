@@ -67,6 +67,7 @@ export function createFlatTrackRow(overrides: Partial<FlatTrackRow> = {}): FlatT
     library_path: null,
     file_bitrate: null,
     retry_count: 0,
+    refused_retry_count: 0,
     next_retry_at: null,
     watch_enabled: true,
     watch_empty_streak: 0,

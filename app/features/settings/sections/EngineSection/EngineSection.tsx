@@ -42,8 +42,8 @@ export function EngineSection() {
       <TimeoutsCard initial={data.engine.timeouts} />
       <QueueCard initial={data.engine.queue} />
       <ImportCard initial={data.engine.import} />
-      <WantedCard initial={data.engine.wanted} />
       <QualityCard initial={data.engine.quality} />
+      <WantedCard initial={data.engine.wanted} />
     </div>
   );
 }

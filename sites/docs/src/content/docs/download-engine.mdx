@@ -40,7 +40,7 @@ For each track, the engine tries the enabled download sources in priority order,
 
 Search is not a single query. Files on other people's machines are rarely named the way a catalog names them, so each track is searched several ways rather than once. How many variations it tries is a setting.
 
-Concurrency is bounded, and how many searches run at once is a setting too.
+Concurrency is bounded, and how many searches run at once is a setting too. Soulseek also has a fixed limit of its own on how often it is searched. A track over that limit waits as Queued.
 
 ## Step 2, scoring
 
@@ -122,15 +122,15 @@ Every failure carries a typed reason.
 | Download failed    | The transfer itself failed.                                                 | Yes                                  | `download_failed`    |
 | Storage problem    | A problem on your own machine, such as a full or unwritable disk.           | Yes, without spending retry budget   | `environment`        |
 | Timed out          | A step ran out of the time it was given.                                    | Yes                                  | `timeout`            |
-| Site refused       | The site refused the download tool, usually an outdated one.                | Yes, free after a yt-dlp update      | `source_refused`     |
+| Site refused       | The site blocked the download.                                              | Yes, with a limit of its own         | `source_refused`     |
 | Source unavailable | A download source could not be reached or used, or asked Synthseek to wait. | Yes, free, once the source answers   | `source_unavailable` |
 | Failed             | Anything unclassified.                                                      | No                                   | `other`              |
 
-How soon the Wanted Sweep tries a watched track again depends on the release's age and on why the track failed.
+How soon the Wanted Sweep tries a watched track again depends on the release's age and on why the track failed. An administrator can change those waits, listed under [Wanted sweep](/configuration#download).
 
-**Site refused** and **Source unavailable** stay as the reason when a later source finds nothing. When Synthseek updates yt-dlp, a watched **Site refused** track is due again on the next Wanted Sweep, and that retry spends no retry budget. Its retries on the usual schedule do.
+**Site refused** and **Source unavailable** stay as the reason when a later source finds nothing. **Site refused** has its own waits and its own number of retries, and spends none of the retry budget. When Synthseek updates yt-dlp, a watched **Site refused** track is due again on the next Wanted Sweep, and that retry does not count.
 
-When a download source stops answering, Synthseek pauses it for a while. A watched **Source unavailable** track spends no retry budget, and is due again once the source answers.
+When a download source stops answering, Synthseek pauses it for a while. A watched **Source unavailable** track spends no retry budget, and is due again once the source answers. A watched **Storage problem** track is due again once storage works.
 
 Open a track on the requests screen to see what happened on its recent tries. The question mark beside a failed track's status says whether and when it is tried again.
 

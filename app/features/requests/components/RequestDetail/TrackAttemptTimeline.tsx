@@ -46,7 +46,7 @@ export function TrackAttemptTimeline({ track }: TrackAttemptTimelineProps) {
           <TrackAttemptItem
             key={attempt.id}
             attempt={attempt}
-            maxAttempts={budget.maxAttempts}
+            policy={budget}
             trackPaused={track.status === RequestStatus.enum.paused}
           />
         ))}

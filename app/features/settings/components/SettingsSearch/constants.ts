@@ -1007,6 +1007,13 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     anchor: "engine.wanted.maxAttempts",
   },
   {
+    labelKey: "wanted.timing.title",
+    page: "download",
+    href: ENGINE,
+    placeKey: "shell.tabs.download.engine",
+    anchor: "engine.wanted.timing",
+  },
+  {
     labelKey: "quality.title",
     page: "download",
     href: ENGINE,

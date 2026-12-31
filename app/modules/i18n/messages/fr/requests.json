@@ -211,6 +211,7 @@
   "retryNote": {
     "waiting": "Nous réessaierons dès que la source répondra. Cela n'utilise pas de nouvelle tentative.",
     "next": "Prochain essai {{time}}, le {{day}}.",
+    "nextOrUpdate": "Prochain essai {{time}}, le {{day}}, ou plus tôt après une mise à jour.",
     "due": "En attente de son tour pour le prochain essai.",
     "used": "{{used}} sur {{max}} nouvelles tentatives automatiques utilisées.",
     "stopped": "Nous avons arrêté après {{max}} nouvelles tentatives. « Suivre à nouveau » dans le menu recommence.",

@@ -23,6 +23,7 @@ export function useSetWatch() {
               watch_enabled: enabled,
               next_retry_at: null,
               retry_count: enabled ? 0 : track.retry_count,
+              refused_retry_count: enabled ? 0 : track.refused_retry_count,
             }
           : track
       );

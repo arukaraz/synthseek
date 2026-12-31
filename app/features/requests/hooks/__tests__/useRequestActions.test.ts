@@ -96,6 +96,7 @@ function makeTrack(overrides: Partial<TrackRequest> = {}): TrackRequest {
     failure_reason: null,
     downloaded_file: null,
     retry_count: 0,
+    refused_retry_count: 0,
     next_retry_at: null,
     watch_enabled: true,
     source_peer: null,

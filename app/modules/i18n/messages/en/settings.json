@@ -365,7 +365,7 @@
     },
     "maxConcurrentSearches": {
       "label": "Max concurrent searches",
-      "description": "How many tracks can be in the search phase simultaneously.",
+      "description": "How many tracks can be in the search phase simultaneously. Soulseek never searches more than 2 at once.",
       "ariaLabel": "Max concurrent searches"
     },
     "maxPendingImports": {
@@ -465,8 +465,58 @@
     },
     "maxAttempts": {
       "label": "Max sweep attempts",
-      "description": "Stop watching a track after this many unsuccessful sweep retries.",
+      "description": "Stop watching a track after this many unsuccessful sweep retries. Site refused has its own limit below.",
       "ariaLabel": "Max sweep attempts"
+    },
+    "timing": {
+      "title": "Retry timing",
+      "warningTitle": "Change these at your own risk",
+      "warningText": "Retrying too often can get you blocked by a source for a while.",
+      "notFound": {
+        "title": "Not found",
+        "description": "No source had the track. Older releases wait longer, never less than newer ones."
+      },
+      "download": {
+        "title": "Download problem",
+        "description": "The connection dropped, the download failed or timed out, or the wrong file arrived."
+      },
+      "refused": {
+        "title": "Site refused",
+        "description": "The site blocked the download."
+      },
+      "age": {
+        "month": "Released in the last month",
+        "quarter": "Released in the last 3 months",
+        "year": "Released in the last year",
+        "older": "Older releases"
+      },
+      "retry": "Retry {{number}} after",
+      "remove": "Remove retry {{number}}",
+      "add": "Add a retry",
+      "then": "After that",
+      "always": "Every retry",
+      "thenEvery": "After that, every",
+      "every": "Every",
+      "stopAfter": "Stop after",
+      "retries_one": "retry",
+      "retries_other": "retries",
+      "sameAsNotFound": "Same as Not found",
+      "default": "Default: {{value}}",
+      "added": "Added by you",
+      "unitFor": "{{label}}, unit",
+      "unit": {
+        "hours_one": "hour",
+        "hours_other": "hours",
+        "days_one": "day",
+        "days_other": "days"
+      },
+      "span": {
+        "hours_one": "{{count}} hour",
+        "hours_other": "{{count}} hours",
+        "days_one": "{{count}} day",
+        "days_other": "{{count}} days"
+      },
+      "footer": "Source unavailable and storage problems are retried on their own once they are fixed."
     }
   },
   "quality": {

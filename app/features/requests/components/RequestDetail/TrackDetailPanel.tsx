@@ -37,6 +37,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
   const filePath = showPrivateDetails ? (track.library_path ?? track.downloaded_file) : null;
   const peer = showPrivateDetails ? track.source_peer : null;
   const isFailed = track.status === RequestStatus.enum.failed;
+  const automaticRetries = track.retry_count + track.refused_retry_count;
 
   const copyPath = async () => {
     if (!filePath) return;
@@ -127,10 +128,10 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
                   <dd className={detailFactValue()}>{t("trackDetail.bitrate", { value: track.file_bitrate })}</dd>
                 </>
               ) : null}
-              {track.retry_count > 0 ? (
+              {automaticRetries > 0 ? (
                 <>
                   <dt className={detailFactLabel()}>{t("trackDetail.attempts")}</dt>
-                  <dd className={detailFactValue()}>{track.retry_count}</dd>
+                  <dd className={detailFactValue()}>{automaticRetries}</dd>
                 </>
               ) : null}
             </dl>

@@ -1,3 +1,26 @@
+import type { WantedTiming } from "../../types";
+
+export const WANTED_TIMING_DEFAULTS: WantedTiming = {
+  notFound: {
+    month: { value: 2, unit: "days" },
+    quarter: { value: 4, unit: "days" },
+    year: { value: 7, unit: "days" },
+    older: { value: 14, unit: "days" },
+  },
+  download: [
+    { value: 6, unit: "hours" },
+    { value: 24, unit: "hours" },
+  ],
+  refused: {
+    steps: [
+      { value: 1, unit: "days" },
+      { value: 3, unit: "days" },
+    ],
+    then: { value: 7, unit: "days" },
+    stopAfter: 6,
+  },
+};
+
 export const ENGINE_DEFAULTS = {
   queue: {
     maxSize: 1000,
@@ -31,6 +54,7 @@ export const ENGINE_DEFAULTS = {
     enabled: false,
     perRunCap: 10,
     maxAttempts: 8,
+    timing: WANTED_TIMING_DEFAULTS,
   },
   quality: {
     upgradeEnabled: true,

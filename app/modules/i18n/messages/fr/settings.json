@@ -365,7 +365,7 @@
     },
     "maxConcurrentSearches": {
       "label": "Recherches simultanées max",
-      "description": "Nombre de pistes pouvant être dans la phase de recherche simultanément.",
+      "description": "Nombre de pistes pouvant être dans la phase de recherche simultanément. Soulseek n'en recherche jamais plus de 2 à la fois.",
       "ariaLabel": "Recherches simultanées max"
     },
     "maxPendingImports": {
@@ -465,8 +465,58 @@
     },
     "maxAttempts": {
       "label": "Tentatives maximales de balayage",
-      "description": "Arrête de suivre une piste après ce nombre de tentatives de balayage infructueuses.",
+      "description": "Arrête de suivre une piste après ce nombre de tentatives de balayage infructueuses. Les pistes refusées par le site ont leur propre limite ci-dessous.",
       "ariaLabel": "Tentatives maximales de balayage"
+    },
+    "timing": {
+      "title": "Délais entre les tentatives",
+      "warningTitle": "À modifier à vos risques",
+      "warningText": "Réessayer trop souvent peut vous faire bloquer par une source pendant un certain temps.",
+      "notFound": {
+        "title": "Introuvable",
+        "description": "Aucune source n'avait la piste. Les sorties plus anciennes attendent plus longtemps, jamais moins que les récentes."
+      },
+      "download": {
+        "title": "Problème de téléchargement",
+        "description": "La connexion a été coupée, le téléchargement a échoué ou a pris trop de temps, ou le mauvais fichier est arrivé."
+      },
+      "refused": {
+        "title": "Refusé par le site",
+        "description": "Le site a bloqué le téléchargement."
+      },
+      "age": {
+        "month": "Sortie au cours du dernier mois",
+        "quarter": "Sortie au cours des 3 derniers mois",
+        "year": "Sortie au cours de la dernière année",
+        "older": "Sorties plus anciennes"
+      },
+      "retry": "Tentative {{number}} après",
+      "remove": "Supprimer la tentative {{number}}",
+      "add": "Ajouter une tentative",
+      "then": "Ensuite",
+      "always": "Chaque tentative",
+      "thenEvery": "Ensuite, tous les",
+      "every": "Tous les",
+      "stopAfter": "Arrêter après",
+      "retries_one": "tentative",
+      "retries_other": "tentatives",
+      "sameAsNotFound": "Comme pour Introuvable",
+      "default": "Par défaut : {{value}}",
+      "added": "Ajoutée par vous",
+      "unitFor": "{{label}}, unité",
+      "unit": {
+        "hours_one": "heure",
+        "hours_other": "heures",
+        "days_one": "jour",
+        "days_other": "jours"
+      },
+      "span": {
+        "hours_one": "{{count}} heure",
+        "hours_other": "{{count}} heures",
+        "days_one": "{{count}} jour",
+        "days_other": "{{count}} jours"
+      },
+      "footer": "Les sources indisponibles et les problèmes de stockage sont réessayés automatiquement dès qu'ils sont résolus."
     }
   },
   "quality": {

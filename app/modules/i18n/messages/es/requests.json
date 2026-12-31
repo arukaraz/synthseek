@@ -211,6 +211,7 @@
   "retryNote": {
     "waiting": "Lo intentaremos de nuevo en cuanto la fuente responda. Esto no gasta un reintento.",
     "next": "Siguiente intento {{time}}, el {{day}}.",
+    "nextOrUpdate": "Siguiente intento {{time}}, el {{day}}, o antes si hay una actualización.",
     "due": "Esperando su turno para el siguiente intento.",
     "used": "{{used}} de {{max}} reintentos automáticos usados.",
     "stopped": "Dejamos de intentarlo tras {{max}} reintentos. \"Vigilar de nuevo\" en el menú vuelve a empezar.",

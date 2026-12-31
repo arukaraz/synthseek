@@ -11,6 +11,7 @@ import type { SettingsNumberInputProps, TypedNumber } from "./types";
 export function SettingsNumberInput({
   value,
   onChange,
+  onSettled,
   min,
   max,
   step,
@@ -56,10 +57,12 @@ export function SettingsNumberInput({
           const raw = e.target.valueAsNumber;
           if (!Number.isFinite(raw)) {
             if (!Number.isFinite(value) && typeof min === "number") onChange(min);
+            else onSettled?.(clamp(value));
             return;
           }
           const settled = clamp(held(raw));
           if (settled !== raw) onChange(settled);
+          onSettled?.(settled);
         }}
         className={cn("text-right tabular-nums", suffix ? "pr-8" : undefined)}
         style={suffix && suffixWidth > 0 ? { paddingRight: suffixWidth } : undefined}

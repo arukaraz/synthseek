@@ -21,6 +21,8 @@ export interface NextRunParts {
 
 export type ServerSettings = RouterOutputs["settings"]["get"];
 
+export type WantedTiming = ServerSettings["engine"]["wanted"]["timing"];
+
 export type DownloadSourcesConfig = RouterOutputs["settings"]["get"]["downloadSources"];
 
 export type DownloadSourcesAvailability = RouterOutputs["settings"]["downloadSourcesAvailability"];

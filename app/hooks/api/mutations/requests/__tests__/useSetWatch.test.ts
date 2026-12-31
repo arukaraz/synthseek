@@ -105,15 +105,25 @@ describe("useSetWatch", () => {
     expect(next.tracks[1]).toMatchObject({ watch_enabled: true, retry_count: 2 });
   });
 
-  it("optimistically re-enables the watch and resets the retry counter", async () => {
+  it("optimistically re-enables the watch and resets both retry counters", async () => {
     renderHook(() => useSetWatch());
 
     await spies.captured.options?.onMutate?.({ trackId: "track-1", enabled: true });
 
-    const stopped = makeRequestsTrack({ id: "track-1", watch_enabled: false, retry_count: 4 });
+    const stopped = makeRequestsTrack({
+      id: "track-1",
+      watch_enabled: false,
+      retry_count: 4,
+      refused_retry_count: 6,
+    });
     const next = runDetailUpdater(makeRequestWithTracks({ tracks: [stopped] }));
 
-    expect(next.tracks[0]).toMatchObject({ watch_enabled: true, next_retry_at: null, retry_count: 0 });
+    expect(next.tracks[0]).toMatchObject({
+      watch_enabled: true,
+      next_retry_at: null,
+      retry_count: 0,
+      refused_retry_count: 0,
+    });
   });
 
   it("leaves an empty detail cache entry alone", async () => {

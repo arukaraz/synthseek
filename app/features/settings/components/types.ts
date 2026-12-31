@@ -97,6 +97,7 @@ export interface SettingsFieldProps {
 export interface SettingsNumberInputProps {
   value: number;
   onChange: (next: number) => void;
+  onSettled?: (settled: number) => void;
   min?: number;
   max?: number;
   step?: number;

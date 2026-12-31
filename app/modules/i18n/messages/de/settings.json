@@ -365,7 +365,7 @@
     },
     "maxConcurrentSearches": {
       "label": "Max. gleichzeitige Suchen",
-      "description": "Wie viele Titel sich gleichzeitig in der Suchphase befinden können.",
+      "description": "Wie viele Titel sich gleichzeitig in der Suchphase befinden können. Soulseek sucht nie nach mehr als 2 gleichzeitig.",
       "ariaLabel": "Max. gleichzeitige Suchen"
     },
     "maxPendingImports": {
@@ -465,8 +465,58 @@
     },
     "maxAttempts": {
       "label": "Maximale Durchlauf-Versuche",
-      "description": "Beendet die Beobachtung eines Titels nach dieser Anzahl erfolgloser Durchlauf-Versuche.",
+      "description": "Beendet die Beobachtung eines Titels nach dieser Anzahl erfolgloser Durchlauf-Versuche. Von der Website abgewiesene Titel haben unten ein eigenes Limit.",
       "ariaLabel": "Maximale Durchlauf-Versuche"
+    },
+    "timing": {
+      "title": "Abstände der Versuche",
+      "warningTitle": "Änderungen auf eigenes Risiko",
+      "warningText": "Bei zu häufigen Versuchen kann dich eine Quelle eine Zeit lang sperren.",
+      "notFound": {
+        "title": "Nicht gefunden",
+        "description": "Keine Quelle hatte den Titel. Ältere Veröffentlichungen warten länger, nie kürzer als neuere."
+      },
+      "download": {
+        "title": "Download-Problem",
+        "description": "Die Verbindung brach ab, der Download schlug fehl oder dauerte zu lange, oder es kam die falsche Datei an."
+      },
+      "refused": {
+        "title": "Von der Website abgewiesen",
+        "description": "Die Website hat den Download blockiert."
+      },
+      "age": {
+        "month": "Im letzten Monat erschienen",
+        "quarter": "In den letzten 3 Monaten erschienen",
+        "year": "Im letzten Jahr erschienen",
+        "older": "Ältere Veröffentlichungen"
+      },
+      "retry": "Versuch {{number}} nach",
+      "remove": "Versuch {{number}} entfernen",
+      "add": "Versuch hinzufügen",
+      "then": "Danach",
+      "always": "Jeder Versuch",
+      "thenEvery": "Danach alle",
+      "every": "Alle",
+      "stopAfter": "Aufhören nach",
+      "retries_one": "Versuch",
+      "retries_other": "Versuchen",
+      "sameAsNotFound": "Wie bei Nicht gefunden",
+      "default": "Standard: {{value}}",
+      "added": "Von dir hinzugefügt",
+      "unitFor": "{{label}}, Einheit",
+      "unit": {
+        "hours_one": "Stunde",
+        "hours_other": "Stunden",
+        "days_one": "Tag",
+        "days_other": "Tage"
+      },
+      "span": {
+        "hours_one": "{{count}} Stunde",
+        "hours_other": "{{count}} Stunden",
+        "days_one": "{{count}} Tag",
+        "days_other": "{{count}} Tage"
+      },
+      "footer": "Nicht erreichbare Quellen und Speicherprobleme werden von selbst erneut versucht, sobald sie behoben sind."
     }
   },
   "quality": {

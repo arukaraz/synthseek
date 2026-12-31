@@ -27,7 +27,8 @@ vi.mock("@hooks/ui/useImportReviewLauncher", () => ({
 const publicConfig = vi.hoisted(() => ({
   enabled: true,
   maxAttempts: 12,
-  retriedReasons: ["not_found", "p2p_failed", "source_unavailable"],
+  refusedMaxAttempts: 6,
+  retriedReasons: ["not_found", "p2p_failed", "source_unavailable", "source_refused"],
 }));
 
 vi.mock("@hooks/api/queries/useRetryPolicy", () => ({
@@ -58,7 +59,7 @@ beforeEach(() => {
   releaseState.askedFor = [];
   publicConfig.enabled = true;
   publicConfig.maxAttempts = 12;
-  publicConfig.retriedReasons = ["not_found", "p2p_failed", "source_unavailable"];
+  publicConfig.retriedReasons = ["not_found", "p2p_failed", "source_unavailable", "source_refused"];
 });
 
 describe("TrackStatusCell, with the album its track is fetched with", () => {
@@ -200,6 +201,48 @@ describe("TrackStatusCell", () => {
 
     expect(await screen.findByText(/as soon as the source answers\. This won't use up a retry\./)).toBeInTheDocument();
     expect(screen.queryByText(/automatic retries used/)).not.toBeInTheDocument();
+  });
+
+  it("counts a refused track against its own limit and says an update can bring it forward", async () => {
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "source_refused",
+          watch_enabled: true,
+          retry_count: 4,
+          refused_retry_count: 2,
+          next_retry_at: inTwoHours(),
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Site refused" }));
+
+    expect(await screen.findByText(/Next try in 2 hours, on .+, or sooner after an update\./)).toBeInTheDocument();
+    expect(screen.getByText(/2 of 6 automatic retries used\./)).toBeInTheDocument();
+    expect(screen.getByText("The site blocked the download.")).toBeInTheDocument();
+  });
+
+  it("says a refused track stopped after its own limit, not the general one", async () => {
+    const user = userEvent.setup();
+    render(
+      <TrackStatusCell
+        track={makeRequestsTrack({
+          status: RequestStatus.enum.failed,
+          failure_reason: "source_refused",
+          watch_enabled: false,
+          retry_count: 0,
+          refused_retry_count: 6,
+          next_retry_at: null,
+        })}
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "More info: Site refused" }));
+
+    expect(await screen.findByText(/We stopped after 6 retries\./)).toBeInTheDocument();
   });
 
   it("says the retries stopped once a track used them all", async () => {
