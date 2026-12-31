@@ -245,6 +245,31 @@ describe("TrackStatusCell", () => {
     expect(await screen.findByText(/We stopped after 6 retries\./)).toBeInTheDocument();
   });
 
+  it.each([
+    { reason: "source_refused", label: "Site refused", used: { retry_count: 12, refused_retry_count: 1 }, said: 12 },
+    { reason: "not_found", label: "Not found", used: { retry_count: 2, refused_retry_count: 6 }, said: 6 },
+  ] as const)(
+    "says a $reason track stopped when the other limit is the one that ran out",
+    async ({ reason, label, used, said }) => {
+      const user = userEvent.setup();
+      render(
+        <TrackStatusCell
+          track={makeRequestsTrack({
+            status: RequestStatus.enum.failed,
+            failure_reason: reason,
+            watch_enabled: false,
+            next_retry_at: null,
+            ...used,
+          })}
+        />
+      );
+
+      await user.click(screen.getByRole("button", { name: `More info: ${label}` }));
+
+      expect(await screen.findByText(new RegExp(`We stopped after ${said} retries\\.`))).toBeInTheDocument();
+    }
+  );
+
   it("says the retries stopped once a track used them all", async () => {
     const user = userEvent.setup();
     render(

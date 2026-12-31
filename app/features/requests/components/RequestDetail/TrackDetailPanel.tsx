@@ -37,7 +37,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
   const filePath = showPrivateDetails ? (track.library_path ?? track.downloaded_file) : null;
   const peer = showPrivateDetails ? track.source_peer : null;
   const isFailed = track.status === RequestStatus.enum.failed;
-  const automaticRetries = track.retry_count + track.refused_retry_count;
+  const automaticRetries = isFailed ? 0 : track.retry_count + track.refused_retry_count;
 
   const copyPath = async () => {
     if (!filePath) return;

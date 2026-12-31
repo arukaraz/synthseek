@@ -135,6 +135,18 @@ describe("TrackDetailPanel obtained box", () => {
     expect(obtained().queryByText(/3/)).not.toBeInTheDocument();
   });
 
+  it("leaves counting a failed track's tries to what happened even when a file and its peer are known", () => {
+    renderPanel({
+      status: RequestStatus.enum.failed,
+      source_peer: "peer-name",
+      retry_count: 4,
+      refused_retry_count: 3,
+    });
+
+    expect(obtained().getByText("peer-name")).toBeInTheDocument();
+    expect(obtained().queryByText("Automatic retries")).not.toBeInTheDocument();
+  });
+
   it("leaves the next try to what happened, so the history card never shows a time already gone", () => {
     renderPanel({
       status: RequestStatus.enum.failed,

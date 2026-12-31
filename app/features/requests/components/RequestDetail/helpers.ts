@@ -255,10 +255,13 @@ function retriedAutomatically(track: TrackRequest, budget: RetryPolicy): boolean
 export function retryNoteOf(track: TrackRequest, budget: RetryPolicy): RetryNote | null {
   if (track.status !== RequestStatus.enum.failed) return null;
   const refused = track.failure_reason === FailureReason.enum.source_refused;
-  const used = refused ? track.refused_retry_count : track.retry_count;
-  const max = refused ? budget.refusedMaxAttempts : budget.maxAttempts;
+  const general = { used: track.retry_count, max: budget.maxAttempts };
+  const refusals = { used: track.refused_retry_count, max: budget.refusedMaxAttempts };
+  const [own, other] = refused ? [refusals, general] : [general, refusals];
+  const { used, max } = own;
   if (!retriedAutomatically(track, budget)) {
-    return !track.watch_enabled && used >= max ? { kind: "stopped", max } : { kind: "notWatched" };
+    const spent = [own, other].find((limit) => limit.used >= limit.max);
+    return !track.watch_enabled && spent ? { kind: "stopped", max: spent.max } : { kind: "notWatched" };
   }
   if (track.failure_reason === FailureReason.enum.source_unavailable) return { kind: "waiting" };
   const at = track.next_retry_at === null ? null : new Date(track.next_retry_at);
