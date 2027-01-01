@@ -8587,7 +8587,7 @@
       "post": {
         "operationId": "review_imports",
         "summary": "Held imports",
-        "description": "Lists downloads held for review, starts importing one anyway, or discards it.",
+        "description": "Lists downloads held for review, starts importing one anyway, or discards it. In a list, `audio` is the format read from the file itself, and `misnamed` says the file name claims another one.",
         "tags": ["Admin"],
         "x-stability-level": "beta",
         "x-required-scope": "admin:write",
@@ -8690,6 +8690,45 @@
                                 "minimum": -9007199254740991,
                                 "maximum": 9007199254740991
                               },
+                              "audio": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "format": {
+                                        "type": "string"
+                                      },
+                                      "lossless": {
+                                        "type": "boolean"
+                                      },
+                                      "bitrate_kbps": {
+                                        "type": ["number", "null"]
+                                      },
+                                      "bits_per_sample": {
+                                        "type": ["number", "null"]
+                                      },
+                                      "sample_rate_hz": {
+                                        "type": ["number", "null"]
+                                      },
+                                      "misnamed": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "format",
+                                      "lossless",
+                                      "bitrate_kbps",
+                                      "bits_per_sample",
+                                      "sample_rate_hz",
+                                      "misnamed"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
                               "held_at": {
                                 "type": "string",
                                 "format": "date-time"
@@ -8749,6 +8788,7 @@
                               "source",
                               "file",
                               "size_bytes",
+                              "audio",
                               "held_at",
                               "error",
                               "found",
@@ -8816,6 +8856,14 @@
                       "source": "torrent",
                       "file": "03 - Neon Harbor.flac",
                       "size_bytes": 31457280,
+                      "audio": {
+                        "format": "flac",
+                        "lossless": true,
+                        "bitrate_kbps": 1012,
+                        "bits_per_sample": 16,
+                        "sample_rate_hz": 44100,
+                        "misnamed": false
+                      },
                       "held_at": "2026-11-30T23:48:19.000Z",
                       "error": null,
                       "found": {
