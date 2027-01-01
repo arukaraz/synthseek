@@ -8,3 +8,4 @@ export { handleLibraryImportProgress } from "./libraryImportProgress";
 export { handleDropImportUpdate } from "./dropImportUpdate";
 export { handleReleaseProgress } from "./releaseProgress";
 export { handleHeldCopyUpdate } from "./heldCopyUpdate";
+export { handleAttemptUpdate } from "./attemptUpdate";

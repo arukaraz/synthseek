@@ -10,7 +10,8 @@ type StateCarryingEvent = Extract<
       | SubscriptionEventType.UserActivity
       | SubscriptionEventType.ListeningNowUpdate
       | SubscriptionEventType.DropImportUpdate
-      | SubscriptionEventType.HeldCopyUpdate;
+      | SubscriptionEventType.HeldCopyUpdate
+      | SubscriptionEventType.AttemptUpdate;
   }
 >;
 
@@ -58,6 +59,7 @@ export function isDuplicate(event: SubscriptionEvent, cache: Map<string, number>
   if (event.eventType === SubscriptionEventType.ListeningNowUpdate) return false;
   if (event.eventType === SubscriptionEventType.DropImportUpdate) return false;
   if (event.eventType === SubscriptionEventType.HeldCopyUpdate) return false;
+  if (event.eventType === SubscriptionEventType.AttemptUpdate) return false;
 
   const key = eventKey(event);
   const lastTimestamp = cache.get(key);

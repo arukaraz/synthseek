@@ -95,6 +95,24 @@ describe("TrackAttemptTimeline", () => {
     expect(timeline().getByText(/Automatic retry · retry 1 of 8/)).toBeInTheDocument();
   });
 
+  it("names a source once when the copy it had kept is the one that came through", () => {
+    attemptsState.data = [
+      attempt({
+        outcome: "complete",
+        failureReason: null,
+        steps: [
+          { source: "slskd", outcome: "wrong_format" },
+          { source: "archive", outcome: "not_found" },
+          { source: "slskd", outcome: "complete", fallback: true },
+        ],
+      }),
+    ];
+
+    renderTimeline({ status: RequestStatus.enum.complete, failure_reason: null });
+
+    expect(timeline().getByText(/^We looked on Soulseek and the Internet Archive\. /)).toBeInTheDocument();
+  });
+
   it("names the source that was down and says the retry was not charged", () => {
     attemptsState.data = [
       attempt({

@@ -40,6 +40,7 @@ const handlers = vi.hoisted(() => ({
   libraryImport: vi.fn(),
   releaseProgress: vi.fn(),
   heldCopy: vi.fn(),
+  attempt: vi.fn(),
 }));
 
 const utilsStub = vi.hoisted(() => ({
@@ -193,6 +194,7 @@ vi.mock("../handlers/requests", () => ({
   handlePortabilityProgress: handlers.portability,
   handleReleaseProgress: handlers.releaseProgress,
   handleHeldCopyUpdate: handlers.heldCopy,
+  handleAttemptUpdate: handlers.attempt,
   handleTrackUpdate: vi.fn(),
 }));
 
@@ -382,6 +384,20 @@ describe("useSubscriptions", () => {
     captured.onData?.(event);
 
     expect(handlers.heldCopy).toHaveBeenCalledWith(event, expect.anything());
+  });
+
+  it("hands the end of an attempt to its handler", () => {
+    handlers.attempt.mockReset();
+    renderHookWithProviders(() => useSubscriptions());
+    const event: SubscriptionEvent = {
+      eventType: SubscriptionEventType.AttemptUpdate,
+      userId: "u_self",
+      trackRequestId: "track-1",
+    };
+
+    captured.onData?.(event);
+
+    expect(handlers.attempt).toHaveBeenCalledWith(event, utilsStub);
   });
 
   it("refreshes the library once when an album's tracks complete in a run, and once more when the run ends", () => {

@@ -222,6 +222,19 @@ describe("isDuplicate HeldCopyUpdate", () => {
   });
 });
 
+describe("isDuplicate AttemptUpdate", () => {
+  it("lets two tries of one track that end within a second both through", () => {
+    const cache = new Map<string, number>();
+    const ended: SubscriptionEvent = {
+      eventType: SubscriptionEventType.AttemptUpdate,
+      userId: "user-1",
+      trackRequestId: "track-1",
+    };
+
+    expect([isDuplicate(ended, cache), isDuplicate(ended, cache)]).toEqual([false, false]);
+  });
+});
+
 describe("isDuplicate ContentDetailUpdate", () => {
   const ready = (section: ContentDetailSection): SubscriptionEvent => ({
     eventType: SubscriptionEventType.ContentDetailUpdate,

@@ -18,7 +18,7 @@ export function TrackAttemptItem({ attempt, policy, trackPaused }: TrackAttemptI
   const steps = visibleAttemptSteps(attempt.steps);
   const sourceName = (source: string | null) =>
     source === null ? t("attempts.source.unknown") : t(`attempts.source.${source}`, t("attempts.source.unknown"));
-  const names = steps.map((step) => sourceName(step.source));
+  const names = [...new Set(steps.map((step) => sourceName(step.source)))];
   const budget = attemptBudgetOf(attempt, policy);
 
   const title =

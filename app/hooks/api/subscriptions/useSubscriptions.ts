@@ -12,6 +12,7 @@ import { trpc } from "@utils/trpc";
 import { useRef, useSyncExternalStore } from "react";
 import {
   handleAlbumUpdate,
+  handleAttemptUpdate,
   handleDropImportUpdate,
   handleHeldCopyUpdate,
   handleLibraryImportProgress,
@@ -95,6 +96,9 @@ export function useSubscriptions() {
           break;
         case SubscriptionEventType.HeldCopyUpdate:
           handleHeldCopyUpdate(event, queryClient);
+          break;
+        case SubscriptionEventType.AttemptUpdate:
+          handleAttemptUpdate(event, utils);
           break;
         case SubscriptionEventType.AlbumUpdate:
           handleAlbumUpdate(event, utils, queryClient);
