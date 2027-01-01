@@ -262,6 +262,7 @@
       "wrong_format": "{{source}} n'avait qu'un autre format",
       "environment": "nous n'avons pas pu enregistrer ce que {{source}} a envoyé",
       "import_rejected": "ce que {{source}} a envoyé n'a pas pu être ajouté à votre bibliothèque",
+      "review": "ce que {{source}} a envoyé a été gardé pour vérification",
       "other": "quelque chose s'est mal passé avec {{source}}"
     },
     "source": {
@@ -408,6 +409,7 @@
     "columns": {
       "source": "Source",
       "peer": "Pair",
+      "format": "Format",
       "size": "Taille",
       "age": "Ancienneté"
     },
@@ -426,7 +428,9 @@
     },
     "candidate": {
       "index": "Fichier {{index}}",
-      "held": "conservé {{age}}"
+      "held": "conservé {{age}}",
+      "misnamed": "Ce fichier contient du {{format}}, bien que son nom se termine par .{{extension}}. Si vous l'approuvez, il garde ce nom.",
+      "haveCopy": "Votre bibliothèque a déjà une copie de cette piste. Si vous approuvez ce fichier, il ne la remplace que s'il est meilleur."
     },
     "compare": {
       "requested": "Demandé",
@@ -473,6 +477,7 @@
     "confirmDiscard": {
       "title": "Rejeter le fichier de {{name}} ?",
       "message": "La copie conservée est supprimée et la source reste bloquée. La piste reste en échec, la surveillance continuera donc à la chercher ailleurs.",
+      "messageHaveCopy": "La copie conservée est supprimée et la source reste bloquée. La copie de votre bibliothèque reste telle quelle.",
       "messageSiblings_one": "La copie conservée est supprimée et la source reste bloquée. {{count}} autre fichier de cette piste attend encore une décision.",
       "messageSiblings_other": "La copie conservée est supprimée et la source reste bloquée. {{count}} autres fichiers de cette piste attendent encore une décision.",
       "confirm": "Rejeter le fichier"

@@ -4,20 +4,22 @@ import { Check } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { HeldImportStatus } from "@api/__generated__/types";
+import { HeldImportStatus, RequestStatus } from "@api/__generated__/types";
 import { TrackRetrySchedule } from "@components/TrackRetrySchedule";
 import { Button } from "@components/ui/Button";
 import { ConfirmationModal } from "@components/ui/ConfirmationModal";
 import { DeleteButton } from "@components/ui/DeleteButton";
 import { DisclosureToggle } from "@components/ui/DisclosureToggle";
+import { Notice } from "@components/ui/Notice";
 import { PreviewButton } from "@components/ui/PreviewButton";
 import { useApproveHeldImport, useDiscardHeldImport } from "@hooks/api";
 import { enqueueReviewApproval } from "@hooks/api/subscriptions";
 import { useTrackPreview } from "@hooks/ui/trackPreview";
 import { useDownloadSourceLabel } from "@hooks/ui/useDownloadSourceLabel";
+import { audioFileLabel } from "@utils/audio-file-label";
 import { formatBytes, formatRelativeTime } from "@utils/formatters";
 
-import { heldFileClip, heldImportErrorKey } from "../helpers";
+import { heldFileClip, heldImportErrorKey, namedExtension } from "../helpers";
 import {
   actionsRow,
   approveNarrow,
@@ -30,6 +32,7 @@ import {
   candidateRow,
   candidateSub,
   errorNotice,
+  evidenceText,
   filenameText,
   itemTitle,
 } from "../styles";
@@ -50,6 +53,7 @@ export function ReviewCandidate({ item, index, siblings }: ReviewCandidateProps)
   const audition = useTrackPreview(heldFileClip(item.id, trackLabel));
   const hasFailed = item.status === HeldImportStatus.enum.import_failed;
   const isBusy = item.status === HeldImportStatus.enum.importing || approve.isPending || discard.isPending;
+  const haveCopy = item.track.status === RequestStatus.enum.complete;
   const titled = siblings === 0;
   const fileLabel = t("review.candidate.index", { index: index + 1 });
 
@@ -97,6 +101,17 @@ export function ReviewCandidate({ item, index, siblings }: ReviewCandidateProps)
               </>
             ) : null}
             {" · "}
+            {item.file !== null ? (
+              <>
+                <span title={t("review.columns.format")}>
+                  {audioFileLabel(item.file, {
+                    bitrate: (value) => t("trackDetail.bitrate", { value }),
+                    sampling: (bits, khz) => t("trackDetail.sampling", { bits, khz }),
+                  })}
+                </span>
+                {" · "}
+              </>
+            ) : null}
             <span title={t("review.columns.size")}>{formatBytes(item.sizeBytes)}</span>
             {" · "}
             <span title={t("review.columns.age")}>
@@ -113,6 +128,18 @@ export function ReviewCandidate({ item, index, siblings }: ReviewCandidateProps)
           <span className={filenameText()} title={item.originalFilename}>
             {item.originalFilename}
           </span>
+
+          {item.file?.misnamed ? (
+            <Notice
+              variant="warning"
+              title={t("review.candidate.misnamed", {
+                format: item.file.format.toUpperCase(),
+                extension: namedExtension(item.originalFilename),
+              })}
+            />
+          ) : null}
+
+          {haveCopy && !hasFailed ? <p className={evidenceText()}>{t("review.candidate.haveCopy")}</p> : null}
 
           {hasFailed || item.error ? (
             <div className={errorNotice()}>
@@ -153,7 +180,7 @@ export function ReviewCandidate({ item, index, siblings }: ReviewCandidateProps)
         message={
           siblings > 0
             ? t("review.confirmDiscard.messageSiblings", { count: siblings })
-            : t("review.confirmDiscard.message")
+            : t(haveCopy ? "review.confirmDiscard.messageHaveCopy" : "review.confirmDiscard.message")
         }
         confirmText={t("review.confirmDiscard.confirm")}
         variant="danger"

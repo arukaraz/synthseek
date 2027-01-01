@@ -78,8 +78,8 @@ function file(overrides: Partial<TrackFile> = {}): TrackFile {
 describe("TrackDetailPanel quality", () => {
   const requested = () => within(screen.getByRole("region", { name: "Requested" }));
 
-  it("leaves the bitrate out of a FLAC request, where it means nothing, and keeps it in any other", () => {
-    renderPanel({ format: "flac", bitrate: 320 });
+  it.each(["flac", "wav"] as const)("leaves the bitrate out of a %s request, where it means nothing", (format) => {
+    renderPanel({ format, bitrate: 320 });
     expect(requested().queryByText("320 kbps")).not.toBeInTheDocument();
     expect(requested().queryByText(/quality$/)).not.toBeInTheDocument();
   });

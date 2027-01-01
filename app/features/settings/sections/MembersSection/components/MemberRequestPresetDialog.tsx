@@ -35,7 +35,13 @@ import {
   RequestPresetEditor,
   type RequestPresetDraft,
 } from "../../../components/RequestPreset";
-import { memberPresetDescription, memberPresetDialog, memberPresetLoading, memberPresetTitleRow } from "../styles";
+import {
+  memberPresetBody,
+  memberPresetDescription,
+  memberPresetDialog,
+  memberPresetLoading,
+  memberPresetTitleRow,
+} from "../styles";
 import { MemberPresetFollowSummary } from "./MemberPresetFollowSummary";
 import type { MemberRequestPresetDialogProps } from "../types";
 
@@ -91,52 +97,54 @@ export function MemberRequestPresetDialog({ member, onClose }: MemberRequestPres
           titleRowRef.current?.focus();
         }}
       >
-        <DialogHeader>
-          <div ref={titleRowRef} tabIndex={-1} className={memberPresetTitleRow()}>
-            <DialogTitle>{t("requestPreset.member.title", { username: member.username })}</DialogTitle>
-            <InfoTooltip description={t("requestPreset.member.description")} side="bottom" align="start" />
-          </div>
-          <DialogDescription className={memberPresetDescription()}>
-            {t("requestPreset.member.description")}
-          </DialogDescription>
-        </DialogHeader>
-        {draft !== null && factory !== undefined && base !== null ? (
-          <RequestPresetEditor
-            value={draft}
-            onChange={setDraft}
-            base={base}
-            offered={offered}
-            availability={availability}
-            followLabel={t("requestPreset.member.followLabel")}
-            customLabel={t("requestPreset.member.customLabel")}
-            followSummary={
-              <div className={presetFollowStack()}>
-                <MemberPresetFollowSummary
-                  summary={summarizePreset(server ?? factory, tSearch)}
-                  hasServerPreset={server !== null}
-                />
-                <PresetFitNotice preset={server ?? factory} copy="memberFollow" />
-              </div>
-            }
-          />
-        ) : (
-          <p className={memberPresetLoading()} data-cy="member-preset-status">
-            {unavailable ? t("requestPreset.member.unavailable") : t("header.loading")}
-          </p>
-        )}
-        <InlineError error={save.error} />
-        <DialogFooter>
-          <Button variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
-            {t("requestPreset.member.cancel")}
-          </Button>
-          <Button
-            size="sm"
-            onClick={handleSave}
-            disabled={draft === null || save.isPending || cannotDownload(draft, availability)}
-          >
-            {t("requestPreset.member.save")}
-          </Button>
-        </DialogFooter>
+        <div className={memberPresetBody()}>
+          <DialogHeader>
+            <div ref={titleRowRef} tabIndex={-1} className={memberPresetTitleRow()}>
+              <DialogTitle>{t("requestPreset.member.title", { username: member.username })}</DialogTitle>
+              <InfoTooltip description={t("requestPreset.member.description")} side="bottom" align="start" />
+            </div>
+            <DialogDescription className={memberPresetDescription()}>
+              {t("requestPreset.member.description")}
+            </DialogDescription>
+          </DialogHeader>
+          {draft !== null && factory !== undefined && base !== null ? (
+            <RequestPresetEditor
+              value={draft}
+              onChange={setDraft}
+              base={base}
+              offered={offered}
+              availability={availability}
+              followLabel={t("requestPreset.member.followLabel")}
+              customLabel={t("requestPreset.member.customLabel")}
+              followSummary={
+                <div className={presetFollowStack()}>
+                  <MemberPresetFollowSummary
+                    summary={summarizePreset(server ?? factory, tSearch)}
+                    hasServerPreset={server !== null}
+                  />
+                  <PresetFitNotice preset={server ?? factory} copy="memberFollow" />
+                </div>
+              }
+            />
+          ) : (
+            <p className={memberPresetLoading()} data-cy="member-preset-status">
+              {unavailable ? t("requestPreset.member.unavailable") : t("header.loading")}
+            </p>
+          )}
+          <InlineError error={save.error} />
+          <DialogFooter>
+            <Button variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
+              {t("requestPreset.member.cancel")}
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleSave}
+              disabled={draft === null || save.isPending || cannotDownload(draft, availability)}
+            >
+              {t("requestPreset.member.save")}
+            </Button>
+          </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   );

@@ -262,6 +262,7 @@
       "wrong_format": "{{source}} only had another format",
       "environment": "we couldn't save what {{source}} sent",
       "import_rejected": "what {{source}} sent couldn't be added to your library",
+      "review": "what {{source}} sent was kept for you to review",
       "other": "something went wrong with {{source}}"
     },
     "source": {
@@ -408,6 +409,7 @@
     "columns": {
       "source": "Source",
       "peer": "Peer",
+      "format": "Format",
       "size": "Size",
       "age": "Held for"
     },
@@ -426,7 +428,9 @@
     },
     "candidate": {
       "index": "File {{index}}",
-      "held": "held {{age}}"
+      "held": "held {{age}}",
+      "misnamed": "This file holds {{format}}, although its name ends in .{{extension}}. Approving it keeps that name.",
+      "haveCopy": "Your library already has a copy of this song. Approving this file replaces it only if this one is better."
     },
     "compare": {
       "requested": "Requested",
@@ -473,6 +477,7 @@
     "confirmDiscard": {
       "title": "Discard the file for {{name}}?",
       "message": "The held copy is deleted and the source stays blocked. The track stays failed, so the watch keeps looking for it elsewhere.",
+      "messageHaveCopy": "The held copy is deleted and the source stays blocked. The copy in your library stays as it is.",
       "messageSiblings_one": "The held copy is deleted and the source stays blocked. {{count}} other file for this track still waits for a decision.",
       "messageSiblings_other": "The held copy is deleted and the source stays blocked. {{count}} other files for this track still wait for a decision.",
       "confirm": "Discard file"

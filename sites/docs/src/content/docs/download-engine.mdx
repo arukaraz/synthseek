@@ -15,24 +15,24 @@ The engine is source-agnostic. It owns the phases and their timing, and each dow
 
 A request moves through a fixed sequence. The status you see on the requests screen is the phase it is currently in. The code is what assistants and the logs use.
 
-| Status                  | What is happening                                                                     | Code                    |
-| ----------------------- | ------------------------------------------------------------------------------------- | ----------------------- |
-| Queued                  | Waiting its turn.                                                                     | `queued`                |
-| Waiting for Approval    | Held because a member's requests need administrator approval.                         | `pending_approval`      |
-| Searching               | Querying the enabled download sources.                                                | `searching`             |
-| Pending Download        | A candidate was chosen, waiting for a download slot.                                  | `pending_download`      |
-| Downloading             | Transferring.                                                                         | `downloading`           |
-| Paused                  | You parked it. It stays here until you resume.                                        | `paused`                |
-| Pending Import          | Downloaded, waiting for an import slot.                                               | `pending_import`        |
-| Importing               | Being verified, tagged, and filed.                                                    | `importing`             |
-| Needs review            | A downloaded file is in the review queue. Nothing else is tried while it waits there. | `pending_import_review` |
-| Syncing to media server | The playlist it belongs to is being synced to a media server.                         | `syncing_plex`          |
-| Complete                | In your library.                                                                      | `complete`              |
-| Partially Complete      | Some tracks in the group made it, some did not.                                       | `partially_complete`    |
-| Failed                  | Did not make it. Carries a reason.                                                    | `failed`                |
-| Cancelled               | You stopped it.                                                                       | `cancelled`             |
-| Delegated               | Handed to Lidarr, which now owns it.                                                  | `delegated`             |
-| In Progress             | A group with work still moving.                                                       | `in_progress`           |
+| Status                  | What is happening                                                                  | Code                    |
+| ----------------------- | ---------------------------------------------------------------------------------- | ----------------------- |
+| Queued                  | Waiting its turn.                                                                  | `queued`                |
+| Waiting for Approval    | Held because a member's requests need administrator approval.                      | `pending_approval`      |
+| Searching               | Querying the enabled download sources.                                             | `searching`             |
+| Pending Download        | A candidate was chosen, waiting for a download slot.                               | `pending_download`      |
+| Downloading             | Transferring.                                                                      | `downloading`           |
+| Paused                  | You parked it. It stays here until you resume.                                     | `paused`                |
+| Pending Import          | Downloaded, waiting for an import slot.                                            | `pending_import`        |
+| Importing               | Being verified, tagged, and filed.                                                 | `importing`             |
+| Needs review            | A downloaded file is in the review queue. No other source is asked while it waits. | `pending_import_review` |
+| Syncing to media server | The playlist it belongs to is being synced to a media server.                      | `syncing_plex`          |
+| Complete                | In your library.                                                                   | `complete`              |
+| Partially Complete      | Some tracks in the group made it, some did not.                                    | `partially_complete`    |
+| Failed                  | Did not make it. Carries a reason.                                                 | `failed`                |
+| Cancelled               | You stopped it.                                                                    | `cancelled`             |
+| Delegated               | Handed to Lidarr, which now owns it.                                               | `delegated`             |
+| In Progress             | A group with work still moving.                                                    | `in_progress`           |
 
 ## Step 1, search
 
@@ -69,7 +69,9 @@ If a source cannot deliver, the engine moves to the next source in the chain. A 
 
 Before anything reaches your library, Synthseek checks that what arrived is what you asked for. Some checks read the file's own tags and compare them against your request. Others listen to the audio itself.
 
-Not every failure means the same thing. Some simply stop the import. Others are treated as evidence that the source sent the wrong thing. Those put the file in the review queue and set that source and file pairing aside, so a retry looks elsewhere. While a file waits there, the request waits with it and tries no other source.
+Not every failure means the same thing. Some simply stop the import. Others are treated as evidence that the source sent the wrong thing. Those put the file in the review queue and set that source and file pairing aside, so a retry looks elsewhere. While a file waits there, the request asks no other source. If it had already found a copy in another format that it accepts, it uses that one meanwhile.
+
+A file that was clearly cut short is refused when its format shows it, and the next source is tried.
 
 ### What you control
 
@@ -87,13 +89,13 @@ An inconclusive identification does not block the import. AcoustID's database is
 
 A file lands there when something positively contradicted your request. That means tags that do not match or cannot be read at all, or audio that identifies as an artist your request does not match. So does audio that sounds like a copy you rejected for that song. A file that merely could not be identified does not.
 
-For each held file you can see why it was rejected, listen to it, and then approve or discard it.
+For each held file you can see why it was rejected and the format it really holds, listen to it, and then approve or discard it. If your library already has the song, approving the file replaces that copy only when the new one is better. The replaced copy goes to the recycle bin.
 
 ## Step 5, tagging and import
 
 Synthseek tags each verified file and files it into your library. It identifies the track by its audio where it can, falls back to the metadata the catalog gave it where it cannot, so a file is never left untagged. A file whose own tags the writer would damage keeps them as they are.
 
-A track whose request already has its file in your library is reported as a duplicate, and only a quality upgrade replaces it. Any other file in the way is compared with the download by sound. If they are the same recording, the download replaces it only when it is better and quality upgrades are allowed, and otherwise the file already there is kept. If they are not, or cannot be compared, the import fails and neither file is touched. A file elsewhere in your library that Synthseek never filed, or has since lost track of, is not recognised and a second copy is filed.
+A track whose request already has its file in your library is reported as a duplicate, and only a quality upgrade or a better file you approve replaces it. Any other file in the way is compared with the download by sound. If they are the same recording, the download replaces it only when it is better, and either quality upgrades are allowed or you approved the download from the review queue. Otherwise the file already there is kept. If they are not, or cannot be compared, the import fails and neither file is touched. A file elsewhere in your library that Synthseek never filed, or has since lost track of, is not recognised and a second copy is filed.
 
 Cover art from the catalog is embedded into the file, and each track is written with its correct position within its album. That last detail matters more than it sounds: it is what stops a media server's own metadata agent from rebinding a single downloaded file to the wrong song.
 

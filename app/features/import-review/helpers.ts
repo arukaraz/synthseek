@@ -104,6 +104,10 @@ export function heldFileClip(heldImportId: string, title: string): PreviewClip {
   };
 }
 
+export function namedExtension(filename: string): string {
+  return filename.slice(filename.lastIndexOf(".") + 1).toLowerCase();
+}
+
 export function parseRetentionDays(value: string): number | null {
   const trimmed = value.trim();
   if (trimmed.length === 0) return null;

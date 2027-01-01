@@ -113,6 +113,23 @@ describe("TrackAttemptTimeline", () => {
     expect(timeline().getByText(/^We looked on Soulseek and the Internet Archive\. /)).toBeInTheDocument();
   });
 
+  it("tells that one file went to review while the copy in reserve came through", () => {
+    attemptsState.data = [
+      attempt({
+        outcome: "complete",
+        failureReason: null,
+        steps: [
+          { source: "archive", outcome: "review" },
+          { source: "slskd", outcome: "complete", fallback: true },
+        ],
+      }),
+    ];
+
+    renderTimeline({ status: RequestStatus.enum.complete, failure_reason: null });
+
+    expect(timeline().getByText(/What the Internet Archive sent was kept for you to review/)).toBeInTheDocument();
+  });
+
   it("names the source that was down and says the retry was not charged", () => {
     attemptsState.data = [
       attempt({

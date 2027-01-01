@@ -125,6 +125,45 @@ describe("ReviewCandidate", () => {
     expect(screen.getByText("12.0 MB")).toBeInTheDocument();
   });
 
+  it("shows the format the file holds, and no warning when its name agrees", () => {
+    renderCandidate(makeReviewItem());
+
+    expect(screen.getByText("FLAC · 16-bit / 44.1 kHz")).toBeInTheDocument();
+    expect(screen.queryByText(/although its name ends in/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/already has a copy/)).not.toBeInTheDocument();
+  });
+
+  it("warns that an MP3 named as a FLAC keeps that name if it is approved", () => {
+    const mp3 = { format: "mp3", lossless: false, bitrateKbps: null, bitsPerSample: null, sampleRate: null };
+    renderCandidate(makeReviewItem({ file: { ...mp3, misnamed: true } }));
+
+    expect(screen.getByText("MP3")).toBeInTheDocument();
+    expect(
+      screen.getByText("This file holds MP3, although its name ends in .flac. Approving it keeps that name.")
+    ).toBeInTheDocument();
+  });
+
+  it("shows no format for a file that could not be read", () => {
+    renderCandidate(makeReviewItem({ file: null }));
+
+    expect(screen.queryByTitle("Format")).not.toBeInTheDocument();
+    expect(screen.getByText("12.0 MB")).toBeInTheDocument();
+  });
+
+  it("says what approving and discarding do when the library already has the song", async () => {
+    const user = userEvent.setup();
+    renderCandidate(makeReviewItem({ track: { status: "complete" } }));
+
+    expect(screen.getByText(/replaces it only if this one is better/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Discard" }));
+
+    expect(
+      screen.getByText(
+        "The held copy is deleted and the source stays blocked. The copy in your library stays as it is."
+      )
+    ).toBeInTheDocument();
+  });
+
   it("omits the peer when the source has none", () => {
     renderCandidate(makeReviewItem({ source: "ytdlp", sourceUsername: "" }));
 

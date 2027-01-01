@@ -262,6 +262,7 @@
       "wrong_format": "{{source}} solo tenía otro formato",
       "environment": "no pudimos guardar lo que envió {{source}}",
       "import_rejected": "lo que envió {{source}} no se pudo añadir a tu biblioteca",
+      "review": "lo que envió {{source}} se guardó para revisión",
       "other": "algo salió mal con {{source}}"
     },
     "source": {
@@ -408,6 +409,7 @@
     "columns": {
       "source": "Fuente",
       "peer": "Par",
+      "format": "Formato",
       "size": "Tamaño",
       "age": "Antigüedad"
     },
@@ -426,7 +428,9 @@
     },
     "candidate": {
       "index": "Archivo {{index}}",
-      "held": "retenido {{age}}"
+      "held": "retenido {{age}}",
+      "misnamed": "Este archivo contiene {{format}}, aunque su nombre termina en .{{extension}}. Si lo apruebas, conserva ese nombre.",
+      "haveCopy": "Tu biblioteca ya tiene una copia de esta canción. Si apruebas este archivo, la reemplaza solo si es mejor."
     },
     "compare": {
       "requested": "Pedido",
@@ -473,6 +477,7 @@
     "confirmDiscard": {
       "title": "¿Descartar el archivo de {{name}}?",
       "message": "Se borra la copia retenida y la fuente sigue bloqueada. La canción sigue fallida, así que la vigilancia la seguirá buscando en otro sitio.",
+      "messageHaveCopy": "Se borra la copia retenida y la fuente sigue bloqueada. La copia de tu biblioteca se queda como está.",
       "messageSiblings_one": "Se borra la copia retenida y la fuente sigue bloqueada. Queda {{count}} archivo más de esta canción esperando una decisión.",
       "messageSiblings_other": "Se borra la copia retenida y la fuente sigue bloqueada. Quedan {{count}} archivos más de esta canción esperando una decisión.",
       "confirm": "Descartar archivo"

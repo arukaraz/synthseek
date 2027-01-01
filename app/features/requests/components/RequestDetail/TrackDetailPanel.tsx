@@ -1,10 +1,12 @@
 "use client";
 
-import { RequestFormat, RequestMatchingMode, RequestStatus } from "@api/__generated__/types";
+import { RequestMatchingMode, RequestStatus } from "@api/__generated__/types";
 import { useTrackRelease } from "@hooks/api/queries/useActiveReleases";
 import { useHeldCopy } from "@hooks/api/queries/useHeldCopy";
 import { useTrackFile } from "@hooks/api/queries/useTrackFile";
+import { LOSSLESS_FORMATS } from "@hooks/ui/player/constants";
 import { useDownloadSourceLabel } from "@hooks/ui/useDownloadSourceLabel";
+import { audioFileLabel } from "@utils/audio-file-label";
 import { formatDateTime, formatTrackDuration } from "@utils/formatters";
 import { Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -26,7 +28,7 @@ import {
   detailPathCopy,
   detailPathText,
 } from "./styles";
-import { trackFileLabel, trackProvenance } from "./helpers";
+import { trackProvenance } from "./helpers";
 import { TrackAttemptTimeline } from "./TrackAttemptTimeline";
 import { TrackDetailHead } from "./TrackDetailHead";
 import type { TrackDetailPanelProps } from "./types";
@@ -37,7 +39,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
   const release = useTrackRelease(track.id);
   const held = useHeldCopy(track.id);
   const { data: file = null } = useTrackFile(track.id);
-  const wantsLossless = track.format === RequestFormat.enum.flac;
+  const wantsLossless = LOSSLESS_FORMATS.includes(track.format);
   const provenance = trackProvenance(track, release);
   const filePath = showPrivateDetails ? (track.library_path ?? track.downloaded_file) : null;
   const peer = showPrivateDetails ? track.source_peer : null;
@@ -135,7 +137,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
                 <>
                   <dt className={detailFactLabel()}>{t("trackDetail.file")}</dt>
                   <dd className={detailFactValue()}>
-                    {trackFileLabel(file, {
+                    {audioFileLabel(file, {
                       bitrate: (value) => t("trackDetail.bitrate", { value }),
                       sampling: (bits, khz) => t("trackDetail.sampling", { bits, khz }),
                     })}

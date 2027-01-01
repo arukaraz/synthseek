@@ -62,11 +62,11 @@ Synthseek checks what arrived before it goes into your library.
 - With AcoustID keys configured, the audio itself is fingerprinted and identified, so a file whose tags look right but whose audio is by a different artist can be refused. An identification that comes back inconclusive does not block anything; only positive evidence against the file does.
 - A file whose tags cannot be read at all is refused rather than waved through.
 
-A refused file is not thrown away.
+A file refused because it contradicts your request is not thrown away.
 
 ### The review queue
 
-Anything that failed verification waits in a review queue. For each held file you can see exactly why it was rejected, listen to it, and then approve or discard it. Approving queues it for import. Discarding removes the file and leaves the rejection on record.
+A file that contradicted your request waits in a review queue. For each held file you can see exactly why it was rejected, listen to it, and then approve or discard it. Approving queues it for import. Discarding removes the file and leaves the rejection on record.
 
 Held files are kept for a configurable retention period, fourteen days by default.
 

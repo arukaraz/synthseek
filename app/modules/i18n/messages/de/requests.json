@@ -262,6 +262,7 @@
       "wrong_format": "{{source}} hatte nur ein anderes Format",
       "environment": "wir konnten nicht speichern, was {{source}} geschickt hat",
       "import_rejected": "was {{source}} geschickt hat, konnte nicht zu deiner Bibliothek hinzugefügt werden",
+      "review": "was {{source}} geschickt hat, wurde zur Prüfung zurückgehalten",
       "other": "mit {{source}} ist etwas schiefgelaufen"
     },
     "source": {
@@ -408,6 +409,7 @@
     "columns": {
       "source": "Quelle",
       "peer": "Peer",
+      "format": "Format",
       "size": "Größe",
       "age": "Alter"
     },
@@ -426,7 +428,9 @@
     },
     "candidate": {
       "index": "Datei {{index}}",
-      "held": "zurückgehalten {{age}}"
+      "held": "zurückgehalten {{age}}",
+      "misnamed": "Diese Datei enthält {{format}}, obwohl ihr Name auf .{{extension}} endet. Beim Genehmigen behält sie diesen Namen.",
+      "haveCopy": "Deine Bibliothek hat schon eine Kopie dieses Titels. Genehmigst du diese Datei, ersetzt sie die Kopie nur, wenn sie besser ist."
     },
     "compare": {
       "requested": "Angefordert",
@@ -473,6 +477,7 @@
     "confirmDiscard": {
       "title": "Die Datei für {{name}} verwerfen?",
       "message": "Die zurückgehaltene Kopie wird gelöscht und die Quelle bleibt gesperrt. Der Titel bleibt fehlgeschlagen, die Überwachung sucht also anderswo weiter.",
+      "messageHaveCopy": "Die zurückgehaltene Kopie wird gelöscht und die Quelle bleibt gesperrt. Die Kopie in deiner Bibliothek bleibt, wie sie ist.",
       "messageSiblings_one": "Die zurückgehaltene Kopie wird gelöscht und die Quelle bleibt gesperrt. {{count}} weitere Datei für diesen Titel wartet noch auf eine Entscheidung.",
       "messageSiblings_other": "Die zurückgehaltene Kopie wird gelöscht und die Quelle bleibt gesperrt. {{count}} weitere Dateien für diesen Titel warten noch auf eine Entscheidung.",
       "confirm": "Datei verwerfen"

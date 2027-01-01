@@ -141,11 +141,6 @@ export interface HeldCopyTextProps {
 
 export type TrackFile = NonNullable<inferRouterOutputs<AppRouter>["requests"]["getTrackFile"]>;
 
-export interface TrackFileLabels {
-  bitrate: (value: number) => string;
-  sampling: (bits: number, khz: number) => string;
-}
-
 export interface TrackRetryNoteProps {
   track: TrackRequest;
 }

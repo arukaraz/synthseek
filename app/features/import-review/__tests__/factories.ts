@@ -11,6 +11,14 @@ export function makeReviewItem(overrides: ReviewItemOverrides = {}): ImportRevie
 
   return {
     id: "held-1",
+    file: {
+      format: "flac",
+      lossless: true,
+      bitrateKbps: 900,
+      bitsPerSample: 16,
+      sampleRate: 44_100,
+      misnamed: false,
+    },
     status: "pending",
     reason: "fingerprint_mismatch",
     source: "slskd",
