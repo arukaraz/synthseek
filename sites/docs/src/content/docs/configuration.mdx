@@ -192,7 +192,7 @@ The [Download Engine page](/download-engine) covers what happens to a file these
 | Download problem (connection dropped, download failed, timed out, wrong file) | 6 hours, then 24 hours, then the same as Not found                                                                       |
 | Site refused                                                                  | 1 day, then 3 days, then every 7 days, stopping after 6 retries                                                          |
 
-A wait goes from 1 hour to 365 days, and an older release never waits less than a newer one. Download problem and Site refused take up to 5 waits each. Real waits vary a little around these figures.
+A wait goes from 1 hour to 365 days, and an older release cannot be set to wait less than a newer one. Download problem and Site refused take up to 5 waits each. Site refused can stop after 1 to 20 retries. Real waits vary around these figures, and can be longer for an older release that keeps failing.
 
 **Smart search**
 
