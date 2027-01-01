@@ -1,4 +1,6 @@
 import { DownloadSourceKey } from "@api/__generated__/types";
+import { presetFitOf } from "@features/search/components/ConfigRequestModal/formatFit";
+import type { PresetFit, RequestPreset } from "@features/search/components/ConfigRequestModal/types";
 import i18n from "@locale";
 import type { PlaybackServerKey } from "@utils/playback-servers";
 
@@ -10,6 +12,7 @@ import type {
   DownloadSourcesConfig,
   LidarrHealth,
   NextRunParts,
+  PresetMember,
   ServerConnections,
   SettingsPage,
   SlskdHealth,
@@ -122,6 +125,15 @@ export function lidarrChainStatus(health: LidarrHealth | undefined): ChainStatus
   if (health === "healthy") return { tone: "success", label: i18n.t("settings:lidarr.status.healthy") };
   if (health === "unhealthy") return { tone: "danger", label: i18n.t("settings:lidarr.status.unhealthy") };
   return { tone: "muted", label: i18n.t("settings:lidarr.status.notConfigured") };
+}
+
+export function memberPresetFitOf(
+  member: PresetMember,
+  server: RequestPreset | null,
+  availability: DownloadSourcesAvailability | undefined
+): PresetFit | null {
+  if (member.role !== "member" || member.pendingApproval) return null;
+  return presetFitOf(member.requestPreset ?? server, availability);
 }
 
 export function problemKey(problem: SystemProblem): string {

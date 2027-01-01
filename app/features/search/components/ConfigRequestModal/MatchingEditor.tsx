@@ -7,6 +7,7 @@ import { SegmentedControl } from "@components/ui/SegmentedControl";
 
 import { MATCHING_OPTIONS } from "./constants";
 import { EditorField } from "./EditorField";
+import { usesSlskd } from "./helpers";
 import { editorGrid } from "./styles";
 import type { SelectionEditorProps } from "./types";
 
@@ -19,15 +20,17 @@ export function MatchingEditor({ value, onChange }: SelectionEditorProps) {
 
   return (
     <div className={editorGrid()}>
-      <EditorField label={t("config.fields.bitrate")}>
-        <SegmentedControl
-          block
-          ariaLabel={t("config.fields.bitrateMatching")}
-          value={value.bitrateMatching}
-          options={options}
-          onChange={(bitrateMatching) => onChange({ ...value, bitrateMatching })}
-        />
-      </EditorField>
+      {usesSlskd(value.acquisition) ? (
+        <EditorField label={t("config.fields.bitrate")}>
+          <SegmentedControl
+            block
+            ariaLabel={t("config.fields.bitrateMatching")}
+            value={value.bitrateMatching}
+            options={options}
+            onChange={(bitrateMatching) => onChange({ ...value, bitrateMatching })}
+          />
+        </EditorField>
+      ) : null}
       <EditorField label={t("config.fields.format")}>
         <SegmentedControl
           block

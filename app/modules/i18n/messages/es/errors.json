@@ -51,6 +51,10 @@
     "title": "Un administrador fija el preset de solicitud",
     "description": "El preset de solicitud de los miembros lo fija un administrador. Pídele que lo cambie."
   },
+  "REQUEST_PRESET_CANNOT_DOWNLOAD": {
+    "title": "Este preset no puede descargar nada",
+    "description": "Pide solo {{format}} y ninguna de sus fuentes tiene archivos {{format}}. Permite otros formatos o elige otra fuente."
+  },
   "EMAIL_MANAGED_BY_PLEX": {
     "title": "El correo lo gestiona Plex",
     "description": "Tu correo electrónico lo gestiona Plex."

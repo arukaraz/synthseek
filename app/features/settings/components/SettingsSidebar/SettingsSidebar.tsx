@@ -16,6 +16,7 @@ import {
   YOU_PAGES,
 } from "../../constants";
 import { isPathWithin } from "../../helpers";
+import { usePresetAttention } from "../../hooks/usePresetAttention";
 import { sidebar, sidebarBottom, sidebarFooter, sidebarGroupHeader } from "../../styles";
 import type { SettingsPage } from "../../types";
 import { useSettingsNavigate } from "../SettingsSaveScope";
@@ -36,6 +37,7 @@ export function SettingsSidebar({ className, query, onQueryChange }: SettingsSid
   const navigate = useSettingsNavigate();
   const counts = useMaintenanceCounts(isAdmin);
   const status = useSystemStatus(isAdmin);
+  const presetAttention = usePresetAttention();
 
   const attention: SidebarAttention = {
     problems: (status.data?.problems.length ?? 0) > 0,
@@ -54,6 +56,7 @@ export function SettingsSidebar({ className, query, onQueryChange }: SettingsSid
       page={page}
       active={isPathWithin(pathname, page.href)}
       attention={page.badge ? attention[page.badge] : false}
+      presetAttention={page.presetAttention ? presetAttention[page.presetAttention] : false}
     />
   );
 

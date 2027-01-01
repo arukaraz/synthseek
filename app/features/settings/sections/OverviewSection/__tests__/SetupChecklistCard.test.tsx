@@ -48,7 +48,7 @@ vi.mock("@hooks/api/queries/useDownloadSourcesAvailability", () => ({
 
 import type { DownloadSourcesAvailability } from "../../../types";
 import { SetupChecklistCard } from "../components/SetupChecklistCard";
-import { availability } from "./fixtures";
+import { createDownloadSourcesAvailability as availability } from "@test/factories";
 
 const t = i18n.getFixedT("en", "settings");
 

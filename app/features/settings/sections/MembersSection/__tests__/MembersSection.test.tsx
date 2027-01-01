@@ -12,6 +12,8 @@ import {
   createErrorQuery,
   type MockQueryResult,
 } from "@test/mocks/trpc.mock";
+import type { RequestPreset } from "@features/search/components/ConfigRequestModal/types";
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { createMockUser } from "@test/mocks/feature-hooks.mock";
 import type { MemberListItem } from "../types";
 
@@ -23,6 +25,15 @@ const bulkRole = createMockMutation();
 const bulkDelete = createMockMutation();
 const confirmMock = vi.fn();
 let isAdmin = true;
+
+const MP3: RequestPreset = {
+  bitrate: { value: 320, matching: "flexible" },
+  format: { value: "mp3", matching: "flexible" },
+  minUploadSpeed: 0,
+  requireFreeSlot: false,
+};
+const FLAC_ONLY: RequestPreset = { ...MP3, format: { value: "flac", matching: "strict" } };
+const household: { server: RequestPreset | null } = { server: null };
 
 vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ isAdmin, currentUser: createMockUser({ id: "current" }), isLoading: false }),
@@ -84,6 +95,10 @@ vi.mock("../components/MemberRequestPresetDialog", () => ({
       </div>
     ) : null,
 }));
+vi.mock("@hooks/api", () => ({
+  useMyRequestPreset: () => ({ data: { server: household.server, effective: { preset: MP3 } } }),
+  useDownloadSourcesAvailability: () => ({ data: createDownloadSourcesAvailability(["ytdlp"]) }),
+}));
 vi.mock("../components/EditUserDialog", () => ({
   EditUserDialog: ({ open }: { open: boolean }) => (open ? <div data-testid="edit-dialog" /> : null),
 }));
@@ -91,6 +106,7 @@ vi.mock("../components/EditUserDialog", () => ({
 import { MembersSection } from "../MembersSection";
 
 beforeEach(() => {
+  household.server = null;
   isAdmin = true;
   usersQuery = createMockQuery<MemberListItem[]>([]);
   confirmMock.mockReset();
@@ -130,6 +146,32 @@ describe("MembersSection", () => {
     usersQuery = createMockQuery<MemberListItem[]>([createMockUser({ id: "m1", username: "alice" })]);
     render(<MembersSection />);
     expect(screen.getByText("alice")).toBeInTheDocument();
+  });
+
+  it("marks the Members tab and the preset button of the member whose preset downloads nothing", () => {
+    usersQuery = createMockQuery<MemberListItem[]>([
+      createMockUser({ id: "m1", username: "alice", role: "member" }),
+      createMockUser({ id: "m2", username: "bruno", role: "member", requestPreset: FLAC_ONLY }),
+    ]);
+    render(<MembersSection />);
+
+    const dots = screen.getAllByRole("img", { name: enSettings.shell.tabs.attention });
+    expect(dots).toHaveLength(2);
+    expect(screen.getByRole("tab", { name: /Members/ })).toContainElement(dots[0]);
+    expect(dots[1].parentElement).toContainElement(screen.getByLabelText("Request preset for bruno"));
+    expect(screen.queryByText(enSettings.requestPreset.fit.serverTitle)).not.toBeInTheDocument();
+  });
+
+  it("warns above the list when the server preset downloads nothing, and links to where it is changed", () => {
+    household.server = FLAC_ONLY;
+    usersQuery = createMockQuery<MemberListItem[]>([createMockUser({ id: "m1", username: "alice", role: "member" })]);
+    render(<MembersSection />);
+
+    expect(screen.getByText(enSettings.requestPreset.fit.serverTitle)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: enSettings.requestPreset.member.editServerPreset })).toHaveAttribute(
+      "href",
+      "/settings/download/engine#engine.requestPreset"
+    );
   });
 
   it("offers the download quota settings to an admin", () => {

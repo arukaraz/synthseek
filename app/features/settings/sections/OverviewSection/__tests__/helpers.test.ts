@@ -5,7 +5,7 @@ import { createMockJob, createMockSettings } from "@test/mocks/feature-hooks.moc
 
 import type { DownloadSourcesAvailability } from "../../../types";
 import { connectionRows, jobsAtAGlance, setupChecks } from "../helpers";
-import { availability } from "./fixtures";
+import { createDownloadSourcesAvailability as availability } from "@test/factories";
 
 const t = i18n.getFixedT("en", "settings");
 

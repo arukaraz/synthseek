@@ -27,7 +27,10 @@ import {
 } from "@hooks/api";
 
 import {
+  cannotDownload,
   presetDraft,
+  PresetFitNotice,
+  presetFollowStack,
   presetFromDraft,
   RequestPresetEditor,
   type RequestPresetDraft,
@@ -103,13 +106,17 @@ export function MemberRequestPresetDialog({ member, onClose }: MemberRequestPres
             onChange={setDraft}
             base={base}
             offered={offered}
+            availability={availability}
             followLabel={t("requestPreset.member.followLabel")}
             customLabel={t("requestPreset.member.customLabel")}
             followSummary={
-              <MemberPresetFollowSummary
-                summary={summarizePreset(server ?? factory, tSearch)}
-                hasServerPreset={server !== null}
-              />
+              <div className={presetFollowStack()}>
+                <MemberPresetFollowSummary
+                  summary={summarizePreset(server ?? factory, tSearch)}
+                  hasServerPreset={server !== null}
+                />
+                <PresetFitNotice preset={server ?? factory} copy="memberFollow" />
+              </div>
             }
           />
         ) : (
@@ -122,7 +129,11 @@ export function MemberRequestPresetDialog({ member, onClose }: MemberRequestPres
           <Button variant="outline" size="sm" onClick={onClose} disabled={save.isPending}>
             {t("requestPreset.member.cancel")}
           </Button>
-          <Button size="sm" onClick={handleSave} disabled={draft === null || save.isPending}>
+          <Button
+            size="sm"
+            onClick={handleSave}
+            disabled={draft === null || save.isPending || cannotDownload(draft, availability)}
+          >
             {t("requestPreset.member.save")}
           </Button>
         </DialogFooter>

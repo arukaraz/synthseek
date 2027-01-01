@@ -71,6 +71,7 @@ export interface BuildMemberColumnsArgs {
   onApprove: (member: MemberListItem) => void;
   onReject: (member: MemberListItem) => void;
   decisionPending: boolean;
+  presetNeedsAttention: (member: MemberListItem) => boolean;
   selectedIds: Set<string>;
   allSelected: boolean;
   someSelected: boolean;
@@ -96,6 +97,7 @@ export interface MemberActionsCellProps {
   onApprove: () => void;
   onReject: () => void;
   decisionPending: boolean;
+  presetNeedsAttention: boolean;
 }
 
 export interface MembersToolbarProps {

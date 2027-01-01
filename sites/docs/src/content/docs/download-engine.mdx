@@ -36,7 +36,7 @@ A request moves through a fixed sequence. The status you see on the requests scr
 
 ## Step 1, search
 
-For each track, the engine tries the enabled download sources in priority order, or in the order chosen for that request, until one delivers.
+For each track, the engine tries the enabled download sources in priority order, or in the order chosen for that request, until one delivers. A Flexible request for Lossless [asks the sources that can have lossless files first](/download-sources#how-sources-work).
 
 Search is not a single query. Files on other people's machines are rarely named the way a catalog names them, so each track is searched several ways rather than once. How many variations it tries is a setting.
 
@@ -46,7 +46,7 @@ Concurrency is bounded, and how many searches run at once is a setting too. Soul
 
 Every candidate returned is scored and ranked. The best one is taken, not the first one that looks acceptable.
 
-Much of what feeds that ranking is yours to set. That is the format and bitrate you asked for, how strictly you meant them, a minimum upload speed, and whether a peer needs a free slot. Sources and peers you have quarantined or banned are excluded outright.
+Much of what feeds that ranking is yours to set. That is the format and bitrate you asked for, how strictly you meant them, a minimum upload speed, and whether a peer needs a free slot. Banned peers are excluded, and so are quarantined files. One quarantined for its format is excluded only from Strict requests.
 
 When a candidate is discarded, the engine records why, so you can see what was rejected and on what grounds.
 
@@ -116,6 +116,7 @@ Every failure carries a typed reason.
 | Reason             | Meaning                                                                     | Retried automatically                | Code                 |
 | ------------------ | --------------------------------------------------------------------------- | ------------------------------------ | -------------------- |
 | Not found          | No source had a matching candidate.                                         | Yes                                  | `not_found`          |
+| Format not found   | No source had the song in a format the request accepts.                     | Yes                                  | `wrong_format`       |
 | Wrong file         | What arrived was a different recording, or a broken release.                | Yes, with the bad candidate excluded | `wrong_file`         |
 | Import rejected    | The tagging and filing step refused the file.                               | No                                   | `import_rejected`    |
 | Connection dropped | Peers errored out or never delivered.                                       | Yes                                  | `p2p_failed`         |

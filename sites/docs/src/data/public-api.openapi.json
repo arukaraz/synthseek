@@ -3630,6 +3630,7 @@
                                 "type": "string",
                                 "enum": [
                                   "not_found",
+                                  "wrong_format",
                                   "import_rejected",
                                   "wrong_file",
                                   "p2p_failed",
@@ -4728,6 +4729,7 @@
                                 "type": "string",
                                 "enum": [
                                   "not_found",
+                                  "wrong_format",
                                   "import_rejected",
                                   "wrong_file",
                                   "p2p_failed",
@@ -8673,7 +8675,8 @@
                                   "tag_mismatch",
                                   "duration_mismatch",
                                   "tags_unreadable",
-                                  "rejected_recording"
+                                  "rejected_recording",
+                                  "wrong_format"
                                 ]
                               },
                               "source": {

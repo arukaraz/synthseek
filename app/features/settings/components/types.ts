@@ -2,8 +2,10 @@ import type { PlaylistVisibility } from "@api/__generated__/types";
 import type { VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 import type { HTMLInputAutoCompleteAttribute, KeyboardEvent, ReactNode } from "react";
-import type { fieldRow, pill } from "../styles";
+import type { attentionDot, fieldRow, pill } from "../styles";
 import type { JobSummary } from "../types";
+
+export type AttentionDotProps = VariantProps<typeof attentionDot>;
 
 export interface JobRowProps {
   job: JobSummary;

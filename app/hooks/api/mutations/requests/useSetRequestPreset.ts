@@ -31,6 +31,7 @@ export function useSetMemberRequestPreset() {
   return trpc.requestPreset.setForMember.useMutation({
     onSuccess: (_data, { userId }) => {
       void utils.requestPreset.forMember.invalidate({ userId });
+      void utils.users.list.invalidate();
       toast.success(i18n.t("mutations:requestPreset.memberSaved"));
     },
     onError: (error) => errorToast(error, "requestPreset.saveFailed"),

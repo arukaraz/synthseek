@@ -13,6 +13,7 @@ import { useRef, useSyncExternalStore } from "react";
 import {
   handleAlbumUpdate,
   handleDropImportUpdate,
+  handleHeldCopyUpdate,
   handleLibraryImportProgress,
   handlePlaylistPlexCreated,
   handlePlaylistSyncAllProgress,
@@ -91,6 +92,9 @@ export function useSubscriptions() {
           break;
         case SubscriptionEventType.ReleaseProgress:
           handleReleaseProgress(event, queryClient);
+          break;
+        case SubscriptionEventType.HeldCopyUpdate:
+          handleHeldCopyUpdate(event, queryClient);
           break;
         case SubscriptionEventType.AlbumUpdate:
           handleAlbumUpdate(event, utils, queryClient);

@@ -8,7 +8,7 @@ import { useDownloadSourcesAvailability } from "@hooks/api";
 import { useSettingsForm } from "../../hooks/useSettingsForm";
 import { SaveBar } from "../SaveBar";
 import { SettingsCard } from "../SettingsCard";
-import { presetDraft, presetFromDraft } from "./helpers";
+import { cannotDownload, presetDraft, presetFromDraft } from "./helpers";
 import { RequestPresetEditor } from "./RequestPresetEditor";
 import type { RequestPresetCardProps } from "./types";
 
@@ -40,6 +40,7 @@ export function RequestPresetCard({
           onChange={form.setAll}
           base={base}
           offered={offered}
+          availability={availability}
           followLabel={followLabel}
           customLabel={customLabel}
           followSummary={followSummary}
@@ -48,6 +49,7 @@ export function RequestPresetCard({
       <SaveBar
         isDirty={form.isDirty}
         isSaving={form.isSaving}
+        saveDisabled={cannotDownload(form.draft, availability)}
         onSave={() => form.save((draft) => onSave(presetFromDraft(draft)))}
         onCancel={form.reset}
       />

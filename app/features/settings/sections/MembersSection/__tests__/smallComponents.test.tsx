@@ -118,7 +118,40 @@ describe("BulkEditBar", () => {
 });
 
 describe("MemberActionsCell", () => {
-  const decisions = { onApprove: vi.fn(), onReject: vi.fn(), decisionPending: false };
+  const decisions = {
+    onApprove: vi.fn(),
+    onReject: vi.fn(),
+    decisionPending: false,
+    presetNeedsAttention: false,
+  };
+
+  it("marks the preset button of a member whose preset downloads nothing, and no other", () => {
+    const { rerender } = render(
+      <MemberActionsCell
+        member={createMockUser({ id: "m1", username: "alice", role: "member" })}
+        currentUserId="current"
+        onEdit={vi.fn()}
+        onEditPreset={vi.fn()}
+        onDelete={vi.fn()}
+        {...decisions}
+        presetNeedsAttention
+      />
+    );
+    const dot = screen.getByRole("img", { name: enSettings.shell.tabs.attention });
+    expect(dot.parentElement).toContainElement(screen.getByLabelText("Request preset for alice"));
+
+    rerender(
+      <MemberActionsCell
+        member={createMockUser({ id: "m1", username: "alice", role: "member" })}
+        currentUserId="current"
+        onEdit={vi.fn()}
+        onEditPreset={vi.fn()}
+        onDelete={vi.fn()}
+        {...decisions}
+      />
+    );
+    expect(screen.queryByRole("img", { name: enSettings.shell.tabs.attention })).not.toBeInTheDocument();
+  });
 
   it("enables the delete button for a deletable member", () => {
     render(

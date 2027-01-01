@@ -117,5 +117,8 @@ describe("evidenceSentence", () => {
     const item = makeReviewItem({ reason: "fingerprint_mismatch", evidence: { artist: null, score: null } });
 
     expect(evidenceSentence(item, t)).toBe("No evidence was recorded for this rejection.");
+    expect(evidenceSentence(makeReviewItem({ reason: "wrong_format" }), t)).toBe(
+      "No evidence was recorded for this rejection."
+    );
   });
 });

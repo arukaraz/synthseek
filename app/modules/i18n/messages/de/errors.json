@@ -51,6 +51,10 @@
     "title": "Die Anfrage-Voreinstellung legt ein Admin fest",
     "description": "Für Mitglieder legt ein Admin die Anfrage-Voreinstellung fest. Bitte einen Admin, sie zu ändern."
   },
+  "REQUEST_PRESET_CANNOT_DOWNLOAD": {
+    "title": "Diese Voreinstellung kann nichts herunterladen",
+    "description": "Sie verlangt nur {{format}}, und keine ihrer Quellen hat {{format}}-Dateien. Erlaube andere Formate oder wähle eine andere Quelle."
+  },
   "EMAIL_MANAGED_BY_PLEX": {
     "title": "E-Mail wird von Plex verwaltet",
     "description": "Deine E-Mail wird von Plex verwaltet."

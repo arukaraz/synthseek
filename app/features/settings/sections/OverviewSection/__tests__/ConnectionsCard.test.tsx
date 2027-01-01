@@ -4,9 +4,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import i18n from "@modules/i18n";
+import { createDownloadSourcesAvailability as availability } from "@test/factories";
 import { createMockSettings } from "@test/mocks/feature-hooks.mock";
-
-import type { DownloadSourceKey } from "@api/__generated__/types";
 
 import type { DownloadSourcesAvailability, LidarrHealth, SlskdHealth } from "../../../types";
 
@@ -59,19 +58,6 @@ vi.mock("@hooks/api/queries/useLidarrStatus", () => ({
 import { ConnectionsCard } from "../components/ConnectionsCard";
 
 const t = i18n.getFixedT("en", "settings");
-
-function availability(enabled: readonly DownloadSourceKey[]): DownloadSourcesAvailability {
-  const entry = (key: DownloadSourceKey) => ({ enabled: enabled.includes(key), allowsSingleTracks: true });
-  return {
-    slskd: entry("slskd"),
-    ytdlp: entry("ytdlp"),
-    usenet: entry("usenet"),
-    archive: entry("archive"),
-    soundcloud: entry("soundcloud"),
-    subsonic: entry("subsonic"),
-    torrent: entry("torrent"),
-  };
-}
 
 function row(name: string): HTMLElement {
   const label = screen.getByText(name);

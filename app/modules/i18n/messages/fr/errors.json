@@ -51,6 +51,10 @@
     "title": "Le préréglage de demande est défini par un admin",
     "description": "Pour les membres, un admin définit le préréglage de demande. Demandez à un admin de le modifier."
   },
+  "REQUEST_PRESET_CANNOT_DOWNLOAD": {
+    "title": "Ce préréglage ne peut rien télécharger",
+    "description": "Il demande uniquement du {{format}}, et aucune de ses sources n'a de fichiers {{format}}. Autorisez d'autres formats ou choisissez une autre source."
+  },
   "EMAIL_MANAGED_BY_PLEX": {
     "title": "E-mail géré par Plex",
     "description": "Votre e-mail est géré par Plex."

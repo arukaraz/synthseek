@@ -65,6 +65,14 @@ export type SettingsPageId =
 
 export type SettingsBadgeKey = "problems" | "maintenance";
 
+export type PresetAttentionKey = "own" | "server" | "members";
+
+export type PresetMember = Pick<RouterOutputs["users"]["list"][number], "role" | "pendingApproval" | "requestPreset">;
+
+export interface PresetAttention extends Readonly<Record<PresetAttentionKey, boolean>> {
+  memberNeedsAttention: (member: PresetMember) => boolean;
+}
+
 export interface SettingsPage {
   id: SettingsPageId;
   group: SettingsPageGroup;
@@ -73,6 +81,7 @@ export interface SettingsPage {
   descriptionKey: ParseKeys<"settings">;
   icon: LucideIcon;
   badge?: SettingsBadgeKey;
+  presetAttention?: PresetAttentionKey;
 }
 
 export type SettingsTabbedPageId =
@@ -90,6 +99,7 @@ export interface SettingsTab {
   icon: LucideIcon;
   countKey?: keyof MaintenanceCounts;
   attentionKey?: keyof MaintenanceCounts;
+  presetAttention?: PresetAttentionKey;
 }
 
 export interface SettingsSearchEntry {

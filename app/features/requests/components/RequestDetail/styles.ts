@@ -351,6 +351,8 @@ export const trackInlineStatus = cva("w-full pt-0.5 @xl:hidden");
 
 export const trackStatusStack = cva("flex min-w-0 flex-col gap-0.5");
 
+export const heldNote = cva("text-fg/70 mt-1.5");
+
 export const retryNote = cva("border-fg/10 text-fg/70 mt-1.5 flex flex-col gap-0.5 border-t pt-1.5");
 
 export const attemptList = cva(

@@ -5,6 +5,7 @@ import i18n from "@modules/i18n";
 
 const state = vi.hoisted(() => ({
   isAdmin: true,
+  serverPreset: false,
   pathname: "/settings/maintenance/review",
   countsEnabled: vi.fn(),
   counts: {
@@ -49,6 +50,10 @@ vi.mock("@hooks/api/queries/useMaintenanceCounts", () => ({
   },
 }));
 
+vi.mock("../../../hooks/usePresetAttention", () => ({
+  usePresetAttention: () => ({ own: false, server: state.serverPreset, members: false }),
+}));
+
 import { SETTINGS_PAGE_BY_ID, SETTINGS_TABS } from "../../../constants";
 import { SettingsTabbedPage } from "../SettingsTabbedPage";
 
@@ -61,6 +66,7 @@ function tabs(title: string) {
 beforeEach(() => {
   state.counts.disk = 0;
   state.isAdmin = true;
+  state.serverPreset = false;
   state.pathname = "/settings/maintenance/review";
   state.countsEnabled.mockReset();
 });
@@ -140,6 +146,14 @@ describe("SettingsTabbedPage", () => {
     const dots = screen.getAllByRole("img", { name: "Needs attention" });
     expect(dots).toHaveLength(1);
     expect(dots[0].closest("a")).toHaveAttribute("href", "/settings/maintenance/disk");
+  });
+
+  it("lights the Engine tab, and only it, while the server preset downloads nothing", () => {
+    state.serverPreset = true;
+    render(<SettingsTabbedPage pageId="download">{null}</SettingsTabbedPage>);
+    const dots = screen.getAllByRole("img", { name: "Needs attention" });
+    expect(dots).toHaveLength(1);
+    expect(dots[0].closest("a")).toHaveAttribute("href", "/settings/download/engine");
   });
 
   it("draws no dot on any tab while the disk count is zero", () => {

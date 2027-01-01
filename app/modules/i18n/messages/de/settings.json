@@ -68,6 +68,14 @@
   "requestPreset": {
     "choiceAriaLabel": "Welche Einstellungen Anfragen nutzen",
     "unavailable": "Die Anfrage-Voreinstellung konnte nicht geladen werden. Versuche es später erneut.",
+    "fit": {
+      "followServer": "Die Server-Voreinstellung verlangt nur {{format}}, also würde nichts heruntergeladen. Wähle Eigene, um eine andere zu nutzen.",
+      "followLast": "Deine letzte Anfrage verlangte nur {{format}}, also würde nichts heruntergeladen. Wähle Eigene, um eine andere Voreinstellung zu nutzen.",
+      "locked": "Deine Anfragen verlangen nur {{format}}, also würde nichts heruntergeladen. Bitte einen Admin, das zu ändern.",
+      "memberFollow": "Die Anfragen dieses Mitglieds verlangen nur {{format}}, also würde nichts heruntergeladen.",
+      "serverTitle": "Mit der Server-Voreinstellung wird nichts heruntergeladen",
+      "serverText": "Sie verlangt nur {{format}}, und {{sources}} hat das nicht. Das betrifft alle ohne eigene Voreinstellung."
+    },
     "server": {
       "title": "Anfrage-Voreinstellung",
       "description": "Gilt für alle ohne eigene Voreinstellung: die linke Hälfte der geteilten Anfordern-Buttons, Assistenten-Anfragen ohne Qualität und automatische Anfragen. Lidarr-Übergaben sind nicht abgedeckt.",
@@ -427,6 +435,7 @@
     },
     "reason": {
       "wrong_file": "Falsche Datei",
+      "wrong_format": "Nicht das angeforderte Format",
       "verify_failed": "Überprüfung fehlgeschlagen",
       "fingerprint_mismatch": "Fingerabdruck weicht ab",
       "tag_mismatch": "Tags stimmen nicht überein",

@@ -13,6 +13,7 @@ export function RequestPresetEditor({
   onChange,
   base,
   offered,
+  availability,
   followLabel,
   customLabel,
   followSummary,
@@ -42,6 +43,7 @@ export function RequestPresetEditor({
           locked={false}
           origin={undefined}
           offered={offered}
+          availability={availability}
           lidarrAvailable={false}
           lidarrSlot={null}
           destination={null}

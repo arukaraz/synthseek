@@ -154,7 +154,7 @@
           "label": "Verlustfrei",
           "description": "FLAC-Dateien"
         },
-        "losslessNeedsSlskd": "Verlustfrei braucht Slskd in der Quellenkette."
+        "losslessUnavailable": "Keine der gewählten Quellen hat FLAC."
       },
       "ifNoFlac": {
         "strict": "Nicht herunterladen",
@@ -328,7 +328,19 @@
         "factory": "Werkseinstellungen"
       }
     },
-    "presetUnavailable": "Deine Anfrage-Einstellungen konnten nicht geladen werden. Eine Anfrage jetzt nutzt deine Voreinstellung."
+    "presetUnavailable": "Deine Anfrage-Einstellungen konnten nicht geladen werden. Eine Anfrage jetzt nutzt deine Voreinstellung.",
+    "fit": {
+      "blockedTitle": "{{sources}} hat keine {{format}}-Dateien",
+      "blockedText": "Du hast nur {{format}} verlangt, also würde nichts heruntergeladen.",
+      "blockedPreset": "Diese Voreinstellung verlangt nur {{format}}, also würde nichts heruntergeladen. Erlaube zum Speichern andere Formate oder wähle eine andere Quelle.",
+      "blockedLocked": "Deine Voreinstellung verlangt nur {{format}}, also würde nichts heruntergeladen. Bitte einen Admin, sie zu ändern.",
+      "allowLossy": "Bestes verlustbehaftetes erlauben",
+      "allowOther": "Andere Formate erlauben",
+      "skipped": "{{sources}} wird übersprungen: keine {{format}}-Dateien.",
+      "native": "{{sources}} hat keine {{format}}-Dateien, du bekommst daher das originale {{native}}.",
+      "songsTitle": "Einzelne Titel werden nicht heruntergeladen",
+      "songsText": "Nur {{sources}} nimmt einzelne Titel an und hat keine {{format}}-Dateien. Alben funktionieren weiterhin."
+    }
   },
   "direct": {
     "confirm": {

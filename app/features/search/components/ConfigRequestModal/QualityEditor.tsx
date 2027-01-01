@@ -8,13 +8,13 @@ import { SegmentedControl } from "@components/ui/SegmentedControl";
 import { ChoicePills } from "./ChoicePills";
 import { BITRATE_OPTIONS, LOSS_FALLBACK_OPTIONS, QUALITY_MODE_OPTIONS } from "./constants";
 import { EditorField } from "./EditorField";
-import { allowsLossless, isLosslessActive, withQualityMode } from "./helpers";
-import type { SelectionEditorProps } from "./types";
+import { isLosslessActive, withQualityMode } from "./helpers";
+import type { QualityEditorProps } from "./types";
 
-export function QualityEditor({ value, onChange }: SelectionEditorProps) {
+export function QualityEditor({ value, losslessAvailable, onChange }: QualityEditorProps) {
   const { t } = useTranslation("search");
-  const losslessAvailable = allowsLossless(value.acquisition);
   const lossless = isLosslessActive(value);
+  const losslessRefused = !losslessAvailable && !lossless;
   const fallback = LOSS_FALLBACK_OPTIONS.find((option) => option.value === value.formatMatching);
   const bitrate = BITRATE_OPTIONS.find((option) => option.value === value.bitrate);
 
@@ -22,7 +22,7 @@ export function QualityEditor({ value, onChange }: SelectionEditorProps) {
     <>
       <EditorField
         label={t("config.fields.quality")}
-        help={losslessAvailable ? undefined : t("config.options.qualityMode.losslessNeedsSlskd")}
+        help={losslessRefused ? t("config.options.qualityMode.losslessUnavailable") : undefined}
       >
         <SegmentedControl
           block
@@ -31,7 +31,7 @@ export function QualityEditor({ value, onChange }: SelectionEditorProps) {
           options={QUALITY_MODE_OPTIONS.map((option) => ({
             value: option.value,
             label: t(option.labelKey),
-            disabled: option.value === "lossless" && !losslessAvailable,
+            disabled: option.value === "lossless" && losslessRefused,
           }))}
           onChange={(mode) => onChange(withQualityMode(value, mode))}
         />

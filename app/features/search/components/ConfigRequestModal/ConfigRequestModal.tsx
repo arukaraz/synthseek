@@ -32,6 +32,7 @@ import { LidarrInputs } from "./LidarrInputs";
 import { RequestFooter } from "./RequestFooter";
 import { RequestRecipe } from "./RequestRecipe";
 import { DEFAULT_ARTIST_MONITOR_SCOPE, DEFAULT_MONITOR_SCOPE } from "./constants";
+import { formatFitOf } from "./formatFit";
 import {
   buildAlbumDelegate,
   buildArtistDelegate,
@@ -168,6 +169,10 @@ export function ConfigRequestModal({
   const isLoadingPreset = !isLidarrArtistMode && selection === null && !presetUnavailable;
   const isLoadingData = !isLidarrArtistMode && ((needsTrackList && isLoadingTracks) || isLoadingPreset);
   const isBusy = isSubmitting || isLoadingData;
+  const nothingWouldDownload =
+    !isLidarrArtistMode &&
+    selection !== null &&
+    formatFitOf(selection, offered, sourcesAvailability)?.kind === "blocked";
 
   const changedCount =
     selection !== null && base !== null && canCustomize
@@ -304,6 +309,7 @@ export function ConfigRequestModal({
                 locked={!canCustomize}
                 origin={presetQuery.data?.effective.origin}
                 offered={offered}
+                availability={sourcesAvailability}
                 lidarrAvailable={lidarrOffered}
                 lidarrSlot={<LidarrInputs monitorMode="album" value={lidarrSelection} onChange={setLidarrSelection} />}
                 destination={destination}
@@ -319,7 +325,7 @@ export function ConfigRequestModal({
       <RequestFooter summary={footerSummary} note={footerNote} keepRequesting={keepRequesting}>
         <Button
           onClick={isLidarrArtistMode ? handleDelegateArtist : handleDownload}
-          disabled={isBusy}
+          disabled={isBusy || nothingWouldDownload}
           className={`${primaryGradientButton({ size: "md", glow: "primary", hover: "lighten" })} shrink-0 font-semibold disabled:cursor-not-allowed disabled:opacity-50`}
           data-cy="confirm-download-btn"
         >

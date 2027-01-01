@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/772120f5-8c6c-4fc0-b6dc-d3dc8bce8ea6
 
 - Search tracks, albums, artists and playlists across a provider-agnostic catalog
 - Hear a 30 second sample before you request, when the catalog has one
-- Request with one click on a saved preset, or, as a trusted member or administrator, choose Strict or Flexible lossless per request while slskd is one of the sources
+- Request with one click on a saved preset, or, as a trusted member or administrator, choose Strict or Flexible lossless per request, with a source that can have FLAC
 - An album can list the stores that sell it, and the files you buy can be added from there
 
 [Features](https://docs.synthseek.dev/features/) · [Download sources](https://docs.synthseek.dev/download-sources/)

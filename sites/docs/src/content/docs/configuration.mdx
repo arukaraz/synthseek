@@ -188,7 +188,7 @@ The [Download Engine page](/download-engine) covers what happens to a file these
 
 | Why it failed                                                                 | Default wait                                                                                                             |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Not found                                                                     | 2 days for a release from the last month, 4 days for the last 3 months, 7 days for the last year, 14 days for older ones |
+| Not found, or Format not found                                                | 2 days for a release from the last month, 4 days for the last 3 months, 7 days for the last year, 14 days for older ones |
 | Download problem (connection dropped, download failed, timed out, wrong file) | 6 hours, then 24 hours, then the same as Not found                                                                       |
 | Site refused                                                                  | 1 day, then 3 days, then every 7 days, stopping after 6 retries                                                          |
 
@@ -307,7 +307,7 @@ The albums Usenet and torrent fetched whole that are still on disk. Each shows i
 | AcoustID identity gate | On             | Fingerprint the audio and identify it before import, so a file whose tags look right but whose audio is by a different artist can be refused. Needs an AcoustID key, and the user key from the date in its row. |
 | Auto-ban threshold     | 0, meaning off | Ban a peer after this many failures. Shown here, and changed with slskd's settings under **Download**, **Sources**.                                                                                             |
 
-Below them, the list of current entries with the reason for each, and the **Banned uploaders** list. A quarantined pairing stays excluded until you remove that entry, clear the list, or approve the held file it came from. Reasons are: wrong file, verification failed, fingerprint mismatch, tags do not match, duration mismatch, tags unreadable, and sounds like a rejected copy.
+Below them, the list of current entries with the reason for each, and the **Banned uploaders** list. A quarantined pairing stays excluded until you remove that entry, clear the list, or approve the held file it came from. One quarantined for its format is excluded only from Strict requests. Reasons are: wrong file, not the requested format, verification failed, fingerprint mismatch, tags do not match, duration mismatch, tags unreadable, and sounds like a rejected copy.
 
 **System status**
 

@@ -70,6 +70,10 @@
       "label": "Introuvable",
       "description": "Aucune de vos sources de téléchargement n'avait cette piste. La disponibilité évolue avec le temps, une nouvelle tentative plus tard pourrait la trouver."
     },
+    "wrong_format": {
+      "label": "Format introuvable",
+      "description": "Aucune de vos sources n'a cette piste dans le format demandé. Pour l'obtenir quand même, demandez-la à nouveau en autorisant d'autres formats."
+    },
     "import_rejected": {
       "label": "Importation rejetée",
       "description": "Le fichier a été téléchargé mais ses détails ne correspondaient pas à la piste demandée, il n'a donc pas été ajouté. Une nouvelle tentative réimporte uniquement le même fichier."

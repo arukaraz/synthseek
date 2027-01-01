@@ -68,6 +68,14 @@
   "requestPreset": {
     "choiceAriaLabel": "Quels réglages les demandes utilisent",
     "unavailable": "Impossible de charger le préréglage de demande. Réessayez plus tard.",
+    "fit": {
+      "followServer": "Le préréglage du serveur demande uniquement du {{format}}, donc rien ne serait téléchargé. Choisissez Le mien pour en utiliser un autre.",
+      "followLast": "Votre dernière demande portait uniquement sur du {{format}}, donc rien ne serait téléchargé. Choisissez Le mien pour utiliser un autre préréglage.",
+      "locked": "Vos demandes portent uniquement sur du {{format}}, donc rien ne serait téléchargé. Demandez à un admin de le changer.",
+      "memberFollow": "Les demandes de ce membre portent uniquement sur du {{format}}, donc rien ne serait téléchargé.",
+      "serverTitle": "Rien ne se télécharge avec le préréglage du serveur",
+      "serverText": "Il demande uniquement du {{format}}, et {{sources}} n'en a pas. Cela concerne tous ceux qui n'ont pas leur propre préréglage."
+    },
     "server": {
       "title": "Préréglage de demande",
       "description": "Utilisé par tous ceux qui n'ont pas de préréglage propre : la moitié gauche des boutons Demander scindés, les demandes de l'assistant sans qualité et les demandes automatiques. Les transferts vers Lidarr ne sont pas concernés.",
@@ -427,6 +435,7 @@
     },
     "reason": {
       "wrong_file": "Mauvais fichier",
+      "wrong_format": "Pas le format demandé",
       "verify_failed": "Échec de la vérification",
       "fingerprint_mismatch": "Empreinte différente",
       "tag_mismatch": "Les tags ne correspondent pas",

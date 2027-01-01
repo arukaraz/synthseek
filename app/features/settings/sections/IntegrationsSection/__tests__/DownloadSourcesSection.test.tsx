@@ -6,6 +6,7 @@ import i18n from "@modules/i18n";
 
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { createMockSettings } from "@test/mocks/feature-hooks.mock";
 import {
   createErrorQuery,
@@ -112,15 +113,7 @@ const settings: Settings = {
 
 const SAVED_ORDER: DownloadSourceKey[] = ["torrent", "archive", "slskd", "subsonic", "ytdlp", "usenet", "soundcloud"];
 
-const availability: DownloadSourcesAvailability = {
-  slskd: { enabled: true, allowsSingleTracks: true },
-  ytdlp: { enabled: true, allowsSingleTracks: true },
-  usenet: { enabled: false, allowsSingleTracks: false },
-  archive: { enabled: false, allowsSingleTracks: true },
-  soundcloud: { enabled: false, allowsSingleTracks: true },
-  subsonic: { enabled: false, allowsSingleTracks: true },
-  torrent: { enabled: true, allowsSingleTracks: false },
-};
+const availability = createDownloadSourcesAvailability(["slskd", "ytdlp", "torrent"]);
 
 const openName = (key: DownloadSourceKey | "lidarr") => i18n.t("settings:shell.chain.open", { name: TITLES[key] });
 const moveUp = (key: DownloadSourceKey) => i18n.t("settings:shell.chain.moveUp", { name: TITLES[key] });

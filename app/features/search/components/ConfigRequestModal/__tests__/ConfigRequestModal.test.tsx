@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
-import { createMockTrackFull, createMockAlbumSimplified } from "@test/factories";
+import { createDownloadSourcesAvailability, createMockTrackFull, createMockAlbumSimplified } from "@test/factories";
 import { createMockUser } from "@test/mocks/feature-hooks.mock";
 import { mockRouter } from "@test/mocks/next.mock";
 
@@ -152,15 +152,7 @@ function makeArtist() {
 
 describe("ConfigRequestModal", () => {
   beforeEach(() => {
-    sourcesAvailability = {
-      slskd: { enabled: true, allowsSingleTracks: true },
-      ytdlp: { enabled: true, allowsSingleTracks: true },
-      usenet: { enabled: false, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    };
+    sourcesAvailability = createDownloadSourcesAvailability(["slskd", "ytdlp"]);
     sourcesPending = false;
     lidarrAvailable = { available: false };
     effectivePreset = MP3_320;
@@ -216,15 +208,7 @@ describe("ConfigRequestModal", () => {
 
   it("leaves an album-only source out of a track request", async () => {
     const user = userEvent.setup();
-    sourcesAvailability = {
-      slskd: { enabled: true, allowsSingleTracks: true },
-      ytdlp: { enabled: true, allowsSingleTracks: true },
-      usenet: { enabled: true, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    };
+    sourcesAvailability = createDownloadSourcesAvailability(["slskd", "ytdlp", "usenet"]);
 
     render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeTrack()} itemType={ContentType.enum.track} />);
     await user.click(row("Source"));
@@ -234,15 +218,7 @@ describe("ConfigRequestModal", () => {
 
   it("offers an album-only source for an album request", async () => {
     const user = userEvent.setup();
-    sourcesAvailability = {
-      slskd: { enabled: true, allowsSingleTracks: true },
-      ytdlp: { enabled: true, allowsSingleTracks: true },
-      usenet: { enabled: true, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    };
+    sourcesAvailability = createDownloadSourcesAvailability(["slskd", "ytdlp", "usenet"]);
 
     render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeAlbum()} itemType={ContentType.enum.album} />);
     await user.click(row("Source"));
@@ -346,7 +322,7 @@ describe("ConfigRequestModal", () => {
       });
     });
 
-    it("turns Lossless off with its reason, and drops the matching and peer rows, once Slskd leaves the chain", async () => {
+    it("turns Lossless off with its reason, and drops the peer row, once no chosen source has FLAC", async () => {
       const user = userEvent.setup();
       render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeTrack()} itemType={ContentType.enum.track} />);
 
@@ -355,49 +331,70 @@ describe("ConfigRequestModal", () => {
       await user.click(screen.getByRole("checkbox", { name: "Use Slskd" }));
 
       expect(row("Source")).toHaveTextContent("YouTube");
-      expect(screen.queryByRole("button", { name: /^Matching/ })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: /^Peers/ })).not.toBeInTheDocument();
 
       await user.click(row("Quality"));
       expect(screen.getByRole("radio", { name: "Lossless" })).toBeDisabled();
-      expect(screen.getByText("Lossless needs Slskd in the source chain.")).toBeInTheDocument();
+      expect(screen.getByText("None of the chosen sources has FLAC.")).toBeInTheDocument();
 
       await user.click(confirmButton());
       expect(requestMutate.mock.calls[0][0].config.sourceChain).toEqual(["ytdlp"]);
     });
   });
 
-  it("offers neither Lossless nor the peer row on Auto when Slskd is not among the sources", async () => {
+  it("offers neither Lossless nor the peer row on Auto when the only source has no FLAC", async () => {
     const user = userEvent.setup();
-    sourcesAvailability = {
-      slskd: { enabled: false, allowsSingleTracks: true },
-      ytdlp: { enabled: true, allowsSingleTracks: true },
-      usenet: { enabled: false, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    };
+    sourcesAvailability = createDownloadSourcesAvailability(["ytdlp"]);
 
     render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeTrack()} itemType={ContentType.enum.track} />);
 
     expect(row("Source")).toHaveTextContent("Auto");
-    expect(screen.queryByRole("button", { name: /^Matching/ })).not.toBeInTheDocument();
+    expect(row("Matching")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Peers/ })).not.toBeInTheDocument();
     await user.click(row("Quality"));
     expect(screen.getByRole("radio", { name: "Lossless" })).toBeDisabled();
   });
 
-  it("shows a FLAC preset's format as picked once Slskd leaves the chain, so the window never hides what it sends", async () => {
+  it("offers Lossless without Slskd when another source can deliver FLAC", async () => {
+    const user = userEvent.setup();
+    sourcesAvailability = createDownloadSourcesAvailability(["ytdlp", "usenet"]);
+
+    render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeAlbum()} itemType={ContentType.enum.album} />);
+    await user.click(row("Quality"));
+
+    expect(screen.getByRole("radio", { name: "Lossless" })).toBeEnabled();
+  });
+
+  it("keeps a FLAC preset on Lossless once its last FLAC source leaves the chain, and stops the request until other formats are allowed", async () => {
     const user = userEvent.setup();
     effectivePreset = LOSSLESS_PEERS;
 
     render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeAlbum()} itemType={ContentType.enum.album} />);
+    expect(confirmButton()).toBeEnabled();
     await user.click(row("Source"));
     await user.click(screen.getByRole("checkbox", { name: "Use Slskd" }));
-    await user.click(row("Quality"));
 
-    expect(screen.getByRole("radio", { name: "FLAC" })).toBeChecked();
+    expect(confirmButton()).toBeDisabled();
+    expect(screen.getByText("YouTube doesn't have FLAC files")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Allow best lossy" }));
+
+    expect(screen.getByText("YouTube doesn't have FLAC files, so you'll get its original M4A.")).toBeInTheDocument();
+    await user.click(confirmButton());
+    expect(batchMutate.mock.calls[0][0].config.format).toEqual({ value: "flac", matching: "flexible" });
+  });
+
+  it("tells a member their locked preset downloads nothing, with no way to change it there", () => {
+    effectivePreset = LOSSLESS_PEERS;
+    role = "member";
+    sourcesAvailability = createDownloadSourcesAvailability(["ytdlp"]);
+
+    render(<ConfigRequestModal isOpen onClose={vi.fn()} item={makeTrack()} itemType={ContentType.enum.track} />);
+
+    expect(confirmButton()).toBeDisabled();
+    expect(
+      screen.getByText("Your preset asks for FLAC only, so nothing would download. Ask an admin to change it.")
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Allow best lossy" })).not.toBeInTheDocument();
   });
 
   describe("the request preset", () => {

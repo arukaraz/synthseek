@@ -154,7 +154,7 @@
           "label": "Lossless",
           "description": "Archivos FLAC"
         },
-        "losslessNeedsSlskd": "Lossless necesita Slskd en la cadena de fuentes."
+        "losslessUnavailable": "Ninguna de las fuentes elegidas tiene FLAC."
       },
       "ifNoFlac": {
         "strict": "No descargar",
@@ -328,7 +328,19 @@
         "factory": "Valores de fábrica"
       }
     },
-    "presetUnavailable": "No se pudo cargar tu configuración de solicitud. Si solicitas ahora, se usa tu preset."
+    "presetUnavailable": "No se pudo cargar tu configuración de solicitud. Si solicitas ahora, se usa tu preset.",
+    "fit": {
+      "blockedTitle": "{{sources}} no tiene archivos {{format}}",
+      "blockedText": "Pediste solo {{format}}, así que no se descargaría nada.",
+      "blockedPreset": "Este preset pide solo {{format}}, así que no se descargaría nada. Para guardarlo, permite otros formatos o elige otra fuente.",
+      "blockedLocked": "Tu preset pide solo {{format}}, así que no se descargaría nada. Pide a un admin que lo cambie.",
+      "allowLossy": "Permitir la mejor con pérdida",
+      "allowOther": "Permitir otros formatos",
+      "skipped": "{{sources}} se saltará: no tiene archivos {{format}}.",
+      "native": "{{sources}} no tiene archivos {{format}}, así que recibirás su {{native}} original.",
+      "songsTitle": "Las canciones sueltas no se descargarán",
+      "songsText": "Solo {{sources}} acepta canciones sueltas y no tiene archivos {{format}}. Los álbumes sí funcionan."
+    }
   },
   "direct": {
     "confirm": {

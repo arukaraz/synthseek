@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
+
 export interface SegmentTabItem<TValue extends string> {
   value: TValue;
   label: string;
   count?: number;
+  attention?: ReactNode;
 }
 
 export interface SegmentTabsProps<TValue extends string> {

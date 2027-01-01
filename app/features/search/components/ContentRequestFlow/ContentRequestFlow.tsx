@@ -15,7 +15,7 @@ import {
 } from "@features/content-detail";
 import { useContentRequestModals } from "@hooks/ui/useContentRequestModals";
 
-import { useDirectRequest } from "../../hooks/useDirectRequest";
+import { useGuardedDirectRequest } from "../../hooks/useGuardedDirectRequest";
 import { ConfigRequestModal } from "../ConfigRequestModal/ConfigRequestModal";
 import { DirectRequestConfirm } from "../DirectRequestConfirm";
 import type { ContentRequestFlowProps, FlowContextValue } from "./types";
@@ -30,7 +30,7 @@ export function useContentRequestFlow(): FlowContextValue {
 
 export function ContentRequestFlow({ children }: ContentRequestFlowProps) {
   const flow = useContentRequestModals();
-  const direct = useDirectRequest();
+  const direct = useGuardedDirectRequest(flow);
 
   const detailTarget =
     flow.directTarget ??

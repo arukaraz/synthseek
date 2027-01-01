@@ -4,6 +4,7 @@ import { RequestStatus } from "@api/__generated__/types";
 import { TrackStatusIcon } from "@components/TrackStatusIndicator";
 import { useTranslation } from "react-i18next";
 
+import { HeldCopyText } from "./HeldCopyText";
 import { trackGroupOf } from "./helpers";
 import {
   detailHead,
@@ -19,7 +20,7 @@ import {
 } from "./styles";
 import type { TrackDetailHeadProps } from "./types";
 
-export function TrackDetailHead({ track, release, showRawError }: TrackDetailHeadProps) {
+export function TrackDetailHead({ track, release, held, showRawError }: TrackDetailHeadProps) {
   const { t } = useTranslation(["requests", "status"]);
   const group = trackGroupOf(track);
 
@@ -43,6 +44,22 @@ export function TrackDetailHead({ track, release, showRawError }: TrackDetailHea
               <pre className={detailRawError()}>{track.error}</pre>
             </details>
           ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (track.status === RequestStatus.enum.searching && held !== null) {
+    return (
+      <div className={detailHead({ tone: "active" })}>
+        <span className={detailHeadIcon()}>
+          <TrackStatusIcon status={track.status} />
+        </span>
+        <div className={detailHeadBody()}>
+          <p className={detailHeadTitle()}>{t("requests:held.title", { wanted: track.format.toUpperCase() })}</p>
+          <p className={detailHeadText()}>
+            <HeldCopyText wanted={track.format} held={held} />
+          </p>
         </div>
       </div>
     );

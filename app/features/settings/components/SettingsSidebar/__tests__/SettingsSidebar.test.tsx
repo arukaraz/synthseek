@@ -9,6 +9,7 @@ let pathname = "/settings/account";
 let isAdmin = true;
 let problems: string[] = [];
 let maintenanceCounts: Record<string, number> = { review: 2, duplicates: 5, disk: 0, quarantine: 12 };
+let presetAttention = { own: false, server: false, members: false };
 const push = vi.fn();
 
 vi.mock("next/navigation", () => ({
@@ -30,6 +31,10 @@ vi.mock("@hooks/api/queries/useMaintenanceCounts", () => ({
 
 vi.mock("@hooks/api/queries/useSystemStatus", () => ({
   useSystemStatus: () => ({ data: { problems } }),
+}));
+
+vi.mock("../../../hooks/usePresetAttention", () => ({
+  usePresetAttention: () => presetAttention,
 }));
 
 vi.mock("@modules/providers/AuthProvider", () => ({
@@ -60,6 +65,7 @@ afterEach(() => {
   pathname = "/settings/account";
   isAdmin = true;
   problems = [];
+  presetAttention = { own: false, server: false, members: false };
   maintenanceCounts = { review: 2, duplicates: 5, disk: 0, quarantine: 12 };
 });
 
@@ -155,6 +161,19 @@ describe("SettingsSidebar", () => {
     expect(maintenance).not.toBeNull();
     if (!maintenance) return;
     expect(within(maintenance).getByText(enSettings.shell.sidebar.attention)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["own", pages.account.title],
+    ["server", pages.download.title],
+    ["members", pages.members.title],
+  ])("lights the %s preset dot on its page and on no other", (key, title) => {
+    presetAttention = { own: false, server: false, members: false, [key]: true };
+    renderSidebar();
+
+    const dots = screen.getAllByRole("img", { name: enSettings.shell.tabs.attention });
+    expect(dots).toHaveLength(1);
+    expect(dots[0].closest("a")).toBe(linkFor(title));
   });
 
   it("does not light the maintenance dot for a recycle bin that holds files", () => {

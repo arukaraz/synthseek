@@ -32,6 +32,7 @@ export function SegmentTabs<TValue extends string>({
             {item.count !== undefined ? (
               <span className={segmentTabCount({ active: isActive })}>{item.count.toLocaleString()}</span>
             ) : null}
+            {item.attention}
             {isActive ? <motion.span layoutId={layoutId} className={segmentTabUnderline()} /> : null}
           </button>
         );

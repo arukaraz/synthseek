@@ -2,7 +2,9 @@ import type {
   ActiveRelease,
   AppRouter,
   FailureReason,
+  HeldCopy,
   LinkedTrack,
+  RequestFormat,
   RequestListItem,
   TrackRequest,
 } from "@api/__generated__/types";
@@ -128,7 +130,20 @@ export interface TrackDetailPanelProps {
 export interface TrackDetailHeadProps {
   track: TrackRequest;
   release: ActiveRelease | null;
+  held: HeldCopy | null;
   showRawError: boolean;
+}
+
+export interface HeldCopyTextProps {
+  wanted: RequestFormat;
+  held: HeldCopy;
+}
+
+export type TrackFile = NonNullable<inferRouterOutputs<AppRouter>["requests"]["getTrackFile"]>;
+
+export interface TrackFileLabels {
+  bitrate: (value: number) => string;
+  sampling: (bits: number, khz: number) => string;
 }
 
 export interface TrackRetryNoteProps {

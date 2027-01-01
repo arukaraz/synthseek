@@ -114,6 +114,9 @@ export const REQUEST_STATUS_CONFIG: Record<RequestStatus, StatusConfigItem> = {
       [FailureReason.enum.not_found]: {
         icon: FileQuestion,
       },
+      [FailureReason.enum.wrong_format]: {
+        icon: FileQuestion,
+      },
       [FailureReason.enum.import_rejected]: {
         icon: FileX,
       },

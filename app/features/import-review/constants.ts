@@ -25,6 +25,7 @@ export const RETENTION_MAX_DAYS = 365;
 
 export const REVIEW_REASON_KEYS: Record<ImportReviewReason, ParseKeys<"settings">> = {
   wrong_file: "quarantine.reason.wrong_file",
+  wrong_format: "quarantine.reason.wrong_format",
   verify_failed: "quarantine.reason.verify_failed",
   fingerprint_mismatch: "quarantine.reason.fingerprint_mismatch",
   tag_mismatch: "quarantine.reason.tag_mismatch",
@@ -35,6 +36,7 @@ export const REVIEW_REASON_KEYS: Record<ImportReviewReason, ParseKeys<"settings"
 
 export const REVIEW_REASON_TONES: Record<ImportReviewReason, ReasonBadgeTone> = {
   wrong_file: "neutral",
+  wrong_format: "neutral",
   verify_failed: "neutral",
   fingerprint_mismatch: "danger",
   tag_mismatch: "warning",

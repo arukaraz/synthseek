@@ -74,10 +74,10 @@ describe("row descriptions", () => {
     expect(summarizeSelection(base(), t)).toBe("MP3 320 kbps · Auto");
   });
 
-  it("describes lossless by its matching, and only while a source can deliver it", () => {
+  it("describes lossless by its matching, whatever its sources, since FLAC is what it sends", () => {
     expect(describeQuality(base(FLAC_STRICT), t)).toBe("Lossless (Strict)");
     expect(describeSource(base(FLAC_STRICT).acquisition, t)).toBe("Slskd → YouTube");
-    expect(describeQuality({ ...base(FLAC_STRICT), acquisition: YOUTUBE_ONLY }, t)).toBe("FLAC 320 kbps");
+    expect(describeQuality({ ...base(FLAC_STRICT), acquisition: YOUTUBE_ONLY }, t)).toBe("Lossless (Strict)");
   });
 
   it("names both matchings when they differ", () => {
@@ -130,9 +130,9 @@ describe("recipeRows", () => {
     expect(recipeRows(base(), true)).toEqual(["source", "quality", "matching", "peer", "destination"]);
   });
 
-  it("drops matching under lossless, matching and peers without Slskd, and destination when there is none", () => {
+  it("drops matching under lossless, peers without Slskd, and destination when there is none", () => {
     expect(recipeRows(base(FLAC_STRICT), false)).toEqual(["source", "quality", "peer"]);
-    expect(recipeRows({ ...base(), acquisition: YOUTUBE_ONLY }, false)).toEqual(["source", "quality"]);
+    expect(recipeRows({ ...base(), acquisition: YOUTUBE_ONLY }, false)).toEqual(["source", "quality", "matching"]);
   });
 
   it("keeps only the source row once Lidarr takes the request", () => {

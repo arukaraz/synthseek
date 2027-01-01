@@ -10,6 +10,7 @@ export interface SidebarNavLinkProps {
   page: SettingsPage;
   active: boolean;
   attention: boolean;
+  presetAttention: boolean;
 }
 
 export type SidebarAttention = Readonly<Record<SettingsBadgeKey, boolean>>;

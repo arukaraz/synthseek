@@ -1,9 +1,10 @@
-import { RequestStatus, type ActiveRelease } from "@api/__generated__/types";
+import { RequestStatus, type ActiveRelease, type HeldCopy } from "@api/__generated__/types";
 import { render, screen, userEvent, within } from "@test/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { makeRequestsTrack } from "../../../__tests__/factories";
 import { TrackDetailPanel } from "../TrackDetailPanel";
+import type { TrackFile } from "../types";
 
 const releaseState = vi.hoisted(() => ({ current: null as ActiveRelease | null }));
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
@@ -11,6 +12,12 @@ const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => releaseState.current,
 }));
+
+const copyState = vi.hoisted(() => ({ held: null as HeldCopy | null, file: null as TrackFile | null }));
+
+vi.mock("@hooks/api/queries/useHeldCopy", () => ({ useHeldCopy: () => copyState.held }));
+
+vi.mock("@hooks/api/queries/useTrackFile", () => ({ useTrackFile: () => ({ data: copyState.file }) }));
 
 vi.mock("sonner", () => ({ toast: toastMock }));
 
@@ -51,7 +58,100 @@ const history = () => within(screen.getByRole("region", { name: "History" }));
 
 beforeEach(() => {
   releaseState.current = null;
+  copyState.held = null;
+  copyState.file = null;
   vi.clearAllMocks();
+});
+
+function file(overrides: Partial<TrackFile> = {}): TrackFile {
+  return {
+    format: "mp3",
+    lossless: false,
+    bitrateKbps: 256,
+    bitsPerSample: null,
+    sampleRate: 44100,
+    requestedFormatMissing: false,
+    ...overrides,
+  };
+}
+
+describe("TrackDetailPanel quality", () => {
+  const requested = () => within(screen.getByRole("region", { name: "Requested" }));
+
+  it("leaves the bitrate out of a FLAC request, where it means nothing, and keeps it in any other", () => {
+    renderPanel({ format: "flac", bitrate: 320 });
+    expect(requested().queryByText("320 kbps")).not.toBeInTheDocument();
+    expect(requested().queryByText(/quality$/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the bitrate of a lossy request", () => {
+    renderPanel({ format: "mp3", bitrate: 320 });
+    expect(requested().getByText("320 kbps")).toBeInTheDocument();
+    expect(requested().getByText(/quality$/)).toBeInTheDocument();
+  });
+
+  it("names the depth and rate of a lossless file instead of a bitrate", () => {
+    copyState.file = file({ format: "flac", lossless: true, bitrateKbps: 950, bitsPerSample: 16 });
+    renderPanel({ status: RequestStatus.enum.complete, format: "flac" });
+
+    expect(obtained().getByText("FLAC · 16-bit / 44.1 kHz")).toBeInTheDocument();
+  });
+
+  it("names only the format when neither the depth nor the bitrate is known", () => {
+    copyState.file = file({ format: "m4a", bitrateKbps: null });
+    renderPanel({ status: RequestStatus.enum.complete });
+
+    expect(obtained().getByText("M4A")).toBeInTheDocument();
+  });
+
+  it("says why the file is not the format asked for, only when no source had it", () => {
+    copyState.file = file({ format: "m4a", bitrateKbps: 128, requestedFormatMissing: true });
+    renderPanel({ status: RequestStatus.enum.complete, format: "flac" });
+
+    expect(obtained().getByText("M4A · 128 kbps")).toBeInTheDocument();
+    expect(obtained().getByText("You asked for FLAC, but none of your sources had it.")).toBeInTheDocument();
+  });
+
+  it("says nothing of a missing format when the server cannot tell that", () => {
+    copyState.file = file({ format: "m4a", bitrateKbps: 128 });
+    renderPanel({ status: RequestStatus.enum.complete, format: "flac" });
+
+    expect(obtained().queryByText(/You asked for/)).not.toBeInTheDocument();
+  });
+});
+
+describe("TrackDetailPanel holding a copy", () => {
+  const held: HeldCopy = {
+    userId: "user-1",
+    trackRequestId: "track-1",
+    source: "torrent",
+    format: "mp3",
+    bitrateKbps: 320,
+  };
+
+  it("says what it holds and what it keeps looking for", () => {
+    copyState.held = held;
+    renderPanel({ status: RequestStatus.enum.searching, format: "flac" });
+
+    expect(screen.getByText("Still looking for FLAC")).toBeInTheDocument();
+    expect(
+      screen.getByText("Torrent has it in MP3 320 kbps. We'll use that copy if no other source has FLAC.")
+    ).toBeInTheDocument();
+  });
+
+  it("does not guess a format the source did not give", () => {
+    copyState.held = { ...held, format: null, bitrateKbps: null };
+    renderPanel({ status: RequestStatus.enum.searching, format: "flac" });
+
+    expect(screen.getByText(/Torrent has it in another format\./)).toBeInTheDocument();
+  });
+
+  it("stops saying it once the track is no longer searching", () => {
+    copyState.held = held;
+    renderPanel({ status: RequestStatus.enum.complete, format: "flac" });
+
+    expect(screen.queryByText("Still looking for FLAC")).not.toBeInTheDocument();
+  });
 });
 
 describe("TrackDetailPanel head", () => {
@@ -158,14 +258,14 @@ describe("TrackDetailPanel obtained box", () => {
   });
 
   it("shows the file quality of what was imported", () => {
+    copyState.file = file();
     renderPanel({
       status: RequestStatus.enum.complete,
-      file_bitrate: 256,
       library_path: "Artist/Album/01.mp3",
       source_peer: "peer-name",
     });
 
-    expect(obtained().getByText("256 kbps")).toBeInTheDocument();
+    expect(obtained().getByText("MP3 · 256 kbps")).toBeInTheDocument();
     expect(obtained().getByText("peer-name")).toBeInTheDocument();
   });
 
@@ -200,17 +300,17 @@ describe("TrackDetailPanel obtained box", () => {
   });
 
   it("keeps the peer and the file path from someone who cannot manage the request", () => {
+    copyState.file = file();
     renderPanel(
       {
         status: RequestStatus.enum.complete,
         source_peer: "peer-name",
         library_path: "Artist/Album/01.flac",
-        file_bitrate: 256,
       },
       { showPrivateDetails: false }
     );
 
-    expect(obtained().getByText("256 kbps")).toBeInTheDocument();
+    expect(obtained().getByText("MP3 · 256 kbps")).toBeInTheDocument();
     expect(obtained().queryByText("peer-name")).not.toBeInTheDocument();
     expect(obtained().queryByText("Artist/Album/01.flac")).not.toBeInTheDocument();
     expect(obtained().queryByRole("button", { name: "Copy path" })).not.toBeInTheDocument();

@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 
 import { PRESET_ORIGIN_KEYS, RECIPE_COPY_KEYS, RECIPE_ROW_LABEL_KEYS } from "./constants";
 import { DestinationField } from "./DestinationField";
+import { offersLossless } from "./formatFit";
+import { FormatFitNote } from "./FormatFitNote";
 import { changedRecipeRows, describeRow, recipeRows, restoreRow } from "./helpers";
 import { MatchingEditor } from "./MatchingEditor";
 import { PeerEditor } from "./PeerEditor";
@@ -22,6 +24,7 @@ export function RequestRecipe({
   locked,
   origin,
   offered,
+  availability,
   lidarrAvailable,
   lidarrSlot,
   destination,
@@ -60,7 +63,13 @@ export function RequestRecipe({
           />
         );
       case "quality":
-        return <QualityEditor value={selection} onChange={onChange} />;
+        return (
+          <QualityEditor
+            value={selection}
+            losslessAvailable={offersLossless(selection.acquisition, offered, availability)}
+            onChange={onChange}
+          />
+        );
       case "matching":
         return <MatchingEditor value={selection} onChange={onChange} />;
       case "peer":
@@ -105,6 +114,14 @@ export function RequestRecipe({
           </RecipeRow>
         ))}
       </div>
+      <FormatFitNote
+        selection={selection}
+        offered={offered}
+        availability={availability}
+        locked={locked}
+        copy={copy}
+        onChange={onChange}
+      />
     </div>
   );
 }

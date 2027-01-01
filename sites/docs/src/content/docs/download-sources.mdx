@@ -9,6 +9,8 @@ order: 5
 
 A download source is an adapter. Synthseek asks each enabled source, from the top of the list down, whether it can supply a track, and takes the first one that delivers something that passes verification.
 
+A Flexible request for Lossless is different. Every source that can have lossless files is asked for one first. Only when none delivers does Synthseek settle for another copy.
+
 Seven sources ship today, listed in their default order.
 
 | Source           | Enabled by default |
@@ -135,6 +137,10 @@ downloading its album. To keep that from being pure waste, the downloaded album 
 time set in **Keep unused albums for**, so another track from it costs nothing. **Settings**, then
 **Maintenance**, then **Downloaded albums** lists them.
 
+### Releases and formats
+
+A Strict request skips a Usenet release that does not say what format it holds.
+
 ### When a release does not deliver
 
 Usenet does not always hand over what its name promised, and Synthseek treats the outcomes
@@ -200,6 +206,8 @@ Video platforms change often enough to break an old downloader, so Synthseek kee
 Updating needs outbound network access, and the log says how it went. A fix may take a while to be published, so downloads can still fail for some time after a platform change.
 
 The fallback is deliberately conservative, because a video platform holds a great deal that is not the recording you asked for. Candidates are ranked rather than taken in the order they arrive, and one has to resemble the track you asked for on more than one count before it is accepted. How many candidates are fetched at a time, and how much slack the matching is given, are settings.
+
+The audio is saved as the platform serves it, usually M4A, and is not converted to the format you asked for. A Strict request for a format other than M4A or AAC skips yt-dlp.
 
 Everything downloaded through the fallback goes through exactly the same verification as anything else. It is not a trusted path.
 

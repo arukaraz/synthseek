@@ -10,6 +10,8 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => null,
 }));
 
+vi.mock("@hooks/api/queries/useHeldCopy", () => ({ useHeldCopy: () => null }));
+
 vi.mock("@modules/providers/AuthProvider", () => ({
   useAuthContext: () => ({ isAdmin: false, currentUser: { id: "user-1" } }),
 }));

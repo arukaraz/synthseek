@@ -154,7 +154,7 @@
           "label": "Sans perte",
           "description": "Fichiers FLAC"
         },
-        "losslessNeedsSlskd": "Le sans perte nécessite Slskd dans la chaîne de sources."
+        "losslessUnavailable": "Aucune des sources choisies n'a de FLAC."
       },
       "ifNoFlac": {
         "strict": "Ne pas télécharger",
@@ -328,7 +328,19 @@
         "factory": "Réglages d'usine"
       }
     },
-    "presetUnavailable": "Impossible de charger vos réglages de demande. Une demande maintenant utilise votre préréglage."
+    "presetUnavailable": "Impossible de charger vos réglages de demande. Une demande maintenant utilise votre préréglage.",
+    "fit": {
+      "blockedTitle": "{{sources}} n'a pas de fichiers {{format}}",
+      "blockedText": "Vous avez demandé uniquement du {{format}}, donc rien ne serait téléchargé.",
+      "blockedPreset": "Ce préréglage demande uniquement du {{format}}, donc rien ne serait téléchargé. Pour l'enregistrer, autorisez d'autres formats ou choisissez une autre source.",
+      "blockedLocked": "Votre préréglage demande uniquement du {{format}}, donc rien ne serait téléchargé. Demandez à un admin de le changer.",
+      "allowLossy": "Autoriser le meilleur avec perte",
+      "allowOther": "Autoriser d'autres formats",
+      "skipped": "{{sources}} sera ignoré : pas de fichiers {{format}}.",
+      "native": "{{sources}} n'a pas de fichiers {{format}}, vous recevrez donc son {{native}} d'origine.",
+      "songsTitle": "Les titres seuls ne seront pas téléchargés",
+      "songsText": "Seul {{sources}} accepte les titres seuls, et il n'a pas de fichiers {{format}}. Les albums fonctionnent toujours."
+    }
   },
   "direct": {
     "confirm": {

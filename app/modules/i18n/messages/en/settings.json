@@ -68,6 +68,14 @@
   "requestPreset": {
     "choiceAriaLabel": "Which settings requests use",
     "unavailable": "The request preset could not be loaded. Try again later.",
+    "fit": {
+      "followServer": "The server preset asks for {{format}} only, so nothing would download. Pick My own to use another one.",
+      "followLast": "Your last request asked for {{format}} only, so nothing would download. Pick My own to use another one.",
+      "locked": "Your requests ask for {{format}} only, so nothing would download. Ask an admin to change it.",
+      "memberFollow": "This member's requests ask for {{format}} only, so nothing would download.",
+      "serverTitle": "Nothing downloads with the server preset",
+      "serverText": "It asks for {{format}} only, and {{sources}} doesn't have it. This affects everyone without their own preset."
+    },
     "server": {
       "title": "Request preset",
       "description": "Used by everyone without a preset of their own: the left half of the split Request buttons, assistant requests without a quality, and automatic requests. Lidarr handoffs are not covered.",
@@ -427,6 +435,7 @@
     },
     "reason": {
       "wrong_file": "Wrong file",
+      "wrong_format": "Not the requested format",
       "verify_failed": "Verification failed",
       "fingerprint_mismatch": "Fingerprint mismatch",
       "tag_mismatch": "Tags do not match",

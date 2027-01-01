@@ -80,6 +80,7 @@ export function buildMemberColumns(args: BuildMemberColumnsArgs): ColumnDef<Memb
           onApprove={() => args.onApprove(member)}
           onReject={() => args.onReject(member)}
           decisionPending={args.decisionPending}
+          presetNeedsAttention={args.presetNeedsAttention(member)}
         />
       ),
       className: "w-32",

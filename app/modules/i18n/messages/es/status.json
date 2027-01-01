@@ -70,6 +70,10 @@
       "label": "No encontrada",
       "description": "Ninguna de tus fuentes de descarga tenía esta canción. La disponibilidad cambia con el tiempo, así que reintentar más tarde podría encontrarla."
     },
+    "wrong_format": {
+      "label": "Formato no encontrado",
+      "description": "Ninguna de tus fuentes tiene esta canción en el formato que pediste. Para conseguirla igualmente, solicítala de nuevo y permite otros formatos."
+    },
     "import_rejected": {
       "label": "Importación rechazada",
       "description": "El archivo se descargó pero sus datos no coincidían con la canción solicitada, así que no se añadió. Al reintentar solo se vuelve a importar el mismo archivo."

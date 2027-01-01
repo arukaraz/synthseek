@@ -212,6 +212,7 @@ export function createMockUser(overrides: Partial<MockUser> = {}): MockUser {
     },
     pendingApproval: false,
     signInIdentities: [],
+    requestPreset: null,
     ...overrides,
   };
 }

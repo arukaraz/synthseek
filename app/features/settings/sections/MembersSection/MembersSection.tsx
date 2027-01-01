@@ -16,9 +16,11 @@ import { useBulkDeleteUsers } from "@hooks/api/mutations/users/useBulkDeleteUser
 import { useApproveMember, useRejectMember } from "@hooks/api/mutations/users/useMemberSignIn";
 import { useSettings } from "@hooks/api/queries/useSettings";
 
+import { AttentionDot } from "../../components/AttentionDot";
 import { SettingsCard } from "../../components/SettingsCard";
 import { SettingsPageHeader } from "../../components/SettingsPageHeader";
 import { SETTINGS_PAGE_BY_ID } from "../../constants";
+import { usePresetAttention } from "../../hooks/usePresetAttention";
 import { contentRoot, emptyPanel } from "../../styles";
 import { ApprovalCard } from "./components/ApprovalCard";
 import { BulkEditBar } from "./components/BulkEditBar";
@@ -31,6 +33,7 @@ import { MembersTabPanel } from "./components/MembersTabPanel";
 import { MembersToolbar } from "./components/MembersToolbar";
 import { OidcProviderCard } from "./components/OidcProviderCard";
 import { QuotasCard } from "./components/QuotasCard";
+import { ServerPresetNotice } from "./components/ServerPresetNotice";
 import { SignInCard } from "./components/SignInCard";
 import { buildMemberColumns } from "./columns";
 import { MEMBERS_TABS } from "./constants";
@@ -61,6 +64,7 @@ export function MembersSection() {
   const settings = useSettings({ enabled: isAdmin });
   const oidcLabel = oidcLabelOf(settings.data?.connections.oidc.buttonLabel);
   const decisionPending = approve.isPending || reject.isPending;
+  const { members: presetsNeedAttention, memberNeedsAttention } = usePresetAttention();
 
   const rows = useMemo(() => sortMembers(usersQuery.data ?? [], sort), [usersQuery.data, sort]);
   const members = useClientPagination(rows);
@@ -141,6 +145,7 @@ export function MembersSection() {
         onApprove: handleApprove,
         onReject: handleReject,
         decisionPending,
+        presetNeedsAttention: memberNeedsAttention,
       }),
     [
       t,
@@ -155,6 +160,7 @@ export function MembersSection() {
       handleApprove,
       handleReject,
       decisionPending,
+      memberNeedsAttention,
     ]
   );
 
@@ -175,7 +181,11 @@ export function MembersSection() {
     <div className={contentRoot()}>
       <SettingsPageHeader title={t(page.labelKey)} description={t(page.descriptionKey)} />
       <SegmentTabs
-        items={MEMBERS_TABS.map((item) => ({ value: item.value, label: t(item.labelKey) }))}
+        items={MEMBERS_TABS.map((item) => ({
+          value: item.value,
+          label: t(item.labelKey),
+          attention: item.value === "members" && presetsNeedAttention ? <AttentionDot /> : undefined,
+        }))}
         value={tab}
         onValueChange={setTab}
         layoutId="members-tabs"
@@ -188,6 +198,7 @@ export function MembersSection() {
           anchor="members"
           trailing={<MembersToolbar onCreate={() => setCreateOpen(true)} onImport={() => setImportOpen(true)} />}
         >
+          <ServerPresetNotice />
           {selectedIds.length > 0 ? (
             <BulkEditBar
               count={selectedIds.length}

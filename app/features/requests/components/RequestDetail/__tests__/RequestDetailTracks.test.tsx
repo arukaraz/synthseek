@@ -11,6 +11,10 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
   useTrackRelease: () => null,
 }));
 
+vi.mock("@hooks/api/queries/useHeldCopy", () => ({ useHeldCopy: () => null }));
+
+vi.mock("@hooks/api/queries/useTrackFile", () => ({ useTrackFile: () => ({ data: null }) }));
+
 vi.mock("@hooks/api/queries/useTrackAttempts", () => ({
   useTrackAttempts: () => ({ isPending: false, isError: false, data: [] }),
 }));

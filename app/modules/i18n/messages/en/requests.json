@@ -180,6 +180,11 @@
     "linkedEditionSongs_other": "· {{count}} songs",
     "linkedInfo": "You already had this song on {{album}}, so this request uses that copy instead of downloading it again. Manage it from that album."
   },
+  "held": {
+    "title": "Still looking for {{wanted}}",
+    "text": "{{source}} has it in {{found}}. We'll use that copy if no other source has {{wanted}}.",
+    "otherFormat": "another format"
+  },
   "trackDetail": {
     "requested": "Requested",
     "obtained": "Obtained",
@@ -195,7 +200,9 @@
     "source": "Source",
     "item": "Item",
     "peer": "Peer",
-    "fileBitrate": "File quality",
+    "file": "File",
+    "sampling": "{{bits}}-bit / {{khz}} kHz",
+    "fileDiffers": "You asked for {{format}}, but none of your sources had it.",
     "attempts": "Automatic retries",
     "noFileYet": "No usable file yet",
     "noSourceYet": "No source yet",
@@ -236,6 +243,7 @@
       "download_failed": "The download stopped partway",
       "timeout": "It took too long",
       "wrong_file": "Got the wrong song",
+      "wrong_format": "Not available in the format you asked for",
       "environment": "Couldn't save the file",
       "import_rejected": "Couldn't add it to your library",
       "other": "Something went wrong"
@@ -251,6 +259,7 @@
       "download_failed": "the download from {{source}} didn't finish",
       "timeout": "{{source}} took too long to answer",
       "wrong_file": "{{source}} had a file that wasn't this song",
+      "wrong_format": "{{source}} only had another format",
       "environment": "we couldn't save what {{source}} sent",
       "import_rejected": "what {{source}} sent couldn't be added to your library",
       "other": "something went wrong with {{source}}"

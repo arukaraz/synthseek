@@ -55,6 +55,29 @@ export interface AcquisitionSelection {
 
 export type DownloadSourcesAvailability = RouterOutputs["settings"]["downloadSourcesAvailability"];
 
+interface FitSubject {
+  sources: DownloadSourceKey[];
+  format: string;
+}
+
+export type FormatFit = FitSubject & ({ kind: "blocked" | "skipped" } | { kind: "native"; native: string });
+
+export type PresetFit = FitSubject & { kind: "blocked" | "songs" };
+
+export interface FormatFitNoteProps {
+  selection: RequestSelection;
+  offered: DownloadSourceKey[];
+  availability: DownloadSourcesAvailability | undefined;
+  locked: boolean;
+  copy: RecipeCopyKind;
+  onChange: (selection: RequestSelection) => void;
+}
+
+export interface PresetSongsNoticeProps {
+  fit: PresetFit;
+  action?: ReactNode;
+}
+
 export interface SourceRowLabels {
   labelKey: ParseKeys<"search">;
   descriptionKey: ParseKeys<"search">;
@@ -161,6 +184,7 @@ export interface RequestRecipeProps {
   locked: boolean;
   origin: RequestPresetOrigin | undefined;
   offered: DownloadSourceKey[];
+  availability: DownloadSourcesAvailability | undefined;
   lidarrAvailable: boolean;
   lidarrSlot: ReactNode;
   destination: RecipeDestination | null;
@@ -199,6 +223,10 @@ export interface SourceOrderListProps {
 export interface SelectionEditorProps {
   value: RequestSelection;
   onChange: (value: RequestSelection) => void;
+}
+
+export interface QualityEditorProps extends SelectionEditorProps {
+  losslessAvailable: boolean;
 }
 
 export interface EditorFieldProps {

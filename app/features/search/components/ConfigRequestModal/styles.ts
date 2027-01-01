@@ -68,6 +68,8 @@ export const editorLabel = cva("text-fg/70 text-xs font-semibold");
 
 export const editorHelp = cva("text-fg/50 text-xs");
 
+export const fitNotice = cva("flex flex-wrap items-center justify-between gap-2");
+
 export const editorGrid = cva("grid grid-cols-1 gap-3 sm:grid-cols-2");
 
 export const choicePills = cva("flex flex-wrap gap-1.5");

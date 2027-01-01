@@ -41,6 +41,12 @@ export const RECIPE_COPY_KEYS: Readonly<Record<RecipeCopyKind, RecipeCopyKeys>> 
   },
 };
 
+export const BLOCKED_COPY_KEYS: Readonly<Record<RecipeCopyKind | "locked", ParseKeys<"search">>> = {
+  request: "config.fit.blockedText",
+  preset: "config.fit.blockedPreset",
+  locked: "config.fit.blockedLocked",
+};
+
 export const PRESET_ORIGIN_KEYS: Readonly<Record<RequestPresetOrigin, ParseKeys<"search">>> = {
   user: "config.preset.origin.user",
   server: "config.preset.origin.server",

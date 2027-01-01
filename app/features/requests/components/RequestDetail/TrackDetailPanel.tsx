@@ -1,7 +1,9 @@
 "use client";
 
-import { RequestMatchingMode, RequestStatus } from "@api/__generated__/types";
+import { RequestFormat, RequestMatchingMode, RequestStatus } from "@api/__generated__/types";
 import { useTrackRelease } from "@hooks/api/queries/useActiveReleases";
+import { useHeldCopy } from "@hooks/api/queries/useHeldCopy";
+import { useTrackFile } from "@hooks/api/queries/useTrackFile";
 import { useDownloadSourceLabel } from "@hooks/ui/useDownloadSourceLabel";
 import { formatDateTime, formatTrackDuration } from "@utils/formatters";
 import { Copy } from "lucide-react";
@@ -24,7 +26,7 @@ import {
   detailPathCopy,
   detailPathText,
 } from "./styles";
-import { trackProvenance } from "./helpers";
+import { trackFileLabel, trackProvenance } from "./helpers";
 import { TrackAttemptTimeline } from "./TrackAttemptTimeline";
 import { TrackDetailHead } from "./TrackDetailHead";
 import type { TrackDetailPanelProps } from "./types";
@@ -33,6 +35,9 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
   const { t } = useTranslation("requests");
   const sourceLabel = useDownloadSourceLabel();
   const release = useTrackRelease(track.id);
+  const held = useHeldCopy(track.id);
+  const { data: file = null } = useTrackFile(track.id);
+  const wantsLossless = track.format === RequestFormat.enum.flac;
   const provenance = trackProvenance(track, release);
   const filePath = showPrivateDetails ? (track.library_path ?? track.downloaded_file) : null;
   const peer = showPrivateDetails ? track.source_peer : null;
@@ -51,14 +56,16 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
 
   return (
     <div className={detailPanel()} data-cy="track-detail">
-      <TrackDetailHead track={track} release={release} showRawError={showPrivateDetails} />
+      <TrackDetailHead track={track} release={release} held={held} showRawError={showPrivateDetails} />
 
       <div className={detailGrid()}>
         <section className={detailBox()} aria-label={t("trackDetail.requested")}>
           <h3 className={detailBoxTitle()}>{t("trackDetail.requested")}</h3>
           <div className={detailChips()}>
             <span className={detailChip({ strong: true })}>{track.format.toUpperCase()}</span>
-            <span className={detailChip()}>{t("trackDetail.bitrate", { value: track.bitrate })}</span>
+            {wantsLossless ? null : (
+              <span className={detailChip()}>{t("trackDetail.bitrate", { value: track.bitrate })}</span>
+            )}
             <span className={detailChip()}>
               {t(
                 track.format_matching === RequestMatchingMode.enum.strict
@@ -66,13 +73,15 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
                   : "trackDetail.formatFlexible"
               )}
             </span>
-            <span className={detailChip()}>
-              {t(
-                track.bitrate_matching === RequestMatchingMode.enum.strict
-                  ? "trackDetail.bitrateStrict"
-                  : "trackDetail.bitrateFlexible"
-              )}
-            </span>
+            {wantsLossless ? null : (
+              <span className={detailChip()}>
+                {t(
+                  track.bitrate_matching === RequestMatchingMode.enum.strict
+                    ? "trackDetail.bitrateStrict"
+                    : "trackDetail.bitrateFlexible"
+                )}
+              </span>
+            )}
             {track.explicit ? <span className={detailChip()}>{t("tracks.explicit")}</span> : null}
             {track.upgrade ? <span className={detailChip()}>{t("trackDetail.upgrade")}</span> : null}
           </div>
@@ -90,7 +99,7 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
 
         <section className={detailBox()} aria-label={t("trackDetail.obtained")}>
           <h3 className={detailBoxTitle()}>{t("trackDetail.obtained")}</h3>
-          {provenance === null && peer === null && filePath === null && track.file_bitrate === null ? (
+          {provenance === null && peer === null && filePath === null && file === null ? (
             <p className={detailEmpty()}>{isFailed ? t("trackDetail.noFileYet") : t("trackDetail.noSourceYet")}</p>
           ) : (
             <dl className={detailFacts()}>
@@ -122,10 +131,15 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
                   <dd className={detailFactValue({ mono: true })}>{peer}</dd>
                 </>
               ) : null}
-              {track.file_bitrate !== null ? (
+              {file !== null ? (
                 <>
-                  <dt className={detailFactLabel()}>{t("trackDetail.fileBitrate")}</dt>
-                  <dd className={detailFactValue()}>{t("trackDetail.bitrate", { value: track.file_bitrate })}</dd>
+                  <dt className={detailFactLabel()}>{t("trackDetail.file")}</dt>
+                  <dd className={detailFactValue()}>
+                    {trackFileLabel(file, {
+                      bitrate: (value) => t("trackDetail.bitrate", { value }),
+                      sampling: (bits, khz) => t("trackDetail.sampling", { bits, khz }),
+                    })}
+                  </dd>
                 </>
               ) : null}
               {automaticRetries > 0 ? (
@@ -136,6 +150,9 @@ export function TrackDetailPanel({ track, showPrivateDetails }: TrackDetailPanel
               ) : null}
             </dl>
           )}
+          {file?.requestedFormatMissing ? (
+            <p className={detailEmpty()}>{t("trackDetail.fileDiffers", { format: track.format.toUpperCase() })}</p>
+          ) : null}
           {filePath ? (
             <div className={detailPath()}>
               <span className={detailPathText()}>{filePath}</span>

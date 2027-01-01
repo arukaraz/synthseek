@@ -111,7 +111,10 @@ function patchRequestDetailCaches(event: TrackUpdatePayload, queryClient: QueryC
 
 export function handleTrackUpdate(event: TrackUpdatePayload, utils: Utils, queryClient: QueryClient): void {
   if (COUNTED_STATUSES.includes(event.status)) invalidateRequestList({ utils, queryClient });
-  if (event.status !== RequestStatus.enum.downloading) void utils.requests.getTrackAttempts.invalidate();
+  if (event.status !== RequestStatus.enum.downloading) {
+    void utils.requests.getTrackAttempts.invalidate();
+    void utils.requests.getTrackFile.invalidate();
+  }
   patchRequestDetailCaches(event, queryClient);
   patchAlbumDetailCaches(event, queryClient);
   patchArtistTopTracksCaches(event, queryClient);

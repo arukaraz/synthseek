@@ -86,8 +86,8 @@ describe("selectionFromPreset and presetFromSelection", () => {
     expect(read).toMatchObject({ qualityMode: "lossless", formatMatching: "flexible", availability: "free" });
   });
 
-  it("reads a FLAC preset as standard when none of its sources can deliver lossless", () => {
-    expect(selectionFromPreset({ ...FLAC_ANY, sourceChain: ["usenet"] }, [...OFFERED]).qualityMode).toBe("standard");
+  it("reads a FLAC preset as lossless whatever its sources are, since FLAC is what it sends", () => {
+    expect(selectionFromPreset({ ...FLAC_ANY, sourceChain: ["ytdlp"] }, [...OFFERED]).qualityMode).toBe("lossless");
   });
 
   it("gives back the preset it read", () => {

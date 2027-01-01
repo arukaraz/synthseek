@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
   addTag,
-  allowsLossless,
   buildAlbumDelegate,
   buildArtistDelegate,
   buildMetadataProfileOptions,
@@ -30,9 +29,9 @@ import {
 import { createMockTrackFull, createMockAlbumSimplified, createMockPlaylistSimplified } from "@test/factories";
 import type { LidarrArtistSelection, LidarrSelection } from "../types";
 
-const PER_TRACK = { enabled: true, allowsSingleTracks: true };
-const ALBUM_ONLY = { enabled: true, allowsSingleTracks: false };
-const DISABLED = { enabled: false, allowsSingleTracks: true };
+const PER_TRACK = { enabled: true, allowsSingleTracks: true, onlyFormats: null };
+const ALBUM_ONLY = { enabled: true, allowsSingleTracks: false, onlyFormats: null };
+const DISABLED = { enabled: false, allowsSingleTracks: true, onlyFormats: null };
 const ALL_ENABLED = {
   slskd: PER_TRACK,
   ytdlp: PER_TRACK,
@@ -400,13 +399,6 @@ describe("usesSlskd", () => {
   it("follows the active set on manual", () => {
     expect(usesSlskd({ mode: "manual", order: ["slskd", "ytdlp"], active: ["slskd"] })).toBe(true);
     expect(usesSlskd({ mode: "manual", order: ["slskd", "ytdlp"], active: ["ytdlp"] })).toBe(false);
-  });
-});
-
-describe("allowsLossless", () => {
-  it("tracks whether slskd is in play", () => {
-    expect(allowsLossless({ mode: "manual", order: ["slskd"], active: ["slskd"] })).toBe(true);
-    expect(allowsLossless({ mode: "manual", order: ["ytdlp"], active: ["ytdlp"] })).toBe(false);
   });
 });
 

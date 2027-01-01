@@ -180,6 +180,11 @@
     "linkedEditionSongs_other": "· {{count}} morceaux",
     "linkedInfo": "Vous aviez déjà ce titre sur {{album}}, donc cette demande utilise cette copie au lieu de le télécharger à nouveau. Gérez-le depuis cet album."
   },
+  "held": {
+    "title": "On cherche encore du {{wanted}}",
+    "text": "{{source}} a ce titre en {{found}}. Nous utiliserons cette copie si aucune autre source n'a de {{wanted}}.",
+    "otherFormat": "un autre format"
+  },
   "trackDetail": {
     "requested": "Demandée",
     "obtained": "Obtenue",
@@ -195,7 +200,9 @@
     "source": "Source",
     "item": "Élément",
     "peer": "Pair",
-    "fileBitrate": "Qualité du fichier",
+    "file": "Fichier",
+    "sampling": "{{bits}} bits / {{khz}} kHz",
+    "fileDiffers": "Vous aviez demandé du {{format}}, mais aucune de vos sources n'en avait.",
     "attempts": "Relances automatiques",
     "noFileYet": "Pas encore de fichier utilisable",
     "noSourceYet": "Pas encore de source",
@@ -236,6 +243,7 @@
       "download_failed": "Le téléchargement s'est arrêté en route",
       "timeout": "Ça a pris trop de temps",
       "wrong_file": "Ce n'était pas le bon titre",
+      "wrong_format": "Pas disponible dans le format demandé",
       "environment": "Impossible d'enregistrer le fichier",
       "import_rejected": "Impossible de l'ajouter à votre bibliothèque",
       "other": "Quelque chose s'est mal passé"
@@ -251,6 +259,7 @@
       "download_failed": "le téléchargement depuis {{source}} ne s'est pas terminé",
       "timeout": "{{source}} a mis trop de temps à répondre",
       "wrong_file": "{{source}} avait un fichier qui n'était pas ce titre",
+      "wrong_format": "{{source}} n'avait qu'un autre format",
       "environment": "nous n'avons pas pu enregistrer ce que {{source}} a envoyé",
       "import_rejected": "ce que {{source}} a envoyé n'a pas pu être ajouté à votre bibliothèque",
       "other": "quelque chose s'est mal passé avec {{source}}"

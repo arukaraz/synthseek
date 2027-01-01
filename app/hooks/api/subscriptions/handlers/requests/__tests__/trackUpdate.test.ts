@@ -10,6 +10,7 @@ const spies = vi.hoisted(() => ({
   setQueriesData: vi.fn(),
   invalidateRequestList: vi.fn(),
   invalidateAttempts: vi.fn(),
+  invalidateFile: vi.fn(),
 }));
 
 vi.mock("../../../shared/requestListInvalidation", () => ({
@@ -26,7 +27,12 @@ vi.mock("@utils/trpc", () => ({
     requests: {
       getDetail: {},
     },
-    useUtils: () => ({ requests: { getTrackAttempts: { invalidate: spies.invalidateAttempts } } }),
+    useUtils: () => ({
+      requests: {
+        getTrackAttempts: { invalidate: spies.invalidateAttempts },
+        getTrackFile: { invalidate: spies.invalidateFile },
+      },
+    }),
   },
 }));
 
@@ -89,18 +95,20 @@ describe("handleTrackUpdate content-detail patches", () => {
     spies.setQueriesData.mockReset();
     spies.invalidateRequestList.mockReset();
     spies.invalidateAttempts.mockReset();
+    spies.invalidateFile.mockReset();
   });
 
   it.each([RequestStatus.enum.searching, RequestStatus.enum.failed, RequestStatus.enum.complete])(
-    "refreshes the attempt history when a track turns %s, which opens or closes an attempt",
+    "refreshes the attempt history and the file when a track turns %s, which opens or closes an attempt",
     (status) => {
       handleTrackUpdate(makeEvent({ requestId: "req_1", status }), trpc.useUtils(), queryClient);
 
       expect(spies.invalidateAttempts).toHaveBeenCalledTimes(1);
+      expect(spies.invalidateFile).toHaveBeenCalledTimes(1);
     }
   );
 
-  it("leaves the attempt history alone on a download's progress ticks", () => {
+  it("leaves the attempt history and the file alone on a download's progress ticks", () => {
     handleTrackUpdate(
       makeEvent({ requestId: "req_1", status: RequestStatus.enum.downloading, progress: 40 }),
       trpc.useUtils(),
@@ -108,6 +116,7 @@ describe("handleTrackUpdate content-detail patches", () => {
     );
 
     expect(spies.invalidateAttempts).not.toHaveBeenCalled();
+    expect(spies.invalidateFile).not.toHaveBeenCalled();
   });
 
   it("patches the matching albumDetail track row by slskd_request_id", () => {

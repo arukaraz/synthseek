@@ -6,7 +6,13 @@ import { useTranslation } from "react-i18next";
 import { summarizePreset } from "@features/search/components/ConfigRequestModal/helpers";
 import { useMyRequestPreset, useSetMyRequestPreset } from "@hooks/api";
 
-import { presetLocked, presetLockedIcon, RequestPresetCard } from "../../../components/RequestPreset";
+import {
+  PresetFitNotice,
+  presetFollowStack,
+  presetLocked,
+  presetLockedIcon,
+  RequestPresetCard,
+} from "../../../components/RequestPreset";
 import { SettingsCard } from "../../../components/SettingsCard";
 import { lockedPresetKey } from "../helpers";
 
@@ -37,9 +43,12 @@ export function MyRequestPresetCard() {
             {t(lockedPresetKey(data.effective.origin), { summary: summarizePreset(data.effective.preset, tSearch) })}
           </span>
         </p>
+        <PresetFitNotice preset={data.effective.preset} copy="locked" />
       </SettingsCard>
     );
   }
+
+  const followed = data.server ?? (data.effective.origin === "last" ? data.effective.preset : data.factory);
 
   return (
     <RequestPresetCard
@@ -51,9 +60,14 @@ export function MyRequestPresetCard() {
       followLabel={t("requestPreset.own.followLabel")}
       customLabel={t("requestPreset.own.customLabel")}
       followSummary={
-        data.server
-          ? t("requestPreset.own.followServer", { summary: summarizePreset(data.server, tSearch) })
-          : t("requestPreset.own.followDefault", { summary: summarizePreset(data.factory, tSearch) })
+        <div className={presetFollowStack()}>
+          <p>
+            {data.server
+              ? t("requestPreset.own.followServer", { summary: summarizePreset(data.server, tSearch) })
+              : t("requestPreset.own.followDefault", { summary: summarizePreset(data.factory, tSearch) })}
+          </p>
+          <PresetFitNotice preset={followed} copy={data.server ? "followServer" : "followLast"} />
+        </div>
       }
       onSave={(preset) => save.mutateAsync({ preset })}
     />

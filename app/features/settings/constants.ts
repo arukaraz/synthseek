@@ -51,6 +51,7 @@ export const SETTINGS_PAGE_BY_ID = {
     labelKey: "shell.pages.account.title",
     descriptionKey: "shell.pages.account.description",
     icon: User,
+    presetAttention: "own",
   },
   accessibility: {
     id: "accessibility",
@@ -124,6 +125,7 @@ export const SETTINGS_PAGE_BY_ID = {
     labelKey: "shell.pages.download.title",
     descriptionKey: "shell.pages.download.description",
     icon: Download,
+    presetAttention: "server",
   },
   library: {
     id: "library",
@@ -140,6 +142,7 @@ export const SETTINGS_PAGE_BY_ID = {
     labelKey: "shell.pages.members.title",
     descriptionKey: "shell.pages.members.description",
     icon: Users,
+    presetAttention: "members",
   },
   metadata: {
     id: "metadata",
@@ -197,7 +200,12 @@ export const SETTINGS_TABS: Readonly<Record<SettingsTabbedPageId, readonly Setti
   ],
   download: [
     { href: "/settings/download/sources", labelKey: "shell.tabs.download.sources", icon: Download },
-    { href: "/settings/download/engine", labelKey: "shell.tabs.download.engine", icon: ListOrdered },
+    {
+      href: "/settings/download/engine",
+      labelKey: "shell.tabs.download.engine",
+      icon: ListOrdered,
+      presetAttention: "server",
+    },
   ],
   library: [
     { href: "/settings/library/sources", labelKey: "shell.tabs.library.sources", icon: Import },

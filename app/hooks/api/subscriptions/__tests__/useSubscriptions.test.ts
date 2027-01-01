@@ -39,6 +39,7 @@ const handlers = vi.hoisted(() => ({
   portability: vi.fn(),
   libraryImport: vi.fn(),
   releaseProgress: vi.fn(),
+  heldCopy: vi.fn(),
 }));
 
 const utilsStub = vi.hoisted(() => ({
@@ -57,6 +58,8 @@ const utilsStub = vi.hoisted(() => ({
     getPlaylistSyncAllState: { invalidate: vi.fn() },
     playlistSyncTargets: { invalidate: vi.fn() },
     getTrackAttempts: { invalidate: vi.fn() },
+    getTrackFile: { invalidate: vi.fn() },
+    heldCopies: { invalidate: vi.fn() },
     review: { list: { invalidate: vi.fn() } },
     activeReleases: { invalidate: vi.fn() },
     keptReleases: { invalidate: vi.fn() },
@@ -118,6 +121,8 @@ const everyPushFedInvalidate = [
   utilsStub.requests.getPlaylistSyncAllState.invalidate,
   utilsStub.requests.playlistSyncTargets.invalidate,
   utilsStub.requests.getTrackAttempts.invalidate,
+  utilsStub.requests.getTrackFile.invalidate,
+  utilsStub.requests.heldCopies.invalidate,
   utilsStub.settings.get.invalidate,
   utilsStub.import.getBatch.invalidate,
   utilsStub.maintenance.counts.invalidate,
@@ -187,6 +192,7 @@ vi.mock("../handlers/requests", () => ({
   handlePlaylistSyncAllProgress: handlers.plexSyncAll,
   handlePortabilityProgress: handlers.portability,
   handleReleaseProgress: handlers.releaseProgress,
+  handleHeldCopyUpdate: handlers.heldCopy,
   handleTrackUpdate: vi.fn(),
 }));
 
@@ -361,6 +367,21 @@ describe("useSubscriptions", () => {
     captured.onData?.(event);
 
     expect(handlers.releaseProgress).toHaveBeenCalledWith(event, expect.anything());
+  });
+
+  it("hands a held copy to its handler", () => {
+    handlers.heldCopy.mockReset();
+    renderHookWithProviders(() => useSubscriptions());
+    const event: SubscriptionEvent = {
+      eventType: SubscriptionEventType.HeldCopyUpdate,
+      userId: "u_self",
+      trackRequestId: "track-1",
+      copy: null,
+    };
+
+    captured.onData?.(event);
+
+    expect(handlers.heldCopy).toHaveBeenCalledWith(event, expect.anything());
   });
 
   it("refreshes the library once when an album's tracks complete in a run, and once more when the run ends", () => {

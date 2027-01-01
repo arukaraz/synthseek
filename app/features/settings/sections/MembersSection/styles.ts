@@ -60,6 +60,8 @@ export const membersTabPanel = cva("flex flex-col gap-5 sm:gap-6");
 
 export const lockedSwitchHint = cva("inline-flex cursor-not-allowed [&>*]:pointer-events-none");
 
+export const presetAction = cva("relative inline-flex");
+
 export const importList = cva("flex max-h-80 flex-col gap-1 overflow-y-auto");
 
 export const importRow = cva("hover:bg-fg/5 flex items-center gap-3 rounded-lg p-2 transition-colors", {

@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-import { ContentType } from "@api/__generated__/types";
-import { createMockAlbumSimplified, createMockTrackFull } from "@test/factories";
+import { ContentType, type DownloadSourceKey } from "@api/__generated__/types";
+import { createDownloadSourcesAvailability, createMockAlbumSimplified, createMockTrackFull } from "@test/factories";
 import { act, renderWithProviders, renderHookWithProviders, screen, waitFor } from "@test/test-utils";
 
 import { ContentRequestFlow, useContentRequestFlow } from "../ContentRequestFlow";
 import type { ContentDetailActions } from "@features/content-detail";
 
+import type { RequestPreset } from "../../ConfigRequestModal/types";
 import type { FlowContextValue } from "../types";
 
 const flowState = vi.hoisted(() => ({
@@ -34,6 +35,17 @@ const api = vi.hoisted(() => {
   };
 });
 
+const MP3: RequestPreset = {
+  bitrate: { value: 320, matching: "flexible" },
+  format: { value: "mp3", matching: "flexible" },
+  minUploadSpeed: 0,
+  requireFreeSlot: false,
+};
+
+const FLAC_ONLY: RequestPreset = { ...MP3, format: { value: "flac", matching: "strict" } };
+
+const preset: { effective: RequestPreset; sources: DownloadSourceKey[] } = { effective: MP3, sources: ["ytdlp"] };
+
 vi.mock("@hooks/ui/useContentRequestModals", () => ({
   useContentRequestModals: () => flowState,
 }));
@@ -44,6 +56,8 @@ vi.mock("@hooks/api", () => ({
   useBatchRequest: () => ({ mutate: api.batchMutate, isPending: false }),
   usePlaylistRequest: () => ({ mutate: api.playlistMutate, isPending: false }),
   useRequestTracks: () => ({ mutate: api.tracksMutate, isPending: false }),
+  useMyRequestPreset: () => ({ data: { effective: { preset: preset.effective } } }),
+  useDownloadSourcesAvailability: () => ({ data: createDownloadSourcesAvailability(preset.sources) }),
 }));
 
 vi.mock("sonner", () => ({ toast: { error: api.toastError } }));
@@ -149,6 +163,8 @@ describe("ContentRequestFlow", () => {
     flowState.selectedContentToRequest = null;
     flowState.contentDetailModalProps.open = false;
     api.detail.actions = null;
+    preset.effective = MP3;
+    preset.sources = ["ytdlp"];
     api.fetchContents.mockResolvedValue({ success: true, content: [makeTrack()] });
   });
 
@@ -312,6 +328,55 @@ describe("ContentRequestFlow", () => {
 
       release({ success: true, content: [makeTrack()] });
       await waitFor(() => expect(api.batchMutate).toHaveBeenCalledTimes(1));
+    });
+  });
+
+  describe("a direct request with a preset that downloads nothing", () => {
+    beforeEach(() => {
+      preset.effective = FLAC_ONLY;
+    });
+
+    it("opens the config for an album instead of sending it", async () => {
+      const album = makeAlbum();
+      const { user } = renderTrigger((flow) => flow.requestResult(album));
+
+      await user.click(screen.getByRole("button", { name: "go" }));
+
+      expect(flowState.requestContent).toHaveBeenCalledWith(album);
+      expect(api.fetchContents).not.toHaveBeenCalled();
+      nothingSent();
+    });
+
+    it("sends an album but opens the config for a song when only single songs fail", async () => {
+      preset.sources = ["ytdlp", "usenet"];
+      const track = makeTrack();
+      const { user } = renderTrigger((flow) => {
+        flow.requestResult(makeAlbum());
+        flow.requestResult(track);
+      });
+
+      await user.click(screen.getByRole("button", { name: "go" }));
+
+      await waitFor(() => expect(api.batchMutate).toHaveBeenCalledTimes(1));
+      expect(flowState.requestContent).toHaveBeenCalledTimes(1);
+      expect(flowState.requestContent).toHaveBeenCalledWith(track);
+      expect(api.requestMutate).not.toHaveBeenCalled();
+    });
+
+    it("hands a playlist and an artist's top tracks to their config with the tracks they carry", () => {
+      renderWithProviders(
+        <ContentRequestFlow>
+          <p>flow child</p>
+        </ContentRequestFlow>
+      );
+      const tracks = [makeTrack()];
+
+      api.detail.actions?.requestPlaylist({ id: "pl1", name: "Trip-hop", cover: null, totalTracks: 1, tracks });
+      api.detail.actions?.requestTopTracks({ artist: { id: "ar1", name: "Artist One", cover: null }, tracks });
+
+      expect(flowState.requestPlaylistConfig).toHaveBeenCalledWith(expect.objectContaining({ id: "pl1" }), tracks);
+      expect(flowState.requestArtistTracksConfig).toHaveBeenCalledWith(expect.objectContaining({ id: "ar1" }), tracks);
+      nothingSent();
     });
   });
 

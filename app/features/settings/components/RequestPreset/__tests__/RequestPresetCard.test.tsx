@@ -1,24 +1,20 @@
+import { useMemo } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DownloadSourceKey } from "@api/__generated__/types";
 import type { RequestPreset } from "@features/search/components/ConfigRequestModal/types";
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { renderWithProviders, screen } from "@test/test-utils";
 
 import { RequestPresetCard } from "../RequestPresetCard";
 
-const SOURCE = { enabled: true, allowsSingleTracks: true };
+const sources: { enabled: DownloadSourceKey[] } = { enabled: ["slskd", "ytdlp"] };
 
 vi.mock("@hooks/api", () => ({
-  useDownloadSourcesAvailability: () => ({
-    data: {
-      slskd: SOURCE,
-      ytdlp: SOURCE,
-      usenet: { enabled: false, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    },
-  }),
+  useDownloadSourcesAvailability: () => {
+    const availability = useMemo(() => createDownloadSourcesAvailability(sources.enabled), []);
+    return { data: availability };
+  },
 }));
 
 const SEED: RequestPreset = {
@@ -47,6 +43,7 @@ function renderCard(own: RequestPreset | null) {
 }
 
 beforeEach(() => {
+  sources.enabled = ["slskd", "ytdlp"];
   onSave.mockReset();
   onSave.mockResolvedValue(null);
 });
@@ -85,6 +82,45 @@ describe("RequestPresetCard", () => {
     expect(screen.getByText("1 change from what it would follow")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Back to the followed value" }));
     expect(screen.getByText("Same as what it would follow")).toBeInTheDocument();
+  });
+
+  it("refuses to save a preset that downloads nothing until it allows other formats", async () => {
+    sources.enabled = ["ytdlp"];
+    const { user } = renderCard({ ...SEED, format: { value: "flac", matching: "strict" }, minUploadSpeed: 50 });
+
+    await user.click(screen.getByRole("button", { name: /^Quality/ }));
+    await user.click(screen.getByRole("radio", { name: "Standard" }));
+    await user.click(screen.getByRole("radio", { name: "FLAC" }));
+    await user.click(screen.getByRole("button", { name: /^Matching/ }));
+    await user.click(screen.getAllByRole("radio", { name: "Strict" })[0]);
+
+    expect(screen.getByText("YouTube doesn't have FLAC files")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Allow other formats" }));
+    await user.click(screen.getByRole("button", { name: "Save changes" }));
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ format: { value: "flac", matching: "flexible" } }));
+  });
+
+  it("saves a preset that fails only for single songs, and says so", async () => {
+    sources.enabled = ["ytdlp", "usenet"];
+    const { user } = renderCard(null);
+
+    await user.click(screen.getByRole("radio", { name: "My own" }));
+    await user.click(screen.getByRole("button", { name: /^Quality/ }));
+    await user.click(screen.getByRole("radio", { name: "Lossless" }));
+
+    expect(screen.getByText("Single songs won't download")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled();
+  });
+
+  it("lets the user go back to following even when what they follow downloads nothing", async () => {
+    sources.enabled = ["ytdlp"];
+    const { user } = renderCard({ ...SEED, minUploadSpeed: 50 });
+
+    await user.click(screen.getByRole("radio", { name: "Follow the server" }));
+
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled();
   });
 
   it("clears the preset when the user goes back to following", async () => {

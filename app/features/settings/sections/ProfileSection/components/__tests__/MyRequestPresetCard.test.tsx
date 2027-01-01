@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { RequestPreset, RequestPresetOrigin } from "@features/search/components/ConfigRequestModal/types";
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { renderWithProviders, screen } from "@test/test-utils";
 
 import { MyRequestPresetCard } from "../MyRequestPresetCard";
@@ -22,6 +23,10 @@ interface MineView {
   canEdit: boolean;
 }
 
+const PEERS = createDownloadSourcesAvailability(["slskd"]);
+const WITHOUT_FLAC = createDownloadSourcesAvailability(["ytdlp"]);
+const sources = { availability: PEERS };
+
 const state = vi.hoisted(() => {
   const mine: { current: MineView | undefined } = { current: undefined };
   return { mine, save: vi.fn(), failed: { current: false } };
@@ -30,17 +35,7 @@ const state = vi.hoisted(() => {
 vi.mock("@hooks/api", () => ({
   useMyRequestPreset: () => ({ data: state.mine.current, isError: state.failed.current }),
   useSetMyRequestPreset: () => ({ mutateAsync: state.save }),
-  useDownloadSourcesAvailability: () => ({
-    data: {
-      slskd: { enabled: true, allowsSingleTracks: true },
-      ytdlp: { enabled: false, allowsSingleTracks: true },
-      usenet: { enabled: false, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    },
-  }),
+  useDownloadSourcesAvailability: () => ({ data: sources.availability }),
 }));
 
 function mine(overrides: Partial<MineView>): MineView {
@@ -58,6 +53,7 @@ beforeEach(() => {
   state.save.mockReset();
   state.mine.current = undefined;
   state.failed.current = false;
+  sources.availability = PEERS;
 });
 
 describe("MyRequestPresetCard", () => {
@@ -114,6 +110,31 @@ describe("MyRequestPresetCard", () => {
     renderWithProviders(<MyRequestPresetCard />);
 
     expect(screen.getByText(/There is no server preset/)).toBeInTheDocument();
+  });
+
+  it("warns each user about the preset they end up with when it downloads nothing", () => {
+    sources.availability = WITHOUT_FLAC;
+
+    state.mine.current = mine({ canEdit: false });
+    const locked = renderWithProviders(<MyRequestPresetCard />);
+    expect(screen.getByText(/Ask an admin to change it\.$/, { selector: "[data-cy=preset-fit]" })).toBeInTheDocument();
+    locked.unmount();
+
+    state.mine.current = mine({});
+    const following = renderWithProviders(<MyRequestPresetCard />);
+    expect(screen.getByText(/^The server preset asks for FLAC only/)).toBeInTheDocument();
+    following.unmount();
+
+    state.mine.current = mine({ server: null, effective: { preset: SERVER, origin: "last" } });
+    renderWithProviders(<MyRequestPresetCard />);
+    expect(screen.getByText(/^Your last request asked for FLAC only/)).toBeInTheDocument();
+  });
+
+  it("raises no warning while the followed preset can download", () => {
+    state.mine.current = mine({});
+    renderWithProviders(<MyRequestPresetCard />);
+
+    expect(document.querySelector("[data-cy=preset-fit]")).toBeNull();
   });
 
   it("saves the user's own preset", async () => {

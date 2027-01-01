@@ -79,6 +79,7 @@ export function comparisonOf(item: ImportReviewItem): ReviewComparison | null {
     case "rejected_recording":
       return evidence.rejectedPath === null ? null : { kind: "rejected", path: evidence.rejectedPath };
     case "wrong_file":
+    case "wrong_format":
     case "verify_failed":
       return null;
   }
@@ -153,6 +154,8 @@ export function evidenceSentence(item: ImportReviewItem, t: TFunction<"requests"
     case "wrong_file":
     case "verify_failed":
       return t("review.evidence.legacy");
+    case "wrong_format":
+      break;
   }
 
   return t("review.evidence.unavailable");

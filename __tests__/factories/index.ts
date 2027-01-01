@@ -45,6 +45,8 @@ export { createPlayerActions, createPlayerDevice, createPlayerTrack, createPlaye
 
 export { createLibraryController, createLibraryShell, createRadioStation } from "./library.factory";
 
+export { createDownloadSourcesAvailability } from "./download-sources.factory";
+
 export { createShow, createShowCity } from "./show.factory";
 
 export {

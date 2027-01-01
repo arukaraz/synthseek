@@ -70,6 +70,10 @@
       "label": "Not found",
       "description": "None of your download sources had this track. Availability changes over time, so a retry later may find it."
     },
+    "wrong_format": {
+      "label": "Format not found",
+      "description": "None of your sources has this song in the format you asked for. To get it anyway, request it again and allow other formats."
+    },
     "import_rejected": {
       "label": "Import rejected",
       "description": "The file downloaded but its details didn't match the requested track, so it wasn't added. A retry re-imports the same file only."

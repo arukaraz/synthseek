@@ -70,6 +70,10 @@
       "label": "Nicht gefunden",
       "description": "Keine deiner Downloadquellen hatte diesen Titel. Die Verfügbarkeit ändert sich mit der Zeit, ein späterer Versuch könnte ihn finden."
     },
+    "wrong_format": {
+      "label": "Format nicht gefunden",
+      "description": "Keine deiner Quellen hat diesen Titel im gewünschten Format. Um ihn trotzdem zu bekommen, fordere ihn erneut an und erlaube andere Formate."
+    },
     "import_rejected": {
       "label": "Import abgelehnt",
       "description": "Die Datei wurde heruntergeladen, ihre Angaben passten aber nicht zum angeforderten Titel, daher wurde sie nicht hinzugefügt. Ein erneuter Versuch importiert nur dieselbe Datei erneut."

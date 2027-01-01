@@ -15,6 +15,8 @@ export function resyncPushFedQueries(utils: Utils, queryClient: QueryClient): vo
   void utils.requests.getPlaylistSyncAllState.invalidate();
   void utils.requests.playlistSyncTargets.invalidate();
   void utils.requests.getTrackAttempts.invalidate();
+  void utils.requests.getTrackFile.invalidate();
+  void utils.requests.heldCopies.invalidate();
   void utils.settings.get.invalidate();
   void utils.import.getBatch.invalidate();
   void utils.maintenance.counts.invalidate();

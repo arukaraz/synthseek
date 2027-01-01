@@ -1,16 +1,20 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { RequestStatus } from "@api/__generated__/types";
 import { TrackStatusIndicator } from "@components/TrackStatusIndicator";
 import { useTrackRelease } from "@hooks/api/queries/useActiveReleases";
+import { useHeldCopy } from "@hooks/api/queries/useHeldCopy";
 import { openImportReview } from "@hooks/ui/useImportReviewLauncher";
 import { useAuthContext } from "@modules/providers/AuthProvider";
 
+import { HeldCopyText } from "./HeldCopyText";
 import { PriorityCell } from "./PriorityCell";
 import {
+  heldNote,
   trackReviewButton,
   trackStatusIndicator,
   trackStatusLine,
@@ -24,16 +28,27 @@ export function TrackStatusCell({ track }: TrackStatusCellProps) {
   const { t } = useTranslation("requests");
   const { isAdmin } = useAuthContext();
   const release = useTrackRelease(track.id);
+  const held = useHeldCopy(track.id);
   const isDownloading = track.status === RequestStatus.enum.downloading;
   const isWaitingOnClient = release?.state === "queued" && isDownloading;
   const percent = release?.state === "fetching" && isDownloading ? release.percent : null;
   const opensReview = isAdmin && track.status === RequestStatus.enum.pending_import_review;
 
+  let note: ReactNode;
+  if (track.status === RequestStatus.enum.failed) note = <TrackRetryNote track={track} />;
+  if (track.status === RequestStatus.enum.searching && held !== null) {
+    note = (
+      <p className={heldNote()}>
+        <HeldCopyText wanted={track.format} held={held} />
+      </p>
+    );
+  }
+
   const indicator = (
     <TrackStatusIndicator
       status={isWaitingOnClient ? RequestStatus.enum.pending_download : track.status}
       failureReason={opensReview ? null : track.failure_reason}
-      note={track.status === RequestStatus.enum.failed ? <TrackRetryNote track={track} /> : undefined}
+      note={note}
       className={trackStatusIndicator()}
     />
   );

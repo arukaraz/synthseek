@@ -32,6 +32,10 @@ vi.mock("@hooks/api/queries/useMaintenanceCounts", () => ({
   useMaintenanceCounts: () => ({ data: undefined }),
 }));
 
+vi.mock("../../../hooks/usePresetAttention", () => ({
+  usePresetAttention: () => ({ own: false, server: false, members: false }),
+}));
+
 vi.mock("@hooks/api/queries/useSystemStatus", () => ({
   useSystemStatus: () => ({ data: undefined }),
 }));

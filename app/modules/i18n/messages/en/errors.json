@@ -51,6 +51,10 @@
     "title": "Request preset is set by an admin",
     "description": "An admin sets the request preset for members. Ask an admin to change it."
   },
+  "REQUEST_PRESET_CANNOT_DOWNLOAD": {
+    "title": "This preset can't download anything",
+    "description": "It asks for {{format}} only, and none of its sources has {{format}} files. Allow other formats or pick another source."
+  },
   "EMAIL_MANAGED_BY_PLEX": {
     "title": "Email managed by Plex",
     "description": "Your email is managed by Plex."

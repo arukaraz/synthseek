@@ -154,7 +154,7 @@
           "label": "Lossless",
           "description": "FLAC files"
         },
-        "losslessNeedsSlskd": "Lossless needs Slskd in the source chain."
+        "losslessUnavailable": "None of the chosen sources has FLAC."
       },
       "ifNoFlac": {
         "strict": "Don't download",
@@ -328,7 +328,19 @@
         "factory": "Factory defaults"
       }
     },
-    "presetUnavailable": "Your request settings could not be loaded. Requesting now uses your preset."
+    "presetUnavailable": "Your request settings could not be loaded. Requesting now uses your preset.",
+    "fit": {
+      "blockedTitle": "{{sources}} doesn't have {{format}} files",
+      "blockedText": "You asked for {{format}} only, so nothing would download.",
+      "blockedPreset": "This preset asks for {{format}} only, so nothing would download. To save it, allow other formats or pick another source.",
+      "blockedLocked": "Your preset asks for {{format}} only, so nothing would download. Ask an admin to change it.",
+      "allowLossy": "Allow best lossy",
+      "allowOther": "Allow other formats",
+      "skipped": "{{sources}} will be skipped: it doesn't have {{format}} files.",
+      "native": "{{sources}} doesn't have {{format}} files, so you'll get its original {{native}}.",
+      "songsTitle": "Single songs won't download",
+      "songsText": "Only {{sources}} takes single songs, and it doesn't have {{format}} files. Albums still work."
+    }
   },
   "direct": {
     "confirm": {

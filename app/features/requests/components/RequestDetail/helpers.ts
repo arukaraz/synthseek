@@ -16,6 +16,7 @@ import { isCancellableStatus, isReimportableFailure } from "@utils/status-helper
 import { compareByStatus } from "../../helpers";
 import {
   BULK_ACTION_ORDER,
+  HZ_PER_KHZ,
   TRACK_ACTION_META,
   TRACK_GROUP_BY_STATUS,
   TRACK_GROUP_ORDER,
@@ -37,6 +38,8 @@ import type {
   TrackAction,
   TrackActionId,
   TrackActionPermissions,
+  TrackFile,
+  TrackFileLabels,
   TrackGroup,
   TrackGroupCounts,
   TrackProvenance,
@@ -212,6 +215,14 @@ export function trackProvenance(track: TrackRequest, release: ActiveRelease | nu
   }
   if (release === null || track.status === RequestStatus.enum.failed) return null;
   return { source: release.source, ref: release.title, license: null };
+}
+
+export function trackFileLabel(file: TrackFile, labels: TrackFileLabels): string {
+  const format = file.format.toUpperCase();
+  if (file.lossless && file.bitsPerSample !== null && file.sampleRate !== null) {
+    return `${format} · ${labels.sampling(file.bitsPerSample, file.sampleRate / HZ_PER_KHZ)}`;
+  }
+  return file.lossless || file.bitrateKbps === null ? format : `${format} · ${labels.bitrate(file.bitrateKbps)}`;
 }
 
 export function releaseFigures(release: ActiveRelease, format: ReleaseFigureFormat): string[] {

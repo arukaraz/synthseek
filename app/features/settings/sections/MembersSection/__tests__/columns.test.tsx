@@ -32,6 +32,7 @@ function buildArgs(overrides: Partial<BuildMemberColumnsArgs> = {}): BuildMember
     onApprove: vi.fn(),
     onReject: vi.fn(),
     decisionPending: false,
+    presetNeedsAttention: () => false,
     ...overrides,
   };
 }

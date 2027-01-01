@@ -4,20 +4,13 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { useTranslation } from "react-i18next";
 
 import { revealAcross } from "@utils/scroll-within";
-import {
-  integrationTab,
-  integrationTabAttention,
-  integrationTabCount,
-  integrationTabUnderline,
-  integrationTabsBar,
-} from "../styles";
+import { integrationTab, integrationTabCount, integrationTabUnderline, integrationTabsBar } from "../styles";
+import { AttentionDot } from "./AttentionDot";
 import type { SettingsTabsProps } from "./types";
 
 export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
-  const { t } = useTranslation("settings");
   const pathname = usePathname();
   const bar = useRef<HTMLElement>(null);
   const activeTab = useRef<HTMLAnchorElement>(null);
@@ -46,9 +39,7 @@ export function SettingsTabs({ items, ariaLabel }: SettingsTabsProps) {
             {item.count !== undefined && item.count > 0 ? (
               <span className={integrationTabCount()}>{item.count}</span>
             ) : null}
-            {item.attention ? (
-              <span role="img" aria-label={t("shell.tabs.attention")} className={integrationTabAttention()} />
-            ) : null}
+            {item.attention ? <AttentionDot /> : null}
             {active ? <motion.span layoutId="settings-tab-underline" className={integrationTabUnderline()} /> : null}
           </Link>
         );

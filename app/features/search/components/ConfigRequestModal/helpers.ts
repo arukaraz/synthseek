@@ -9,6 +9,7 @@ import {
   type MusicTrack,
 } from "@api/__generated__/types";
 import { getMusicItemArtist, getMusicItemName } from "@utils/content-type-helpers";
+import { formatConjunction } from "@utils/formatters";
 import { matchesTerms, searchTerms } from "@utils/search";
 import type { TFunction } from "i18next";
 import {
@@ -117,10 +118,6 @@ export function usesSlskd(selection: AcquisitionSelection): boolean {
   return selection.active.includes("slskd");
 }
 
-export function allowsLossless(selection: AcquisitionSelection): boolean {
-  return usesSlskd(selection);
-}
-
 export function acquisitionFromChain(
   chain: DownloadSourceKey[] | undefined,
   offered: DownloadSourceKey[]
@@ -133,9 +130,8 @@ export function acquisitionFromChain(
 
 export function selectionFromPreset(preset: RequestPreset, offered: DownloadSourceKey[]): RequestSelection {
   const acquisition = acquisitionFromChain(preset.sourceChain, offered);
-  const lossless = preset.format.value === RequestFormat.enum.flac && allowsLossless(acquisition);
   return {
-    qualityMode: lossless ? "lossless" : "standard",
+    qualityMode: preset.format.value === RequestFormat.enum.flac ? "lossless" : "standard",
     bitrate: preset.bitrate.value,
     format: preset.format.value,
     bitrateMatching: preset.bitrate.matching,
@@ -146,7 +142,7 @@ export function selectionFromPreset(preset: RequestPreset, offered: DownloadSour
   };
 }
 
-function formatLabel(format: RequestFormat): string {
+export function formatLabel(format: RequestFormat): string {
   return FORMAT_OPTIONS.find((option) => option.value === format)?.label ?? format;
 }
 
@@ -154,6 +150,10 @@ export function describeSourceChain(chain: DownloadSourceKey[] | undefined, t: T
   return chain
     ? chain.map((key) => t(SOURCE_ROW_LABELS[key].labelKey)).join(" → ")
     : t("config.options.acquisition.auto.label");
+}
+
+export function describeSources(sources: readonly DownloadSourceKey[], t: TFunction<"search">): string {
+  return formatConjunction(sources.map((key) => t(SOURCE_ROW_LABELS[key].labelKey)));
 }
 
 export function summarizePreset(preset: RequestPreset, t: TFunction<"search">): string {
@@ -166,10 +166,10 @@ export function summarizePreset(preset: RequestPreset, t: TFunction<"search">): 
 }
 
 export function isLosslessActive(selection: RequestSelection): boolean {
-  return selection.qualityMode === "lossless" && allowsLossless(selection.acquisition);
+  return selection.qualityMode === "lossless" && !isLidarrSelected(selection.acquisition);
 }
 
-function sentFormat(selection: RequestSelection): RequestFormat {
+export function sentFormat(selection: RequestSelection): RequestFormat {
   return isLosslessActive(selection) ? RequestFormat.enum.flac : selection.format;
 }
 
@@ -190,7 +190,9 @@ export function summarizeSelection(selection: RequestSelection, t: TFunction<"se
 }
 
 export function describeMatching(selection: RequestSelection, t: TFunction<"search">): string {
-  if (selection.bitrateMatching === selection.formatMatching) return t(MATCHING_LABEL_KEYS[selection.bitrateMatching]);
+  if (!usesSlskd(selection.acquisition) || selection.bitrateMatching === selection.formatMatching) {
+    return t(MATCHING_LABEL_KEYS[selection.formatMatching]);
+  }
   return t("config.preset.matchingMixed", {
     bitrate: t(MATCHING_LABEL_KEYS[selection.bitrateMatching]),
     format: t(MATCHING_LABEL_KEYS[selection.formatMatching]),
@@ -242,10 +244,8 @@ export function sameAcquisition(left: AcquisitionSelection, right: AcquisitionSe
 export function recipeRows(selection: RequestSelection, hasDestination: boolean): RecipeRowKey[] {
   if (isLidarrSelected(selection.acquisition)) return ["source"];
   const rows: RecipeRowKey[] = ["source", "quality"];
-  if (usesSlskd(selection.acquisition)) {
-    if (!isLosslessActive(selection)) rows.push("matching");
-    rows.push("peer");
-  }
+  if (!isLosslessActive(selection)) rows.push("matching");
+  if (usesSlskd(selection.acquisition)) rows.push("peer");
   if (hasDestination) rows.push("destination");
   return rows;
 }
@@ -265,7 +265,8 @@ export function isRowChanged(
       return selection.formatMatching !== base.formatMatching || selection.bitrateMatching !== base.bitrateMatching;
     }
     case "matching":
-      return selection.bitrateMatching !== base.bitrateMatching || selection.formatMatching !== base.formatMatching;
+      if (selection.formatMatching !== base.formatMatching) return true;
+      return usesSlskd(selection.acquisition) && selection.bitrateMatching !== base.bitrateMatching;
     case "peer":
       return selection.minUploadSpeed !== base.minUploadSpeed || selection.availability !== base.availability;
     case "destination":

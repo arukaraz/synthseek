@@ -203,6 +203,25 @@ describe("isDuplicate ReleaseProgress", () => {
   });
 });
 
+describe("isDuplicate HeldCopyUpdate", () => {
+  const held = (bitrateKbps: number | null): SubscriptionEvent => ({
+    eventType: SubscriptionEventType.HeldCopyUpdate,
+    userId: "user-1",
+    trackRequestId: "track-1",
+    copy:
+      bitrateKbps === null
+        ? null
+        : { userId: "user-1", trackRequestId: "track-1", source: "slskd", format: "mp3", bitrateKbps },
+  });
+
+  it("lets a copy that comes back right after it was let go, and its end, through again", () => {
+    const cache = new Map<string, number>();
+    const quickRetry = [held(320), held(null), held(320), held(null)];
+
+    expect(quickRetry.map((event) => isDuplicate(event, cache))).toEqual([false, false, false, false]);
+  });
+});
+
 describe("isDuplicate ContentDetailUpdate", () => {
   const ready = (section: ContentDetailSection): SubscriptionEvent => ({
     eventType: SubscriptionEventType.ContentDetailUpdate,

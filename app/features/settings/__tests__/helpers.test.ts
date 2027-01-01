@@ -4,6 +4,7 @@ import i18n from "@modules/i18n";
 
 import enSettings from "@modules/i18n/messages/en/settings.json";
 
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { createMockSettings } from "@test/mocks/feature-hooks.mock";
 
 import { DAY_MS, HOUR_MS, MINUTE_MS, SERVER_PAGES, SETTINGS_PAGE_BY_ID, SETTINGS_ROOT, YOU_PAGES } from "../constants";
@@ -22,7 +23,7 @@ import {
   sourceChainStatus,
   sourceOrderOf,
 } from "../helpers";
-import type { DownloadSourcesAvailability, DownloadSourcesConfig, SystemProblem } from "../types";
+import type { DownloadSourcesConfig, SystemProblem } from "../types";
 
 beforeAll(() => {
   i18n.addResourceBundle("en", "settings", enSettings, true, true);
@@ -194,21 +195,17 @@ const allOn: DownloadSourcesConfig = {
   torrent: { ...base.downloadSources.torrent, enabled: true },
 };
 
-const available: DownloadSourcesAvailability = {
-  slskd: { enabled: true, allowsSingleTracks: true },
-  ytdlp: { enabled: true, allowsSingleTracks: true },
-  usenet: { enabled: true, allowsSingleTracks: true },
-  archive: { enabled: true, allowsSingleTracks: true },
-  soundcloud: { enabled: true, allowsSingleTracks: true },
-  subsonic: { enabled: true, allowsSingleTracks: true },
-  torrent: { enabled: true, allowsSingleTracks: true },
-};
+const available = createDownloadSourcesAvailability([
+  "slskd",
+  "ytdlp",
+  "usenet",
+  "archive",
+  "soundcloud",
+  "subsonic",
+  "torrent",
+]);
 
-const unavailable: DownloadSourcesAvailability = {
-  ...available,
-  usenet: { enabled: false, allowsSingleTracks: false },
-  archive: { enabled: false, allowsSingleTracks: false },
-};
+const unavailable = createDownloadSourcesAvailability(["slskd", "ytdlp", "soundcloud", "subsonic", "torrent"]);
 
 describe("sourceOrderOf", () => {
   it("orders the sources by ascending priority", () => {

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { RequestPreset } from "@features/search/components/ConfigRequestModal/types";
+import { createDownloadSourcesAvailability } from "@test/factories";
 import { createMockUser } from "@test/mocks/feature-hooks.mock";
 import { renderWithProviders, screen } from "@test/test-utils";
 
@@ -15,6 +16,11 @@ const FACTORY: RequestPreset = {
 
 const OWN: RequestPreset = { ...FACTORY, bitrate: { value: 256, matching: "strict" } };
 
+const FLAC_ONLY: RequestPreset = { ...FACTORY, format: { value: "flac", matching: "strict" } };
+const PEERS = createDownloadSourcesAvailability(["slskd"]);
+const WITHOUT_FLAC = createDownloadSourcesAvailability(["ytdlp"]);
+const household: { server: RequestPreset | null; availability: typeof PEERS } = { server: null, availability: PEERS };
+
 const state = vi.hoisted(() => {
   const memberPreset: { current: RequestPreset | null | undefined } = { current: undefined };
   return { memberPreset, failed: { current: false }, mutate: vi.fn(), lastUserId: { current: "" } };
@@ -25,20 +31,9 @@ vi.mock("@hooks/api", () => ({
     state.lastUserId.current = userId ?? "";
     return { data: state.memberPreset.current, isError: state.failed.current };
   },
-  useMyRequestPreset: () => ({ data: { server: null, factory: FACTORY }, isError: false }),
+  useMyRequestPreset: () => ({ data: { server: household.server, factory: FACTORY }, isError: false }),
   useSetMemberRequestPreset: () => ({ mutate: state.mutate, isPending: false }),
-  useDownloadSourcesAvailability: () => ({
-    data: {
-      slskd: { enabled: true, allowsSingleTracks: true },
-      ytdlp: { enabled: false, allowsSingleTracks: true },
-      usenet: { enabled: false, allowsSingleTracks: false },
-      archive: { enabled: false, allowsSingleTracks: true },
-      soundcloud: { enabled: false, allowsSingleTracks: true },
-      subsonic: { enabled: false, allowsSingleTracks: true },
-      torrent: { enabled: false, allowsSingleTracks: false },
-    },
-    isPending: false,
-  }),
+  useDownloadSourcesAvailability: () => ({ data: household.availability, isPending: false }),
 }));
 
 const member = { ...createMockUser({ id: "u-7", username: "sofia", role: "member" }), isOwner: false };
@@ -47,6 +42,8 @@ beforeEach(() => {
   state.mutate.mockReset();
   state.memberPreset.current = undefined;
   state.failed.current = false;
+  household.server = null;
+  household.availability = PEERS;
 });
 
 describe("MemberRequestPresetDialog", () => {
@@ -93,6 +90,27 @@ describe("MemberRequestPresetDialog", () => {
       "href",
       "/settings/download/engine#engine.requestPreset"
     );
+  });
+
+  it("stops the admin from saving a member's own preset that downloads nothing", () => {
+    household.availability = WITHOUT_FLAC;
+    state.memberPreset.current = FLAC_ONLY;
+    renderWithProviders(<MemberRequestPresetDialog member={member} onClose={vi.fn()} />);
+
+    expect(screen.getByText("YouTube doesn't have FLAC files")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  });
+
+  it("warns that following a server preset that downloads nothing leaves the member without downloads, and allows it", () => {
+    household.availability = WITHOUT_FLAC;
+    household.server = FLAC_ONLY;
+    state.memberPreset.current = null;
+    renderWithProviders(<MemberRequestPresetDialog member={member} onClose={vi.fn()} />);
+
+    expect(
+      screen.getByText("This member's requests ask for FLAC only, so nothing would download.")
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
   });
 
   it("keeps the explanation behind the info icon beside the title", () => {

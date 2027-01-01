@@ -7,7 +7,8 @@ import { Role } from "@api/__generated__/types";
 import { DeleteButton } from "@components/ui/DeleteButton";
 import { IconButton } from "@components/ui/IconButton";
 
-import { actionsCell } from "../styles";
+import { AttentionDot } from "../../../components/AttentionDot";
+import { actionsCell, presetAction } from "../styles";
 import type { MemberActionsCellProps } from "../types";
 
 export function MemberActionsCell({
@@ -19,6 +20,7 @@ export function MemberActionsCell({
   onApprove,
   onReject,
   decisionPending,
+  presetNeedsAttention,
 }: MemberActionsCellProps) {
   const { t } = useTranslation("settings");
   const isSelf = member.id === currentUserId;
@@ -50,13 +52,16 @@ export function MemberActionsCell({
   return (
     <div className={actionsCell()}>
       {member.role === Role.enum.member ? (
-        <IconButton
-          icon={SlidersHorizontal}
-          variant="secondary"
-          size="sm"
-          aria-label={t("requestPreset.member.action", { username: member.username })}
-          onClick={onEditPreset}
-        />
+        <span className={presetAction()}>
+          <IconButton
+            icon={SlidersHorizontal}
+            variant="secondary"
+            size="sm"
+            aria-label={t("requestPreset.member.action", { username: member.username })}
+            onClick={onEditPreset}
+          />
+          {presetNeedsAttention ? <AttentionDot placement="corner" /> : null}
+        </span>
       ) : null}
       <IconButton
         icon={Pencil}

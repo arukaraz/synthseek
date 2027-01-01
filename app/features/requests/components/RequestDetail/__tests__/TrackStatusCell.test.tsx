@@ -1,6 +1,6 @@
-import { RequestStatus, type ActiveRelease } from "@api/__generated__/types";
+import { RequestStatus, type ActiveRelease, type HeldCopy } from "@api/__generated__/types";
 import { render, screen, userEvent } from "@test/test-utils";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { makeRequestsTrack } from "../../../__tests__/factories";
 import { TrackStatusCell } from "../TrackStatusCell";
@@ -13,6 +13,10 @@ vi.mock("@hooks/api/queries/useActiveReleases", () => ({
     return releaseState.current;
   },
 }));
+
+const heldState = vi.hoisted(() => ({ current: null as HeldCopy | null }));
+
+vi.mock("@hooks/api/queries/useHeldCopy", () => ({ useHeldCopy: () => heldState.current }));
 
 const auth = vi.hoisted(() => ({ isAdmin: false, open: vi.fn() }));
 
@@ -90,6 +94,39 @@ describe("TrackStatusCell, with the album its track is fetched with", () => {
 
     expect(screen.getByText("Importing")).toBeInTheDocument();
     expect(screen.queryByText("62%")).not.toBeInTheDocument();
+  });
+});
+
+describe("TrackStatusCell, holding a copy in another format", () => {
+  const copy: HeldCopy = {
+    userId: "user-1",
+    trackRequestId: "track-1",
+    source: "torrent",
+    format: "mp3",
+    bitrateKbps: 320,
+  };
+
+  afterEach(() => {
+    heldState.current = null;
+  });
+
+  it("explains inside the question mark what it holds while it keeps looking", async () => {
+    heldState.current = copy;
+    const user = userEvent.setup();
+    render(<TrackStatusCell track={makeRequestsTrack({ status: RequestStatus.enum.searching, format: "flac" })} />);
+
+    await user.click(screen.getByRole("button"));
+
+    expect(
+      screen.getByText("Torrent has it in MP3 320 kbps. We'll use that copy if no other source has FLAC.")
+    ).toBeInTheDocument();
+  });
+
+  it("says nothing of it once the track moves on from searching", () => {
+    heldState.current = copy;
+    render(<TrackStatusCell track={makeRequestsTrack({ status: RequestStatus.enum.downloading, format: "flac" })} />);
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
 

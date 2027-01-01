@@ -202,7 +202,15 @@ export const integrationTabCount = cva(
   "bg-fg/10 text-fg/70 rounded-full px-1.5 py-px text-10 font-semibold tabular-nums"
 );
 
-export const integrationTabAttention = cva("bg-warning-vivid size-2 shrink-0 rounded-full");
+export const attentionDot = cva("bg-warning-vivid size-2 shrink-0 rounded-full motion-safe:animate-pulse", {
+  variants: {
+    placement: {
+      inline: "",
+      corner: "ring-surface pointer-events-none absolute -top-0.5 -right-0.5 ring-2",
+    },
+  },
+  defaultVariants: { placement: "inline" },
+});
 
 export const listManagerCount = cva("text-fg/45 text-11 font-semibold uppercase tracking-wider");
 
