@@ -463,6 +463,7 @@
     "error": {
       "heldFileMissingAfterRestart": "The import was interrupted by a restart and the held file is no longer on disk.",
       "heldFileMissing": "The held file is no longer on disk, so it cannot be imported.",
+      "heldFileHoldsNoAudio": "The held file holds no audio, so it was not imported. Discard it.",
       "importFailedBeforeMove": "The import stopped before the file was moved. The held copy is intact, so you can try again.",
       "importFailedAfterMove": "The import failed after the file was moved into the library, so the held copy no longer exists.",
       "unknown": "The last attempt failed for a reason that was not recorded."

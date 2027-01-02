@@ -463,6 +463,7 @@
     "error": {
       "heldFileMissingAfterRestart": "Un reinicio interrumpió la importación y el archivo retenido ya no está en el disco.",
       "heldFileMissing": "El archivo retenido ya no está en el disco, así que no se puede importar.",
+      "heldFileHoldsNoAudio": "El archivo retenido no contiene audio, así que no se importó. Descártalo.",
       "importFailedBeforeMove": "La importación se detuvo antes de mover el archivo. La copia retenida sigue intacta, puedes volver a intentarlo.",
       "importFailedAfterMove": "La importación falló después de mover el archivo a la biblioteca, así que la copia retenida ya no existe.",
       "unknown": "El último intento falló por un motivo que no se registró."

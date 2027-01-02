@@ -71,7 +71,7 @@ Before anything reaches your library, Synthseek checks that what arrived is what
 
 Not every failure means the same thing. Some simply stop the import. Others are treated as evidence that the source sent the wrong thing. Those put the file in the review queue and set that source and file pairing aside, so a retry looks elsewhere. While a file waits there, the request asks no other source. If it had already found a copy in another format that it accepts, it uses that one meanwhile.
 
-A file that was clearly cut short is refused when its format shows it, and the next source is tried.
+A file that was clearly cut short is refused when its format shows it, and so is one found to hold no audio. Then the next source is tried.
 
 ### What you control
 

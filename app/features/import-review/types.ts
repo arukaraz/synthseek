@@ -12,6 +12,7 @@ export type ImportReviewReason = ImportReviewItem["reason"];
 export type HeldImportErrorToken =
   | "heldFileMissingAfterRestart"
   | "heldFileMissing"
+  | "heldFileHoldsNoAudio"
   | "importFailedBeforeMove"
   | "importFailedAfterMove";
 

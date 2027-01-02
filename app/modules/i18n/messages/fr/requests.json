@@ -463,6 +463,7 @@
     "error": {
       "heldFileMissingAfterRestart": "Un redémarrage a interrompu l'import et le fichier conservé n'est plus sur le disque.",
       "heldFileMissing": "Le fichier conservé n'est plus sur le disque, il ne peut donc pas être importé.",
+      "heldFileHoldsNoAudio": "Le fichier conservé ne contient pas d'audio, il n'a donc pas été importé. Rejetez-le.",
       "importFailedBeforeMove": "L'import s'est arrêté avant le déplacement du fichier. La copie conservée est intacte, vous pouvez réessayer.",
       "importFailedAfterMove": "L'import a échoué après le déplacement du fichier vers la bibliothèque, la copie conservée n'existe donc plus.",
       "unknown": "La dernière tentative a échoué pour une raison qui n'a pas été enregistrée."

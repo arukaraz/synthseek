@@ -16,6 +16,7 @@ describe("heldImportErrorKey", () => {
   it("maps each held-import error token to its own key", () => {
     expect(heldImportErrorKey("heldFileMissingAfterRestart")).toBe("review.error.heldFileMissingAfterRestart");
     expect(heldImportErrorKey("heldFileMissing")).toBe("review.error.heldFileMissing");
+    expect(heldImportErrorKey("heldFileHoldsNoAudio")).toBe("review.error.heldFileHoldsNoAudio");
     expect(heldImportErrorKey("importFailedBeforeMove")).toBe("review.error.importFailedBeforeMove");
     expect(heldImportErrorKey("importFailedAfterMove")).toBe("review.error.importFailedAfterMove");
   });

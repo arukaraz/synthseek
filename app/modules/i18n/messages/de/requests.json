@@ -463,6 +463,7 @@
     "error": {
       "heldFileMissingAfterRestart": "Ein Neustart hat den Import unterbrochen und die zurückgehaltene Datei liegt nicht mehr auf der Festplatte.",
       "heldFileMissing": "Die zurückgehaltene Datei liegt nicht mehr auf der Festplatte und kann daher nicht importiert werden.",
+      "heldFileHoldsNoAudio": "Die zurückgehaltene Datei enthält kein Audio und wurde daher nicht importiert. Verwirf sie.",
       "importFailedBeforeMove": "Der Import stoppte, bevor die Datei verschoben wurde. Die zurückgehaltene Kopie ist unversehrt, du kannst es erneut versuchen.",
       "importFailedAfterMove": "Der Import scheiterte, nachdem die Datei in die Bibliothek verschoben wurde, die zurückgehaltene Kopie existiert also nicht mehr.",
       "unknown": "Der letzte Versuch schlug aus einem nicht aufgezeichneten Grund fehl."

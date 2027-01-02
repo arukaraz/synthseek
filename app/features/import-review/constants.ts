@@ -48,6 +48,7 @@ export const REVIEW_REASON_TONES: Record<ImportReviewReason, ReasonBadgeTone> = 
 export const HELD_IMPORT_ERROR_KEYS: Record<HeldImportErrorToken, ParseKeys<"requests">> = {
   heldFileMissingAfterRestart: "review.error.heldFileMissingAfterRestart",
   heldFileMissing: "review.error.heldFileMissing",
+  heldFileHoldsNoAudio: "review.error.heldFileHoldsNoAudio",
   importFailedBeforeMove: "review.error.importFailedBeforeMove",
   importFailedAfterMove: "review.error.importFailedAfterMove",
 };
