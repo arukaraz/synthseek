@@ -3,7 +3,7 @@ import { SubscriptionEventType, type ContentDetailSection, type SubscriptionEven
 const DEDUP_WINDOW_MS = 1000;
 const DEDUP_MAX_ENTRIES = 100;
 
-type StateCarryingEvent = Extract<
+type NeverDroppedEvent = Extract<
   SubscriptionEvent,
   {
     eventType:
@@ -11,7 +11,9 @@ type StateCarryingEvent = Extract<
       | SubscriptionEventType.ListeningNowUpdate
       | SubscriptionEventType.DropImportUpdate
       | SubscriptionEventType.HeldCopyUpdate
-      | SubscriptionEventType.AttemptUpdate;
+      | SubscriptionEventType.AttemptUpdate
+      | SubscriptionEventType.MaintenanceUpdate
+      | SubscriptionEventType.SettingsUpdate;
   }
 >;
 
@@ -21,10 +23,8 @@ function sectionSubject(section: ContentDetailSection): string {
     : `${section.catalogArtistId}:${section.artistName}`;
 }
 
-function eventKey(event: Exclude<SubscriptionEvent, StateCarryingEvent>): string {
+function eventKey(event: Exclude<SubscriptionEvent, NeverDroppedEvent>): string {
   switch (event.eventType) {
-    case SubscriptionEventType.MaintenanceUpdate:
-      return `${event.eventType}:${event.surface}`;
     case SubscriptionEventType.TrackUpdate:
       return `${event.eventType}:${event.requestId}:${event.status}:${event.progress ?? ""}`;
     case SubscriptionEventType.AlbumUpdate:
@@ -37,8 +37,6 @@ function eventKey(event: Exclude<SubscriptionEvent, StateCarryingEvent>): string
       return `${event.eventType}:${event.server}:${event.phase}:${event.synced}`;
     case SubscriptionEventType.VersionUpdate:
       return `${event.eventType}:${event.latestVersion}`;
-    case SubscriptionEventType.SettingsUpdate:
-      return `${event.eventType}:${event.changedKey}`;
     case SubscriptionEventType.PortabilityProgress:
       return `${event.eventType}:${event.jobId}:${event.processed}`;
     case SubscriptionEventType.LibraryImportProgress:
@@ -60,6 +58,8 @@ export function isDuplicate(event: SubscriptionEvent, cache: Map<string, number>
   if (event.eventType === SubscriptionEventType.DropImportUpdate) return false;
   if (event.eventType === SubscriptionEventType.HeldCopyUpdate) return false;
   if (event.eventType === SubscriptionEventType.AttemptUpdate) return false;
+  if (event.eventType === SubscriptionEventType.MaintenanceUpdate) return false;
+  if (event.eventType === SubscriptionEventType.SettingsUpdate) return false;
 
   const key = eventKey(event);
   const lastTimestamp = cache.get(key);

@@ -235,6 +235,30 @@ describe("isDuplicate AttemptUpdate", () => {
   });
 });
 
+describe("isDuplicate MaintenanceUpdate", () => {
+  it("lets the notice that closes a fast change through, a moment after the one that opened it", () => {
+    const cache = new Map<string, number>();
+    const reviewChanged: SubscriptionEvent = {
+      eventType: SubscriptionEventType.MaintenanceUpdate,
+      surface: "review",
+    };
+
+    expect([isDuplicate(reviewChanged, cache), isDuplicate(reviewChanged, cache)]).toEqual([false, false]);
+  });
+});
+
+describe("isDuplicate SettingsUpdate", () => {
+  it("lets a second save of the same setting through within a second", () => {
+    const cache = new Map<string, number>();
+    const saved: SubscriptionEvent = {
+      eventType: SubscriptionEventType.SettingsUpdate,
+      changedKey: "downloads.upgrade",
+    };
+
+    expect([isDuplicate(saved, cache), isDuplicate(saved, cache)]).toEqual([false, false]);
+  });
+});
+
 describe("isDuplicate ContentDetailUpdate", () => {
   const ready = (section: ContentDetailSection): SubscriptionEvent => ({
     eventType: SubscriptionEventType.ContentDetailUpdate,
