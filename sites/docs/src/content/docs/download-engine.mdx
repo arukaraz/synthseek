@@ -122,7 +122,7 @@ Every failure carries a typed reason.
 | Wrong file         | What arrived was a different recording, or a broken release.                | Yes, with the bad candidate excluded | `wrong_file`         |
 | Import rejected    | The tagging and filing step refused the file.                               | No                                   | `import_rejected`    |
 | Connection dropped | Peers errored out or never delivered.                                       | Yes                                  | `p2p_failed`         |
-| Download failed    | The transfer itself failed.                                                 | Yes                                  | `download_failed`    |
+| Download failed    | The transfer failed, or its file never reached the downloads folder.        | Yes                                  | `download_failed`    |
 | Storage problem    | A problem on your own machine, such as a full or unwritable disk.           | Yes, without spending retry budget   | `environment`        |
 | Timed out          | A step ran out of the time it was given.                                    | Yes                                  | `timeout`            |
 | Site refused       | The site blocked the download.                                              | Yes, with a limit of its own         | `source_refused`     |

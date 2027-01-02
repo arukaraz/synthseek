@@ -88,7 +88,7 @@
     },
     "download_failed": {
       "label": "Download failed",
-      "description": "The track was found, but the download didn't finish. The source may have blocked the request or the connection stalled. A retry may help."
+      "description": "The track was found, but its file never arrived. The source may have blocked the request, the connection may have stalled, or the file never reached the downloads folder. A retry may help."
     },
     "environment": {
       "label": "Storage problem",

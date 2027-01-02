@@ -88,7 +88,7 @@
     },
     "download_failed": {
       "label": "Download fehlgeschlagen",
-      "description": "Der Titel wurde gefunden, aber der Download wurde nicht abgeschlossen. Die Quelle hat die Anfrage möglicherweise blockiert oder die Verbindung ist ins Stocken geraten. Ein erneuter Versuch könnte helfen."
+      "description": "Der Titel wurde gefunden, aber seine Datei kam nie an. Möglicherweise hat die Quelle die Anfrage blockiert, die Verbindung ist ins Stocken geraten oder die Datei hat den Download-Ordner nicht erreicht. Ein erneuter Versuch könnte helfen."
     },
     "environment": {
       "label": "Speicherproblem",

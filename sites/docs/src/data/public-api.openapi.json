@@ -3810,8 +3810,8 @@
                       "title": "Afterglow Drive (Night Mix)",
                       "artist": "The Velvet Lanterns",
                       "reason": "download_failed",
-                      "explanation": "The transfer started but failed or timed out before completing.",
-                      "remediation": "Retry, and if it persists review the engine download timeouts.",
+                      "explanation": "The file never arrived: the transfer failed, or the finished file did not appear in the downloads folder.",
+                      "remediation": "Retry. If it persists, check that the download client and Synthseek share the same downloads folder, then review the engine download timeouts.",
                       "error": "Transfer stalled"
                     }
                   ],

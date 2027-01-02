@@ -88,7 +88,7 @@
     },
     "download_failed": {
       "label": "Échec du téléchargement",
-      "description": "La piste a été trouvée, mais le téléchargement ne s'est pas terminé. La source a peut-être bloqué la requête ou la connexion a calé. Une nouvelle tentative peut aider."
+      "description": "La piste a été trouvée, mais son fichier n'est jamais arrivé. La source a peut-être bloqué la requête, la connexion a peut-être calé, ou le fichier n'a pas atteint le dossier de téléchargements. Une nouvelle tentative peut aider."
     },
     "environment": {
       "label": "Problème de stockage",

@@ -88,7 +88,7 @@
     },
     "download_failed": {
       "label": "Descarga fallida",
-      "description": "La canción se encontró, pero la descarga no terminó. La fuente pudo bloquear la petición o la conexión se detuvo. Reintentar podría ayudar."
+      "description": "La canción se encontró, pero su archivo no llegó. La fuente pudo bloquear la petición, la conexión pudo detenerse o el archivo no llegó a la carpeta de descargas. Reintentar podría ayudar."
     },
     "environment": {
       "label": "Problema de almacenamiento",
